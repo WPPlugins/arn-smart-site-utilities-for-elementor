@@ -1,0 +1,8 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 20C7.02944 20 3 15.9706 3 11C3 6.02944 7.02944 2 12 2C16.9706 2 21 6.02944 21 11" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="18" width="6" height="4" rx="1.25" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.25 18V16.75C17.25 15.7835 18.0335 15 19 15V15C19.9665 15 20.75 15.7835 20.75 16.75V18" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.5 13.634L12.5 15.366C12.1906 15.5446 11.8094 15.5446 11.5 15.366L8.5 13.634C8.19061 13.4554 8.00001 13.1253 8 12.768V9.23201C8.00001 8.87475 8.19061 8.54463 8.5 8.36601L11.5 6.63401C11.8094 6.45537 12.1906 6.45537 12.5 6.63401L15.5 8.36601C15.8094 8.54463 16 8.87475 16 9.23201V12.768C16 13.1253 15.8094 13.4554 15.5 13.634Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.866 8.73199L12.5 10.6754C12.1906 10.854 11.8094 10.854 11.5 10.6754L8.134 8.73199" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 15.5V10.8085" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

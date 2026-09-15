@@ -1,0 +1,505 @@
+/* ARN Button:motion is opt-in. The default state changes only configured colors. */
+.arnsmesu-button-wrap  {
+	display: flex;
+	width: 100%;
+}
+.arnsmesu-button  {
+	--arnsmesu-button-distance: 4px;
+	--arnsmesu-button-scale: 1.04;
+	--arnsmesu-button-rotation: 2deg;
+	--arnsmesu-icon-distance: 4px;
+	display: inline-flex;
+	/* Overlay headers commonly disable pointer events on the header shell and
+	 * selectively re-enable their own menu links. ARN Button must opt back in
+	 * on its actual hit area without making the full widget width clickable. */
+	pointer-events: auto;
+	touch-action: manipulation;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 0;
+	border: 0;
+	font-family: inherit;
+	font-size: 16px;
+	text-decoration: none;
+	line-height: 1.2;
+	cursor: pointer;
+	transform: none;
+	transition-property: color,background-color,border-color,box-shadow,transform;
+}
+.arnsmesu-button__editor-notice  {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px dashed #aab2bf;
+	background: #f7f8fa;
+	color: #445;
+	font-size: 13px;
+}
+.arnsmesu-button:hover,
+.arnsmesu-button:focus,
+.arnsmesu-button:focus-visible  {
+	text-decoration: none;
+}
+.arnsmesu-button__icon  {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+	transition-property: color,transform;
+}
+.arnsmesu-button__icon svg  {
+	display: block;
+	fill: currentColor;
+}
+.arnsmesu-button--animated  {
+	--arnsmesu-animated-primary: #fff;
+	--arnsmesu-animated-secondary: #6ea8ff;
+	--arnsmesu-animated-opacity: .42;
+	--arnsmesu-animated-size: 16px;
+	--arnsmesu-animated-speed: 19s;
+}
+.arnsmesu-button--animated .arnsmesu-button__text,
+.arnsmesu-button--animated .arnsmesu-button__icon  {
+	position: relative;
+	z-index: 2;
+}
+.arnsmesu-button__animated-bg  {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: inherit;
+	opacity: var(--arnsmesu-animated-opacity);
+	pointer-events: none;
+	animation-duration: var(--arnsmesu-animated-speed);
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}
+.arnsmesu-button-animated-position-left .arnsmesu-button__animated-bg  {
+	inset-inline-end: 20%;
+}
+.arnsmesu-button-animated-position-right .arnsmesu-button__animated-bg  {
+	inset-inline-start: 20%;
+}
+.arnsmesu-button-animated-position-center .arnsmesu-button__animated-bg  {
+	inset-inline: 10%;
+}
+.arnsmesu-button-animated-position-full .arnsmesu-button__animated-bg  {
+	inset: 0;
+}
+.arnsmesu-button--animated-direction-reverse .arnsmesu-button__animated-bg  {
+	animation-direction: reverse;
+}
+.arnsmesu-button--animated-direction-alternate .arnsmesu-button__animated-bg  {
+	animation-direction: alternate;
+}
+.arnsmesu-button--animated-activation-hover .arnsmesu-button__animated-bg  {
+	opacity: 0;
+	animation-play-state: paused;
+	transition: opacity .3s ease;
+}
+.arnsmesu-button--animated-activation-hover:hover .arnsmesu-button__animated-bg,
+.arnsmesu-button--animated-activation-hover:focus-visible .arnsmesu-button__animated-bg  {
+	opacity: var(--arnsmesu-animated-opacity);
+	animation-play-state: running;
+}
+.arnsmesu-button--animated-grid-flow .arnsmesu-button__animated-bg  {
+	background-image:
+		linear-gradient(90deg, var(--arnsmesu-animated-primary) 1px, transparent 1px),
+		linear-gradient(var(--arnsmesu-animated-primary) 1px, transparent 1px),
+		linear-gradient(135deg, transparent, var(--arnsmesu-animated-secondary));
+	background-size:
+		var(--arnsmesu-animated-size) var(--arnsmesu-animated-size),
+		var(--arnsmesu-animated-size) var(--arnsmesu-animated-size),
+		100% 100%;
+	mask-image: linear-gradient(90deg, transparent, #000 35%);
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 35%);
+	animation-name: arnsmesu-button-grid-flow;
+}
+[dir="rtl"] .arnsmesu-button--animated-grid-flow .arnsmesu-button__animated-bg  {
+	mask-image: linear-gradient(270deg, transparent, #000 35%);
+	-webkit-mask-image: linear-gradient(270deg, transparent, #000 35%);
+}
+.arnsmesu-button--animated-mosaic-grid .arnsmesu-button__animated-bg,
+.arnsmesu-button--animated-mosaic-blocks .arnsmesu-button__animated-bg,
+.arnsmesu-button--animated-mosaic-dissolve .arnsmesu-button__animated-bg  {
+	background: linear-gradient(90deg, transparent 0%, var(--arnsmesu-animated-primary) 55%, var(--arnsmesu-animated-secondary) 82%, var(--arnsmesu-animated-primary) 100%);
+	mask-repeat: repeat;
+	-webkit-mask-repeat: repeat;
+	mask-mode: alpha;
+	animation-timing-function: linear;
+}
+.arnsmesu-button-animated-position-left :is(.arnsmesu-button--animated-mosaic-grid,.arnsmesu-button--animated-mosaic-blocks,.arnsmesu-button--animated-mosaic-dissolve) .arnsmesu-button__animated-bg  {
+	background: linear-gradient(270deg, transparent 0%, var(--arnsmesu-animated-primary) 55%, var(--arnsmesu-animated-secondary) 82%, var(--arnsmesu-animated-primary) 100%);
+}
+.arnsmesu-button-animated-position-center :is(.arnsmesu-button--animated-mosaic-grid,.arnsmesu-button--animated-mosaic-blocks,.arnsmesu-button--animated-mosaic-dissolve) .arnsmesu-button__animated-bg  {
+	background: linear-gradient(90deg, transparent 0%, var(--arnsmesu-animated-primary) 38%, var(--arnsmesu-animated-secondary) 50%, var(--arnsmesu-animated-primary) 62%, transparent 100%);
+}
+.arnsmesu-button-animated-position-full :is(.arnsmesu-button--animated-mosaic-grid,.arnsmesu-button--animated-mosaic-blocks,.arnsmesu-button--animated-mosaic-dissolve) .arnsmesu-button__animated-bg  {
+	background: linear-gradient(135deg, var(--arnsmesu-animated-primary), var(--arnsmesu-animated-secondary), var(--arnsmesu-animated-primary));
+}
+.arnsmesu-button--animated-mosaic-grid .arnsmesu-button__animated-bg  {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='black'%3E%3Crect x='1' y='1' width='18' height='18'/%3E%3Crect x='21' y='1' width='18' height='18' opacity='.72'/%3E%3Crect x='1' y='21' width='18' height='18' opacity='.55'/%3E%3Crect x='21' y='21' width='18' height='18' opacity='.88'/%3E%3C/g%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='black'%3E%3Crect x='1' y='1' width='18' height='18'/%3E%3Crect x='21' y='1' width='18' height='18' opacity='.72'/%3E%3Crect x='1' y='21' width='18' height='18' opacity='.55'/%3E%3Crect x='21' y='21' width='18' height='18' opacity='.88'/%3E%3C/g%3E%3C/svg%3E");
+	mask-size: calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size)) calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size));
+	-webkit-mask-size: calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size)) calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size));
+	animation-name: arnsmesu-button-mosaic-grid;
+}
+.arnsmesu-button--animated-mosaic-blocks .arnsmesu-button__animated-bg  {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cg fill='black'%3E%3Crect x='2' y='2' width='36' height='25' rx='3'/%3E%3Crect x='42' y='2' width='17' height='17' rx='3' opacity='.7'/%3E%3Crect x='63' y='2' width='55' height='36' rx='4' opacity='.9'/%3E%3Crect x='2' y='31' width='22' height='47' rx='4' opacity='.6'/%3E%3Crect x='28' y='31' width='31' height='21' rx='3'/%3E%3Crect x='28' y='56' width='31' height='22' rx='3' opacity='.75'/%3E%3Crect x='63' y='42' width='24' height='36' rx='4'/%3E%3Crect x='91' y='42' width='27' height='16' rx='3' opacity='.58'/%3E%3Crect x='91' y='62' width='27' height='16' rx='3' opacity='.82'/%3E%3C/g%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cg fill='black'%3E%3Crect x='2' y='2' width='36' height='25' rx='3'/%3E%3Crect x='42' y='2' width='17' height='17' rx='3' opacity='.7'/%3E%3Crect x='63' y='2' width='55' height='36' rx='4' opacity='.9'/%3E%3Crect x='2' y='31' width='22' height='47' rx='4' opacity='.6'/%3E%3Crect x='28' y='31' width='31' height='21' rx='3'/%3E%3Crect x='28' y='56' width='31' height='22' rx='3' opacity='.75'/%3E%3Crect x='63' y='42' width='24' height='36' rx='4'/%3E%3Crect x='91' y='42' width='27' height='16' rx='3' opacity='.58'/%3E%3Crect x='91' y='62' width='27' height='16' rx='3' opacity='.82'/%3E%3C/g%3E%3C/svg%3E");
+	mask-size: calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size)) calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size));
+	-webkit-mask-size: calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size)) calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size));
+	animation-name: arnsmesu-button-mosaic-blocks;
+}
+.arnsmesu-button--animated-mosaic-dissolve .arnsmesu-button__animated-bg  {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='black'%3E%3Crect x='1' y='1' width='18' height='18' opacity='.18'/%3E%3Crect x='21' y='1' width='18' height='18' opacity='.72'/%3E%3Crect x='41' y='1' width='18' height='18' opacity='.3'/%3E%3Crect x='61' y='1' width='18' height='18' opacity='.9'/%3E%3Crect x='1' y='21' width='18' height='18' opacity='.8'/%3E%3Crect x='21' y='21' width='18' height='18' opacity='.15'/%3E%3Crect x='41' y='21' width='18' height='18'/%3E%3Crect x='61' y='21' width='18' height='18' opacity='.38'/%3E%3Crect x='1' y='41' width='18' height='18' opacity='.42'/%3E%3Crect x='21' y='41' width='18' height='18'/%3E%3Crect x='41' y='41' width='18' height='18' opacity='.2'/%3E%3Crect x='61' y='41' width='18' height='18' opacity='.68'/%3E%3Crect x='1' y='61' width='18' height='18' opacity='.95'/%3E%3Crect x='21' y='61' width='18' height='18' opacity='.36'/%3E%3Crect x='41' y='61' width='18' height='18' opacity='.76'/%3E%3Crect x='61' y='61' width='18' height='18' opacity='.12'/%3E%3C/g%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='black'%3E%3Crect x='1' y='1' width='18' height='18' opacity='.18'/%3E%3Crect x='21' y='1' width='18' height='18' opacity='.72'/%3E%3Crect x='41' y='1' width='18' height='18' opacity='.3'/%3E%3Crect x='61' y='1' width='18' height='18' opacity='.9'/%3E%3Crect x='1' y='21' width='18' height='18' opacity='.8'/%3E%3Crect x='21' y='21' width='18' height='18' opacity='.15'/%3E%3Crect x='41' y='21' width='18' height='18'/%3E%3Crect x='61' y='21' width='18' height='18' opacity='.38'/%3E%3Crect x='1' y='41' width='18' height='18' opacity='.42'/%3E%3Crect x='21' y='41' width='18' height='18'/%3E%3Crect x='41' y='41' width='18' height='18' opacity='.2'/%3E%3Crect x='61' y='41' width='18' height='18' opacity='.68'/%3E%3Crect x='1' y='61' width='18' height='18' opacity='.95'/%3E%3Crect x='21' y='61' width='18' height='18' opacity='.36'/%3E%3Crect x='41' y='61' width='18' height='18' opacity='.76'/%3E%3Crect x='61' y='61' width='18' height='18' opacity='.12'/%3E%3C/g%3E%3C/svg%3E");
+	mask-size: calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size)) calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size));
+	-webkit-mask-size: calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size)) calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size));
+	animation-name: arnsmesu-button-mosaic-dissolve;
+}
+.arnsmesu-button--animated-dot-field .arnsmesu-button__animated-bg  {
+	background-image:
+		radial-gradient(circle, var(--arnsmesu-animated-primary) 0 12%, transparent 14%),
+		linear-gradient(120deg, transparent, var(--arnsmesu-animated-secondary));
+	background-size:
+		var(--arnsmesu-animated-size) var(--arnsmesu-animated-size),
+		100% 100%;
+	animation-name: arnsmesu-button-dot-field;
+}
+.arnsmesu-button--animated-light-sweep .arnsmesu-button__animated-bg  {
+	background-image: linear-gradient(100deg, transparent 0 30%, var(--arnsmesu-animated-primary) 50%, transparent 70% 100%);
+	background-position: -80% 0;
+	background-repeat: no-repeat;
+	background-size: 45% 100%;
+	filter: blur(calc(var(--arnsmesu-animated-size) * .18));
+	animation-name: arnsmesu-button-light-sweep;
+}
+.arnsmesu-button--animated-gradient-mesh .arnsmesu-button__animated-bg  {
+	inset: -35%;
+	background:
+		radial-gradient(circle at 25% 35%, var(--arnsmesu-animated-primary), transparent 34%),
+		radial-gradient(circle at 78% 64%, var(--arnsmesu-animated-secondary), transparent 38%);
+	filter: blur(calc(var(--arnsmesu-animated-size) * .35));
+	animation-name: arnsmesu-button-gradient-mesh;
+}
+@keyframes arnsmesu-button-grid-flow  {
+	to {
+		background-position: calc(var(--arnsmesu-animated-size) * 2) var(--arnsmesu-animated-size), calc(var(--arnsmesu-animated-size) * 2) var(--arnsmesu-animated-size), 0 0;
+	}
+}
+@keyframes arnsmesu-button-mosaic-grid  {
+	0% { mask-position: 0 0; -webkit-mask-position: 0 0; }
+	100% { mask-position: calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size)) 0; -webkit-mask-position: calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size)) 0; }
+}
+@keyframes arnsmesu-button-mosaic-blocks  {
+	0% { mask-position: 0 0; -webkit-mask-position: 0 0; }
+	100% { mask-position: calc(0px - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size)) 0; -webkit-mask-position: calc(0px - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size)) 0; }
+}
+@keyframes arnsmesu-button-mosaic-dissolve  {
+	0% { mask-position: 0 0; -webkit-mask-position: 0 0; }
+	100% { mask-position: calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size)) calc(0px - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size)); -webkit-mask-position: calc(var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size) + var(--arnsmesu-animated-size)) calc(0px - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size) - var(--arnsmesu-animated-size)); }
+}
+@keyframes arnsmesu-button-dot-field  {
+	to {
+		background-position: calc(var(--arnsmesu-animated-size) * 2) calc(var(--arnsmesu-animated-size) * -1), 0 0;
+	}
+}
+@keyframes arnsmesu-button-light-sweep  {
+	0%, 18% {
+		background-position: -80% 0;
+	}
+
+	65%, 100% {
+		background-position: 180% 0;
+	}
+}
+@keyframes arnsmesu-button-gradient-mesh  {
+	0% {
+		transform: translate3d(-5%, -3%, 0) scale(1);
+	}
+
+	50% {
+		transform: translate3d(7%, 5%, 0) scale(1.08);
+	}
+
+	100% {
+		transform: translate3d(-5%, -3%, 0) scale(1);
+	}
+}
+.arnsmesu-button--motion-up:hover,
+.arnsmesu-button--motion-up:focus-visible  {
+	transform: translateY(calc(-1 * var(--arnsmesu-button-distance)));
+}
+.arnsmesu-button--motion-down:hover,
+.arnsmesu-button--motion-down:focus-visible  {
+	transform: translateY(var(--arnsmesu-button-distance));
+}
+.arnsmesu-button--motion-left:hover,
+.arnsmesu-button--motion-left:focus-visible  {
+	transform: translateX(calc(-1 * var(--arnsmesu-button-distance)));
+}
+.arnsmesu-button--motion-right:hover,
+.arnsmesu-button--motion-right:focus-visible  {
+	transform: translateX(var(--arnsmesu-button-distance));
+}
+.arnsmesu-button--motion-grow:hover,
+.arnsmesu-button--motion-grow:focus-visible,
+.arnsmesu-button--motion-shrink:hover,
+.arnsmesu-button--motion-shrink:focus-visible  {
+	transform: scale(var(--arnsmesu-button-scale));
+}
+.arnsmesu-button--motion-rotate-left:hover,
+.arnsmesu-button--motion-rotate-left:focus-visible  {
+	transform: rotate(calc(-1 * var(--arnsmesu-button-rotation)));
+}
+.arnsmesu-button--motion-rotate-right:hover,
+.arnsmesu-button--motion-rotate-right:focus-visible  {
+	transform: rotate(var(--arnsmesu-button-rotation));
+}
+.arnsmesu-button--icon-motion-forward:hover .arnsmesu-button__icon,
+.arnsmesu-button--icon-motion-forward:focus-visible .arnsmesu-button__icon  {
+	transform: translateX(var(--arnsmesu-icon-distance));
+}
+.arnsmesu-button--icon-motion-backward:hover .arnsmesu-button__icon,
+.arnsmesu-button--icon-motion-backward:focus-visible .arnsmesu-button__icon  {
+	transform: translateX(calc(-1 * var(--arnsmesu-icon-distance)));
+}
+.arnsmesu-button--icon-motion-up:hover .arnsmesu-button__icon,
+.arnsmesu-button--icon-motion-up:focus-visible .arnsmesu-button__icon  {
+	transform: translateY(calc(-1 * var(--arnsmesu-icon-distance)));
+}
+.arnsmesu-button--icon-motion-down:hover .arnsmesu-button__icon,
+.arnsmesu-button--icon-motion-down:focus-visible .arnsmesu-button__icon  {
+	transform: translateY(var(--arnsmesu-icon-distance));
+}
+.arnsmesu-button--icon-motion-spin:hover .arnsmesu-button__icon,
+.arnsmesu-button--icon-motion-spin:focus-visible .arnsmesu-button__icon  {
+	transform: rotate(360deg);
+}
+@media(prefers-reduced-motion:reduce)  {.arnsmesu-button,
+	.arnsmesu-button__icon,
+	.arnsmesu-button__animated-bg  {
+  transition-duration: 0s!important;
+  }
+.arnsmesu-button__animated-bg  {
+		animation: none!important;
+	}
+.arnsmesu-button:hover,
+  .arnsmesu-button:focus-visible,
+  .arnsmesu-button:hover .arnsmesu-button__icon,
+  .arnsmesu-button:focus-visible .arnsmesu-button__icon  {
+  transform: none!important;
+  }
+}
+.arnsmesu-button  {
+	--arnsmesu-button-bg: #161616;
+	--arnsmesu-button-accent: var(--arnsmesu-color-primary,#d71920);
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	background: var(--arnsmesu-button-bg);
+}
+.arnsmesu-button--style-outline  {
+	background: transparent!important;
+	color: var(--arnsmesu-button-bg);
+}
+.arnsmesu-button--style-gradient  {
+	background: linear-gradient(110deg,var(--arnsmesu-button-bg),var(--arnsmesu-button-accent))!important;
+}
+.arnsmesu-button--style-gradient-outline  {
+	border: 2px solid transparent!important;
+	background: linear-gradient(var(--arnsmesu-button-bg),var(--arnsmesu-button-bg)) padding-box,linear-gradient(110deg,var(--arnsmesu-button-bg),var(--arnsmesu-button-accent)) border-box!important;
+}
+.arnsmesu-button--style-soft-glow  {
+	box-shadow: 0 0 24px color-mix(in srgb,var(--arnsmesu-button-accent),transparent 45%);
+}
+.arnsmesu-button--style-glow-border  {
+	border-color: var(--arnsmesu-button-accent)!important;
+	box-shadow: inset 0 0 10px color-mix(in srgb,var(--arnsmesu-button-accent),transparent 50%),0 0 16px color-mix(in srgb,var(--arnsmesu-button-accent),transparent 35%);
+}
+.arnsmesu-button--style-glow-line:before  {
+	content: "";
+	position: absolute;
+	inset: -150%;
+	z-index: -2;
+	background: conic-gradient(transparent 0 70%,var(--arnsmesu-button-accent) 82%,transparent 94%);
+	animation: arnsmesu-button-glow-spin 2.5s linear infinite;
+}
+.arnsmesu-button--style-glow-line:after  {
+	content: "";
+	position: absolute;
+	inset: 2px;
+	z-index: -1;
+	border-radius: inherit;
+	background: var(--arnsmesu-button-bg);
+}
+@keyframes arnsmesu-button-glow-spin  {
+to {
+		transform: rotate(1turn);
+	}
+}
+.arnsmesu-button--style-underline-slide:after  {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	bottom: 0;
+	width: 0;
+	height: 3px;
+	background: var(--arnsmesu-button-accent);
+	transition: width .25s;
+}
+.arnsmesu-button--style-underline-slide:hover:after,
+.arnsmesu-button--style-underline-slide:focus-visible:after  {
+	width: 100%;
+}
+.arnsmesu-button--style-background-slide:before  {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--arnsmesu-button-accent);
+	transform: translateX(-102%);
+	transition: transform .3s;
+}
+.arnsmesu-button--style-background-slide:hover:before,
+.arnsmesu-button--style-background-slide:focus-visible:before  {
+	transform: none;
+}
+.arnsmesu-button--style-glass  {
+	background: color-mix(in srgb,var(--arnsmesu-button-bg),transparent 35%)!important;
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+}
+@media(prefers-reduced-motion:reduce)  {.arnsmesu-button:before,
+  .arnsmesu-button:after  {
+  animation: none!important;
+  		transition: none!important;
+  }
+}
+.arnsmesu-animated-buttons-yes :is(
+.arnsmesu-advanced-heading__button,
+	.arnsmesu-feature-block__button,
+.arnsmesu-business-hours__button
+)  {
+	--arnsmesu-shared-animated-primary: #fff;
+	--arnsmesu-shared-animated-secondary: #6ea8ff;
+	--arnsmesu-shared-animated-opacity: .42;
+	--arnsmesu-shared-animated-size: 12px;
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+}
+.arnsmesu-animated-buttons-yes :is(
+.arnsmesu-advanced-heading__button,
+	.arnsmesu-feature-block__button,
+.arnsmesu-business-hours__button
+)::before  {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	opacity: var(--arnsmesu-shared-runtime-opacity, var(--arnsmesu-shared-animated-opacity));
+	pointer-events: none;
+	animation-duration: var(--arnsmesu-shared-runtime-speed, var(--arnsmesu-shared-animated-speed));
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}
+.arnsmesu-animated-buttons-position-left :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	inset-inline-end: 20%;
+}
+.arnsmesu-animated-buttons-position-right :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	inset-inline-start: 20%;
+}
+.arnsmesu-animated-buttons-position-center :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	inset-inline: 10%;
+}
+.arnsmesu-animated-buttons-direction-reverse :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	animation-direction: reverse;
+}
+.arnsmesu-animated-buttons-direction-alternate :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	animation-direction: alternate;
+}
+.arnsmesu-animated-buttons-activation-hover :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	opacity: 0;
+	animation-play-state: paused;
+	transition: opacity .3s ease;
+}
+.arnsmesu-animated-buttons-activation-hover :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button):is(:hover,:focus-visible)::before  {
+	opacity: var(--arnsmesu-shared-runtime-opacity, var(--arnsmesu-shared-animated-opacity));
+	animation-play-state: running;
+}
+.arnsmesu-animated-buttons-effect-grid-flow :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	background-image:
+		linear-gradient(90deg, var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)) 1px, transparent 1px),
+		linear-gradient(var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)) 1px, transparent 1px),
+		linear-gradient(135deg, transparent, var(--arnsmesu-shared-runtime-secondary, var(--arnsmesu-shared-animated-secondary)));
+	background-size: var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)), var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)), 100% 100%;
+	animation-name: arnsmesu-shared-button-grid-flow;
+}
+.arnsmesu-animated-buttons-effect-mosaic-tiles :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before,
+.arnsmesu-animated-buttons-effect-mosaic-grid :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before,
+.arnsmesu-animated-buttons-effect-mosaic-blocks :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before,
+.arnsmesu-animated-buttons-effect-mosaic-dissolve :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	background: linear-gradient(90deg, transparent 0%, var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)) 55%, var(--arnsmesu-shared-runtime-secondary, var(--arnsmesu-shared-animated-secondary)) 82%, var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)) 100%);
+	mask-repeat: repeat;
+	-webkit-mask-repeat: repeat;
+	mask-mode: alpha;
+	animation-timing-function: linear;
+}
+.arnsmesu-animated-buttons-position-left:is(.arnsmesu-animated-buttons-effect-mosaic-tiles,.arnsmesu-animated-buttons-effect-mosaic-grid,.arnsmesu-animated-buttons-effect-mosaic-blocks,.arnsmesu-animated-buttons-effect-mosaic-dissolve) :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	background: linear-gradient(270deg, transparent 0%, var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)) 55%, var(--arnsmesu-shared-runtime-secondary, var(--arnsmesu-shared-animated-secondary)) 82%, var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)) 100%);
+}
+.arnsmesu-animated-buttons-position-center:is(.arnsmesu-animated-buttons-effect-mosaic-tiles,.arnsmesu-animated-buttons-effect-mosaic-grid,.arnsmesu-animated-buttons-effect-mosaic-blocks,.arnsmesu-animated-buttons-effect-mosaic-dissolve) :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	background: linear-gradient(90deg, transparent 0%, var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)) 38%, var(--arnsmesu-shared-runtime-secondary, var(--arnsmesu-shared-animated-secondary)) 50%, var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)) 62%, transparent 100%);
+}
+.arnsmesu-animated-buttons-position-full:is(.arnsmesu-animated-buttons-effect-mosaic-tiles,.arnsmesu-animated-buttons-effect-mosaic-grid,.arnsmesu-animated-buttons-effect-mosaic-blocks,.arnsmesu-animated-buttons-effect-mosaic-dissolve) :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	background: linear-gradient(135deg, var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)), var(--arnsmesu-shared-runtime-secondary, var(--arnsmesu-shared-animated-secondary)), var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)));
+}
+.arnsmesu-animated-buttons-effect-mosaic-tiles :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before,
+.arnsmesu-animated-buttons-effect-mosaic-grid :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='black'%3E%3Crect x='1' y='1' width='18' height='18'/%3E%3Crect x='21' y='1' width='18' height='18' opacity='.72'/%3E%3Crect x='1' y='21' width='18' height='18' opacity='.55'/%3E%3Crect x='21' y='21' width='18' height='18' opacity='.88'/%3E%3C/g%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='black'%3E%3Crect x='1' y='1' width='18' height='18'/%3E%3Crect x='21' y='1' width='18' height='18' opacity='.72'/%3E%3Crect x='1' y='21' width='18' height='18' opacity='.55'/%3E%3Crect x='21' y='21' width='18' height='18' opacity='.88'/%3E%3C/g%3E%3C/svg%3E");
+	mask-size: calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size))) calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)));
+	-webkit-mask-size: calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size))) calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)));
+	animation-name: arnsmesu-shared-button-mosaic-grid;
+}
+.arnsmesu-animated-buttons-effect-mosaic-blocks :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cg fill='black'%3E%3Crect x='2' y='2' width='36' height='25' rx='3'/%3E%3Crect x='42' y='2' width='17' height='17' rx='3' opacity='.7'/%3E%3Crect x='63' y='2' width='55' height='36' rx='4' opacity='.9'/%3E%3Crect x='2' y='31' width='22' height='47' rx='4' opacity='.6'/%3E%3Crect x='28' y='31' width='31' height='21' rx='3'/%3E%3Crect x='28' y='56' width='31' height='22' rx='3' opacity='.75'/%3E%3Crect x='63' y='42' width='24' height='36' rx='4'/%3E%3Crect x='91' y='42' width='27' height='16' rx='3' opacity='.58'/%3E%3Crect x='91' y='62' width='27' height='16' rx='3' opacity='.82'/%3E%3C/g%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cg fill='black'%3E%3Crect x='2' y='2' width='36' height='25' rx='3'/%3E%3Crect x='42' y='2' width='17' height='17' rx='3' opacity='.7'/%3E%3Crect x='63' y='2' width='55' height='36' rx='4' opacity='.9'/%3E%3Crect x='2' y='31' width='22' height='47' rx='4' opacity='.6'/%3E%3Crect x='28' y='31' width='31' height='21' rx='3'/%3E%3Crect x='28' y='56' width='31' height='22' rx='3' opacity='.75'/%3E%3Crect x='63' y='42' width='24' height='36' rx='4'/%3E%3Crect x='91' y='42' width='27' height='16' rx='3' opacity='.58'/%3E%3Crect x='91' y='62' width='27' height='16' rx='3' opacity='.82'/%3E%3C/g%3E%3C/svg%3E");
+	mask-size: calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size))) calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)));
+	-webkit-mask-size: calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size))) calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)));
+	animation-name: arnsmesu-shared-button-mosaic-blocks;
+}
+.arnsmesu-animated-buttons-effect-mosaic-dissolve :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='black'%3E%3Crect x='1' y='1' width='18' height='18' opacity='.18'/%3E%3Crect x='21' y='1' width='18' height='18' opacity='.72'/%3E%3Crect x='41' y='1' width='18' height='18' opacity='.3'/%3E%3Crect x='61' y='1' width='18' height='18' opacity='.9'/%3E%3Crect x='1' y='21' width='18' height='18' opacity='.8'/%3E%3Crect x='21' y='21' width='18' height='18' opacity='.15'/%3E%3Crect x='41' y='21' width='18' height='18'/%3E%3Crect x='61' y='21' width='18' height='18' opacity='.38'/%3E%3Crect x='1' y='41' width='18' height='18' opacity='.42'/%3E%3Crect x='21' y='41' width='18' height='18'/%3E%3Crect x='41' y='41' width='18' height='18' opacity='.2'/%3E%3Crect x='61' y='41' width='18' height='18' opacity='.68'/%3E%3Crect x='1' y='61' width='18' height='18' opacity='.95'/%3E%3Crect x='21' y='61' width='18' height='18' opacity='.36'/%3E%3Crect x='41' y='61' width='18' height='18' opacity='.76'/%3E%3Crect x='61' y='61' width='18' height='18' opacity='.12'/%3E%3C/g%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='black'%3E%3Crect x='1' y='1' width='18' height='18' opacity='.18'/%3E%3Crect x='21' y='1' width='18' height='18' opacity='.72'/%3E%3Crect x='41' y='1' width='18' height='18' opacity='.3'/%3E%3Crect x='61' y='1' width='18' height='18' opacity='.9'/%3E%3Crect x='1' y='21' width='18' height='18' opacity='.8'/%3E%3Crect x='21' y='21' width='18' height='18' opacity='.15'/%3E%3Crect x='41' y='21' width='18' height='18'/%3E%3Crect x='61' y='21' width='18' height='18' opacity='.38'/%3E%3Crect x='1' y='41' width='18' height='18' opacity='.42'/%3E%3Crect x='21' y='41' width='18' height='18'/%3E%3Crect x='41' y='41' width='18' height='18' opacity='.2'/%3E%3Crect x='61' y='41' width='18' height='18' opacity='.68'/%3E%3Crect x='1' y='61' width='18' height='18' opacity='.95'/%3E%3Crect x='21' y='61' width='18' height='18' opacity='.36'/%3E%3Crect x='41' y='61' width='18' height='18' opacity='.76'/%3E%3Crect x='61' y='61' width='18' height='18' opacity='.12'/%3E%3C/g%3E%3C/svg%3E");
+	mask-size: calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size))) calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)));
+	-webkit-mask-size: calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size))) calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) + var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)));
+	animation-name: arnsmesu-shared-button-mosaic-dissolve;
+}
+.arnsmesu-animated-buttons-effect-dot-field :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	background-image: radial-gradient(circle, var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)) 0 12%, transparent 14%), linear-gradient(120deg, transparent, var(--arnsmesu-shared-runtime-secondary, var(--arnsmesu-shared-animated-secondary)));
+	background-size: var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)), 100% 100%;
+	animation-name: arnsmesu-shared-button-dot-field;
+}
+.arnsmesu-animated-buttons-effect-light-sweep :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	background-image: linear-gradient(100deg, transparent 0 30%, var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)) 50%, transparent 70% 100%);
+	background-position: -80% 0;
+	background-repeat: no-repeat;
+	background-size: 45% 100%;
+	filter: blur(calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) * .18));
+	animation-name: arnsmesu-shared-button-light-sweep;
+}
+.arnsmesu-animated-buttons-effect-gradient-mesh :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+	inset: -35%;
+	background: radial-gradient(circle at 25% 35%, var(--arnsmesu-shared-runtime-primary, var(--arnsmesu-shared-animated-primary)), transparent 34%), radial-gradient(circle at 78% 64%, var(--arnsmesu-shared-runtime-secondary, var(--arnsmesu-shared-animated-secondary)), transparent 38%);
+	filter: blur(calc(var(--arnsmesu-shared-runtime-size, var(--arnsmesu-shared-animated-size)) * .35));
+	animation-name: arnsmesu-shared-button-gradient-mesh;
+}
+@media(prefers-reduced-motion:reduce)  {.arnsmesu-animated-buttons-yes :is(.arnsmesu-advanced-heading__button,.arnsmesu-feature-block__button,.arnsmesu-business-hours__button)::before  {
+		animation: none!important;
+		transition: none!important;
+	}
+}

@@ -1,0 +1,62 @@
+.arnsmesu-add-ltr-span {
+	appearance: none;
+	margin-inline-start: 6px;
+	padding: 0 6px;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	background: #f0f0f1;
+	color: #3c434a;
+	font-size: 10px;
+	line-height: 18px;
+	cursor: pointer;
+}
+
+.arnsmesu-add-ltr-span:hover,
+.arnsmesu-add-ltr-span:focus-visible {
+	border-color: #93003c;
+	background: #fff;
+	color: #93003c;
+}
+
+.arnsmesu-add-company-data {
+	appearance: none;
+	margin-inline-start: 7px;
+	padding: 3px 8px;
+	border: 1px solid #93003c;
+	border-radius: 4px;
+	background: #93003c;
+	color: #fff;
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 18px;
+	cursor: pointer;
+}
+.arnsmesu-add-company-data:hover,
+.arnsmesu-add-company-data:focus-visible { background: #70002e; border-color: #70002e; }
+.arnsmesu-company-picker { position: fixed; inset: 0; z-index: 999999; }
+.arnsmesu-company-picker__backdrop { position: absolute; inset: 0; background: rgba(15, 18, 25, .55); }
+.arnsmesu-company-picker__dialog {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: min(460px, calc(100vw - 32px));
+	max-height: min(680px, calc(100vh - 32px));
+	transform: translate(-50%, -50%);
+	display: flex;
+	flex-direction: column;
+	padding: 16px;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 24px 70px rgba(0, 0, 0, .25);
+	color: #1f2328;
+}
+.arnsmesu-company-picker__dialog > header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 15px; }
+.arnsmesu-company-picker__close { width: 30px; height: 30px; border: 0; border-radius: 4px; background: #f0f0f1; color: #1f2328; font-size: 23px; line-height: 1; cursor: pointer; }
+.arnsmesu-company-picker__search { width: 100%; margin-bottom: 10px; padding: 9px 10px; border: 1px solid #c3c4c7; border-radius: 4px; }
+.arnsmesu-company-picker__groups { overflow: auto; padding-inline-end: 3px; }
+.arnsmesu-company-picker__group h4 { margin: 13px 0 6px; color: #646970; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.arnsmesu-company-picker__field { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; width: 100%; padding: 9px 10px; border: 0; border-bottom: 1px solid #f0f0f1; background: #fff; color: #1f2328; text-align: start; cursor: pointer; }
+.arnsmesu-company-picker__field:hover,
+.arnsmesu-company-picker__field:focus-visible { background: #fff3f8; color: #93003c; }
+.arnsmesu-company-picker__field code { color: #646970; font-size: 9px; }
+.arnsmesu-company-picker__empty { margin: 20px 0 4px; color: #646970; text-align: center; }

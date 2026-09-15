@@ -1,0 +1,12 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 13.9959H18.5C18.2239 13.9959 18 13.7721 18 13.4959V9.99591H21.2" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.5566 18.4393C18.9856 18.8683 19.114 19.5135 18.8818 20.074C18.6497 20.6345 18.1028 21 17.4961 21C16.8894 21.0001 16.3424 20.6346 16.1102 20.0741C15.878 19.5136 16.0063 18.8684 16.4353 18.4394L16.4354 18.4393C17.0211 17.8536 17.9708 17.8536 18.5566 18.4393V18.4393" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.55661 18.4393C7.98563 18.8683 8.114 19.5135 7.88186 20.074C7.64971 20.6345 7.10278 21 6.49609 21C5.88939 21.0001 5.34242 20.6346 5.11022 20.0741C4.87802 19.5136 5.00632 18.8684 5.43529 18.4394V18.4394L5.43559 18.4391C6.02125 17.8535 6.97077 17.8535 7.55642 18.4391L7.55659 18.4393V18.4393" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0815 19H7.91046" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.9104 19H21C21.5523 19 22 18.5523 22 18V12.3813C22 12.127 21.9515 11.875 21.857 11.6389L20.5023 8.25302C20.1985 7.49377 19.4632 6.99592 18.6454 6.99591H15" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.08159 19H3C2.44772 19 2 18.5523 2 18V12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 14.9959H14C14.5523 14.9959 15 14.5482 15 13.9959V5.99591C15 5.44363 14.5523 4.99591 14 4.99591H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 5.5C2 7.13852 3.788 8.88882 4.808 9.75436C5.21082 10.0819 5.78818 10.0819 6.191 9.75436C7.212 8.88882 9 7.13852 9 5.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.501 5.24001C5.64446 5.24056 5.76037 5.35721 5.76 5.50067C5.75963 5.64413 5.64313 5.76019 5.49967 5.76C5.35621 5.75982 5.24 5.64347 5.24 5.50001C5.23963 5.43076 5.26704 5.36426 5.3161 5.3154C5.36516 5.26653 5.43176 5.23937 5.501 5.24001" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 5.5V5.5C2 3.567 3.567 2 5.5 2V2C7.433 2 9 3.567 9 5.5V5.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

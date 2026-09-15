@@ -1,0 +1,14 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.586 12.914L4.5 11L6.527 13.027" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.5 11V17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.086 2.586L13 4.5L10.973 6.527" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 4.5H7" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.414 11.086L19.5 13L17.473 10.973" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.5 13V7" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.914 21.414L11 19.5L13.027 17.473" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 19.5H17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M2 4.5V4.5C2 3.119 3.119 2 4.5 2V2C5.881 2 7 3.119 7 4.5V4.5C7 5.881 5.881 7 4.5 7V7C3.119 7 2 5.881 2 4.5Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.5 2V2C20.881 2 22 3.119 22 4.5V4.5C22 5.881 20.881 7 19.5 7V7C18.119 7 17 5.881 17 4.5V4.5C17 3.119 18.119 2 19.5 2Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M22 19.5V19.5C22 20.881 20.881 22 19.5 22V22C18.119 22 17 20.881 17 19.5V19.5C17 18.119 18.119 17 19.5 17V17C20.881 17 22 18.119 22 19.5Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 22V22C3.119 22 2 20.881 2 19.5V19.5C2 18.119 3.119 17 4.5 17V17C5.881 17 7 18.119 7 19.5V19.5C7 20.881 5.881 22 4.5 22Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

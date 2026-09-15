@@ -1,0 +1,91 @@
+/* ARN Smart Elementor Site Utilities — readable, conditional frontend styles. */
+
+[hidden] {
+	display: none!important;
+}
+
+/* Shared accessible helper text. */
+.arnsmesu-screen-reader-text {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  [class^="arnsmesu-"],
+  [class*=" arnsmesu-"] {
+  scroll-behavior: auto!important;
+  }
+
+  [class^="arnsmesu-"] *,
+  [class*=" arnsmesu-"] * {
+  animation-duration: .01ms!important;
+  		animation-iteration-count: 1!important;
+  		transition-duration: .01ms!important;
+  }
+}
+
+/* Template, icon menu and icon heading. */
+.arnsmesu-widget-notice {
+	padding: 14px;
+	border: 1px dashed #aab2bf;
+	background: #f7f8fa;
+	color: #445;
+	font-size: 13px;
+}
+
+.arnsmesu-ltr,
+[dir="rtl"] .arnsmesu-ltr {
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
+.arnsmesu-rtl,
+[dir="ltr"] .arnsmesu-rtl {
+	direction: rtl;
+	unicode-bidi: isolate;
+}
+
+.arnsmesu-site-utility bdi {
+	unicode-bidi: isolate;
+}
+
+/*
+ * Shared text safety contract.
+ *
+ * Content titles must be allowed to wrap inside their own widget instead of
+ * widening a flex/grid child or being clipped by a layout preset. Individual
+ * Elementor alignment controls remain authoritative because this block does
+ * not set text-align.
+ */
+.arnsmesu-widget-intro__eyebrow,
+.arnsmesu-widget-intro__upper-title,
+.arnsmesu-widget-intro__title,
+.arnsmesu-widget-intro__subtitle,
+.arnsmesu-advanced-heading__eyebrow,
+.arnsmesu-advanced-heading__title,
+.arnsmesu-advanced-heading__description,
+.arnsmesu-list-block__title,
+.arnsmesu-feature-block__title,
+.arnsmesu-faq__question,
+.arnsmesu-icon-heading__title {
+	max-width: 100%;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/*
+ * Keep every semantic heading in a Site Utilities widget container-safe. This catches
+ * new layouts and user-created two-line headings without forcing an alignment.
+ */
+[class*="elementor-widget-arnsmesu-"] :where(h1, h2, h3, h4, h5, h6) {
+	max-width: 100%;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}

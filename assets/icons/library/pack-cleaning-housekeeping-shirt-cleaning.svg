@@ -1,0 +1,11 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 8.99875L8.96887 9.75653C8.43286 9.89054 7.8897 9.56464 7.75569 9.02863L7.13922 6.56274C7.04693 6.19358 7.06183 5.80575 7.18216 5.44475L7.77031 3.6803C7.90649 3.27179 8.28878 2.99625 8.71939 2.99625H15.2806C15.7112 2.99625 16.0935 3.2718 16.2297 3.68031L16.91 5.72116C16.9701 5.90166 16.9776 6.09558 16.9314 6.28016L16.2443 9.02866C16.1103 9.56467 15.5671 9.89057 15.0311 9.75656L12 8.99875Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 12V8.99876C21.0037 7.34121 19.66 5.99751 18.0025 5.99751H16.9613" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.08027 5.99751H5.9975C4.33995 5.99751 2.99625 7.34121 2.99625 8.99876V18.0025C2.99625 19.66 4.33995 21.0038 5.9975 21.0038H13.0004" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.8716 3.19134L12 8.99876L8.12839 3.19134" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.05 15.0012C12.05 15.0289 12.0276 15.0513 12 15.0513C11.9724 15.0513 11.95 15.0289 11.95 15.0012C11.95 14.9736 11.9724 14.9512 12 14.9512" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 14.9512C12.0276 14.9512 12.05 14.9736 12.05 15.0012V15.0012" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.05 12C12.05 12.0276 12.0276 12.05 12 12.05C11.9724 12.05 11.95 12.0276 11.95 12C11.95 11.9724 11.9724 11.95 12 11.95" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 11.95C12.0276 11.95 12.05 11.9724 12.05 12V12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.5027 21.504C18.5027 19.5702 16.9351 18.0025 15.0013 18.0025C16.9351 18.0025 18.5027 16.4348 18.5027 14.501C18.5027 16.4348 20.0704 18.0025 22.0042 18.0025C20.0704 18.0025 18.5027 19.5702 18.5027 21.504Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

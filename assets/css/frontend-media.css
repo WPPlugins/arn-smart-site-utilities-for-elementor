@@ -1,0 +1,125 @@
+/* ARN Visual Slot:shared by Responsive Image and CTA. */
+.arnsmesu-visual-slot  {
+	--arnsmesu-visual-slot-height: 560px;
+	--arnsmesu-visual-width: 100%;
+	--arnsmesu-visual-max-width: 100%;
+	--arnsmesu-visual-image-height: auto;
+	--arnsmesu-visual-fit: contain;
+	--arnsmesu-visual-object-x: 50%;
+	--arnsmesu-visual-object-y: 50%;
+	--arnsmesu-visual-max-height: none;
+	--arnsmesu-visual-x: center;
+	--arnsmesu-visual-y: flex-end;
+	--arnsmesu-visual-offset-x: 0px;
+	--arnsmesu-visual-offset-y: 0px;
+	--arnsmesu-visual-rotate: 0deg;
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	width: 100%;
+	min-width: 0;
+	height: var(--arnsmesu-visual-slot-height);
+	direction: ltr;
+	align-items: var(--arnsmesu-visual-y);
+	justify-content: var(--arnsmesu-visual-x);
+}
+.arnsmesu-visual-slot__stage  {
+	position: relative;
+	display: block;
+	min-width: 0;
+	flex: 0 1 auto;
+	width: var(--arnsmesu-visual-width);
+	max-width: min(100%, var(--arnsmesu-visual-max-width));
+	transform: translate(var(--arnsmesu-visual-offset-x), var(--arnsmesu-visual-offset-y));
+}
+.arnsmesu-visual-slot__stage > a,
+.arnsmesu-visual-slot__stage picture  {
+	display: block;
+	width: 100%;
+}
+/* Keep linked images clickable above decorative and header layers. */
+.arnsmesu-visual-slot:not(.arnsmesu-visual-slot--no-pointer) .arnsmesu-responsive-image__link  {
+	position: relative;
+	z-index: 2;
+	pointer-events: auto !important;
+	cursor: pointer;
+}
+.arnsmesu-responsive-image__link picture,
+.arnsmesu-responsive-image__link .arnsmesu-responsive-image__image  {
+	pointer-events: none;
+}
+.arnsmesu-visual-slot--no-pointer .arnsmesu-responsive-image__link  {
+	pointer-events: none !important;
+}
+.arnsmesu-visual-slot__image  {
+	display: block;
+	width: 100%;
+	height: var(--arnsmesu-visual-image-height);
+	max-width: 100%;
+	max-height: var(--arnsmesu-visual-max-height);
+	object-fit: var(--arnsmesu-visual-fit);
+	object-position: var(--arnsmesu-visual-object-x) var(--arnsmesu-visual-object-y);
+	transform: rotate(var(--arnsmesu-visual-rotate));
+	transform-origin: center;
+}
+/*
+ * Proportional mode is the safe default for responsive illustrations.
+ * The image follows the widget container, keeps its intrinsic ratio and
+ * cannot turn into a cropped strip when an Elementor breakpoint changes.
+ */
+.arnsmesu-visual-slot--proportional  {
+	height: auto !important;
+}
+.arnsmesu-visual-slot--proportional .arnsmesu-visual-slot__stage,
+.arnsmesu-visual-slot--proportional .arnsmesu-visual-slot__stage > a,
+.arnsmesu-visual-slot--proportional .arnsmesu-visual-slot__stage picture  {
+	height: auto;
+}
+.arnsmesu-visual-slot--proportional .arnsmesu-visual-slot__image  {
+	width: 100% !important;
+	height: auto !important;
+	max-width: 100% !important;
+	max-height: none !important;
+	object-fit: contain !important;
+}
+/* Fixed slots always establish a real height for percentage based images. */
+.arnsmesu-visual-slot--contain .arnsmesu-visual-slot__stage,
+.arnsmesu-visual-slot--contain .arnsmesu-visual-slot__stage > a,
+.arnsmesu-visual-slot--contain .arnsmesu-visual-slot__stage picture,
+.arnsmesu-visual-slot--cover .arnsmesu-visual-slot__stage,
+.arnsmesu-visual-slot--cover .arnsmesu-visual-slot__stage > a,
+.arnsmesu-visual-slot--cover .arnsmesu-visual-slot__stage picture  {
+	height: 100%;
+}
+.arnsmesu-visual-slot--contain .arnsmesu-visual-slot__image,
+.arnsmesu-visual-slot--cover .arnsmesu-visual-slot__image  {
+	width: 100% !important;
+	height: 100% !important;
+	max-height: 100% !important;
+}
+.arnsmesu-visual-slot--contain .arnsmesu-visual-slot__image  {
+	object-fit: contain !important;
+}
+.arnsmesu-visual-slot--cover .arnsmesu-visual-slot__image  {
+	object-fit: cover !important;
+}
+.arnsmesu-visual-slot--flip-x .arnsmesu-visual-slot__image  {
+	transform: scaleX(-1) rotate(var(--arnsmesu-visual-rotate));
+}
+.arnsmesu-visual-slot--flip-y .arnsmesu-visual-slot__image  {
+	transform: scaleY(-1) rotate(var(--arnsmesu-visual-rotate));
+}
+.arnsmesu-visual-slot--flip-x.arnsmesu-visual-slot--flip-y .arnsmesu-visual-slot__image  {
+	transform: scale(-1, -1) rotate(var(--arnsmesu-visual-rotate));
+}
+.arnsmesu-visual-slot--no-pointer  {
+	pointer-events: none;
+}
+@media(prefers-reduced-motion:reduce)  {.arnsmesu-visual-slot__stage  {
+  animation: none !important;
+  }
+}
+.arnsmesu-responsive-image__link:focus-visible  {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}

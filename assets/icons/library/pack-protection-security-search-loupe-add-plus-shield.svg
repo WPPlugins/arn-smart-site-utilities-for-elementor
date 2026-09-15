@@ -1,0 +1,9 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 8.97401C15.0164 9.99043 15.3205 11.519 14.7704 12.847C14.2203 14.1751 12.9244 15.0409 11.487 15.0409C10.0496 15.0409 8.75368 14.1751 8.20361 12.847C7.65353 11.519 7.95759 9.99043 8.974 8.97401C9.64046 8.30748 10.5444 7.93301 11.487 7.93301C12.4296 7.93301 13.3335 8.30748 14 8.97401" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16 16L14 14L16 16Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 12C3.00082 12.637 3.06908 13.2721 3.20365 13.8947" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 3C7.02944 3 3 7.02944 3 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 12C21 7.02944 16.9706 3 12 3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.1053 20.7964C12.7639 21.372 15.5403 20.7132 17.6568 19.0043C19.7733 17.2954 21.0025 14.7203 21 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8 17.9181V17.211C8 16.9376 7.82235 16.696 7.56142 16.6145L5.68642 16.0285C5.56503 15.9906 5.43497 15.9906 5.31358 16.0285L3.43858 16.6145C3.17765 16.696 3 16.9376 3 17.211V17.9182C3.00001 19.2208 3.80805 20.3868 5.02774 20.8442L5.39028 20.9802C5.46102 21.0067 5.53898 21.0067 5.60972 20.9802L5.97226 20.8442C7.19197 20.3868 8.00001 19.2208 8 17.9181Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
