@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+	<defs>
+		<linearGradient id="town-hall-sky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#9ec3e0"/>
+			<stop offset="1" stop-color="#e8f0f6"/>
+		</linearGradient>
+		<linearGradient id="town-hall-stone" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#efe6d6"/>
+			<stop offset="1" stop-color="#d8cab2"/>
+		</linearGradient>
+	</defs>
+	<rect width="1600" height="900" fill="url(#town-hall-sky)"/>
+	<g fill="#ffffff" opacity="0.8">
+		<ellipse cx="300" cy="160" rx="110" ry="30"/>
+		<ellipse cx="1300" cy="120" rx="140" ry="34"/>
+	</g>
+	<!-- Town hall with a clock tower -->
+	<rect x="420" y="360" width="760" height="320" fill="url(#town-hall-stone)"/>
+	<path d="M400 360 L800 250 L1200 360 Z" fill="#c9b99c"/>
+	<rect x="740" y="120" width="120" height="250" fill="url(#town-hall-stone)"/>
+	<path d="M728 120 L800 40 L872 120 Z" fill="#374151"/>
+	<circle cx="800" cy="190" r="40" fill="#f7f8fa" stroke="#374151" stroke-width="8"/>
+	<path d="M800 190 V164 M800 190 L818 200" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+	<g fill="#5b6b7f">
+		<rect x="470" y="420" width="70" height="110" rx="34"/>
+		<rect x="580" y="420" width="70" height="110" rx="34"/>
+		<rect x="950" y="420" width="70" height="110" rx="34"/>
+		<rect x="1060" y="420" width="70" height="110" rx="34"/>
+	</g>
+	<rect x="740" y="520" width="120" height="160" rx="10" fill="#6f4325"/>
+	<g fill="#c9b99c">
+		<rect x="440" y="560" width="30" height="120"/>
+		<rect x="680" y="560" width="30" height="120"/>
+		<rect x="890" y="560" width="30" height="120"/>
+		<rect x="1130" y="560" width="30" height="120"/>
+	</g>
+	<path d="M800 40 V0" stroke="#374151" stroke-width="4"/>
+	<path d="M804 4 h40 v24 h-40 Z" fill="#d71920"/>
+	<!-- The new car-free square: paving, trees and benches -->
+	<rect y="680" width="1600" height="220" fill="#d9d2c4"/>
+	<g stroke="#c4bba9" stroke-width="3">
+		<path d="M0 740 H1600 M0 810 H1600 M200 680 L120 900 M520 680 L480 900 M1080 680 L1120 900 M1400 680 L1480 900"/>
+	</g>
+	<g>
+		<rect x="214" y="560" width="16" height="140" fill="#6f4325"/>
+		<circle cx="222" cy="530" r="70" fill="#4f7a5a"/>
+		<rect x="1370" y="560" width="16" height="140" fill="#6f4325"/>
+		<circle cx="1378" cy="530" r="70" fill="#5d8a66"/>
+	</g>
+	<g fill="#8a5a33">
+		<rect x="300" y="760" width="160" height="16" rx="6"/>
+		<rect x="1140" y="760" width="160" height="16" rx="6"/>
+	</g>
+	<g>
+		<circle cx="980" cy="740" r="20" fill="#374151"/>
+		<rect x="960" y="760" width="40" height="80" rx="18" fill="#d8b25b"/>
+		<circle cx="1020" cy="770" r="12" fill="#374151"/>
+		<rect x="1008" y="782" width="24" height="50" rx="10" fill="#d71920"/>
+	</g>
+</svg>

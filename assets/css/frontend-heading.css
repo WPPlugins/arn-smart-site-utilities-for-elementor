@@ -1,11 +1,6 @@
 /* ARN Smart Elementor Site Utilities — readable, conditional frontend styles. */
 
-/* Advanced Heading */
-.arnsmesu-advanced-heading {
-	--arnsmesu-heading-accent: #d8b25b;
-	--arnsmesu-heading-accent-2: #b78f38;
-}
-
+/* Advanced Heading (the accent tokens are set with the design system defaults below). */
 .arnsmesu-advanced-heading__eyebrow,
 .arnsmesu-advanced-heading__title,
 .arnsmesu-advanced-heading__description {
@@ -18,17 +13,22 @@
 	white-space: pre-line;
 }
 
-.arnsmesu-advanced-heading__eyebrow {
+/*
+ * Two classes for the box model of the three texts: a theme rule such as
+ * ".entry-content h2" (one class and an element) does not move them.
+ */
+.arnsmesu-advanced-heading .arnsmesu-advanced-heading__eyebrow {
 	margin-block-end: 10px;
 	margin-block-start: 0;
-	color: var(--arnsmesu-heading-accent);
+	/* A darker shade of the accent: 4.5:1 on white with the default accent; Upper Heading Color replaces it. */
+	color: color-mix(in srgb, var(--arnsmesu-heading-accent) 60%, var(--vendix-color-heading, #111827));
 	font-size: 0.82em;
 	font-weight: 700;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
 
-.arnsmesu-advanced-heading__title {
+.arnsmesu-advanced-heading .arnsmesu-advanced-heading__title {
 	margin: 0;
 	line-height: 1.2;
 }
@@ -67,7 +67,7 @@
 	z-index: 0;
 }
 
-.arnsmesu-advanced-heading__description {
+.arnsmesu-advanced-heading .arnsmesu-advanced-heading__description {
 	margin-block-start: 0;
 	margin-block-end: 0;
 }
@@ -115,8 +115,9 @@
 
 /* Advanced Heading effects, shared buttons and sticky tabs. */
 .arnsmesu-advanced-heading {
-	--arnsmesu-heading-accent: var(--arnsmesu-color-accent,#d8b25b);
-	--arnsmesu-heading-accent-2: var(--arnsmesu-color-primary,#b78f38);
+	--arnsmesu-heading-accent: var(--vendix-color-accent,var(--vt-accent,#d8b25b));
+	/* Second color of the Gradient, Gradient Background and Glow effects: a darker accent. */
+	--arnsmesu-heading-accent-2: color-mix(in srgb, var(--vendix-color-accent, var(--vt-accent, #d8b25b)) 82%, var(--vendix-color-secondary, #111827));
 	--arnsmesu-heading-thickness: 5px;
 	--arnsmesu-heading-opacity: 1;
 	--arnsmesu-heading-duration: 700ms;
@@ -130,7 +131,7 @@
 	--arnsmesu-heading-layout-pad-right: 0px;
 	--arnsmesu-heading-layout-pad-bottom: 0px;
 	--arnsmesu-heading-layout-pad-left: 0px;
-	--arnsmesu-heading-decoration-color: #d8b25b;
+	--arnsmesu-heading-decoration-color: var(--vendix-color-accent, var(--vt-accent, #d8b25b));
 	--arnsmesu-heading-decoration-thickness: 4px;
 	--arnsmesu-heading-decoration-length: 2.2em;
 	--arnsmesu-heading-decoration-gap: .55em;
@@ -211,9 +212,21 @@
 	width: 100%;
 }
 
-.arnsmesu-advanced-heading__button {
+/*
+ * Without a link the button is a button element: above the theme and Elementor Kit button rules
+ * (up to 0,1,1, on hover and focus up to 0,2,1) it keeps the spacing, border, corners and background
+ * of the link. The Button controls ({{WRAPPER}} …) still win.
+ */
+.arnsmesu-advanced-heading__button-wrap .arnsmesu-advanced-heading__button {
 	padding: 14px 26px;
 	gap: 8px;
+}
+
+.arnsmesu-advanced-heading__button-wrap .arnsmesu-advanced-heading__button,
+.arnsmesu-advanced-heading__button-wrap .arnsmesu-advanced-heading__button:is(:hover, :focus) {
+	border: 0;
+	border-radius: 0;
+	background: var(--arnsmesu-button-bg);
 }
 
 .arnsmesu-decoration--line-before.arnsmesu-decoration-target--eyebrow .arnsmesu-advanced-heading__eyebrow,
@@ -299,7 +312,7 @@
 .arnsmesu-advanced-heading.is-highlight-visible .arnsmesu-advanced-heading__highlight:after,
 .arnsmesu-advanced-heading.is-highlight-visible .arnsmesu-advanced-heading__highlight:before {
 	animation: arnsmesu-highlight-draw var(--arnsmesu-heading-duration) ease both;
-	transform-origin: left center;
+	transform-origin: var(--arnsmesu-heading-draw-origin, left) center;
 }
 
 .arnsmesu-advanced-heading[data-highlight-animation="scroll"]:not(.is-highlight-visible) .arnsmesu-advanced-heading__highlight:after,
@@ -333,15 +346,24 @@ from {
 	padding: var(--arnsmesu-heading-layout-pad-top) var(--arnsmesu-heading-layout-pad-right) var(--arnsmesu-heading-layout-pad-bottom) var(--arnsmesu-heading-layout-pad-left);
 }
 
+/*
+ * Right-to-left pages: the drawn underline grows from the right, and the
+ * padding on the side of the Editorial Line is the right one.
+ */
+[dir="rtl"] .arnsmesu-advanced-heading {
+	--arnsmesu-heading-draw-origin: right;
+	--arnsmesu-heading-layout-pad-start: var(--arnsmesu-heading-layout-pad-right);
+}
+
 /* Editorial Line: one controlled vertical rule; no rule beside the upper heading. */
 .arnsmesu-advanced-heading--layout-editorial {
-	padding-inline-start: calc(var(--arnsmesu-heading-layout-gap) + var(--arnsmesu-heading-layout-pad-left)) !important;
-	border-inline-start: var(--arnsmesu-heading-layout-line) solid var(--arnsmesu-editorial-line-color, var(--arnsmesu-heading-accent));
+	padding-inline-start: calc(var(--arnsmesu-heading-layout-gap) + var(--arnsmesu-heading-layout-pad-start, var(--arnsmesu-heading-layout-pad-left))) !important;
+	border-inline-start: var(--arnsmesu-heading-layout-line) solid var(--arnsmesu-editorial-line-color, var(--vendix-color-accent, var(--vt-accent, #d8b25b)));
 }
 
 /* Centered Badge. */
 .arnsmesu-advanced-heading--layout-badge .arnsmesu-preset-row--eyebrow { display: flex; width: 100%; }
-.arnsmesu-advanced-heading--layout-badge .arnsmesu-advanced-heading__eyebrow { display: inline-flex; width: max-content; border-style: solid; }
+.arnsmesu-advanced-heading--layout-badge .arnsmesu-advanced-heading__eyebrow { display: inline-flex; width: max-content; border-style: solid; border-color: var(--vendix-color-accent, var(--vt-accent, #d8b25b)); }
 .arnsmesu-advanced-heading--layout-badge.arnsmesu-preset--badge-desc-full .arnsmesu-advanced-heading__description { width: 100%; max-width: none; }
 .arnsmesu-advanced-heading--layout-badge.arnsmesu-preset--badge-desc-custom .arnsmesu-advanced-heading__description { width: min(100%, var(--arnsmesu-badge-description-width, 720px)); max-width: 100%; }
 
@@ -363,9 +385,34 @@ from {
 	box-sizing: border-box;
 	height: auto !important;
 	min-block-size: 1.2em;
+	padding: .3em .55em;
 	overflow: visible;
 	overflow-wrap: anywhere;
 	background: transparent;
+}
+
+/*
+ * Press Banner and News Strip print each layer on its own colored box: the text
+ * keeps a little room from the box edge (the Padding controls replace it), and
+ * the upper heading uses the heading color, which stays readable on the light
+ * box (the accent color does not).
+ */
+.arnsmesu-advanced-heading--layout-press-banner .arnsmesu-advanced-heading__eyebrow,
+.arnsmesu-advanced-heading--layout-news-strip .arnsmesu-advanced-heading__eyebrow {
+	color: var(--vendix-color-heading, #111827);
+}
+
+.arnsmesu-advanced-heading--layout-news-strip .arnsmesu-advanced-heading__eyebrow,
+.arnsmesu-advanced-heading--layout-news-strip .arnsmesu-advanced-heading__title,
+.arnsmesu-advanced-heading--layout-news-strip .arnsmesu-advanced-heading__description {
+	box-sizing: border-box;
+	padding: .3em .55em;
+}
+
+/* The main heading box takes the design system accent color until its Background control is set. */
+.arnsmesu-advanced-heading--layout-press-banner .arnsmesu-advanced-heading__title,
+.arnsmesu-advanced-heading--layout-news-strip .arnsmesu-advanced-heading__title {
+	background-color: var(--vendix-color-accent, var(--vt-accent, #d8b25b));
 }
 .arnsmesu-advanced-heading--layout-press-banner .arnsmesu-preset-row--title { display: block; width: 100%; }
 .arnsmesu-advanced-heading--layout-press-banner .arnsmesu-preset-title-stack {
@@ -396,7 +443,7 @@ from {
 	flex: 0 0 auto;
 	height: var(--arnsmesu-press-line-thickness, 4px);
 	margin-block: var(--arnsmesu-press-line-gap, 10px);
-	background: var(--arnsmesu-press-line-color, var(--arnsmesu-heading-accent));
+	background: var(--arnsmesu-press-line-color, var(--vendix-color-accent, var(--vt-accent, #d8b25b)));
 }
 .arnsmesu-advanced-heading--layout-press-banner.arnsmesu-preset--press-line-width-full .arnsmesu-preset-press-line { width: 100%; }
 .arnsmesu-advanced-heading--layout-press-banner.arnsmesu-preset--press-line-width-custom .arnsmesu-preset-press-line { width: min(100%, var(--arnsmesu-press-line-width, 70%)); }
@@ -408,7 +455,7 @@ from {
 .arnsmesu-advanced-heading--layout-issue-line.arnsmesu-preset--issue-target-title .arnsmesu-preset-row--title { display: flex; }
 .arnsmesu-advanced-heading--layout-issue-line.arnsmesu-preset--issue-target-eyebrow .arnsmesu-preset-row--eyebrow > .arnsmesu-preset-side-line--end,
 .arnsmesu-advanced-heading--layout-issue-line.arnsmesu-preset--issue-target-title .arnsmesu-preset-row--title > .arnsmesu-preset-side-line--end {
-	display: block; height: var(--arnsmesu-issue-line-thickness, 4px); background: var(--arnsmesu-issue-line-color, var(--arnsmesu-heading-accent));
+	display: block; height: var(--arnsmesu-issue-line-thickness, 4px); background: var(--arnsmesu-issue-line-color, var(--vendix-color-accent, var(--vt-accent, #d8b25b)));
 }
 .arnsmesu-advanced-heading--layout-issue-line.arnsmesu-preset--issue-width-full .arnsmesu-preset-side-line--end { flex: 1 1 auto; }
 .arnsmesu-advanced-heading--layout-issue-line.arnsmesu-preset--issue-width-custom .arnsmesu-preset-side-line--end { width: var(--arnsmesu-issue-line-width, 180px); max-width: 70%; flex: 0 1 auto; }
@@ -419,17 +466,25 @@ from {
 .arnsmesu-advanced-heading--layout-news-strip.arnsmesu-preset--news-upper-yes .arnsmesu-preset-row--eyebrow,
 .arnsmesu-advanced-heading--layout-news-strip.arnsmesu-preset--news-title-yes .arnsmesu-preset-row--title { display: flex; }
 .arnsmesu-advanced-heading--layout-news-strip.arnsmesu-preset--news-upper-yes .arnsmesu-preset-row--eyebrow > .arnsmesu-preset-side-line,
-.arnsmesu-advanced-heading--layout-news-strip.arnsmesu-preset--news-title-yes .arnsmesu-preset-row--title > .arnsmesu-preset-side-line { display: block; height: var(--arnsmesu-news-strip-thickness, 4px); background: var(--arnsmesu-news-strip-color, var(--arnsmesu-heading-accent)); }
-.arnsmesu-advanced-heading--layout-news-strip .arnsmesu-preset-side-line--start { width: var(--arnsmesu-news-start-width, 18px); }
-.arnsmesu-advanced-heading--layout-news-strip .arnsmesu-preset-side-line--end { width: var(--arnsmesu-news-end-width, 180px); }
+.arnsmesu-advanced-heading--layout-news-strip.arnsmesu-preset--news-title-yes .arnsmesu-preset-row--title > .arnsmesu-preset-side-line { display: block; height: var(--arnsmesu-news-strip-thickness, 4px); background: var(--arnsmesu-news-strip-color, var(--vendix-color-accent, var(--vt-accent, #d8b25b))); }
+.arnsmesu-advanced-heading--layout-news-strip .arnsmesu-preset-side-line--start { width: var(--arnsmesu-news-start-width, 18px); flex-shrink: 0; }
+/*
+ * The end strip takes only the room the text leaves (up to its set width, at
+ * least 24 px), so on narrow screens it gets shorter before the text wraps.
+ */
+.arnsmesu-advanced-heading--layout-news-strip .arnsmesu-preset-side-line--end {
+	flex: 1 1 0;
+	min-width: 24px;
+	max-width: var(--arnsmesu-news-end-width, 180px);
+}
 .arnsmesu-advanced-heading--layout-news-strip.arnsmesu-preset--news-position-start .arnsmesu-preset-side-line--end,
 .arnsmesu-advanced-heading--layout-news-strip.arnsmesu-preset--news-position-end .arnsmesu-preset-side-line--start { display: none !important; }
 
 /* Breaking Frame. */
-.arnsmesu-advanced-heading--layout-breaking-frame .arnsmesu-preset-frame-line { height: var(--arnsmesu-breaking-line-thickness, 4px); background: var(--arnsmesu-breaking-line-color, var(--arnsmesu-heading-accent)); }
+.arnsmesu-advanced-heading--layout-breaking-frame .arnsmesu-preset-frame-line { height: var(--arnsmesu-breaking-line-thickness, 4px); background: var(--arnsmesu-breaking-line-color, var(--vendix-color-accent, var(--vt-accent, #d8b25b))); }
 .arnsmesu-advanced-heading--layout-breaking-frame.arnsmesu-preset--breaking-top-yes .arnsmesu-preset-frame-line--top,
 .arnsmesu-advanced-heading--layout-breaking-frame.arnsmesu-preset--breaking-bottom-yes .arnsmesu-preset-frame-line--bottom { display: block; }
-.arnsmesu-advanced-heading--layout-breaking-frame.arnsmesu-preset--breaking-style-double .arnsmesu-preset-frame-line { height: calc((var(--arnsmesu-breaking-line-thickness, 4px) * 2) + var(--arnsmesu-breaking-line-double-gap, 5px)); background: linear-gradient(to bottom,var(--arnsmesu-breaking-line-color, var(--arnsmesu-heading-accent)) 0 var(--arnsmesu-breaking-line-thickness, 4px),transparent var(--arnsmesu-breaking-line-thickness, 4px) calc(var(--arnsmesu-breaking-line-thickness, 4px) + var(--arnsmesu-breaking-line-double-gap, 5px)),var(--arnsmesu-breaking-line-color, var(--arnsmesu-heading-accent)) calc(var(--arnsmesu-breaking-line-thickness, 4px) + var(--arnsmesu-breaking-line-double-gap, 5px))); }
+.arnsmesu-advanced-heading--layout-breaking-frame.arnsmesu-preset--breaking-style-double .arnsmesu-preset-frame-line { height: calc((var(--arnsmesu-breaking-line-thickness, 4px) * 2) + var(--arnsmesu-breaking-line-double-gap, 5px)); background: linear-gradient(to bottom,var(--arnsmesu-breaking-line-color, var(--vendix-color-accent, var(--vt-accent, #d8b25b))) 0 var(--arnsmesu-breaking-line-thickness, 4px),transparent var(--arnsmesu-breaking-line-thickness, 4px) calc(var(--arnsmesu-breaking-line-thickness, 4px) + var(--arnsmesu-breaking-line-double-gap, 5px)),var(--arnsmesu-breaking-line-color, var(--vendix-color-accent, var(--vt-accent, #d8b25b))) calc(var(--arnsmesu-breaking-line-thickness, 4px) + var(--arnsmesu-breaking-line-double-gap, 5px))); }
 .arnsmesu-advanced-heading--layout-breaking-frame.arnsmesu-preset--breaking-width-full .arnsmesu-preset-frame-line { width: 100%; }
 .arnsmesu-advanced-heading--layout-breaking-frame.arnsmesu-preset--breaking-width-custom .arnsmesu-preset-frame-line { width: min(100%, var(--arnsmesu-breaking-line-width, 640px)); }
 .arnsmesu-advanced-heading--layout-breaking-frame .arnsmesu-preset-frame-line--top { margin-block-end: var(--arnsmesu-breaking-line-gap, 10px); }
@@ -438,14 +493,25 @@ from {
 .arnsmesu-advanced-heading--layout-breaking-frame.arnsmesu-preset--breaking-desc-custom .arnsmesu-advanced-heading__description { width: min(100%, var(--arnsmesu-breaking-description-width, 640px)); }
 
 /* Newsletter reference: outer lines, centered upper, boxed main with side lines, lower text, outer line. */
-.arnsmesu-advanced-heading--layout-newsletter .arnsmesu-preset-outer-line { width: min(100%, var(--arnsmesu-newsletter-outer-width, 100%)); height: var(--arnsmesu-newsletter-line-thickness, 4px); background: var(--arnsmesu-newsletter-line-color, var(--arnsmesu-heading-accent)); margin-inline: auto; }
+.arnsmesu-advanced-heading--layout-newsletter .arnsmesu-preset-outer-line { width: min(100%, var(--arnsmesu-newsletter-outer-width, 100%)); height: var(--arnsmesu-newsletter-line-thickness, 4px); background: var(--arnsmesu-newsletter-line-color, var(--vendix-color-accent, var(--vt-accent, #d8b25b))); margin-inline: auto; }
 .arnsmesu-advanced-heading--layout-newsletter.arnsmesu-preset--newsletter-top-yes .arnsmesu-preset-outer-line--top,
 .arnsmesu-advanced-heading--layout-newsletter.arnsmesu-preset--newsletter-bottom-yes .arnsmesu-preset-outer-line--bottom { display: block; }
 .arnsmesu-advanced-heading--layout-newsletter .arnsmesu-preset-outer-line--top { margin-block-end: var(--arnsmesu-newsletter-line-gap, 10px); }
 .arnsmesu-advanced-heading--layout-newsletter .arnsmesu-preset-outer-line--bottom { margin-block-start: var(--arnsmesu-newsletter-line-gap, 10px); }
 .arnsmesu-advanced-heading--layout-newsletter .arnsmesu-preset-row--title { display: flex; align-items: center; justify-content: center; gap: var(--arnsmesu-newsletter-line-gap, 10px); width: 100%; }
-.arnsmesu-advanced-heading--layout-newsletter.arnsmesu-preset--newsletter-sides-yes .arnsmesu-preset-row--title > .arnsmesu-preset-side-line { display: block; width: min(var(--arnsmesu-newsletter-side-width, 160px), 25vw); height: var(--arnsmesu-newsletter-line-thickness, 4px); background: var(--arnsmesu-newsletter-line-color, var(--arnsmesu-heading-accent)); }
-.arnsmesu-advanced-heading--layout-newsletter .arnsmesu-advanced-heading__title { color: var(--arnsmesu-heading-preset-contrast, #fff); background: var(--arnsmesu-newsletter-title-background, #111); }
+/*
+ * The side lines take only the room the main heading leaves (up to their set
+ * length, at least 16 px), so a phone keeps the heading on as few lines as possible.
+ */
+.arnsmesu-advanced-heading--layout-newsletter.arnsmesu-preset--newsletter-sides-yes .arnsmesu-preset-row--title > .arnsmesu-preset-side-line {
+	display: block;
+	flex: 1 1 0;
+	min-width: 16px;
+	max-width: min(var(--arnsmesu-newsletter-side-width, 160px), 25vw);
+	height: var(--arnsmesu-newsletter-line-thickness, 4px);
+	background: var(--arnsmesu-newsletter-line-color, var(--vendix-color-accent, var(--vt-accent, #d8b25b)));
+}
+.arnsmesu-advanced-heading--layout-newsletter .arnsmesu-advanced-heading__title { color: var(--arnsmesu-heading-preset-contrast, #fff); background: var(--arnsmesu-newsletter-title-background, var(--vendix-color-bg-dark, #111827)); }
 .arnsmesu-advanced-heading--layout-newsletter.arnsmesu-preset--newsletter-title-text .arnsmesu-advanced-heading__title { width: max-content; max-width: 100%; }
 .arnsmesu-advanced-heading--layout-newsletter.arnsmesu-preset--newsletter-title-custom .arnsmesu-advanced-heading__title { width: min(100%, var(--arnsmesu-newsletter-title-width, 520px)); }
 .arnsmesu-advanced-heading--layout-newsletter.arnsmesu-preset--newsletter-desc-full .arnsmesu-advanced-heading__description { width: 100%; }

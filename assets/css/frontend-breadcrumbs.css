@@ -1,0 +1,57 @@
+/* ARN Breadcrumbs — the same rules as the ARN Smart Vendix breadcrumbs (frontend-content.css there). */
+.arnsmesu-breadcrumbs {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.arnsmesu-breadcrumbs * {
+	box-sizing: border-box;
+}
+
+.arnsmesu-breadcrumbs ol {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 9px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-breadcrumbs li {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+
+.arnsmesu-breadcrumbs a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: inherit;
+}
+
+.arnsmesu-breadcrumbs b {
+	opacity: 0.45;
+}
+
+.arnsmesu-breadcrumbs svg {
+	width: 1em;
+	height: 1em;
+}
+
+.arnsmesu-breadcrumbs--rounded li {
+	padding: 7px 12px;
+	border-radius: 999px;
+	background: var(--vendix-color-bg-light, #f7f8fa);
+}
+
+.arnsmesu-breadcrumbs--rounded b {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-breadcrumbs ol {
+		gap: 6px;
+	}
+}

@@ -116,17 +116,30 @@ final class ARNSMESU_Elementor_Company_Information extends ARNSMESU_Elementor_Wi
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 		$labels = ARNSMESU_Global_Company_Information::field_labels();
+		// The default label visitors read: the email row is the company's contact address, not the WordPress site's.
+		$labels['site_email'] = __( 'Company Email', 'arn-smart-site-utilities-for-elementor' );
+		// A row whose value is missing from Company Data shows administrators a note; visitors get the row only as Hide Empty Fields says.
+		$can_fill = current_user_can( 'manage_options' );
 		$items = array();
 		foreach ( (array) $settings['items'] as $item ) {
 			if ( 'yes' !== ( $item['enabled'] ?? 'yes' ) ) { continue; }
 			$field = sanitize_key( $item['field'] ?? '' );
 			if ( ! isset( $labels[ $field ] ) ) { continue; }
 			$value = ARNSMESU_Global_Company_Information::value( $field, $item['fallback'] ?? '' );
-			if ( '' === $value && 'yes' === $settings['hide_empty'] ) { continue; }
-			$display = $item['display'] ?? 'auto';
-			$link = 'link' === $display || ( 'auto' === $display && ARNSMESU_Global_Company_Information::field_link( $field ) ) ? 'yes' : 'no';
-			$value_html = ARNSMESU_Global_Company_Information::render_field( $field, array( 'fallback' => $item['fallback'] ?? '', 'link' => $link, 'target' => 'yes' === ( $item['new_tab'] ?? '' ) ? '_blank' : '' ) );
-			if ( '' === $value_html && 'yes' === $settings['hide_empty'] ) { continue; }
+			if ( '' === $value ) {
+				if ( $can_fill ) {
+					$value_html = '<span class="arnsmesu-company-information__missing">' . esc_html__( 'Fill this in ARN Utilities → Company Data.', 'arn-smart-site-utilities-for-elementor' ) . '</span>';
+				} elseif ( 'yes' === $settings['hide_empty'] ) {
+					continue;
+				} else {
+					$value_html = '';
+				}
+			} else {
+				$display = $item['display'] ?? 'auto';
+				$link = 'link' === $display || ( 'auto' === $display && ARNSMESU_Global_Company_Information::field_link( $field ) ) ? 'yes' : 'no';
+				$value_html = ARNSMESU_Global_Company_Information::render_field( $field, array( 'fallback' => $item['fallback'] ?? '', 'link' => $link, 'target' => 'yes' === ( $item['new_tab'] ?? '' ) ? '_blank' : '' ) );
+				if ( '' === $value_html && 'yes' === $settings['hide_empty'] ) { continue; }
+			}
 			$label = '';
 			if ( 'default' === ( $item['label_mode'] ?? 'default' ) ) { $label = $labels[ $field ]; }
 			if ( 'custom' === ( $item['label_mode'] ?? '' ) ) { $label = $item['custom_label'] ?? ''; }

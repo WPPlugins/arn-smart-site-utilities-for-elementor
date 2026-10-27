@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 72">
+<view id="pack-real-estate-home-house" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 11V6C20 4.34315 18.6569 3 17 3H6C4.34315 3 3 4.34315 3 6V15C3 16.6569 4.34315 18 6 18H10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.5 12H14" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 11.7869L7.21478 12.4309L8.65367 11.1351" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M21 17.0335V20C21 20.5523 20.5523 21 20 21H15C14.4477 21 14 20.5523 14 20V16.9663C14 16.6625 14.1381 16.3752 14.3753 16.1854L16.8333 14.2191C17.1985 13.927 17.7175 13.927 18.0827 14.2191L20.6247 16.2527C20.8619 16.4424 21 16.7297 21 17.0335Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.5 8H16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 7.78688L7.21478 8.43088L8.65367 7.1351" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-real-estate-home-house-price-arrow-up" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.9413 15.5965V19.6532C13.9413 20.3991 14.546 21.0037 15.2919 21.0037H19.7937C20.1519 21.0037 20.4954 20.8615 20.7487 20.6082C21.002 20.3549 21.1443 20.0114 21.1443 19.6532V15.6614" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.0042 16.3493L18.0648 13.1977C17.7359 12.9346 17.2687 12.9346 16.9398 13.1977L13.0004 16.3493" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99832 13.5006H10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99832 17.0021H8.99874" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 6.99792L13.0004 9.99917L10.2853 7.99833L7.99832 9.99917" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 8.99875V6.99792H14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.9996 21.0037H5.99749C4.89246 21.0037 3.99666 20.1079 3.99666 19.0029V4.99708C3.99666 3.89205 4.89246 2.99625 5.99749 2.99625H18.0025C19.1075 2.99625 20.0033 3.89205 20.0033 4.99708V10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-real-estate-list-house" viewBox="0 48 24 24"/>
+<svg y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 10V5C20 3.89543 19.1046 3 18 3H5C3.89543 3 3 3.89543 3 5V19C3 20.1046 3.89543 21 5 21H10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 7H16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 11H13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 15H9" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0405 15.619V20C14.0421 20.5516 14.4889 20.9984 15.0405 21H20.0405C20.5928 21 21.0405 20.5523 21.0405 20V15.6876" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 16.5L18.1462 13.2369C17.7733 12.9211 17.2267 12.9211 16.8538 13.2369L13 16.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

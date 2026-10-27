@@ -1,0 +1,138 @@
+/* ARN Post / Content Grid — the same rules as the ARN Smart Vendix grid (frontend-content.css there), for its Clean Cards and Horizontal List layouts. */
+.arnsmesu-content-grid {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.arnsmesu-content-grid * {
+	box-sizing: border-box;
+}
+
+.arnsmesu-content-grid__items {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 26px;
+}
+
+.arnsmesu-content-card {
+	min-width: 0;
+	overflow: hidden;
+	border: 1px solid var(--vendix-color-border, #d9dde5);
+	border-radius: 18px;
+	background: #fff;
+}
+
+.arnsmesu-content-card__media {
+	display: block;
+	aspect-ratio: 16/10;
+	background: var(--vendix-color-bg-light, #f7f8fa);
+}
+
+.arnsmesu-content-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.arnsmesu-content-card__body {
+	padding: 22px;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-content-card__meta {
+	font-size: 12px;
+	color: var(--vendix-color-muted, #6b7280);
+}
+
+.arnsmesu-content-card .arnsmesu-item-title {
+	margin: 8px 0;
+}
+
+.arnsmesu-content-card .arnsmesu-item-title a {
+	color: inherit;
+}
+
+.arnsmesu-content-card__more {
+	font-weight: 700;
+}
+
+.arnsmesu-content-card__topic,
+.arnsmesu-content-card__status {
+	display: inline-block;
+	margin-block-end: 8px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.5;
+}
+
+.arnsmesu-content-card__topic {
+	background: color-mix(in srgb, var(--vendix-color-primary, var(--vt-accent, #d71920)) 10%, transparent);
+	color: var(--vendix-color-primary, var(--vt-accent, #d71920));
+	text-decoration: none;
+}
+
+.arnsmesu-content-card__topic:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* Drafts and scheduled cards: only editors see them, in the editor and in previews. */
+.arnsmesu-content-card__status {
+	margin-inline-end: 6px;
+	background: color-mix(in srgb, var(--vendix-color-warning, #d97706) 14%, transparent);
+	color: var(--vendix-color-warning, #d97706);
+}
+
+.arnsmesu-content-grid--list .arnsmesu-content-grid__items {
+	grid-template-columns: 1fr;
+}
+
+/* In two narrow tablet columns the image shrinks to a third of the card instead of squeezing the text. */
+.arnsmesu-content-grid--list .arnsmesu-content-card {
+	display: grid;
+	grid-template-columns: minmax(min(220px, 35%), 35%) minmax(0, 1fr);
+}
+
+.arnsmesu-content-grid--list .arnsmesu-content-card__media {
+	height: 100%;
+	aspect-ratio: auto;
+}
+
+.arnsmesu-content-grid__empty {
+	margin: 0;
+	padding: 24px;
+	border: 1px dashed var(--vendix-color-border, #d9dde5);
+	border-radius: 14px;
+	color: var(--vendix-color-muted, #6b7280);
+	text-align: center;
+}
+
+@media (max-width: 1024px) {
+	.arnsmesu-content-grid__items {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.arnsmesu-content-grid--list .arnsmesu-content-grid__items {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-content-grid__items {
+		grid-template-columns: 1fr;
+	}
+
+	.arnsmesu-content-grid--list .arnsmesu-content-card {
+		grid-template-columns: 1fr;
+	}
+
+	.arnsmesu-content-grid--list .arnsmesu-content-card__media {
+		aspect-ratio: 16/10;
+	}
+
+	.arnsmesu-content-card__body {
+		padding: 20px;
+	}
+}

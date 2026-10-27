@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+	<defs>
+		<linearGradient id="tp-bg" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#e5e8f1"/>
+			<stop offset="1" stop-color="#cdd4e5"/>
+		</linearGradient>
+	</defs>
+	<rect width="800" height="600" fill="url(#tp-bg)"/>
+	<circle cx="400" cy="300" r="215" fill="#ffffff" opacity="0.35"/>
+	<path d="M300 240 C286 330 290 430 306 500 H494 C510 430 514 330 500 240 Z" fill="#1e1a1f"/>
+	<path d="M184 600 C192 480 286 432 400 432 C514 432 608 480 616 600 Z" fill="#6b3550"/>
+	<path d="M360 434 C372 470 428 470 440 434 Z" fill="#e2b7c8"/>
+	<rect x="458" y="500" width="54" height="34" rx="6" fill="#d8b25b"/>
+	<rect x="368" y="352" width="64" height="94" rx="24" fill="#a8704f"/>
+	<ellipse cx="320" cy="288" rx="13" ry="21" fill="#b47c5a"/>
+	<ellipse cx="480" cy="288" rx="13" ry="21" fill="#b47c5a"/>
+	<ellipse cx="400" cy="284" rx="80" ry="96" fill="#b47c5a"/>
+	<path d="M318 292 C306 200 350 172 402 172 C456 172 498 204 482 292 C474 242 446 216 406 214 L400 228 L394 214 C354 216 326 242 318 292 Z" fill="#1e1a1f"/>
+</svg>

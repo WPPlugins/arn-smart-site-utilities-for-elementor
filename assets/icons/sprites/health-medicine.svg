@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 144">
+<view id="pack-health-medicine-drugs-pill-arrows" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.99832 17.5023L9.99915 19.5031L7.99832 21.504" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99916 19.5031H3.99666" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 20.2774C17.742 19.4263 20.5328 16.2978 20.953 12.484C21.3731 8.67028 19.3303 5.00926 15.8642 3.36405C12.398 1.71884 8.27001 2.45092 5.58096 5.18773C2.89192 7.92455 2.23264 12.0648 3.93863 15.5014" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.2029 14.6854C14.1327 15.7556 12.3967 15.7564 11.3265 14.6862L8.80511 12.1648C7.73487 11.0946 7.73568 9.35856 8.80592 8.28833C9.87615 7.2181 11.6121 7.21729 12.6824 8.28752L15.2038 10.8089C16.274 11.8791 16.2732 13.6151 15.2029 14.6854Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0652 13.4246L13.9428 9.54797" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-health-medicine-health-heart-search-loupe" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.99875 2.99625H5.9975C4.33996 2.99625 2.99625 4.33995 2.99625 5.9975V12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 21.0038H18.0025C19.66 21.0038 21.0037 19.66 21.0037 18.0025V15.0013" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="16.0017" cy="5.99749" r="4.00167" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 10.9996L18.8308 8.82666" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.77171 15.1588L6.99792 15.3885L7.22415 15.1588C7.63576 14.7381 8.19946 14.501 8.78798 14.501C9.3765 14.501 9.9402 14.7381 10.3518 15.1588V15.1588C11.2155 16.0412 11.2155 17.4521 10.3518 18.3346L8.23586 20.4831C7.91003 20.8161 7.46379 21.0037 6.99792 21.0037C6.53204 21.0037 6.0858 20.8161 5.75997 20.4831L3.64403 18.3346C2.78033 17.4522 2.78033 16.0412 3.64403 15.1588V15.1588C4.05564 14.7382 4.61935 14.501 5.20787 14.501C5.79639 14.501 6.3601 14.7381 6.77171 15.1588Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-health-medicine-medical-cross-arrow-circle" viewBox="0 48 24 24"/>
+<svg y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.99834 22.0042L9.99917 20.0033L7.99834 18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.99667 20.0033H9.99917" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.94323 16.0017C2.23667 12.5667 2.89448 8.42764 5.58189 5.69101C8.26929 2.95439 12.3958 2.22156 15.8611 3.86551C19.3265 5.50946 21.3692 9.16894 20.9498 12.9815C20.5303 16.794 17.7407 19.9218 14.0008 20.7729" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.7516 11.2497C15.7516 10.8353 15.4156 10.4994 15.0013 10.4994H13.5006V8.99876C13.5006 8.58437 13.1647 8.24844 12.7503 8.24844H11.2497C10.8353 8.24844 10.4994 8.58437 10.4994 8.99876V10.4994H8.99876C8.58437 10.4994 8.24844 10.8353 8.24844 11.2497V12.7503C8.24844 13.1647 8.58437 13.5006 8.99876 13.5006H10.4994V15.0013C10.4994 15.4156 10.8353 15.7516 11.2497 15.7516H12.7503C13.1647 15.7516 13.5006 15.4156 13.5006 15.0013V13.5006H15.0013C15.4156 13.5006 15.7516 13.1647 15.7516 12.7503V11.2497Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-health-medicine-medical-cross-refreash-reload-arrow" viewBox="0 72 24 24"/>
+<svg y="72" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.75 11.25C15.75 10.8358 15.4142 10.5 15 10.5H13.5V9C13.5 8.58579 13.1642 8.25 12.75 8.25H11.25C10.8358 8.25 10.5 8.58579 10.5 9V10.5H9C8.58579 10.5 8.25 10.8358 8.25 11.25V12.75C8.25 13.1642 8.58579 13.5 9 13.5H10.5V15C10.5 15.4142 10.8358 15.75 11.25 15.75H12.75C13.1642 15.75 13.5 15.4142 13.5 15V13.5H15C15.4142 13.5 15.75 13.1642 15.75 12.75V11.25Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.5 5.5V2.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.5 2.5H15.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 2.55347C6.215 3.05308 2.55637 7.04676 2.4769 11.8571C2.39743 16.6675 5.92214 20.7798 10.688 21.4372C15.4539 22.0946 19.9603 19.09 21.1861 14.4378C22.4119 9.78558 19.971 4.95055 15.5 3.17419" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-health-medicine-pill-pharmacy-repeat-arrow" viewBox="0 96 24 24"/>
+<svg y="96" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.5027 2.99625H15.5014V5.9975" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.001 8.99875L12.0001 15.0012" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.9996 3.05487C6.50526 3.56388 3.08846 7.33199 3.02034 11.8545C2.95221 16.3771 6.25397 20.2464 10.7309 20.8905C15.2079 21.5347 19.4665 18.7532 20.6762 14.3949C21.8859 10.0366 19.67 5.45802 15.5015 3.7026" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6.99791" y="8.99875" width="10.0042" height="6.0025" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-health-medicine-search-loupe-heartbeat" viewBox="0 120 24 24"/>
+<svg y="120" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.934 11.467V11.467C18.934 15.591 15.591 18.934 11.467 18.934V18.934C7.343 18.934 4 15.591 4 11.467V11.467C4 7.343 7.343 4 11.467 4V4C15.591 4 18.934 7.343 18.934 11.467Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 20L16.75 16.75" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4 11.467H7.222L8.889 8.967L11.111 13.967L12.778 11.467H15" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

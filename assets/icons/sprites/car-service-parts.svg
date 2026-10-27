@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 672">
+<view id="pack-car-service-parts-car-checkmark" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.0025 14.0008C20.2125 14.0008 22.0042 15.7924 22.0042 18.0025C22.0042 20.2126 20.2125 22.0042 18.0025 22.0042C15.7924 22.0042 14.0008 20.2126 14.0008 18.0025C14.0008 15.7924 15.7924 14.0008 18.0025 14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.3511 17.3292L17.6664 19.0189L16.6539 18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.32247 11.4708H6.20358" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.855 11.4708H14.7361" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.9145 8.29246L20.0323 7.23302" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.14415 8.29246L3.02527 7.23302" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.08237 2.99625C7.09782 2.99635 6.24292 3.6743 6.01851 4.63293L5.11813 8.47453L6.01851 4.63293C6.24292 3.6743 7.09782 2.99635 8.08237 2.99625H14.9762C15.9607 2.99608 16.8154 3.67425 17.0391 4.63293L17.9395 8.47453" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0324 12V11.2097C20.0324 9.64596 18.7659 8.3777 17.2022 8.37549H5.86045C5.1086 8.37523 4.38746 8.67371 3.85573 9.20525C3.32401 9.73679 3.02527 10.4578 3.02527 11.2097V16.0017C3.02527 16.5542 3.47317 17.0021 4.02569 17.0021H6.26262C6.81513 17.0021 7.26303 16.5542 7.26303 16.0017V14.6481H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-car-checkmark-circle" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.802 12.6403C16.802 11.7562 16.0854 11.0396 15.2013 11.0396H8.79866C7.91464 11.0396 7.198 11.7562 7.198 12.6403" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.198 12.6403V14.7011C7.198 15.1431 7.55632 15.5015 7.99833 15.5015H9.19883C9.64084 15.5015 9.99916 15.1431 9.99916 14.7011V14.1721H14.0008V14.7011C14.0008 15.1431 14.3592 15.5015 14.8012 15.5015H16.0017C16.4437 15.5015 16.802 15.1431 16.802 14.7011V12.6403" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.6055 10.9892L16.802 10.3913" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.3985 10.9892L7.198 10.3913" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0536 7.99834C9.49807 7.99974 9.01607 8.38209 8.8883 8.92272L8.38089 11.0916L8.8883 8.92272C9.01607 8.38209 9.49807 7.99974 10.0536 7.99834H13.9464C14.5019 7.99974 14.9839 8.38209 15.1117 8.92272L15.6191 11.0916" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.5035 17.7524L18.5027 19.7532L17.3022 18.5527" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 20.7729C10.0749 21.678 6.02431 19.8734 4.07163 16.3494C2.11895 12.8254 2.73645 8.43415 5.58529 5.58531C8.43413 2.73647 12.8253 2.11897 16.3494 4.07165C19.8734 6.02433 21.678 10.0749 20.7729 14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-car-clock-timer" viewBox="0 48 24 24"/>
+<svg y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 13V16C21 18.7614 18.7614 21 16 21V21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 3H8C5.23858 3 3 5.23858 3 8V10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10 19.5H6V20C6 20.5523 5.55228 21 5 21H4C3.44772 21 3 20.5523 3 20V18.25C3 17.2835 3.7835 16.5 4.75 16.5H11.25C12.2165 16.5 13 17.2835 13 18.25V20C13 20.5523 12.5523 21 12 21H11C10.4477 21 10 20.5523 10 20V19.5Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.1393 16.6157L4.7142 14.1583C4.87292 13.4798 5.47796 13 6.17476 13H9.82528C10.5221 13 11.1271 13.4798 11.2858 14.1583L11.8607 16.6157" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.23915 16.1225L3 15.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.7609 16.1225L13 15.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="17.5" cy="6" r="4" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.25 4.59998V6.24998H18.9" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-car-dashboard" viewBox="0 72 24 24"/>
+<svg y="72" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.0029 20.5035H15.0013V21.0037C15.0013 21.5563 14.5533 22.0042 14.0008 22.0042H13.0004C12.4479 22.0042 12 21.5563 12 21.0037V19.253C12 18.2861 12.7838 17.5023 13.7507 17.5023H20.2534C21.2203 17.5023 22.0042 18.2861 22.0042 19.253V21.0037C22.0042 21.5563 21.5563 22.0042 21.0037 22.0042H20.0033C19.4508 22.0042 19.0029 21.5563 19.0029 21.0037V20.5035Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.1398 17.6181L13.7149 15.1596C13.8737 14.4809 14.479 14.0008 15.1761 14.0008H18.8281C19.5252 14.0008 20.1305 14.4809 20.2893 15.1596L20.8644 17.6181" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.2396 17.1246L12 16.5019" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.7645 17.1246L22.0042 16.5019" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 19.0029H6.99791C4.78785 19.0029 2.99625 17.2113 2.99625 15.0013V6.99792C2.99625 4.78786 4.78785 2.99625 6.99791 2.99625H17.0021C19.2121 2.99625 21.0037 4.78786 21.0037 6.99792V9.99917" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99791 9.99917H8.99854L10.4995 12.2501L12.5001 7.74823L14.001 9.99917H16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-car-dashboard-warning" viewBox="0 96 24 24"/>
+<svg y="96" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="12" r="6.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 11.75V9.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.05 14.4501C12.05 14.4777 12.0276 14.5 12 14.5C11.9724 14.5 11.95 14.4776 11.95 14.45C11.95 14.4224 11.9724 14.4 12 14.4C12.0276 14.4 12.05 14.4223 12.05 14.45V14.4501" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.1397 19C22.9534 15.1125 22.9534 8.8875 19.1397 5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.86029 19C1.04657 15.1125 1.04657 8.8875 4.86029 5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-car-parking-pin" viewBox="0 120 24 24"/>
+<svg y="120" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.0025 19.5031H14.0008V20.0033C14.0008 20.5559 13.5529 21.0038 13.0004 21.0038H12C11.4475 21.0038 10.9996 20.5559 10.9996 20.0033V18.2526C10.9996 17.2857 11.7834 16.5019 12.7503 16.5019H19.253C20.2199 16.5019 21.0038 17.2857 21.0038 18.2526V20.0033C21.0038 20.5559 20.5558 21.0038 20.0033 21.0038H19.0029C18.4504 21.0038 18.0025 20.5559 18.0025 20.0033V19.5031Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.1393 16.6177L12.7145 14.1592C12.8733 13.4805 13.4786 13.0004 14.1756 13.0004H17.8277C18.5248 13.0004 19.1301 13.4805 19.2889 14.1592L19.864 16.6177" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.2392 16.1242L10.9996 15.5015" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.7641 16.1242L21.0037 15.5015" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 6.99792V11.4998" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 6.99792H9.57399C9.95208 6.99792 10.3147 7.14811 10.582 7.41546C10.8494 7.68281 10.9996 8.04542 10.9996 8.42351V8.42351C10.9996 9.21084 10.3613 9.8491 9.57399 9.8491H7.99833" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 9.0222C16.0041 7.15957 15.2663 5.37231 13.9506 4.05382H13.9505L13.9272 4.03037C11.1747 1.31436 6.74337 1.33806 4.02009 4.08337C1.29681 6.82868 1.30881 11.2601 4.04692 13.9906L7.04842 17.0021" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-car-pin" viewBox="0 144 24 24"/>
+<svg y="144" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.0008 13.0004H9.99917V13.5006C9.99917 14.0531 9.55127 14.5011 8.99875 14.5011H7.99833C7.44582 14.5011 6.99792 14.0531 6.99792 13.5006V11.7499C6.99792 10.783 7.78175 9.99918 8.74865 9.99918H15.2514C16.2183 9.99918 17.0021 10.783 17.0021 11.7499V13.5006C17.0021 14.0531 16.5542 14.5011 16.0017 14.5011H15.0013C14.4487 14.5011 14.0008 14.0531 14.0008 13.5006V13.0004Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.13767 10.1149L8.71281 7.6565C8.8716 6.97775 9.4769 6.49771 10.174 6.49771H13.826C14.5231 6.49771 15.1284 6.97775 15.2872 7.6565L15.8623 10.1149" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.23756 9.62151L6.99792 8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.7624 9.62151L17.0021 8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17.9734 4.97867V4.97867C21.2725 8.29339 21.2725 13.6511 17.9734 16.9658V16.9658L14.4761 20.4748C13.8225 21.1316 12.9347 21.5018 12.008 21.504C11.0814 21.5062 10.1918 21.1402 9.53508 20.4865L9.5234 20.4748L6.02616 16.9659C2.72707 13.6511 2.72704 8.29345 6.0261 4.97867V4.97867C7.60294 3.39437 9.74456 2.50135 11.9798 2.49605C14.2151 2.49079 16.3609 3.37369 17.9452 4.95053L17.9733 4.97867H17.9734Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-car-rotation-arrow" viewBox="0 168 24 24"/>
+<svg y="168" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.667 21L12 19.667L10.667 18.334" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.889 14.006C21.518 14.3885 21.9297 15.0452 22 15.778C22 17.414 19.4 18.811 15.722 19.386" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.111 14.006C2.48205 14.3885 2.07031 15.0452 2 15.778C2 17.926 6.477 19.667 12 19.667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.4 11H9.6V11.8C9.6 12.4627 9.06274 13 8.4 13H7.2C6.53726 13 6 12.4627 6 11.8V9.1C6 7.9402 6.9402 7 8.1 7H15.9C16.457 7 16.9911 7.22125 17.3849 7.61508C17.7788 8.0089 18 8.54305 18 9.1V11.8C18 12.4627 17.4627 13 16.8 13H15.6C14.9373 13 14.4 12.4627 14.4 11.8V11Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.5799 7.11263L15.943 4.39C15.7525 3.57581 15.0265 3 14.1903 3H9.80969C8.97353 3 8.24746 3.57581 8.057 4.39L7.42007 7.11263" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.5036 6.75537L6 6" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.4964 6.75537L18 6" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-car-search" viewBox="0 192 24 24"/>
+<svg y="192" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.24844 11.4998H6.2476" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.8855 8.29246L20.0033 7.23302" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.11514 8.29246L2.99625 7.23302" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.9526 8.65414L16.9884 4.54052C16.7764 3.63589 15.9695 2.99625 15.0404 2.99625H7.9592C7.03006 2.99625 6.22318 3.63589 6.01116 4.54052L5.04703 8.65414" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0033 12V11.4998C20.0033 9.84226 18.6596 8.49855 17.0021 8.49855H5.9975C4.33996 8.49855 2.99625 9.84226 2.99625 11.4998V16.0017C2.99625 16.5542 3.44416 17.0021 3.99667 17.0021H6.2336C6.78612 17.0021 7.23402 16.5542 7.23402 16.0017V14.5011H11.971" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.6814 15.3899C20.8665 16.575 20.8665 18.4964 19.6814 19.6814C18.4963 20.8665 16.575 20.8665 15.3899 19.6814C14.2048 18.4964 14.2048 16.575 15.3898 15.3899C15.9589 14.8208 16.7308 14.5011 17.5356 14.5011C18.3405 14.5011 19.1123 14.8208 19.6814 15.3899V15.3899V15.3899" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.7032 19.7032L21.0038 21.0038" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.7511 11.4998H16.752" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-car-shield-protection" viewBox="0 216 24 24"/>
+<svg y="216" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.25 11.5H6.25" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.883 8.29399L20 7.23499" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.118 8.29399L3 7.23499" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.9501 8.65553L16.9864 4.54362C16.7744 3.63937 15.9679 3 15.0391 3H7.96088C7.03213 3 6.22558 3.63937 6.01365 4.54362L5.04992 8.65553" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 12V11.5C20 9.84315 18.6569 8.5 17 8.5H6C4.34315 8.5 3 9.84315 3 11.5V16C3 16.5523 3.44772 17 4 17H6.236C6.78828 17 7.236 16.5523 7.236 16V14.5H11" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.75 11.5H16.75" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14 16.5978V18.4948C14 20.1783 16.1183 21.4244 17.0607 21.8957C17.3373 22.0349 17.6635 22.0348 17.94 21.8953C18.8827 21.4238 21 20.1805 21 18.4948V16.5978C20.9919 16.3363 20.7878 16.1229 20.5268 16.1034C19.6406 16.0221 18.7923 15.7049 18.0702 15.1847C17.7299 14.9384 17.27 14.9384 16.9298 15.1847C16.2076 15.7049 15.3594 16.0221 14.4732 16.1034C14.2122 16.1229 14.008 16.3363 14 16.5978Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-car-star-shining" viewBox="0 240 24 24"/>
+<svg y="240" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.24844 11.4998H6.2476" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.8855 8.29246L20.0033 7.23302" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.11513 8.29246L2.99625 7.23302" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.9525 8.65414L16.9884 4.54052C16.7764 3.63589 15.9695 2.99625 15.0404 2.99625H7.95919C7.03004 2.99625 6.22316 3.63589 6.01114 4.54052L5.04701 8.65414" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0033 12V11.4998C20.0033 9.84226 18.6596 8.49855 17.0021 8.49855H5.9975C4.33995 8.49855 2.99625 9.84226 2.99625 11.4998V16.0017C2.99625 16.5542 3.44415 17.0021 3.99666 17.0021H6.23359C6.78611 17.0021 7.23401 16.5542 7.23401 16.0017V14.5011H11.971" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.7511 11.4998H16.752" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.0025 21.0038C18.0025 19.07 16.4348 17.5023 14.501 17.5023C16.4348 17.5023 18.0025 15.9346 18.0025 14.0008C18.0025 15.9346 19.5702 17.5023 21.504 17.5023C19.5702 17.5023 18.0025 19.07 18.0025 21.0038Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-car-test-list-square" viewBox="0 264 24 24"/>
+<svg y="264" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.99875 20.0033H7.99833C5.23576 20.0033 2.99625 17.7638 2.99625 15.0012V7.99833C2.99625 5.23576 5.23576 2.99625 7.99833 2.99625H16.0017C18.7642 2.99625 21.0037 5.23576 21.0037 7.99833V10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.0004 8.99874H17.0021" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 8.50348L7.911 9.32387L9.74907 7.67319" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 13.5056L7.911 14.326L9.74907 12.6753" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.0029 20.5035H15.0013V21.0037C15.0013 21.5563 14.5533 22.0042 14.0008 22.0042H13.0004C12.4479 22.0042 12 21.5563 12 21.0037V19.253C12 18.2861 12.7838 17.5023 13.7507 17.5023H20.2534C21.2203 17.5023 22.0042 18.2861 22.0042 19.253V21.0037C22.0042 21.5563 21.5563 22.0042 21.0037 22.0042H20.0033C19.4508 22.0042 19.0029 21.5563 19.0029 21.0037V20.5035Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.1397 17.6181L13.7149 15.1596C13.8737 14.4809 14.479 14.0008 15.176 14.0008H18.8281C19.5252 14.0008 20.1305 14.4809 20.2893 15.1596L20.8644 17.6181" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.2396 17.1246L12 16.5019" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.7645 17.1246L22.0042 16.5019" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-chat-warning-dashboard" viewBox="0 288 24 24"/>
+<svg y="288" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.7272 7.65274L16.7455 13.0176C17.091 13.6313 17.0848 14.3821 16.7293 14.9901C16.3739 15.598 15.7226 15.9716 15.0184 15.9716H8.98265C8.27845 15.9716 7.62712 15.598 7.27168 14.99C6.91623 14.3821 6.91006 13.6313 7.25547 13.0176L10.2738 7.65274C10.625 7.02935 11.285 6.64368 12.0005 6.64368C12.716 6.64368 13.376 7.02935 13.7272 7.65274V7.65274Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.978 13.5147L11.9781 13.5146C11.9976 13.4951 12.0293 13.4951 12.0488 13.5147C12.0683 13.5342 12.0683 13.5658 12.0488 13.5853C12.0292 13.6049 11.9976 13.6049 11.9781 13.5854C11.9585 13.5659 11.9585 13.5342 11.978 13.5147" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 11.35V9.85001" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3 12C2.99872 13.8459 3.5682 15.6471 4.63043 17.1568L3.99843 20.0008L6.84231 19.3689C10.2391 21.743 14.8184 21.4893 17.9321 18.7544C21.0458 16.0195 21.8882 11.5113 19.9721 7.83654C18.056 4.16183 13.8774 2.27166 9.85247 3.25901C5.82755 4.24637 2.998 7.85573 3 12V12Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-csr-pin-location" viewBox="0 312 24 24"/>
+<svg y="312" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 9V6C3 4.34315 4.34315 3 6 3H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 13V18C21 19.6569 19.6569 21 18 21H17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 5.5C15 7.13851 16.788 8.88881 17.808 9.75435C18.2108 10.0819 18.7882 10.0819 19.191 9.75435C20.212 8.88881 22 7.13851 22 5.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.501 5.24001C18.6445 5.24056 18.7604 5.35721 18.76 5.50067C18.7596 5.64413 18.6431 5.76019 18.4997 5.76C18.3562 5.75982 18.24 5.64347 18.24 5.50001C18.2396 5.43076 18.267 5.36426 18.3161 5.3154C18.3652 5.26653 18.4318 5.23937 18.501 5.24001" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 5.5V5.5C15 3.567 16.567 2 18.5 2V2C20.433 2 22 3.567 22 5.5V5.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14 16.8V20C14 20.5523 13.5523 21 13 21H12.01C11.4577 21 11.01 20.5523 11.01 20V19.339H4.99V20C4.99 20.5523 4.54228 21 3.99 21H3C2.44772 21 2 20.5523 2 20V16.8C2 15.6954 2.89543 14.8 4 14.8H12C13.1046 14.8 14 15.6954 14 16.8Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 17H4.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.5 17H10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.505 14.737L14 13.99" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.5 14.737L2 13.99" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.568 11C4.87389 11.0018 4.27164 11.4795 4.112 12.155L3.478 14.865L4.112 12.155C4.27164 11.4795 4.87389 11.0018 5.568 11H10.432C11.1261 11.0018 11.7284 11.4795 11.888 12.155L12.522 14.865" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-esp-dashboard-circle" viewBox="0 336 24 24"/>
+<svg y="336" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.06035 9.74905H5.49728V14.2509H8.06035" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.49928 12H7.62217" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 9.74905V14.2509" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 9.74905H17.6524C18.3982 9.74905 19.0029 10.3537 19.0029 11.0996V11.0996C19.0029 11.8455 18.3982 12.4502 17.6524 12.4502H16.0037" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1.99583" y="1.99583" width="20.0083" height="20.0083" rx="9.99999" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.2501 14.2509H10.7495" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.0004 9.74906H11.4998" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.4998 9.74905C10.8782 9.74905 10.3743 10.2529 10.3743 10.8745V10.8745C10.3743 11.4961 10.8782 12 11.4998 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.2501 12C12.8717 12 13.3756 12.5039 13.3756 13.1255V13.1255C13.3756 13.747 12.8717 14.2509 12.2501 14.2509" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.2501 12H11.4998" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-esp-dashboard-square" viewBox="0 360 24 24"/>
+<svg y="360" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.31047 9.74906H5.7474V14.2509H8.31047" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.7494 12H7.87228" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.6515 9.74906V14.2509" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.6515 9.74906H17.3022C18.0481 9.74906 18.6528 10.3537 18.6528 11.0996V11.0996C18.6528 11.8455 18.0481 12.4502 17.3022 12.4502H15.6535" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.3005 10.2873C13.1087 9.95617 12.7558 9.7514 12.3732 9.74906H11.4728C10.9755 9.74906 10.5724 10.1522 10.5724 10.6494V10.8995C10.5724 11.2873 10.8207 11.6315 11.1887 11.7539L12.6583 12.2441C13.0258 12.3668 13.2737 12.7109 13.2735 13.0985V13.3496C13.2735 13.5884 13.1787 13.8174 13.0098 13.9862C12.841 14.1551 12.612 14.2499 12.3732 14.2499H11.4728C11.0915 14.2472 10.7401 14.0433 10.5484 13.7137" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1.99583" y="2.99625" width="20.0083" height="18.0075" rx="5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-home-car" viewBox="0 384 24 24"/>
+<svg y="384" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 21V15C8 14.4477 8.44772 14 9 14H10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 10.5803L9.6984 3.9815C10.4474 3.3395 11.5526 3.3395 12.3016 3.9815L20 10.5803" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 21H2" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.28551 9.47839V21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.6236 5.97183V3.75C14.6236 3.33579 14.9594 3 15.3736 3H17.9645C18.3787 3 18.7145 3.33579 18.7145 3.75V9.4784" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19 20.5H15V21C15 21.5523 14.5523 22 14 22H13C12.4477 22 12 21.5523 12 21V19.25C12 18.2835 12.7835 17.5 13.75 17.5H20.25C21.2165 17.5 22 18.2835 22 19.25V21C22 21.5523 21.5523 22 21 22H20C19.4477 22 19 21.5523 19 21V20.5Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.1393 17.6157L13.7142 15.1583C13.8729 14.4798 14.4779 14 15.1747 14H18.8253C19.5221 14 20.1271 14.4798 20.2858 15.1583L20.8607 17.6157" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.2391 17.1225L12 16.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.7609 17.1225L22 16.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-long-light-dashboard" viewBox="0 408 24 24"/>
+<svg y="408" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.0488 16.0767V16.0767C13.4142 16.1826 12.765 16.0038 12.274 15.588C11.783 15.1721 11.4998 14.5613 11.4998 13.9178V10.0822C11.4998 9.43875 11.783 8.82791 12.274 8.41205C12.765 7.99618 13.4142 7.81743 14.0488 7.9233V7.9233C16.0417 8.25538 17.5024 9.97965 17.5023 12V12C17.5024 14.0204 16.0417 15.7446 14.0488 16.0767V16.0767Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 9.49896H8.99876" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 12H8.99876" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 14.501H8.99876" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 21.0037V21.0037C7.02736 21.0037 2.99625 16.9726 2.99625 12V12C2.99625 7.02736 7.02736 2.99625 12 2.99625V2.99625C16.9726 2.99625 21.0037 7.02736 21.0037 12V12C21.0037 16.9726 16.9726 21.0037 12 21.0037V21.0037Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-oil-dashboard-warning" viewBox="0 432 24 24"/>
+<svg y="432" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.0021 10.9996H16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.99875 9.99916V7.49812" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.49812 7.49812H10.4994" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.5852 9.99916H6.99791C6.4454 9.99916 5.9975 10.4471 5.9975 10.9996V15.0012C5.9975 15.5538 6.4454 16.0017 6.99791 16.0017H12.1334C12.8723 16.0017 13.5511 15.5944 13.8988 14.9424L16.0017 10.9996L13.2937 11.9022C13.114 11.9621 12.9158 11.9154 12.7818 11.7814L11.2926 10.2922C11.105 10.1046 10.8505 9.99916 10.5852 9.99916V9.99916Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="2.49604" y="2.49603" width="19.0079" height="19.0079" rx="5.27778" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0025 14.0008V15.0012" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-rear-window-defogger" viewBox="0 456 24 24"/>
+<svg y="456" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 20C17 18.4833 17 16.5167 16 15C15 13.4833 15 11.5167 16 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19 15H20C21.1046 15 22 14.1046 22 13V6C22 4.89543 21.1046 4 20 4H4C2.89543 4 2 4.89543 2 6V13C2 14.1046 2.89543 15 4 15H6" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 20C10 18.4833 10 16.5167 9 15C8 13.4833 8 11.5167 9 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.5 20C13.5 18.4833 13.5 16.5167 12.5 15C11.5 13.4833 11.5 11.5167 12.5 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-short-light-dashboard" viewBox="0 480 24 24"/>
+<svg y="480" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.0488 16.0767V16.0767C13.4142 16.1826 12.765 16.0038 12.274 15.588C11.783 15.1721 11.4998 14.5613 11.4998 13.9178V10.0822C11.4998 9.43875 11.783 8.82791 12.274 8.41205C12.765 7.99618 13.4142 7.81743 14.0488 7.9233V7.9233C16.0417 8.25538 17.5024 9.97965 17.5023 12V12C17.5024 14.0204 16.0417 15.7446 14.0488 16.0767V16.0767Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99791 9.99917L8.99874 9.49896" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99791 12.5002L8.99874 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 21.0037V21.0037C7.02736 21.0037 2.99625 16.9726 2.99625 12V12C2.99625 7.02736 7.02736 2.99625 12 2.99625V2.99625C16.9726 2.99625 21.0037 7.02736 21.0037 12V12C21.0037 16.9726 16.9726 21.0037 12 21.0037V21.0037Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99791 15.0013L8.99874 14.501" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-speed-dashboard" viewBox="0 504 24 24"/>
+<svg y="504" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="12.5002" r="1.75073" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 6.49971V7.50013" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.75523 8.25844L8.46253 8.96573" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.2395 11.2637L16.2448 8.25844" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.49854 17.0041H15.5015" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0025 12.5022H17.0021" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99791 12.5022H5.9975" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M11.7189 3.49646C6.88617 3.69861 3.05527 7.64464 2.9962 12.4812C2.98734 15.3828 4.38055 18.1099 6.7368 19.8032C7.4038 20.2692 8.20018 20.5141 9.01375 20.5035H14.9942C15.7893 20.5154 16.5682 20.2787 17.2222 19.8263C20.4584 17.527 21.8056 13.3786 20.5378 9.61664C19.2699 5.85464 15.6867 3.36791 11.7189 3.49646Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-task-list-car" viewBox="0 528 24 24"/>
+<svg y="528" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.99791 3.99666H4.99708C3.89205 3.99666 2.99625 4.89246 2.99625 5.99749V18.0025C2.99625 19.1075 3.89205 20.0033 4.99708 20.0033H7.99833" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6.99792" y="1.99583" width="8.00333" height="4.00167" rx="1" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.0013 3.99666H17.0021C18.1071 3.99666 19.0029 4.89246 19.0029 5.99749V9.99916" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.0029 20.5035H15.0013V21.0037C15.0013 21.5563 14.5533 22.0042 14.0008 22.0042H13.0004C12.4479 22.0042 12 21.5563 12 21.0037V19.253C12 18.2861 12.7838 17.5023 13.7507 17.5023H20.2534C21.2203 17.5023 22.0042 18.2861 22.0042 19.253V21.0037C22.0042 21.5563 21.5563 22.0042 21.0037 22.0042H20.0033C19.4508 22.0042 19.0029 21.5563 19.0029 21.0037V20.5035Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.1398 17.6181L13.7149 15.1596C13.8737 14.4809 14.479 14.0008 15.1761 14.0008H18.8281C19.5252 14.0008 20.1305 14.4809 20.2893 15.1596L20.8644 17.6181" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 9.8741C6.92886 9.8741 6.87287 9.93009 6.87287 9.99916C6.87287 10.0682 6.92886 10.1242 6.99792 10.1242C7.06698 10.1242 7.12297 10.0682 7.12297 9.99916C7.12297 9.93009 7.06698 9.8741 6.99792 9.8741" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 13.8758C6.92886 13.8758 6.87287 13.9318 6.87287 14.0008C6.87287 14.0699 6.92886 14.1259 6.99792 14.1259C7.06698 14.1259 7.12297 14.0699 7.12297 14.0008C7.12297 13.9318 7.06698 13.8758 6.99792 13.8758" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.0013 9.99916H9.99917" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.9996 14.0008H9.99917" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.2396 17.1246L12 16.5019" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.7645 17.1246L22.0042 16.5019" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-transmission-checkmark" viewBox="0 552 24 24"/>
+<svg y="552" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 6H17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20 21H18C17.4484 20.9984 17.0016 20.5516 17 20V16C17.0016 15.4484 17.4484 15.0016 18 15H20C20.5516 15.0016 20.9984 15.4484 21 16V20C20.9984 20.5516 20.5516 20.9984 20 21Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 18H17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6 21H4C3.44839 20.9984 3.00161 20.5516 3 20V16C3.00161 15.4484 3.44839 15.0016 4 15H6C6.55161 15.0016 6.99839 15.4484 7 16V20C6.99839 20.5516 6.55161 20.9984 6 21Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20 9H18C17.4484 8.99839 17.0016 8.55161 17 8V4C17.0016 3.44839 17.4484 3.00161 18 3H20C20.5516 3.00161 20.9984 3.44839 21 4V8C20.9984 8.55161 20.5516 8.99839 20 9Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6 9H4C3.44839 8.99839 3.00161 8.55161 3 8V4C3.00161 3.44839 3.44839 3.00161 4 3H6C6.55161 3.00161 6.99839 3.44839 7 4V8C6.99839 8.55161 6.55161 8.99839 6 9Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 18V15.9865" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 6V8.75" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.875 13L10.75 11.875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.75 11.125L11.875 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-video-recorder-camera" viewBox="0 576 24 24"/>
+<svg y="576" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.6544 12.1685L13.7507 10.995V8.83668L15.6544 7.66319C15.8259 7.55751 16.0411 7.55286 16.217 7.65104C16.3929 7.74923 16.5019 7.93488 16.5019 8.1363V11.6954C16.5019 11.8968 16.3929 12.0825 16.217 12.1806C16.0411 12.2788 15.8259 12.2742 15.6544 12.1685V12.1685Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="7.49812" y="7.08961" width="6.2526" height="5.65235" rx="1.25" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.0021 18.5027H15.0013" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99625 16.0017H21.0037" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="2.99625" y="2.99625" width="18.0075" height="18.0075" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-warning-dashboard" viewBox="0 600 24 24"/>
+<svg y="600" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.7437 7.66019L16.791 13.0764C17.1397 13.696 17.1335 14.4541 16.7746 15.0678C16.4158 15.6815 15.7582 16.0587 15.0473 16.0587H8.95373C8.24278 16.0587 7.58521 15.6815 7.22636 15.0678C6.86751 14.4541 6.86128 13.696 7.21 13.0764L10.2573 7.66019C10.6118 7.03083 11.2781 6.64145 12.0005 6.64145C12.7229 6.64145 13.3892 7.03083 13.7437 7.66019Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.7437 7.66019L16.791 13.0764C17.1397 13.696 17.1335 14.4541 16.7746 15.0678C16.4158 15.6815 15.7582 16.0587 15.0473 16.0587H8.95373C8.24278 16.0587 7.58521 15.6815 7.22636 15.0678C6.86751 14.4541 6.86128 13.696 7.21 13.0764L10.2573 7.66019C10.6118 7.03083 11.2781 6.64145 12.0005 6.64145C12.7229 6.64145 13.3892 7.03083 13.7437 7.66019Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 11.4768V9.64101" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 21.0037V21.0037C7.02736 21.0037 2.99625 16.9726 2.99625 12V12C2.99625 7.02736 7.02736 2.99625 12 2.99625V2.99625C16.9726 2.99625 21.0037 7.02736 21.0037 12V12C21.0037 16.9726 16.9726 21.0037 12 21.0037V21.0037Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 13.5006C11.9497 13.5006 11.909 13.5414 11.909 13.5917C11.909 13.6419 11.9497 13.6827 12 13.6827C12.0503 13.6827 12.091 13.6419 12.091 13.5917C12.091 13.5414 12.0503 13.5006 12 13.5006" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-warning-dashboard-info" viewBox="0 624 24 24"/>
+<svg y="624" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="12" r="6.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 12.25V14.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 9.49998C11.9601 9.49998 11.9278 9.53232 11.9278 9.5722C11.9278 9.61209 11.9601 9.64442 12 9.64442C12.0399 9.64442 12.0722 9.61209 12.0722 9.5722V9.5722C12.0722 9.55305 12.0646 9.53468 12.0511 9.52113C12.0375 9.50759 12.0192 9.49998 12 9.49998V9.49998" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.86029 5C1.04657 8.8875 1.04657 15.1125 4.86029 19" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.1397 5C22.9534 8.8875 22.9534 15.1125 19.1397 19" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-car-service-parts-wheel-lock" viewBox="0 648 24 24"/>
+<svg y="648" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 20C6.02944 20 2 15.9706 2 11C2 6.02944 6.02944 2 11 2C15.9706 2 20 6.02944 20 11" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.55078 8.5H16.4492" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.75 16.739V15.5C12.75 13.2909 14.5409 11.5 16.75 11.5H16.9747" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.02527 11.5C5.22845 13.9383 6.89164 16.0091 9.2287 16.7336" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.4492 8.5C15.4741 6.36765 13.3448 5 11 5C8.65525 5 6.52594 6.36765 5.55078 8.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.02527 11.5H5.2287C7.43784 11.5 9.2287 13.2909 9.2287 15.5V16.7336" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.8 19.8192C12.2076 19.9395 11.6045 20.0001 11 20" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="18" width="6" height="4" rx="1.25" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.25 18V16.75C17.25 15.7835 18.0335 15 19 15V15C19.9665 15 20.75 15.7835 20.75 16.75V18" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

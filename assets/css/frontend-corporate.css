@@ -1,0 +1,686 @@
+/*
+ * ARN Team Members, ARN Pricing Table, ARN Contact Cards and ARN Process / Timeline.
+ * The rules of the layouts this edition has, the same as in ARN Smart Vendix
+ * (frontend-content.css and frontend-conversion.css there). The section heading
+ * styles and the title wrapping are in frontend-core.css.
+ */
+
+/* Team Members and Contact Cards ------------------------------------------ */
+
+.arnsmesu-team,
+.arnsmesu-contact-cards,
+.arnsmesu-process {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.arnsmesu-team *,
+.arnsmesu-contact-cards *,
+.arnsmesu-process * {
+	box-sizing: border-box;
+}
+
+.arnsmesu-team__grid,
+.arnsmesu-contact-cards__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+}
+
+.arnsmesu-team__card,
+.arnsmesu-contact-card {
+	position: relative;
+	overflow: hidden;
+	min-width: 0;
+	border: 1px solid var(--vendix-color-border, #d9dde5);
+	border-radius: 18px;
+	background: #fff;
+}
+
+.arnsmesu-team__photo,
+.arnsmesu-contact-card__image {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4/3;
+	object-fit: cover;
+}
+
+.arnsmesu-team__content,
+.arnsmesu-contact-card__body {
+	padding: 22px;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-team .arnsmesu-item-title,
+.arnsmesu-contact-card .arnsmesu-item-title,
+.arnsmesu-process .arnsmesu-item-title {
+	margin: 0 0 7px;
+}
+
+.arnsmesu-team__role,
+.arnsmesu-contact-card__subtitle {
+	color: var(--vendix-color-muted, #6b7280);
+	margin-bottom: 12px;
+}
+
+.arnsmesu-team__subtitle {
+	margin-block-end: 9px;
+	opacity: 0.78;
+}
+
+.arnsmesu-team__links,
+.arnsmesu-contact-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+}
+
+.arnsmesu-contact-card a:focus-visible,
+.arnsmesu-team a:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+.arnsmesu-team--compact .arnsmesu-team__grid {
+	grid-template-columns: 1fr;
+}
+
+.arnsmesu-team--compact .arnsmesu-team__card {
+	display: grid;
+	grid-template-columns: 140px 1fr;
+}
+
+.arnsmesu-team--compact .arnsmesu-team__photo {
+	height: 100%;
+	aspect-ratio: auto;
+}
+
+/*
+ * A member without a photo in the compact list: the initials of the name keep
+ * the photo's place (see member_photo()).
+ */
+.arnsmesu-team__photo--initials {
+	display: grid;
+	place-items: center;
+	background: var(--vendix-color-bg-light, #f7f8fa);
+	color: var(--vendix-color-muted, #6b7280);
+	font-size: 2.5rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0.04em;
+}
+
+.arnsmesu-team--compact .arnsmesu-team__photo--initials {
+	min-height: 120px;
+	font-size: 1.75rem;
+}
+
+.arnsmesu-contact-card__icon {
+	display: grid;
+	width: 54px;
+	height: 54px;
+	margin-block-end: 16px;
+	place-items: center;
+	border-radius: 14px;
+	background: rgba(127, 127, 127, 0.12);
+}
+
+.arnsmesu-contact-card__icon svg {
+	width: 28px;
+	height: 28px;
+}
+
+.arnsmesu-contact-card address {
+	font-style: normal;
+	color: var(--vendix-color-text, #374151);
+}
+
+.arnsmesu-contact-card__hours {
+	opacity: 0.8;
+}
+
+/* The directions link follows Content Alignment (start, center or end of the line). */
+.arnsmesu-contact-card__map {
+	align-self: var(--arnsmesu-contact-align, start);
+	margin-top: 8px;
+	font-weight: 700;
+}
+
+.arnsmesu-contact-card__map,
+.arnsmesu-process__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 10px 16px;
+	border-radius: 9px;
+	text-decoration: none;
+}
+
+/* Button with its own link: inline, so it follows the text alignment of the card. */
+.arnsmesu-contact-card__button-wrap {
+	margin-block-start: 8px;
+}
+
+.arnsmesu-contact-card .arnsmesu-contact-card__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 10px 22px;
+	border-radius: 9px;
+	background-color: var(--vendix-color-primary, var(--vt-accent, #d71920));
+	color: #fff;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	vertical-align: top;
+	transition: background-color .2s, color .2s;
+}
+
+.arnsmesu-contact-card .arnsmesu-contact-card__button:is(:hover, :focus-visible) {
+	background-color: var(--vendix-color-secondary, #111827);
+	color: #fff;
+}
+
+.arnsmesu-contact-cards--compact .arnsmesu-contact-cards__grid {
+	grid-template-columns: 1fr;
+}
+
+/* The photo takes at most about a third of a narrow card, so the title keeps its words whole. */
+.arnsmesu-contact-cards--compact .arnsmesu-contact-card {
+	display: grid;
+	grid-template-columns: minmax(96px, min(220px, 35%)) minmax(0, 1fr);
+}
+
+.arnsmesu-contact-cards--compact .arnsmesu-contact-card__image {
+	height: 100%;
+	aspect-ratio: auto;
+}
+
+/* A card without an image or icon gives its text the whole row, not the photo column. */
+.arnsmesu-contact-cards--compact .arnsmesu-contact-card__body:first-child {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 1024px) {
+	.arnsmesu-team__grid,
+	.arnsmesu-contact-cards__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.arnsmesu-team--compact .arnsmesu-team__grid,
+	.arnsmesu-contact-cards--compact .arnsmesu-contact-cards__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-team__grid,
+	.arnsmesu-contact-cards__grid {
+		grid-template-columns: 1fr;
+	}
+
+	.arnsmesu-team--compact .arnsmesu-team__card {
+		grid-template-columns: minmax(88px, 112px) minmax(0, 1fr);
+	}
+
+	.arnsmesu-contact-cards--compact .arnsmesu-contact-card {
+		grid-template-columns: 1fr;
+	}
+
+	.arnsmesu-team__content,
+	.arnsmesu-contact-card__body {
+		padding: 20px;
+	}
+
+	.arnsmesu-contact-card__map {
+		align-self: stretch;
+	}
+
+	.arnsmesu-contact-card .arnsmesu-contact-card__button {
+		display: flex;
+	}
+}
+
+@media (max-width: 420px) {
+	.arnsmesu-team--compact .arnsmesu-team__card {
+		display: block;
+	}
+
+	.arnsmesu-team--compact .arnsmesu-team__photo {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+	}
+}
+
+/* Process / Timeline ------------------------------------------------------ */
+
+.arnsmesu-process {
+	--arnsmesu-process-columns: 3;
+	--arnsmesu-process-gap: 28px;
+	--arnsmesu-process-row-gap: 38px;
+	--arnsmesu-process-marker-size: 48px;
+	--arnsmesu-process-marker-font: 16px;
+	--arnsmesu-process-marker-bg: var(--vendix-color-bg-dark, #111827);
+	--arnsmesu-process-marker-color: #fff;
+	--arnsmesu-process-line: var(--vendix-color-accent, var(--vt-accent, #d8b25b));
+	--arnsmesu-process-line-width: 2px;
+	display: grid;
+	grid-template-columns: repeat(var(--arnsmesu-process-columns), minmax(0, 1fr));
+	gap: var(--arnsmesu-process-row-gap) var(--arnsmesu-process-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	isolation: isolate;
+}
+
+.arnsmesu-process__step {
+	position: relative;
+	min-width: 0;
+	background: var(--arnsmesu-process-step-bg, transparent);
+}
+
+.arnsmesu-process__marker {
+	position: relative;
+	z-index: 3;
+	display: grid;
+	width: var(--arnsmesu-process-marker-size);
+	height: var(--arnsmesu-process-marker-size);
+	place-items: center;
+	border-radius: 50%;
+	background: var(--arnsmesu-process-marker-bg);
+	color: var(--arnsmesu-process-marker-color);
+	font-size: var(--arnsmesu-process-marker-font);
+	font-weight: 800;
+	line-height: 1;
+}
+
+.arnsmesu-process__marker svg {
+	width: 1em;
+	height: 1em;
+}
+
+.arnsmesu-process-marker--rounded .arnsmesu-process__marker {
+	border-radius: 22%;
+}
+
+.arnsmesu-process-marker--square .arnsmesu-process__marker {
+	border-radius: 0;
+}
+
+.arnsmesu-process-marker--diamond .arnsmesu-process__marker {
+	border-radius: 14%;
+	transform: rotate(45deg);
+}
+
+.arnsmesu-process-marker--diamond .arnsmesu-process__marker > * {
+	transform: rotate(-45deg);
+}
+
+.arnsmesu-process__content {
+	min-width: 0;
+	padding-block-start: 18px;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-process__label {
+	display: block;
+	margin-block-end: 5px;
+	font-size: 0.75rem;
+	opacity: 0.72;
+}
+
+.arnsmesu-process__title {
+	margin: 0;
+}
+
+/*
+ * Card scale instead of the theme H3 (28 px or more): from 18 px on phones to
+ * 22 px on wide screens. Two classes win over theme and site kit heading
+ * sizes; the "Title" typography control still wins over this.
+ */
+.arnsmesu-process .arnsmesu-process__title {
+	font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+	line-height: 1.3;
+}
+
+.arnsmesu-process__subtitle {
+	margin-block-start: 5px;
+	font-weight: 650;
+}
+
+.arnsmesu-process__description {
+	margin-block: 9px 0;
+}
+
+.arnsmesu-process__image {
+	display: block;
+	width: 100%;
+	margin-block-end: 16px;
+	object-fit: cover;
+	border-radius: 12px;
+}
+
+.arnsmesu-process__button {
+	margin-block-start: 16px;
+	background: var(--vendix-color-bg-dark, #111827);
+	color: #fff;
+}
+
+.arnsmesu-process__step:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	display: block;
+	border-color: var(--arnsmesu-process-line);
+	border-style: solid;
+}
+
+.arnsmesu-process--horizontal .arnsmesu-process__step:not(:last-child)::after {
+	top: calc(var(--arnsmesu-process-marker-size) / 2);
+	inset-inline-start: var(--arnsmesu-process-marker-size);
+	width: calc((100% + var(--arnsmesu-process-gap) - var(--arnsmesu-process-marker-size)) * var(--arnsmesu-process-connector, 1));
+	border-width: var(--arnsmesu-process-line-width) 0 0;
+}
+
+/*
+ * Horizontal connectors lead to the next step in the same row. The step that
+ * ends a row gets none (--arnsmesu-process-connector: 0), otherwise its line
+ * would run past the list edge and widen the page. --arnsmesu-process-index
+ * (1, 2, 3…) comes from the markup. Browsers without mod() draw every
+ * connector but the last.
+ */
+@supports (width: calc(1px * mod(3, 2))) {
+	.arnsmesu-process--horizontal .arnsmesu-process__step {
+		--arnsmesu-process-connector: min(1, mod(var(--arnsmesu-process-index, 1), var(--arnsmesu-process-columns)));
+	}
+}
+
+.arnsmesu-process--vertical {
+	display: block;
+}
+
+.arnsmesu-process--vertical .arnsmesu-process__step {
+	display: grid;
+	grid-template-columns: var(--arnsmesu-process-marker-size) minmax(0, 1fr);
+	gap: 16px;
+	padding-block-end: var(--arnsmesu-process-gap);
+}
+
+.arnsmesu-process--vertical .arnsmesu-process__content {
+	padding: 0;
+}
+
+.arnsmesu-process--vertical .arnsmesu-process__step:not(:last-child)::after {
+	top: var(--arnsmesu-process-marker-size);
+	bottom: 0;
+	inset-inline-start: calc((var(--arnsmesu-process-marker-size) - var(--arnsmesu-process-line-width)) / 2);
+	width: 0;
+	height: auto;
+	border-width: 0 0 0 var(--arnsmesu-process-line-width);
+}
+
+/* "Show Connector: No": as specific as the layout rules above and after them. */
+.arnsmesu-process--no-connector .arnsmesu-process__step:not(:last-child)::after {
+	display: none;
+}
+
+/* Phones: every layout becomes a vertical list with the line under the markers. */
+@media (max-width: 767px) {
+	.arnsmesu-process {
+		display: block;
+	}
+
+	.arnsmesu-process__step,
+	.arnsmesu-process--horizontal .arnsmesu-process__step {
+		display: grid;
+		grid-template-columns: var(--arnsmesu-process-marker-size) minmax(0, 1fr);
+		gap: 14px;
+		min-height: 0;
+		margin: 0 0 var(--arnsmesu-process-gap);
+		padding: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	.arnsmesu-process__marker {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.arnsmesu-process__content {
+		grid-column: 2;
+		grid-row: 1;
+		padding: 0;
+		text-align: start;
+	}
+
+	.arnsmesu-process__step:not(:last-child)::after,
+	.arnsmesu-process--vertical .arnsmesu-process__step:not(:last-child)::after,
+	.arnsmesu-process--horizontal .arnsmesu-process__step:not(:last-child)::after {
+		top: var(--arnsmesu-process-marker-size);
+		bottom: calc(-1 * var(--arnsmesu-process-gap));
+		inset-inline-start: calc((var(--arnsmesu-process-marker-size) - var(--arnsmesu-process-line-width)) / 2);
+		width: 0;
+		height: auto;
+		border-width: 0 0 0 var(--arnsmesu-process-line-width);
+	}
+}
+
+/* Pricing Table ----------------------------------------------------------- */
+
+/* The accent comes from the palette unless "Accent Color" is set. */
+.arnsmesu-pricing {
+	--arnsmesu-price-accent: var(--vendix-color-accent, var(--vt-accent, #d8b25b));
+	min-width: 0;
+	max-width: 100%;
+}
+
+.arnsmesu-pricing * {
+	box-sizing: border-box;
+}
+
+/*
+ * Columns (per device) is the most plans in a row: a plan column never gets
+ * narrower than 240px, so a narrow page column (block theme content, sidebar)
+ * shows fewer columns whatever the screen width.
+ */
+.arnsmesu-pricing__grid {
+	--arnsmesu-pricing-columns: 3;
+	--arnsmesu-pricing-gap: 24px;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(240px, (100% - (var(--arnsmesu-pricing-columns) - 1) * var(--arnsmesu-pricing-gap)) / var(--arnsmesu-pricing-columns))), 1fr));
+	gap: var(--arnsmesu-pricing-gap);
+}
+
+/*
+ * The card is a size container: on a narrow card the corner badge becomes a tab
+ * (below). Where the widget is sized by its content (a row container, "Inline"
+ * widget width) it reports this width instead of shrinking to its padding.
+ */
+.arnsmesu-price {
+	position: relative;
+	overflow: hidden;
+	min-width: 0;
+	padding: 32px;
+	border: 1px solid var(--vendix-color-border, #d9dde5);
+	border-radius: 18px;
+	background: #fff;
+	container-type: inline-size;
+	contain-intrinsic-inline-size: 18rem;
+}
+
+.arnsmesu-price .arnsmesu-item-title {
+	margin: 0 0 7px;
+	color: inherit;
+}
+
+.arnsmesu-price.is-featured {
+	border-color: var(--vendix-color-accent, var(--vt-accent, #d8b25b));
+	box-shadow: 0 18px 55px rgba(16, 24, 40, 0.14);
+	transform: translateY(-10px);
+}
+
+.arnsmesu-price__badge {
+	position: absolute;
+	top: 16px;
+	inset-inline-end: 16px;
+	border-radius: 999px;
+	background: var(--arnsmesu-price-accent, var(--vendix-color-accent, var(--vt-accent, #d8b25b)));
+	padding: 6px 10px;
+	/*
+	 * Dark text on the accent; on the Vendix theme accent (design system off) the
+	 * theme's text for it. A picked Accent Color sets the dark text again
+	 * (--arnsmesu-price-on-accent).
+	 */
+	color: var(--arnsmesu-price-on-accent, var(--vendix-color-heading, var(--vt-accent-contrast, #111827)));
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+/* On a narrow card the corner badge would cover the title: it becomes a tab centered on the top edge. */
+@container (max-width: 360px) {
+	.arnsmesu-price__badge {
+		top: 0;
+		inset-inline: 0;
+		width: fit-content;
+		margin-inline: auto;
+		border-radius: 0 0 10px 10px;
+	}
+}
+
+.arnsmesu-price__image {
+	display: block;
+	width: 100%;
+	max-height: 180px;
+	margin-block-end: 18px;
+	object-fit: contain;
+}
+
+.arnsmesu-price__icon {
+	display: grid;
+	width: 54px;
+	height: 54px;
+	margin-block-end: 16px;
+	place-items: center;
+	border-radius: 14px;
+	background: rgba(127, 127, 127, 0.12);
+	font-size: 28px;
+}
+
+/* A font icon follows the font size, an SVG icon the same 1em box. */
+.arnsmesu-price__icon svg {
+	width: 1em;
+	height: 1em;
+}
+
+.arnsmesu-price__subtitle {
+	margin-block-end: 9px;
+	opacity: 0.78;
+}
+
+.arnsmesu-price__amount {
+	display: flex;
+	align-items: baseline;
+	gap: 4px;
+	margin: 20px 0;
+}
+
+.arnsmesu-price__amount strong {
+	font-size: 48px;
+	line-height: 1;
+}
+
+.arnsmesu-price ul {
+	display: flex;
+	flex-direction: column;
+	list-style: none;
+	padding: 0;
+	margin: 24px 0;
+}
+
+.arnsmesu-price li {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 8px 0;
+	border-bottom: 1px solid var(--vendix-color-border, #d9dde5);
+}
+
+.arnsmesu-price li::before {
+	content: "✓";
+	flex: 0 0 auto;
+	color: var(--arnsmesu-price-accent);
+}
+
+.arnsmesu-pricing-dividers-yes .arnsmesu-price li + li {
+	border-top: 1px solid rgba(128, 128, 128, 0.22);
+	padding-top: 12px;
+}
+
+.arnsmesu-price__button {
+	display: block;
+	margin-top: auto;
+	padding: 13px 18px;
+	border-radius: 10px;
+	background: var(--vendix-color-bg-dark, #111827);
+	color: #fff;
+	text-align: center;
+	transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+
+.arnsmesu-price__button:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+.arnsmesu-pricing-button-full-yes .arnsmesu-price__button {
+	width: 100%;
+}
+
+/* Clean Split and Featured Plan: a column card, the button at its foot. */
+.arnsmesu-pricing--clean-split .arnsmesu-price,
+.arnsmesu-pricing--featured-plan .arnsmesu-price {
+	display: flex;
+	flex-direction: column;
+}
+
+.arnsmesu-pricing--clean-split .arnsmesu-price ul {
+	border-top: 1px solid var(--vendix-color-border, #d9dde5);
+	padding-top: 24px;
+}
+
+.arnsmesu-pricing--featured-plan .arnsmesu-price.is-featured {
+	transform: translateY(-14px);
+	border-color: var(--arnsmesu-price-accent);
+	box-shadow: 0 24px 60px rgba(15, 23, 42, 0.15);
+}
+
+@media (max-width: 1024px) {
+	.arnsmesu-pricing__grid {
+		--arnsmesu-pricing-columns: 2;
+	}
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-price.is-featured {
+		transform: none;
+	}
+
+	.arnsmesu-pricing__grid {
+		--arnsmesu-pricing-columns: 1;
+	}
+
+	.arnsmesu-price {
+		padding: 20px;
+	}
+}
+
+@media (max-width: 420px) {
+	.arnsmesu-price__amount strong {
+		font-size: 40px;
+	}
+}

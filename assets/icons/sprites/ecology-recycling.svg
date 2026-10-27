@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 96">
+<view id="pack-ecology-recycling-drop-water-checkmark" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.0029 8.99875C16.7929 8.99875 15.0013 7.20714 15.0013 4.99708C15.0013 2.78702 16.7929 0.995415 19.0029 0.995415C21.213 0.995415 23.0046 2.78702 23.0046 4.99708C23.0046 6.05839 22.583 7.07623 21.8325 7.82669C21.0821 8.57714 20.0642 8.99875 19.0029 8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.0073 4.76199C11.2545 3.05492 6.818 4.27735 4.46924 7.66559C2.12047 11.0538 2.53235 15.6372 5.44755 18.5524C8.36276 21.4677 12.9462 21.8795 16.3344 19.5308C19.7227 17.182 20.9451 12.7455 19.238 8.99275" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.3635 4.29679L18.6628 5.9975L17.6404 4.97807" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.078 9.17782L13.8088 11.4938C14.4637 12.3687 14.5686 13.5384 14.0799 14.5159C13.5913 15.4935 12.5927 16.1115 11.4998 16.1127V16.1127C10.4067 16.1119 9.40779 15.494 8.91887 14.5164C8.42995 13.5387 8.53482 12.3689 9.18983 11.4938L10.9216 9.17782C11.0577 8.99525 11.2721 8.8877 11.4998 8.8877C11.7275 8.8877 11.9419 8.99525 12.078 9.17782V9.17782Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-ecology-recycling-earth-home-world-warming" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.4998 19.0029C6.80342 19.0029 2.99625 15.1957 2.99625 10.4994C2.99625 5.803 6.80342 1.99583 11.4998 1.99583" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.48045 7.66419H19.5171" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.48145 13.3336H12.4442" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.2315 2.99625C12.8738 2.37821 12.2139 1.99765 11.4998 1.99765C10.7857 1.99765 10.1258 2.37821 9.76807 2.99625C7.03714 7.62559 7.03714 13.3732 9.76807 18.0025C10.1265 18.62 10.7858 19.0009 11.4998 19.0029" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 17.5113V14.501C16.0017 13.6723 16.6735 13.0004 17.5023 13.0004C18.3311 13.0004 19.0029 13.6723 19.0029 14.501V17.5113V17.5113C19.8641 18.1572 20.2154 19.2817 19.875 20.303C19.5346 21.3243 18.5788 22.0132 17.5023 22.0132C16.4258 22.0132 15.47 21.3243 15.1296 20.303C14.7892 19.2817 15.1404 18.1572 16.0017 17.5113" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.9773 9.99916C19.7166 5.5074 15.9991 1.99781 11.4998 1.99583" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.2315 2.99625C14.49 5.12116 15.1888 7.53064 15.2624 9.99917" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-ecology-recycling-home-sun-ecology" viewBox="0 48 24 24"/>
+<svg y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.99834 21.0037H4.71097C3.76419 21.0032 2.99681 20.2358 2.99625 19.289V16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 3.99667H19.289C20.2358 3.99722 21.0032 4.7646 21.0037 5.71138V8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 2.49604V1.99583" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 12V11.4998" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.1792 3.81659L10.5344 3.46144" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.46144 10.5344L3.81659 10.1792" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.4998 6.99792H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1.99584 6.99792H2.49605" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.1792 10.1792L10.5344 10.5344" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.909 14.1829V21.0037H21.0038V14.1829" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.7715 14.9782L16.4559 10.9996L22.1402 14.9782" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.1616 21.0037V17.8204C18.1616 17.1928 17.6528 16.684 17.0251 16.684H15.8886C15.261 16.684 14.7522 17.1928 14.7522 17.8204V21.0037" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.46144 3.46144L3.81659 3.81659" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="6.99792" cy="6.99791" r="2.10588" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-ecology-recycling-leaf-home-ecology" viewBox="0 72 24 24"/>
+<svg y="72" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.0013 21.0037H17.7164C18.8214 21.0037 19.7172 20.1079 19.7172 19.0029V3.99667C19.7172 3.44415 19.2693 2.99625 18.7168 2.99625H16.859C16.3065 2.99625 15.8586 3.44415 15.8586 3.99667V6.30363" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.78566 13.0524C6.66702 13.0865 4.96735 14.8136 4.96735 16.9326C4.96735 19.0515 6.66702 20.7786 8.78566 20.8127C11.947 20.8127 12.7223 16.9311 14.5341 15.8996C13.184 14.0853 11.047 13.0269 8.78566 13.0524Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.25385 16.5099C7.0841 16.873 5.17195 18.1437 3.99666 20.0033" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99625 10.7135L10.6995 4.11071C11.4482 3.47027 12.5518 3.47027 13.3005 4.11071L21.0037 10.7135" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

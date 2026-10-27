@@ -1,77 +1,224 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-/** Optional BYOK provider layer for media metadata suggestions. */
+/**
+ * Media metadata suggestions. AI requests go through ARN Free AI (Settings → ARN Free AI),
+ * the AI connection shared by ARN Free plugins; without a ready connection the suggestion
+ * is made from the file name and context.
+ */
 final class ARNSMESU_AI_Media {
 
-	public static function providers() {
-		return array(
-			'none'       => __( 'Disabled / deterministic suggestions', 'arn-smart-site-utilities-for-elementor' ),
-			'openai'     => 'OpenAI',
-			'anthropic'  => 'Anthropic Claude',
-			'gemini'     => 'Google Gemini',
-			'xai'        => 'xAI Grok',
-			'mistral'    => 'Mistral',
-			'deepseek'   => 'DeepSeek',
-			'compatible' => __( 'OpenAI-compatible / self-hosted', 'arn-smart-site-utilities-for-elementor' ),
-		);
+	/**
+	 * Result of the AI request behind the last suggestion in this request, for the usage line.
+	 *
+	 * @var array|null
+	 */
+	private static $last_result = null;
+
+	/**
+	 * Licensed, active ARN WebPix Pro does the media AI work (suggestions, alt text
+	 * for new uploads, reversible renames); this plugin then leaves it alone.
+	 *
+	 * WebPix Pro reports this through the media owner function of its own AI
+	 * module. WebPix Free has no such module, so with WebPix Free this plugin keeps
+	 * using its own AI connection.
+	 *
+	 * @return bool
+	 */
+	public static function webpix_owns_media() {
+		return function_exists( 'arn_smart_ai_owner' ) && 'webpix' === arn_smart_ai_owner( 'media' );
+	}
+
+	/** WebPix Pro's Media AI screen. */
+	public static function webpix_media_url() {
+		return admin_url( 'admin.php?page=arn-webpix-media-ai' );
+	}
+
+	/**
+	 * Whether ARN Free AI can answer media requests of this plugin: set up for images, or
+	 * at least for text, and not turned off for this plugin under "AI allowed".
+	 *
+	 * @return bool
+	 */
+	public static function ai_ready() {
+		return ARN_Free_AI::ready( 'image', 'vendix' ) || ARN_Free_AI::ready( 'text', 'vendix' );
+	}
+
+	/**
+	 * One sentence about the ARN Free AI connection for the AI Connection tab.
+	 *
+	 * @return string
+	 */
+	public static function connection_status() {
+		if ( ARN_Free_AI::ready( 'image', 'vendix' ) ) {
+			return __( 'AI is set up. Media suggestions send the image and its context to the provider chosen for images.', 'arn-smart-site-utilities-for-elementor' );
+		}
+		if ( ARN_Free_AI::ready( 'text', 'vendix' ) ) {
+			return __( 'AI is set up for text, but not for images. Alt text is then only a guess from the file name and context and is never saved automatically. Choose a provider that can read images under Settings → ARN Free AI.', 'arn-smart-site-utilities-for-elementor' );
+		}
+		// Set up for the site, but this plugin is not allowed to use it.
+		if ( ARN_Free_AI::ready( 'image' ) || ARN_Free_AI::ready( 'text' ) ) {
+			return __( 'AI is turned off for this plugin under Settings → ARN Free AI. Until it is allowed again, media suggestions come from the file name and context without AI, and new uploads get no automatic alt text.', 'arn-smart-site-utilities-for-elementor' );
+		}
+
+		return __( 'AI is not set up yet. Until it is, media suggestions come from the file name and context without AI, and new uploads get no automatic alt text.', 'arn-smart-site-utilities-for-elementor' );
 	}
 
 	public static function suggest( $attachment_id ) {
+		self::$last_result = null;
+		if ( self::webpix_owns_media() ) {
+			return new WP_Error( 'arn_ai_media_owner', __( 'ARN WebPix manages media AI on this site. Use WebPix → Media AI.', 'arn-smart-site-utilities-for-elementor' ) );
+		}
 		$attachment = get_post( $attachment_id );
 		if ( ! $attachment || 'attachment' !== $attachment->post_type ) { return new WP_Error( 'invalid_attachment', __( 'Invalid media attachment.', 'arn-smart-site-utilities-for-elementor' ) ); }
-		$settings = ARNSMESU_Admin::get_settings();
 		$context = self::context( $attachment );
-		$engine = isset( $settings['media_ai_engine'] ) ? sanitize_key( $settings['media_ai_engine'] ) : 'wordpress';
-		if ( 'wordpress' === $engine ) { return self::suggest_via_core_ai( $attachment, $context ); }
-		$provider = isset( $settings['media_ai_provider'] ) ? sanitize_key( $settings['media_ai_provider'] ) : 'none';
-		if ( 'none' === $provider ) { return self::deterministic( $attachment, $context ); }
-		$key = self::api_key( $provider, $settings );
-		if ( ! $key ) { return new WP_Error( 'missing_api_key', __( 'The selected AI provider has no API key.', 'arn-smart-site-utilities-for-elementor' ) ); }
-		$prompt = self::prompt( $context );
-		$image = self::image_data( $attachment_id );
-		$response = self::request( $provider, $key, $prompt, $image, $settings );
-		if ( is_wp_error( $response ) ) { return $response; }
-		$data = self::decode_json( $response );
-		if ( ! is_array( $data ) ) { return new WP_Error( 'invalid_ai_response', __( 'The AI response did not contain valid structured metadata.', 'arn-smart-site-utilities-for-elementor' ) ); }
-		return self::sanitize_suggestion( $data, $attachment, $provider );
+		if ( ! self::ai_ready() ) {
+			return self::deterministic( $attachment, $context );
+		}
+
+		$mime       = (string) $attachment->post_mime_type;
+		$is_image   = 0 === strpos( $mime, 'image/' );
+		$image_sent = $is_image && 'image/svg+xml' !== $mime;
+		$result     = self::request( $context, $image_sent ? (int) $attachment->ID : 0 );
+		if ( $image_sent && is_wp_error( $result ) && in_array( $result->get_error_code(), array( 'arn_free_ai_image_unsupported', 'arn_free_ai_image' ), true ) ) {
+			// The provider chosen for images cannot read them, or no copy of the file fits the request:
+			// ask for a text-only suggestion, which is marked below as a guess.
+			$image_sent = false;
+			$result     = self::request( $context, 0 );
+		}
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+
+		self::$last_result = $result;
+		$data              = self::decode_json( $result['content'] );
+		if ( ! is_array( $data ) ) {
+			return new WP_Error( 'invalid_ai_response', __( 'The AI response did not contain valid structured metadata.', 'arn-smart-site-utilities-for-elementor' ) );
+		}
+		$suggestion = self::sanitize_suggestion( $data, $attachment, (string) $result['provider'] );
+		// Without the picture the alt text is only a guess: keep it out of automatic saving and say so.
+		if ( $is_image && ! $image_sent ) {
+			$suggestion['confidence'] = min( (float) $suggestion['confidence'], 0.5 );
+			$suggestion['warnings'][] = __( 'The image was not sent to the AI (this provider or model cannot read images, or the file could not be read). Alt text is a guess from the file name and context: check it before saving.', 'arn-smart-site-utilities-for-elementor' );
+		}
+		return $suggestion;
 	}
 
-	/** Default engine: routes through WordPress core's own AI Client (WP 7.0+, Settings > Connectors). */
-	private static function suggest_via_core_ai( $attachment, $context ) {
-		if ( ! function_exists( 'wp_ai_client_prompt' ) ) {
-			return new WP_Error( 'core_ai_unavailable', __( 'WordPress AI requires WordPress 7.0 or later. Update WordPress, or switch to Vendix AI in Provider & Model settings.', 'arn-smart-site-utilities-for-elementor' ) );
+	/**
+	 * Sends one media request through ARN Free AI. With an attachment ID the image goes
+	 * with the prompt on the image route; without it only the context is sent as text.
+	 *
+	 * @param array $context  Media context from context().
+	 * @param int   $image_id Attachment ID of the image to send, or 0.
+	 * @return array|WP_Error ARN Free AI result.
+	 */
+	private static function request( $context, $image_id ) {
+		$content = array();
+		if ( $image_id ) {
+			$content[] = array(
+				'type'          => 'image',
+				'attachment_id' => $image_id,
+			);
 		}
-		$builder = wp_ai_client_prompt( self::prompt( $context ) );
-		if ( is_wp_error( $builder ) ) { return $builder; }
-		if ( method_exists( $builder, 'is_supported_for_text_generation' ) && ! $builder->is_supported_for_text_generation() ) {
-			return new WP_Error( 'core_ai_not_configured', __( 'No AI provider is connected yet. Connect one under Settings → Connectors, or switch to Vendix AI in Provider & Model settings.', 'arn-smart-site-utilities-for-elementor' ) );
-		}
-		$is_image = 0 === strpos( (string) $attachment->post_mime_type, 'image/' );
-		if ( $is_image && 'image/svg+xml' !== $attachment->post_mime_type && method_exists( $builder, 'with_file' ) ) {
-			$file_url = wp_get_attachment_url( $attachment->ID );
-			if ( $file_url ) { $builder = $builder->with_file( $file_url ); }
-		}
-		$schema = array(
-			'type'       => 'object',
-			'properties' => array(
-				'filename_base' => array( 'type' => 'string' ),
-				'title'         => array( 'type' => 'string' ),
-				'alt_text'      => array( 'type' => 'string' ),
-				'language'      => array( 'type' => 'string' ),
-				'confidence'    => array( 'type' => 'number' ),
-				'warnings'      => array(
-					'type'  => 'array',
-					'items' => array( 'type' => 'string' ),
+		$content[] = array(
+			'type' => 'text',
+			'text' => self::prompt( $context, $image_id > 0 ),
+		);
+
+		return ARN_Free_AI::request(
+			'vendix',
+			'media',
+			array(
+				array(
+					'role'    => 'user',
+					'content' => $content,
 				),
 			),
-			'required'   => array( 'filename_base', 'title' ),
+			array(
+				'json'       => true,
+				// Reasoning models spend part of the budget before the short JSON answer.
+				'max_tokens' => 2048,
+				'timeout'    => 45,
+			)
 		);
-		$json = $builder->as_json_response( $schema )->generate_text();
-		if ( is_wp_error( $json ) ) { return $json; }
-		$data = self::decode_json( $json );
-		if ( ! is_array( $data ) ) { return new WP_Error( 'invalid_ai_response', __( 'The AI response did not contain valid structured metadata.', 'arn-smart-site-utilities-for-elementor' ) ); }
-		return self::sanitize_suggestion( $data, $attachment, 'wordpress' );
+	}
+
+	/**
+	 * Tokens and cost of the AI request behind the last suggestion, for the AJAX answer;
+	 * an empty string when no AI request was made.
+	 *
+	 * @return string
+	 */
+	public static function last_usage_line() {
+		$result = self::$last_result;
+		if ( ! is_array( $result ) || ( null === $result['input_tokens'] && null === $result['output_tokens'] ) ) {
+			return '';
+		}
+
+		$in   = (int) $result['input_tokens'];
+		$out  = (int) $result['output_tokens'];
+		$line = sprintf(
+			/* translators: 1: total tokens, 2: input tokens, 3: output tokens. */
+			__( 'AI used %1$s tokens (%2$s in / %3$s out)', 'arn-smart-site-utilities-for-elementor' ),
+			number_format_i18n( $in + $out ),
+			number_format_i18n( $in ),
+			number_format_i18n( $out )
+		);
+		if ( ! empty( $result['estimated'] ) ) {
+			$line .= ' ' . __( '(estimated)', 'arn-smart-site-utilities-for-elementor' );
+		}
+		if ( null !== $result['cost'] ) {
+			$line .= ' · ≈' . self::format_cost( $result['cost'] );
+		}
+
+		return $line;
+	}
+
+	/**
+	 * This month's AI use of this plugin, from the ARN Free AI usage records.
+	 *
+	 * @return string
+	 */
+	public static function month_usage_line() {
+		$rows = ARN_Free_AI::usage(
+			array(
+				'product' => 'vendix',
+				'from'    => wp_date( 'Y-m-01' ),
+				'to'      => wp_date( 'Y-m-t' ),
+				'group'   => 'all',
+			)
+		);
+		if ( ! $rows || ! $rows[0]['requests'] ) {
+			return __( 'This plugin has sent no AI requests this month.', 'arn-smart-site-utilities-for-elementor' );
+		}
+
+		$row  = $rows[0];
+		$line = sprintf(
+			/* translators: 1: number of AI requests, 2: tokens. */
+			_n( 'This month: %1$s AI request · %2$s tokens', 'This month: %1$s AI requests · %2$s tokens', $row['requests'], 'arn-smart-site-utilities-for-elementor' ),
+			number_format_i18n( $row['requests'] ),
+			number_format_i18n( $row['input_tokens'] + $row['output_tokens'] )
+		);
+		if ( $row['priced'] ) {
+			$line .= ' · ≈' . self::format_cost( $row['cost'] );
+		}
+
+		return $line;
+	}
+
+	/**
+	 * An estimated cost in US dollars.
+	 *
+	 * @param float $usd Cost.
+	 * @return string
+	 */
+	private static function format_cost( $usd ) {
+		$usd = (float) $usd;
+		if ( $usd <= 0 ) {
+			return '$0';
+		}
+
+		return '$' . number_format_i18n( $usd, $usd < 0.01 ? 4 : 2 );
 	}
 
 	private static function context( $attachment ) {
@@ -100,58 +247,9 @@ final class ARNSMESU_AI_Media {
 		return $result;
 	}
 
-	private static function prompt( $context ) {
-		return "Create factual WordPress media metadata using only the media and supplied website context. Do not invent brands, people, products, attributes or claims. Use the page language. Filename must be short descriptive kebab-case without extension. Alt text must describe an informative image in context without keyword stuffing; use an empty string when the image is decorative. PDF, audio and video files do not receive image alt text. Return JSON only with filename_base, title, alt_text, language, confidence (0-1), warnings (array).\nContext:\n" . wp_json_encode( $context, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
-	}
-
-	private static function request( $provider, $key, $prompt, $image, $settings ) {
-		// phpcs:disable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- WordPress AI (Settings > Connectors) is the default engine; this direct-provider path only runs when the site owner explicitly opts into "Vendix AI" for WordPress 6.5-6.9 sites or providers the core AI Client does not yet cover.
-		$model = trim( (string) ( $settings['media_ai_model'] ?? '' ) );
-		if ( '' === $model ) { return new WP_Error( 'missing_model', __( 'Enter the exact model ID for the selected AI provider.', 'arn-smart-site-utilities-for-elementor' ) ); }
-		$timeout = 45;
-		if ( 'anthropic' === $provider ) {
-			$content = array(); if ( $image ) { $content[] = array( 'type' => 'image', 'source' => array( 'type' => 'base64', 'media_type' => $image['mime'], 'data' => $image['base64'] ) ); } $content[] = array( 'type' => 'text', 'text' => $prompt );
-			$result = wp_safe_remote_post( 'https://api.anthropic.com/v1/messages', array( 'timeout' => $timeout, 'headers' => array( 'x-api-key' => $key, 'anthropic-version' => '2023-06-01', 'content-type' => 'application/json' ), 'body' => wp_json_encode( array( 'model' => $model, 'max_tokens' => 700, 'messages' => array( array( 'role' => 'user', 'content' => $content ) ) ) ) ) );
-			return self::response_text( $result, array( 'content', 0, 'text' ) );
-		}
-		if ( 'gemini' === $provider ) {
-			$parts = array(); if ( $image ) { $parts[] = array( 'inlineData' => array( 'mimeType' => $image['mime'], 'data' => $image['base64'] ) ); } $parts[] = array( 'text' => $prompt );
-			$url = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode( $model ) . ':generateContent';
-			$result = wp_safe_remote_post( $url, array( 'timeout' => $timeout, 'headers' => array( 'content-type' => 'application/json', 'x-goog-api-key' => $key ), 'body' => wp_json_encode( array( 'contents' => array( array( 'role' => 'user', 'parts' => $parts ) ), 'generationConfig' => array( 'responseMimeType' => 'application/json' ) ) ) ) );
-			return self::response_text( $result, array( 'candidates', 0, 'content', 'parts', 0, 'text' ) );
-		}
-
-		$defaults = array(
-			'openai' => array( 'https://api.openai.com/v1/chat/completions', '' ),
-			'xai' => array( 'https://api.x.ai/v1/chat/completions', '' ),
-			'mistral' => array( 'https://api.mistral.ai/v1/chat/completions', '' ),
-			'deepseek' => array( 'https://api.deepseek.com/chat/completions', '' ),
-			'compatible' => array( esc_url_raw( $settings['media_ai_endpoint'] ?? '' ), '' ),
-		);
-		if ( empty( $defaults[ $provider ][0] ) ) { return new WP_Error( 'invalid_endpoint', __( 'The compatible provider endpoint is invalid.', 'arn-smart-site-utilities-for-elementor' ) ); }
-		$url = $defaults[ $provider ][0];
-		if ( 'compatible' === $provider && ! self::compatible_endpoint_allowed( $url ) ) {
-			return new WP_Error( 'unsafe_endpoint', __( 'The compatible provider must use an HTTPS endpoint. Local HTTP endpoints require the arnsmesu_allow_insecure_ai_endpoint filter.', 'arn-smart-site-utilities-for-elementor' ) );
-		}
-		$supports_image = (bool) apply_filters( 'arnsmesu_ai_provider_supports_image', 'deepseek' !== $provider, $provider, $model );
-		$content = array( array( 'type' => 'text', 'text' => $prompt ) ); if ( $image && $supports_image ) { $content[] = array( 'type' => 'image_url', 'image_url' => array( 'url' => 'data:' . $image['mime'] . ';base64,' . $image['base64'] ) ); }
-		$payload = array( 'model' => $model, 'temperature' => 0.2, 'messages' => array( array( 'role' => 'user', 'content' => $content ) ), 'response_format' => array( 'type' => 'json_object' ) );
-		$result = wp_safe_remote_post( $url, array( 'timeout' => $timeout, 'headers' => array( 'Authorization' => 'Bearer ' . $key, 'Content-Type' => 'application/json' ), 'body' => wp_json_encode( $payload ) ) );
-		$response_text = self::response_text( $result, array( 'choices', 0, 'message', 'content' ) );
-		// phpcs:enable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration
-		return $response_text;
-	}
-
-	private static function response_text( $response, $path ) {
-		if ( is_wp_error( $response ) ) { return $response; }
-		$code = wp_remote_retrieve_response_code( $response ); $body = json_decode( wp_remote_retrieve_body( $response ), true );
-		if ( $code < 200 || $code >= 300 ) {
-			$message = is_array( $body ) ? wp_json_encode( $body ) : __( 'Provider request failed.', 'arn-smart-site-utilities-for-elementor' );
-			$message = function_exists( 'mb_substr' ) ? mb_substr( wp_strip_all_tags( $message ), 0, 500, 'UTF-8' ) : substr( wp_strip_all_tags( $message ), 0, 500 );
-			return new WP_Error( 'provider_error', $message, array( 'status' => $code ) );
-		}
-		$value = $body; foreach ( $path as $key ) { if ( ! is_array( $value ) || ! array_key_exists( $key, $value ) ) { return new WP_Error( 'provider_format', __( 'Provider returned an unexpected response.', 'arn-smart-site-utilities-for-elementor' ) ); } $value = $value[ $key ]; }
-		return is_string( $value ) ? $value : wp_json_encode( $value );
+	private static function prompt( $context, $has_image = true ) {
+		$no_image = $has_image ? '' : "No image is attached: you cannot see the picture. Base the file name and title only on the supplied context. Leave alt_text empty unless the context clearly states what the image shows, and set confidence to 0.4 or lower. ";
+		return $no_image . "Create factual WordPress media metadata using only the media and supplied website context. Do not invent brands, people, products, attributes or claims. Use the page language. Filename must be short descriptive kebab-case without extension. Alt text must be one short sentence of at most 125 characters that says what the image shows in context, without listing every detail and without keyword stuffing; use an empty string when the image is decorative. PDF, audio and video files do not receive image alt text. Return JSON only with filename_base, title, alt_text, language, confidence (0-1), warnings (array).\nContext:\n" . wp_json_encode( $context, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 	}
 
 	private static function decode_json( $value ) {
@@ -163,7 +261,7 @@ final class ARNSMESU_AI_Media {
 
 	private static function sanitize_suggestion( $data, $attachment, $provider ) {
 		$is_image = 0 === strpos( (string) $attachment->post_mime_type, 'image/' );
-		return array(
+		$out = array(
 			'filename_base' => sanitize_title( $data['filename_base'] ?? $attachment->post_name ),
 			'title' => sanitize_text_field( $data['title'] ?? $attachment->post_title ),
 			'alt_text' => $is_image ? sanitize_text_field( $data['alt_text'] ?? '' ) : '',
@@ -172,6 +270,13 @@ final class ARNSMESU_AI_Media {
 			'warnings' => array_values( array_filter( array_map( 'sanitize_text_field', (array) ( $data['warnings'] ?? array() ) ) ) ),
 			'provider' => $provider,
 		);
+		// Screen readers read alt text in full: a long one is usually a list of details, so it is not saved automatically.
+		$alt_length = function_exists( 'mb_strlen' ) ? mb_strlen( $out['alt_text'], 'UTF-8' ) : strlen( $out['alt_text'] );
+		if ( $alt_length > 150 ) {
+			$out['confidence'] = min( $out['confidence'], 0.6 );
+			$out['warnings'][] = sprintf( /* translators: %d: number of characters. */ __( 'The alt text is long (%d characters). Aim for about 125: say what the image shows, not every detail.', 'arn-smart-site-utilities-for-elementor' ), $alt_length );
+		}
+		return $out;
 	}
 
 	private static function deterministic( $attachment, $context ) {
@@ -179,25 +284,6 @@ final class ARNSMESU_AI_Media {
 		if ( preg_match( '/^(img|dsc|image|photo|screenshot|scan)[-_ ]?\d*/i', $base ) || self::looks_like_uuid( $base ) ) { $base = $attachment->post_title ?: $context['parent_title']; }
 		$base = sanitize_title( $base ); if ( ! $base ) { $base = 'media-' . $attachment->ID; }
 		return array( 'filename_base' => $base, 'title' => $attachment->post_title ?: ucwords( str_replace( '-', ' ', $base ) ), 'alt_text' => 0 === strpos( $attachment->post_mime_type, 'image/' ) ? (string) $context['alt'] : '', 'language' => sanitize_key( get_locale() ), 'confidence' => 0.4, 'warnings' => array( __( 'Deterministic suggestion: review before applying.', 'arn-smart-site-utilities-for-elementor' ) ), 'provider' => 'none' );
-	}
-
-	private static function image_data( $attachment_id ) {
-		$mime = (string) get_post_mime_type( $attachment_id ); if ( 0 !== strpos( $mime, 'image/' ) || 'image/svg+xml' === $mime ) { return null; }
-		$file = get_attached_file( $attachment_id ); if ( ! $file || ! is_readable( $file ) || filesize( $file ) > 6 * MB_IN_BYTES ) { return null; }
-		$data = file_get_contents( $file ); if ( false === $data ) { return null; }
-		return array( 'mime' => $mime, 'base64' => base64_encode( $data ) );
-	}
-
-	private static function api_key( $provider, $settings ) {
-		$constants = array( 'openai' => 'ARNSMESU_OPENAI_API_KEY', 'anthropic' => 'ARNSMESU_ANTHROPIC_API_KEY', 'gemini' => 'ARNSMESU_GEMINI_API_KEY', 'xai' => 'ARNSMESU_XAI_API_KEY', 'mistral' => 'ARNSMESU_MISTRAL_API_KEY', 'deepseek' => 'ARNSMESU_DEEPSEEK_API_KEY', 'compatible' => 'ARNSMESU_COMPATIBLE_API_KEY' );
-		if ( isset( $constants[ $provider ] ) && defined( $constants[ $provider ] ) ) { return trim( (string) constant( $constants[ $provider ] ) ); }
-		return trim( (string) ( $settings[ 'media_' . $provider . '_api_key' ] ?? '' ) );
-	}
-
-	private static function compatible_endpoint_allowed( $url ) {
-		$scheme = strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) );
-		if ( 'https' === $scheme ) { return true; }
-		return (bool) apply_filters( 'arnsmesu_allow_insecure_ai_endpoint', false, $url );
 	}
 
 	private static function looks_like_uuid( $value ) { return (bool) preg_match( '/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i', $value ); }

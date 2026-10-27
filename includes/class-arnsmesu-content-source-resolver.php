@@ -11,11 +11,28 @@ final class ARNSMESU_Content_Source_Resolver {
 
 	private static $rendering = false;
 
+	/**
+	 * FIX (1.1.10): every render path (Elementor, blocks, shortcodes,
+	 * third-party adapters) may echo instead of return — Elementor prints the
+	 * post CSS while rendering. Analysis runs inside AJAX/REST requests and on
+	 * `shutdown` after a JSON response, where that output corrupts the JSON
+	 * (Elementor "Server Error" on save). The whole resolution is buffered and
+	 * any stray output is discarded; the analysis only uses the returned HTML.
+	 */
 	public static function resolve( $post ) {
 		if ( ! $post instanceof WP_Post ) {
 			return self::result( 'none', '', 'none', true );
 		}
+		$buffer_level = ob_get_level();
+		ob_start();
+		try {
+			return self::resolve_source( $post );
+		} finally {
+			while ( ob_get_level() > $buffer_level ) { ob_end_clean(); }
+		}
+	}
 
+	private static function resolve_source( WP_Post $post ) {
 		$custom = apply_filters( 'arnsmesu_analysis_adapters', array(), $post );
 		foreach ( (array) $custom as $adapter ) {
 			if ( ! is_array( $adapter ) || empty( $adapter['id'] ) || ! is_callable( $adapter['supports'] ?? null ) || ! is_callable( $adapter['render'] ?? null ) ) { continue; }
@@ -50,13 +67,31 @@ final class ARNSMESU_Content_Source_Resolver {
 		return self::filtered_result( $has_shortcode ? 'shortcode' : 'classic', $html, $has_shortcode ? 'shortcode_render' : 'post_content', false, $post );
 	}
 
+	/**
+	 * Many Elementor widgets and dynamic tags read the current post from
+	 * `$post`/the main query loop rather than the $post_id argument alone
+	 * (e.g. `get_the_ID()`, `have_rows()`-style patterns). Outside a real
+	 * front-end request — such as during an admin-side `save_post` — those
+	 * globals point at whatever the admin screen left them as, so the
+	 * renderer can silently return empty output. Setting up postdata for the
+	 * analyzed post before rendering, and restoring the previous state
+	 * afterwards, fixes that without touching Elementor internals.
+	 */
 	private static function render_elementor( $post_id ) {
 		if ( self::$rendering || ! class_exists( '\\Elementor\\Plugin' ) ) { return ''; }
 		self::$rendering = true;
+		global $post;
+		$previous_post = $post;
+		$html = '';
 		try {
+			$target = get_post( $post_id );
+			if ( $target ) { $post = $target; setup_postdata( $target ); } // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- restored in finally below.
 			$html = \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $post_id, false );
 		} catch ( Throwable $error ) {
 			$html = '';
+		} finally {
+			$post = $previous_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- restoring the caller's original state.
+			if ( $previous_post ) { setup_postdata( $previous_post ); } else { wp_reset_postdata(); }
 		}
 		self::$rendering = false;
 		return is_string( $html ) ? $html : '';

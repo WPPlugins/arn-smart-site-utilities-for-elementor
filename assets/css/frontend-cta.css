@@ -1,0 +1,139 @@
+/* ARN CTA — the same rules as the ARN Smart Vendix CTA (frontend-conversion.css there).
+ * Content only; placement and accompanying media belong to Elementor.
+ * The Padding control has no default; its value replaces this padding. */
+.arnsmesu-cta-container {
+	width: 100%;
+	min-width: 0;
+	padding: 48px;
+	transition-property: border-color, box-shadow, background-color;
+	transition-timing-function: ease;
+}
+
+.arnsmesu-cta-container__content {
+	width: 100%;
+	min-width: 0;
+}
+
+.arnsmesu-cta-container__badge {
+	margin-bottom: 12px;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.arnsmesu-cta-container__title {
+	margin: 0 0 16px;
+	font-size: 42px;
+	line-height: 1.15;
+}
+
+.arnsmesu-cta-container__description {
+	margin-bottom: 24px;
+	font-size: 17px;
+	line-height: 1.65;
+}
+
+.arnsmesu-cta-container__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+/*
+ * A button without a link is a button element. Themes and the Elementor Kit style every button
+ * element (up to 0,1,1, on hover and focus up to 0,2,1): one level above them the CTA button keeps
+ * the look of the link in every state. The Buttons controls ({{WRAPPER}} …, from 0,4,0) still win.
+ */
+.arnsmesu-cta-container .arnsmesu-cta-container__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none;
+	transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.arnsmesu-cta-container .arnsmesu-cta-container__button,
+.arnsmesu-cta-container .arnsmesu-cta-container__button:is(:hover, :focus) {
+	border: 0;
+	border-radius: 999px;
+	background: var(--arnsmesu-button-bg);
+}
+
+.arnsmesu-cta-container .arnsmesu-cta-container__button:hover {
+	transform: translateY(-2px);
+}
+
+.arnsmesu-cta-container .arnsmesu-cta-container__button:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+.arnsmesu-cta-container__button-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	line-height: 1;
+}
+
+.arnsmesu-cta-container__button-icon svg {
+	display: block;
+	fill: currentColor;
+}
+
+/* The Primary background control has no default: the primary button takes the
+ * design system primary color until that control is set. A Solid second button
+ * is filled the same way until its Secondary background is set. */
+.arnsmesu-cta-container .arnsmesu-cta-container__button--primary,
+.arnsmesu-cta-container .arnsmesu-cta-container__button--secondary:where(.arnsmesu-button--style-solid) {
+	--arnsmesu-button-bg: var(--vendix-color-primary, var(--vt-accent, #d71920));
+}
+
+/* The second button is transparent at the lowest level, unless it is Solid: the Gradient, Gradient
+ * Outline and Glass styles still draw their background. (Kept as in ARN Smart Vendix, !important
+ * included, so both editions draw the same button; see the VDX-F-007 report.) ARN Smart Vendix
+ * keeps this rule before the ARN Button styles in one file; here frontend-conversion.css loads
+ * first, so the three styles that draw a background are left out by name instead of by order. */
+.arnsmesu-cta-container__button--secondary:where(:not(.arnsmesu-button--style-solid, .arnsmesu-button--style-gradient, .arnsmesu-button--style-gradient-outline, .arnsmesu-button--style-glass)) {
+	background: transparent !important;
+}
+
+/* The Secondary text control has no default: the transparent second button
+ * takes the title color when it is set, otherwise the surrounding text color,
+ * so it stays readable on light and dark backgrounds. Its outline is that color. */
+.arnsmesu-cta-container .arnsmesu-cta-container__button--secondary,
+.arnsmesu-cta-container .arnsmesu-cta-container__button--secondary:is(:hover, :focus) {
+	border: 1px solid currentColor;
+	color: var(--arnsmesu-cta-title-color, currentColor);
+}
+
+/* A style that draws a background has light text and no outline, like the first button, so it
+ * is the same size (Secondary text still wins; Gradient Outline keeps its own 2px border). */
+.arnsmesu-cta-container .arnsmesu-cta-container__button--secondary:where(.arnsmesu-button--style-solid, .arnsmesu-button--style-gradient, .arnsmesu-button--style-gradient-outline, .arnsmesu-button--style-glass),
+.arnsmesu-cta-container .arnsmesu-cta-container__button--secondary:where(.arnsmesu-button--style-solid, .arnsmesu-button--style-gradient, .arnsmesu-button--style-gradient-outline, .arnsmesu-button--style-glass):is(:hover, :focus) {
+	border-width: 0;
+	color: #fff;
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-cta-container {
+		padding: 32px 24px;
+	}
+
+	.arnsmesu-cta-container__title {
+		font-size: 32px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.arnsmesu-cta-container,
+	.arnsmesu-cta-container .arnsmesu-cta-container__button {
+		transition: none;
+	}
+
+	.arnsmesu-cta-container .arnsmesu-cta-container__button:hover {
+		transform: none;
+	}
+}

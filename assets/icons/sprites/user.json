@@ -1,0 +1,19 @@
+{
+	"pack-user-group-user": [116, 828],
+	"pack-user-group-user-1": [1002, 1509],
+	"pack-user-group-user-add": [2571, 2561],
+	"pack-user-single-user-back": [5194, 975],
+	"pack-user-single-user-download": [6235, 975],
+	"pack-user-single-user-upload": [7275, 976],
+	"pack-user-user-checkmark": [8312, 889],
+	"pack-user-user-document": [9261, 1047],
+	"pack-user-user-download-square": [10375, 761],
+	"pack-user-user-enter-arrow-square": [11206, 784],
+	"pack-user-user-pin": [12045, 1373],
+	"pack-user-user-profile-back": [13482, 1222],
+	"pack-user-user-profile-group": [14769, 906],
+	"pack-user-user-rotate": [15733, 897],
+	"pack-user-user-upload-square": [16695, 775],
+	"pack-user-users-profile-group": [17536, 769],
+	"pack-user-users-profile-group-delete": [18378, 993]
+}

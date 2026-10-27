@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 48">
+<view id="pack-baby-children-toys-message-baby" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.14772 16.4018C1.94429 12.4749 2.97646 7.52435 6.56556 4.80515C10.1547 2.08595 15.1998 2.43217 18.3838 5.61617C21.5678 8.80017 21.914 13.8453 19.1948 17.4344C16.4756 21.0235 11.5251 22.0557 7.59816 19.8523L2.99624 21.0037L4.14772 16.4018Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.49771 12C6.49771 15.0388 8.96117 17.5023 12 17.5023C15.0388 17.5023 17.5023 15.0388 17.5023 12C17.5023 8.96117 15.0388 6.49771 12 6.49771C8.96117 6.49771 6.49771 8.96117 6.49771 12Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.2613 10.5084V11.0086" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.7397 10.5084V11.0086" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.2005 13.7007C12.8287 13.8903 12.4173 13.9887 12 13.9878C11.5662 13.9875 11.139 13.8814 10.7555 13.6787" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-baby-children-toys-toys-lego-block-square" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.7495 10.3633V8.43251C10.7495 8.15626 10.5255 7.93231 10.2493 7.93231H8.24844C7.97218 7.93231 7.74823 8.15626 7.74823 8.43251V10.3633" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.2518 10.3633V8.43251C16.2518 8.15626 16.0278 7.93231 15.7516 7.93231H13.7507C13.4745 7.93231 13.2505 8.15626 13.2505 8.43251V10.3633" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="2.99625" y="2.99625" width="18.0075" height="18.0075" rx="5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6.49771" y="10.3633" width="11.0046" height="5.45727" rx="0.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

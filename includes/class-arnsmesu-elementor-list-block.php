@@ -146,7 +146,8 @@ final class ARNSMESU_Elementor_List_Block extends ARNSMESU_Elementor_Widget_Base
 				'label'       => __( 'Bulk list', 'arn-smart-site-utilities-for-elementor' ),
 				'type'        => \Elementor\Controls_Manager::TEXTAREA,
 				'rows'        => 12,
-				'default'     => "Fire protection systems | Professional planning and implementation.\nRisk assessment | Detailed inspection and compliance review.\nMaintenance support | Scheduled service and ongoing technical support.",
+				// A placeholder, not a default: Elementor would save the example list with every List Block.
+				'placeholder' => __( "Fire protection systems | Professional planning and implementation.\nRisk assessment | Detailed inspection and compliance review.\nMaintenance support | Scheduled service and ongoing technical support.", 'arn-smart-site-utilities-for-elementor' ),
 				'description' => __( 'One item per line. Use: Title | Description | Link. Description and link are optional.', 'arn-smart-site-utilities-for-elementor' ),
 				'condition'   => array(
 					'content_source' => 'bulk',
@@ -154,6 +155,7 @@ final class ARNSMESU_Elementor_List_Block extends ARNSMESU_Elementor_Widget_Base
 			)
 		);
 
+		$this->add_item_title_tag_control( 'title_tag', __( 'Item Title HTML Tag', 'arn-smart-site-utilities-for-elementor' ), 'div' );
 		$this->end_controls_section();
 
 		$this->start_controls_section(
@@ -424,7 +426,6 @@ final class ARNSMESU_Elementor_List_Block extends ARNSMESU_Elementor_Widget_Base
 			array(
 				'label'   => __( 'Content alignment', 'arn-smart-site-utilities-for-elementor' ),
 				'type'    => \Elementor\Controls_Manager::CHOOSE,
-				'default' => 'left',
 				'options' => array(
 					'left' => array(
 						'title' => __( 'Left', 'arn-smart-site-utilities-for-elementor' ),
@@ -964,7 +965,7 @@ final class ARNSMESU_Elementor_List_Block extends ARNSMESU_Elementor_Widget_Base
 
 					<div class="arnsmesu-list-block__content<?php echo '' !== $item_description ? ' arnsmesu-list-block__content--has-description' : ''; ?>">
 						<?php if ( '' !== $item_title ) : ?>
-							<div class="arnsmesu-list-block__title">
+							<?php $title_tag = $this->item_title_tag( $s, 'title_tag', 'div' ); ?><<?php echo esc_attr( $title_tag ); ?> class="arnsmesu-list-block__title">
 								<?php if ( $link_url && ! $is_item_link ) : ?>
 									<a
 										class="arnsmesu-list-block__title-link"
@@ -984,7 +985,7 @@ final class ARNSMESU_Elementor_List_Block extends ARNSMESU_Elementor_Widget_Base
 								<?php else : ?>
 									<?php echo esc_html( $item_title ); ?>
 								<?php endif; ?>
-							</div>
+							</<?php echo esc_attr( $title_tag ); ?>>
 						<?php endif; ?>
 
 						<?php if ( '' !== $item_description ) : ?>

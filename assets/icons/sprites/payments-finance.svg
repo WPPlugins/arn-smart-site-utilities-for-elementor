@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 360">
+<view id="pack-payments-finance-arrows-transfer-onversion-exchange" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M11.998 21V21C7.029 21 3 16.971 3 12.002V11.998C3 7.029 7.029 3 11.998 3H12.002C16.971 3 21 7.029 21 11.998V11.998C21 16.97 16.97 21 11.998 21Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.489 11.5L15.989 10L14.489 11.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 12.5L8 14L9.5 12.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 14V10C8 8.895 8.895 8 10 8H13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.989 10V14C15.989 15.1 15.089 16 13.989 16H11" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-atm-cash-decline" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 5H3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="12" cy="12" r="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.75 16.75L15.75 19.75" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.75 16.75L18.75 19.75" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 20H7C5.89543 20 5 19.1046 5 18V5H19V13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-atm-money-arrow-1" viewBox="0 48 24 24"/>
+<svg y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2.99622C15.5913 2.99622 18.5027 5.90758 18.5027 9.49892C18.5027 13.0903 15.5913 16.0016 12 16.0016C8.40865 16.0016 5.49729 13.0903 5.49729 9.49892C5.49729 5.90758 8.40865 2.99622 12 2.99622" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 16.0017H17.0021" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0034 12H19.0029C20.1079 12 21.0037 12.8958 21.0037 14.0008V19.0029C21.0037 20.1079 20.1079 21.0037 19.0029 21.0037H4.99708C3.89205 21.0037 2.99625 20.1079 2.99625 19.0029V14.0008C2.99625 12.8958 3.89205 12 4.99708 12H5.99662" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99917 9.99915L12 12L14.0008 9.99915" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 6.99792V12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-bank-thumbs-up-like" viewBox="0 72 24 24"/>
+<svg y="72" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3.93763 19.9873H2.55505C2.2462 19.9873 1.99582 19.7369 1.99582 19.4281V15.0442C1.99582 14.7354 2.2462 14.485 2.55505 14.485H3.93763C4.09239 14.4875 4.23946 14.5529 4.34496 14.6661C4.45047 14.7794 4.50531 14.9307 4.49686 15.0853V19.4691C4.47873 19.7634 4.23251 19.9916 3.93763 19.9873V19.9873Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.49686 18.8028L5.57931 19.7032C5.80426 19.8897 6.08741 19.9917 6.37964 19.9913H9.96213C10.4116 19.9909 10.8066 19.6931 10.9305 19.261L11.6628 16.6979C11.7737 16.3105 11.709 15.894 11.4858 15.5585C11.235 15.18 10.8113 14.9524 10.3573 14.9522H8.84667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.84667 14.9482V13.3526C8.84351 12.7496 8.44097 12.2217 7.86028 12.0591C7.27959 11.8965 6.66147 12.1386 6.34563 12.6523L4.49686 15.6705" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.6445 8.93271V17.0021" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0033 17.0021V8.93271" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 20.0033H22.0042V19.0029L21.0037 17.0021H15.0012" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3.99667 8.93271H22.0042V5.92546L13.0004 1.99582L3.99667 5.92546V8.93271Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-chart-circle" viewBox="0 96 24 24"/>
+<svg y="96" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="3" y="3" width="18" height="18" rx="8.99999" stroke="black" stroke-width="1.5"/>
+<path d="M14 3.22461V8.49995" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 12.5V20.776" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.949 10.949L20.3539 15.3539" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="14" cy="10.5" r="2" stroke="black" stroke-width="1.5"/>
+<path d="M12.05 10.9452L8.99939 13.9993" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.99939 13.9994L7 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 12L3.64606 15.3539" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-chart-square" viewBox="0 120 24 24"/>
+<svg y="120" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="3" y="3" width="18" height="18" rx="5" stroke="black" stroke-width="1.5"/>
+<path d="M15 3V8.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 12.5V21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.949 10.949L21 15" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="15" cy="10.5" r="2" stroke="black" stroke-width="1.5"/>
+<path d="M13.05 10.945L9 15L6 12L3 15" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-credit-card-arrow" viewBox="0 144 24 24"/>
+<svg y="144" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 9H21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 19H6C4.34315 19 3 17.6569 3 16V8C3 6.34315 4.34315 5 6 5H18C19.6569 5 21 6.34315 21 8V14" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 17L16 19L18 21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 19H16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 13H7" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-credit-card-arrow-circle" viewBox="0 168 24 24"/>
+<svg y="168" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.99832 17.5023L9.99915 19.5031L7.99832 21.504" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99917 19.5031H3.99667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 20.2744C17.7421 19.4227 20.5324 16.2935 20.9519 12.4796C21.3713 8.6656 19.3276 5.00485 15.8609 3.36042C12.3941 1.71599 8.26617 2.44921 5.57781 5.1869C2.88946 7.9246 2.23144 12.0652 3.93864 15.5015" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.24844 10.4994V13.5006C8.24844 14.3294 8.9203 15.0012 9.74907 15.0012H14.2509C15.0797 15.0012 15.7516 14.3294 15.7516 13.5006V10.4994C15.7516 9.6706 15.0797 8.99875 14.2509 8.99875H9.74907C8.9203 8.99875 8.24844 9.6706 8.24844 10.4994Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.7516 11.4998H8.24844" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-credit-card-back" viewBox="0 192 24 24"/>
+<svg y="192" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 10H3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 21L12 19L14 17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 19H6C4.34315 19 3 17.6569 3 16V8C3 6.34315 4.34315 5 6 5H18C19.6569 5 21 6.34315 21 8V16C21 17.6569 19.6569 19 18 19H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 15H6.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-credit-card-repeat" viewBox="0 216 24 24"/>
+<svg y="216" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 8H21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 12.91H10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 17H5C3.895 17 3 16.105 3 15V6C3 4.895 3.895 4 5 4H19C20.105 4 21 4.895 21 6V11" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.99 16.972L13.99 18.972L15.99 20.972" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 15H19C20.105 15 21 15.895 21 17V17C21 18.105 20.105 19 19 19H18.51H19H13.99" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-credit-card-repeat-refund" viewBox="0 240 24 24"/>
+<svg y="240" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.99625 6.99792H21.0038" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.56899 10.9996H6.99792" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.99875 17.0021H5.9975C4.33981 17.0021 2.99625 15.6585 2.99625 14.0008V5.9975C2.99625 4.33981 4.33981 2.99625 5.9975 2.99625H18.0025C19.6602 2.99625 21.0038 4.33981 21.0038 5.9975V9.99916" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.9917 17.0021L13.9908 19.0029L15.9917 21.0037" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0025 15.0013H19.0029C20.1084 15.0013 21.0038 15.8966 21.0038 17.0021V17.0021C21.0038 18.1075 20.1084 19.0029 19.0029 19.0029H14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-credit-card-search-loupe" viewBox="0 264 24 24"/>
+<svg y="264" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.99625 7.99832H21.0037" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.8559 13.0064C20.1947 14.3459 20.1944 16.517 18.8551 17.856C17.5159 19.1951 15.3448 19.1951 14.0056 17.856C12.6663 16.517 12.666 14.3459 14.0048 13.0064C14.648 12.363 15.5205 12.0014 16.4303 12.0014C17.3401 12.0014 18.2127 12.363 18.8559 13.0064" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 20.0033L18.8559 17.8564" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.49896 12H6.99792" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99917 18.0025H5.9975C4.33996 18.0025 2.99625 16.6588 2.99625 15.0013V6.99792C2.99625 5.34038 4.33996 3.99667 5.9975 3.99667H18.0025C19.66 3.99667 21.0037 5.34038 21.0037 6.99792V10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-credit-card-send-arrow" viewBox="0 288 24 24"/>
+<svg y="288" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 9H21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 19H6C4.34315 19 3 17.6569 3 16V8C3 6.34315 4.34315 5 6 5H18C19.6569 5 21 6.34315 21 8V14" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19 21L21 19L19 17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 19H21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 13H6.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-dollar-send-arrow" viewBox="0 312 24 24"/>
+<svg y="312" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.99832 17.5023L9.99915 19.5031L7.99832 21.504" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99917 19.5031H3.99667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.9983 20.277C17.7387 19.4254 20.5285 16.2969 20.9478 12.4838C21.3671 8.67071 19.3239 5.01079 15.858 3.36671C12.392 1.72264 8.26498 2.45567 5.57721 5.19274C2.88945 7.92981 2.23155 12.0695 3.93834 15.505" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 8.49221V7.49179" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 14.4947V15.4951" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.2653 13.7804C10.5224 14.2192 10.9912 14.4905 11.4998 14.4947H12.6002C13.321 14.5129 13.9378 13.981 14.0257 13.2654C14.1137 12.5499 13.6441 11.8844 12.9404 11.7276L11.0656 11.2564C10.3704 11.0934 9.90899 10.4335 9.99469 9.72463C10.0804 9.01571 10.6857 8.48476 11.3997 8.4922H12.5002C13.0092 8.49565 13.4787 8.7671 13.7357 9.2065" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-payments-finance-unlimited-repeat-subscription-circle" viewBox="0 336 24 24"/>
+<svg y="336" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.607 13.464V13.464C6.798 12.655 6.798 11.344 7.607 10.535V10.535C8.416 9.726 9.727 9.726 10.536 10.535L12 12L10.536 13.464C9.727 14.273 8.415 14.273 7.607 13.464Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.393 10.536V10.536C17.202 11.345 17.202 12.656 16.393 13.465V13.465C15.584 14.274 14.273 14.274 13.464 13.465L12 12L13.464 10.536C14.273 9.727 15.585 9.727 16.393 10.536Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

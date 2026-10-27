@@ -1,0 +1,368 @@
+/* Site Utilities tool screens: Admin Notes, Draft Preview Links, Social Sharing Preview, Search & Replace. */
+
+/* Admin Notes -------------------------------------------------------- */
+
+.arnsmesu-notes__form textarea {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.arnsmesu-notes__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.arnsmesu-notes__row select {
+	flex: 1 1 110px;
+	min-width: 0;
+}
+
+.arnsmesu-notes__error {
+	margin: 8px 0 0;
+	color: #a94f5d;
+}
+
+.arnsmesu-notes__list {
+	display: grid;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+.arnsmesu-notes__empty {
+	margin: 0;
+	color: #657083;
+}
+
+.arnsmesu-note {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: #fff6c9;
+}
+
+.arnsmesu-note--orange { background: #ffe3bd; }
+.arnsmesu-note--green  { background: #d9f3e3; }
+.arnsmesu-note--blue   { background: #dcecff; }
+.arnsmesu-note--pink   { background: #ffdfe9; }
+
+.arnsmesu-note.is-done {
+	opacity: 0.55;
+}
+
+.arnsmesu-note.is-done .arnsmesu-note__body p {
+	text-decoration: line-through;
+}
+
+.arnsmesu-note__body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.arnsmesu-note__body p {
+	margin: 0 0 4px;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-note__body small {
+	color: #455062;
+}
+
+.arnsmesu-note__delete {
+	border: 0;
+	background: transparent;
+	color: #455062;
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.arnsmesu-note__delete:hover,
+.arnsmesu-note__delete:focus {
+	color: #a94f5d;
+}
+
+/* Draft Preview Links (editor sidebar) --------------------------------- */
+
+.arnsmesu-preview select,
+.arnsmesu-preview .button {
+	margin: 4px 4px 4px 0;
+}
+
+.arnsmesu-preview__new {
+	margin-top: 10px;
+}
+
+.arnsmesu-preview__new input {
+	width: 100%;
+	box-sizing: border-box;
+	margin-bottom: 6px;
+}
+
+.arnsmesu-preview__error {
+	margin: 8px 0 0;
+	color: #a94f5d;
+}
+
+.arnsmesu-preview__list {
+	margin: 10px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-preview__list li {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 0;
+	border-top: 1px solid #edf0f3;
+}
+
+/* Social sharing preview (SEO box) ------------------------------------ */
+
+.arnsmesu-social {
+	max-width: 520px;
+	margin: 14px 0;
+	overflow: hidden;
+	border: 1px solid #e4e8ee;
+	border-radius: 12px;
+	background: #fff;
+}
+
+.arnsmesu-social__image {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1.91 / 1;
+	background: #edf0f3 center / cover no-repeat;
+}
+
+.arnsmesu-social__image[hidden] {
+	display: none;
+}
+
+.arnsmesu-social__text {
+	padding: 10px 14px 12px;
+}
+
+.arnsmesu-social__site {
+	margin: 0;
+	color: #657083;
+	font-size: 11px;
+	text-transform: uppercase;
+}
+
+.arnsmesu-social__title {
+	margin: 2px 0;
+	color: #16202a;
+	font-size: 15px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-social__description {
+	margin: 0;
+	color: #455062;
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-social__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+/* Search & Replace (Smart Features) ----------------------------------- */
+
+.arnsmesu-sr [hidden] {
+	display: none;
+}
+
+.arnsmesu-sr__box {
+	margin-top: 16px;
+	padding: 14px 16px;
+	border: 1px solid #e4e8ee;
+	border-radius: 10px;
+	background: #fff;
+}
+
+.arnsmesu-sr__box h3 {
+	margin: 0 0 6px;
+}
+
+.arnsmesu-sr__pairs {
+	display: grid;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.arnsmesu-sr__pair {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.arnsmesu-sr__pair input[type="text"] {
+	box-sizing: border-box;
+	flex: 1 1 260px;
+	width: auto;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.arnsmesu-sr__remove {
+	font-size: 20px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.arnsmesu-sr__options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	margin: 10px 0;
+}
+
+.arnsmesu-sr__tables {
+	margin: 10px 0;
+}
+
+.arnsmesu-sr__tables summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.arnsmesu-sr__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.arnsmesu-sr__status {
+	color: #455062;
+	font-weight: 600;
+}
+
+.arnsmesu-sr__list {
+	margin-top: 12px;
+	table-layout: fixed;
+}
+
+.arnsmesu-sr__list th:first-child {
+	width: 30%;
+}
+
+.arnsmesu-sr__list td {
+	vertical-align: top;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-sr__list small {
+	display: block;
+	color: #657083;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-sr__change code {
+	display: block;
+	padding: 6px 8px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-sr__change del {
+	background: #fbe3e6;
+	color: #8a2232;
+}
+
+.arnsmesu-sr__change ins {
+	background: #dff5e7;
+	color: #1d6b3a;
+	text-decoration: none;
+}
+
+.arnsmesu-sr__kind {
+	display: inline-block;
+	margin: 4px 4px 0 0;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: #edf0f3;
+	color: #455062;
+	font-size: 11px;
+}
+
+.arnsmesu-sr__hosts,
+.arnsmesu-sr__runs {
+	margin: 10px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-sr__hosts li,
+.arnsmesu-sr__runs li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 10px 0;
+	border-top: 1px solid #edf0f3;
+}
+
+.arnsmesu-sr__hosts li > div,
+.arnsmesu-sr__runs li > div {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+.arnsmesu-sr__hosts small,
+.arnsmesu-sr__runs code {
+	display: block;
+	margin-top: 2px;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-sr__flag {
+	display: inline-block;
+	margin: 4px 6px 0 0;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: #edf0f3;
+	color: #455062;
+	font-size: 11px;
+}
+
+.arnsmesu-sr__flag.is-bad {
+	background: #fbe3e6;
+	color: #8a2232;
+}
+
+.arnsmesu-sr__flag.is-good {
+	background: #dff5e7;
+	color: #1d6b3a;
+}
+
+.arnsmesu-sr__hosts .arnsmesu-sr__external {
+	margin-top: 6px;
+	color: #657083;
+}
+
+.arnsmesu-sr__after ul {
+	margin: 0 0 8px 18px;
+	list-style: disc;
+}
+
+@media (max-width: 782px) {
+	.arnsmesu-sr__pair input[type="text"] {
+		flex-basis: 100%;
+	}
+
+	.arnsmesu-sr__pair > span {
+		transform: rotate(90deg);
+	}
+}

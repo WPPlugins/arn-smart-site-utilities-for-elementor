@@ -1,0 +1,734 @@
+/*
+ * News widgets — the same rules as the ARN Smart Vendix news widgets (frontend-news.css there).
+ * Elementor controls set the --arnsmesu-news-* values on .arnsmesu-news. Layouts follow the
+ * width of the widget (container queries), not the screen, so a block placed in a sidebar
+ * collapses like it does on a phone. Logical properties keep RTL working.
+ */
+/* The accent: the widget setting, the Elementor global accent, the accent of the Vendix theme, then #c8102e. */
+.arnsmesu-news {
+	--arnsmesu-news-accent-ui: var(--arnsmesu-news-accent, var(--e-global-color-accent, var(--vt-accent, #c8102e)));
+	--arnsmesu-news-on-accent-ui: var(--arnsmesu-news-on-accent, #fff);
+	--arnsmesu-news-gap-ui: var(--arnsmesu-news-gap, 20px);
+	--arnsmesu-news-border-ui: var(--arnsmesu-news-border, var(--vendix-color-border, #d9dde5));
+	container: arnsmesu-news / inline-size;
+	color: var(--arnsmesu-news-text, var(--vendix-color-text, #374151));
+}
+
+/*
+ * As Elementor does for its own full-width widgets: the size-contained widget has
+ * no width of its own, so in a wrapping column container (phones) it got the
+ * height of its content laid out at a narrow width, an empty band under it. The
+ * Width setting under Advanced still applies through --container-widget-width.
+ */
+.e-con-inner > [class*="elementor-widget-arnsmesu-news-"],
+.e-con > [class*="elementor-widget-arnsmesu-news-"] {
+	width: var(--container-widget-width, 100%);
+	--flex-grow: var(--container-widget-flex-grow);
+}
+
+.arnsmesu-news *,
+.arnsmesu-news *::before,
+.arnsmesu-news *::after {
+	box-sizing: border-box;
+}
+
+.arnsmesu-news-icon {
+	flex-shrink: 0;
+	width: 1em;
+	height: 1em;
+}
+
+/* One news item ----------------------------------------------------------- */
+
+.arnsmesu-news-item {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+	border-radius: var(--arnsmesu-news-radius, 0);
+	background: var(--arnsmesu-news-item-bg, transparent);
+}
+
+.arnsmesu-news-framed-yes .arnsmesu-news-item:not(.arnsmesu-news-item--overlay) {
+	padding: 10px;
+	border: 1px solid var(--arnsmesu-news-border-ui);
+}
+
+.arnsmesu-news-item__media {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: var(--arnsmesu-news-ratio, 16 / 9);
+	border-radius: var(--arnsmesu-news-radius, 0);
+	background: var(--vendix-color-border, #d9dde5);
+}
+
+/* Two classes keep the size above Elementor's ".elementor img { height: auto }". */
+.arnsmesu-news-item__media .arnsmesu-news-item__image,
+.arnsmesu-news-item__placeholder {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform .4s ease;
+}
+
+.arnsmesu-news-item__placeholder {
+	background: linear-gradient(135deg, var(--vendix-color-border, #d9dde5), var(--vendix-color-muted, #6b7280));
+}
+
+.arnsmesu-news-item:hover .arnsmesu-news-item__image {
+	transform: scale(1.04);
+}
+
+.arnsmesu-news-item__format {
+	position: absolute;
+	inset-block-end: 10px;
+	inset-inline-start: 10px;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	background: var(--arnsmesu-news-accent-ui);
+	color: var(--arnsmesu-news-on-accent-ui);
+	font-size: 16px;
+}
+
+.arnsmesu-news-item__body {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+
+.arnsmesu-news-item__badge {
+	align-self: flex-start;
+	padding: 3px 10px;
+	border-radius: min(var(--arnsmesu-news-radius, 0px), 4px);
+	background: var(--arnsmesu-news-accent-ui);
+	color: var(--arnsmesu-news-on-accent-ui);
+	font-size: .75rem;
+	font-weight: 700;
+	line-height: 1.5;
+	letter-spacing: .03em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.arnsmesu-news-item__title {
+	margin: 0;
+	color: var(--arnsmesu-news-title, var(--vendix-color-heading, #111827));
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.35;
+}
+
+.arnsmesu-news-item__title a {
+	color: inherit;
+	text-decoration: none;
+	transition: color .2s ease;
+}
+
+.arnsmesu-news-item__title a:hover,
+.arnsmesu-news-item__title a:focus-visible {
+	color: var(--arnsmesu-news-title-hover, var(--arnsmesu-news-accent-ui));
+}
+
+.arnsmesu-news-item--lead .arnsmesu-news-item__title {
+	font-size: 1.5rem;
+	line-height: 1.25;
+}
+
+.arnsmesu-news-item__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 14px;
+	color: var(--arnsmesu-news-meta, var(--vendix-color-muted, #6b7280));
+	font-size: .8125rem;
+	line-height: 1.4;
+}
+
+.arnsmesu-news-item__meta > * {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.arnsmesu-news-item__cat {
+	color: var(--arnsmesu-news-accent-ui);
+	font-weight: 700;
+	text-transform: uppercase;
+	font-size: .75rem;
+}
+
+.arnsmesu-news-item__excerpt {
+	margin: 0;
+	color: var(--arnsmesu-news-text, var(--vendix-color-text, #374151));
+	font-size: .9375rem;
+	line-height: 1.55;
+}
+
+/* Overlay: the title sits on the image. The spacer and the text share one grid cell, so the
+   item keeps the image shape but grows when the text is taller; in side-by-side layouts it
+   also stretches to the height of its neighbours. */
+.arnsmesu-news-item--overlay {
+	display: grid;
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+	overflow: hidden;
+	min-height: var(--arnsmesu-news-lead-h, 0px);
+	isolation: isolate;
+}
+
+.arnsmesu-news-item--overlay::before {
+	content: "";
+	grid-area: 1 / 1;
+	aspect-ratio: var(--arnsmesu-news-ratio, 16 / 9);
+}
+
+.arnsmesu-news-item--overlay .arnsmesu-news-item__media {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	aspect-ratio: auto;
+}
+
+.arnsmesu-news-item--overlay .arnsmesu-news-item__body {
+	grid-area: 1 / 1;
+	align-self: end;
+	padding: 48px 18px 18px;
+	background: linear-gradient(to top, var(--arnsmesu-news-shade, rgba(0, 0, 0, .78)) 0%, rgba(0, 0, 0, 0) 100%);
+	color: #fff;
+	pointer-events: none;
+}
+
+.arnsmesu-news-item--overlay .arnsmesu-news-item__body a {
+	pointer-events: auto;
+}
+
+.arnsmesu-news-item--overlay .arnsmesu-news-item__title {
+	color: #fff;
+}
+
+.arnsmesu-news-item--overlay .arnsmesu-news-item__meta,
+.arnsmesu-news-item--overlay .arnsmesu-news-item__excerpt {
+	color: rgba(255, 255, 255, .88);
+}
+
+.arnsmesu-news-item--overlay:not(.arnsmesu-news-item--lead) .arnsmesu-news-item__body {
+	padding: 36px 12px 12px;
+}
+
+.arnsmesu-news-item--overlay .arnsmesu-news-item__format {
+	inset-block: 10px auto;
+}
+
+/* Side: a small image beside the title. */
+.arnsmesu-news-item--side {
+	display: grid;
+	grid-template-columns: var(--arnsmesu-news-thumb, 110px) minmax(0, 1fr);
+	align-items: start;
+	gap: 12px;
+}
+
+.arnsmesu-news-item--side .arnsmesu-news-item__media {
+	aspect-ratio: 4 / 3;
+}
+
+.arnsmesu-news-item--side .arnsmesu-news-item__body {
+	gap: 6px;
+}
+
+.arnsmesu-news-item--side .arnsmesu-news-item__title {
+	font-size: .9375rem;
+}
+
+.arnsmesu-news-item--side .arnsmesu-news-item__format {
+	inset-block-end: 4px;
+	inset-inline-start: 4px;
+	width: 24px;
+	height: 24px;
+	font-size: 12px;
+}
+
+/* Text, bullet and number styles. */
+.arnsmesu-news-item--text .arnsmesu-news-item__title {
+	font-size: 1rem;
+}
+
+.arnsmesu-news-item--bullet {
+	padding-inline-start: 16px;
+}
+
+.arnsmesu-news-item--bullet::before {
+	content: "";
+	position: absolute;
+	inset-block-start: .5em;
+	inset-inline-start: 0;
+	border: 5px solid transparent;
+	border-inline-start-color: var(--arnsmesu-news-accent-ui);
+}
+
+.arnsmesu-news-item--bullet .arnsmesu-news-item__title {
+	font-size: .9375rem;
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.arnsmesu-news-item--number {
+	display: grid;
+	grid-template-columns: 2.2em minmax(0, 1fr);
+	align-items: start;
+	gap: 10px;
+}
+
+.arnsmesu-news-item__number {
+	color: var(--arnsmesu-news-accent-ui);
+	font-size: 1.75rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+/* Card with a date badge. */
+.arnsmesu-news-item__dated {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 12px;
+}
+
+.arnsmesu-news-item__datebox {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding-inline-end: 12px;
+	border-inline-end: 2px solid var(--arnsmesu-news-border-ui);
+	color: var(--arnsmesu-news-title, var(--vendix-color-heading, #111827));
+}
+
+.arnsmesu-news-item__day {
+	font-size: 2.25rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.arnsmesu-news-item__month {
+	font-size: .75rem;
+	font-weight: 700;
+	line-height: 1.15;
+	text-transform: uppercase;
+}
+
+/* Section header ---------------------------------------------------------- */
+
+.arnsmesu-news-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 20px;
+	margin-block-end: var(--arnsmesu-news-gap-ui);
+	background: var(--arnsmesu-news-head-bg, transparent);
+}
+
+.arnsmesu-news-header-widget .arnsmesu-news-head {
+	margin-block-end: 0;
+}
+
+.arnsmesu-news-head__titles {
+	min-width: 0;
+}
+
+.arnsmesu-news-head__title {
+	margin: 0;
+	color: var(--arnsmesu-news-title, var(--vendix-color-heading, #111827));
+	font-size: 1.375rem;
+	font-weight: 800;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.arnsmesu-news-head__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.arnsmesu-news-head__subtitle {
+	margin: 4px 0 0;
+	color: var(--arnsmesu-news-meta, var(--vendix-color-muted, #6b7280));
+	font-size: .875rem;
+	text-transform: uppercase;
+}
+
+.arnsmesu-news-head__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 14px;
+}
+
+.arnsmesu-news-head__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--arnsmesu-news-meta, var(--vendix-color-muted, #6b7280));
+	font-size: .8125rem;
+	font-weight: 700;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.arnsmesu-news-head__more:hover {
+	color: var(--arnsmesu-news-accent-ui);
+}
+
+.arnsmesu-news-head--line {
+	padding: 10px 16px;
+	border-inline-start: 5px solid var(--arnsmesu-news-accent-ui);
+}
+
+.arnsmesu-news-head--band {
+	padding: 10px 16px;
+	background: var(--arnsmesu-news-accent-ui);
+	color: var(--arnsmesu-news-on-accent-ui);
+}
+
+.arnsmesu-news-head--band .arnsmesu-news-head__title,
+.arnsmesu-news-head--band .arnsmesu-news-head__subtitle,
+.arnsmesu-news-head--band .arnsmesu-news-head__more {
+	color: var(--arnsmesu-news-on-accent-ui);
+}
+
+.arnsmesu-news-head--underline {
+	align-items: flex-end;
+	border-block-end: 2px solid var(--arnsmesu-news-border-ui);
+}
+
+.arnsmesu-news-head--underline .arnsmesu-news-head__titles {
+	margin-block-end: -2px;
+	padding-block-end: 8px;
+	border-block-end: 3px solid var(--arnsmesu-news-accent-ui);
+}
+
+.arnsmesu-news-head--underline .arnsmesu-news-head__tools {
+	padding-block-end: 8px;
+}
+
+/* News Blocks layouts -------------------------------------------------------- */
+
+.arnsmesu-news-blocks__body,
+.arnsmesu-news-blocks__zone {
+	display: grid;
+	gap: var(--arnsmesu-news-gap-ui);
+	min-width: 0;
+}
+
+.arnsmesu-news-blocks__zone {
+	align-content: start;
+}
+
+.arnsmesu-news-blocks__zone--lead {
+	align-content: stretch;
+}
+
+/* Headline lists get separator lines. */
+.arnsmesu-news-blocks__zone > .arnsmesu-news-item--text,
+.arnsmesu-news-blocks__zone > .arnsmesu-news-item--number {
+	padding-block-end: calc(var(--arnsmesu-news-gap-ui) / 2);
+	border-block-end: 1px solid var(--arnsmesu-news-border-ui);
+}
+
+.arnsmesu-news-blocks__zone--list:has(> .arnsmesu-news-item--bullet) {
+	gap: 8px;
+}
+
+.arnsmesu-news-blocks--lead-list .arnsmesu-news-blocks__body {
+	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+
+.arnsmesu-news-blocks--lead-top .arnsmesu-news-blocks__zone--list {
+	grid-template-columns: repeat(var(--arnsmesu-news-columns, 2), minmax(0, 1fr));
+}
+
+.arnsmesu-news-blocks--grid .arnsmesu-news-blocks__zone--list {
+	grid-template-columns: repeat(var(--arnsmesu-news-columns, 3), minmax(0, 1fr));
+}
+
+.arnsmesu-news-more {
+	display: flex;
+	justify-content: center;
+	margin-block-start: var(--arnsmesu-news-gap-ui);
+}
+
+.arnsmesu-news-more__button {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 22px;
+	border: 1px solid var(--arnsmesu-news-border-ui);
+	border-radius: var(--arnsmesu-news-radius, 0);
+	background: transparent;
+	color: var(--arnsmesu-news-meta, var(--vendix-color-muted, #6b7280));
+	font: inherit;
+	font-size: .875rem;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.arnsmesu-news-more__button:hover {
+	border-color: var(--arnsmesu-news-accent-ui);
+	color: var(--arnsmesu-news-accent-ui);
+}
+
+.arnsmesu-news-notice {
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px dashed #9ca3af;
+	background: var(--vendix-color-bg-light, #f7f8fa);
+	color: var(--arnsmesu-news-meta, var(--vendix-color-muted, #6b7280));
+	font-size: .875rem;
+}
+
+/* News Ticker ---------------------------------------------------------------- */
+
+.arnsmesu-news-ticker {
+	display: flex;
+	align-items: stretch;
+	min-height: var(--arnsmesu-news-ticker-h, 44px);
+	overflow: hidden;
+	border: 1px solid var(--arnsmesu-news-border-ui);
+	background: var(--arnsmesu-news-item-bg, #fff);
+}
+
+.arnsmesu-news-ticker__label {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	padding-inline: 16px;
+	background: var(--arnsmesu-news-accent-ui);
+	color: var(--arnsmesu-news-on-accent-ui);
+	font-size: .8125rem;
+	font-weight: 800;
+	letter-spacing: .03em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.arnsmesu-news-ticker__viewport {
+	position: relative;
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.arnsmesu-news-ticker__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-news-ticker__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	color: var(--arnsmesu-news-title, var(--vendix-color-heading, #111827));
+	font-size: .9375rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.arnsmesu-news-ticker__item a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.arnsmesu-news-ticker__item a:hover {
+	color: var(--arnsmesu-news-title-hover, var(--arnsmesu-news-accent-ui));
+}
+
+/* Continuous scroll: the runtime doubles the list and sets the duration. */
+.arnsmesu-news-ticker--scroll .arnsmesu-news-ticker__list {
+	display: flex;
+	align-items: center;
+	gap: 40px;
+	width: max-content;
+	height: 100%;
+	padding-inline-start: 20px;
+}
+
+.arnsmesu-news-ticker--scroll .arnsmesu-news-ticker__item + .arnsmesu-news-ticker__item::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	margin-inline-end: 30px;
+	border-radius: 50%;
+	background: var(--arnsmesu-news-accent-ui);
+}
+
+.arnsmesu-news-ticker--scroll.is-running .arnsmesu-news-ticker__list {
+	animation: arnsmesu-news-marquee var(--arnsmesu-news-ticker-duration, 30s) linear infinite;
+}
+
+/* Focus on a headline stops the band; focus on the pause button does not, so it can start it again. */
+.arnsmesu-news-ticker.is-running:hover .arnsmesu-news-ticker__list,
+.arnsmesu-news-ticker.is-running .arnsmesu-news-ticker__viewport:focus-within .arnsmesu-news-ticker__list,
+.arnsmesu-news-ticker.is-paused .arnsmesu-news-ticker__list {
+	animation-play-state: paused;
+}
+
+@keyframes arnsmesu-news-marquee {
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(calc(var(--arnsmesu-news-ticker-dir, -1) * 50%));
+	}
+}
+
+[dir="rtl"] .arnsmesu-news-ticker {
+	--arnsmesu-news-ticker-dir: 1;
+}
+
+/* One headline at a time: the runtime steps the band by hand with reduced motion. */
+.arnsmesu-news-ticker--fade .arnsmesu-news-ticker__list {
+	position: relative;
+	height: 100%;
+}
+
+.arnsmesu-news-ticker--fade .arnsmesu-news-ticker__item {
+	position: absolute;
+	inset: 0;
+	padding-inline: 16px;
+	overflow: hidden;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .4s ease, visibility .4s ease;
+}
+
+.arnsmesu-news-ticker--fade .arnsmesu-news-ticker__item.is-active {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* A headline that does not fit ends in an ellipsis instead of running under the arrows. */
+.arnsmesu-news-ticker--fade .arnsmesu-news-ticker__text {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.arnsmesu-news-ticker__controls {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	padding-inline: 6px;
+	border-inline-start: 1px solid var(--arnsmesu-news-border-ui);
+}
+
+/* Two classes keep theme button:hover / [type="button"]:hover fills off the controls. */
+.arnsmesu-news-ticker .arnsmesu-news-ticker__button {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--arnsmesu-news-meta, var(--vendix-color-muted, #6b7280));
+	font-size: 16px;
+	cursor: pointer;
+}
+
+.arnsmesu-news-ticker__button:hover,
+.arnsmesu-news-ticker__button:focus-visible {
+	color: var(--arnsmesu-news-accent-ui);
+}
+
+.arnsmesu-news-ticker__pause span {
+	width: 10px;
+	height: 12px;
+	border-inline: 3px solid currentColor;
+}
+
+.arnsmesu-news-ticker__pause[aria-pressed="true"] span {
+	width: 0;
+	height: 0;
+	border-block: 6px solid transparent;
+	border-inline-start: 10px solid currentColor;
+	border-inline-end: 0;
+}
+
+.arnsmesu-news-ticker__button[hidden] {
+	display: none;
+}
+
+[dir="rtl"] .arnsmesu-news-ticker__button .arnsmesu-news-icon,
+[dir="rtl"] .arnsmesu-news-more__button .arnsmesu-news-icon,
+[dir="rtl"] .arnsmesu-news-head__more .arnsmesu-news-icon {
+	transform: scaleX(-1);
+}
+
+/* Narrow widgets (sidebars, tablets, phones) ---------------------------------- */
+
+/* These rules come after the layout rules with the same specificity, so they win in narrow widgets. */
+@container arnsmesu-news (max-width: 760px) {
+	.arnsmesu-news-blocks .arnsmesu-news-blocks__body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container arnsmesu-news (max-width: 520px) {
+	.arnsmesu-news-blocks .arnsmesu-news-blocks__zone--list,
+	.arnsmesu-news-blocks--grid .arnsmesu-news-blocks__zone--list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.arnsmesu-news-item--lead .arnsmesu-news-item__title {
+		font-size: 1.25rem;
+	}
+
+	.arnsmesu-news--m-no-excerpt .arnsmesu-news-item__excerpt,
+	.arnsmesu-news--m-no-meta .arnsmesu-news-item__meta {
+		display: none;
+	}
+
+	.arnsmesu-news-ticker__label {
+		padding-inline: 10px;
+		font-size: .75rem;
+	}
+
+	.arnsmesu-news-ticker__controls {
+		padding-inline: 2px;
+	}
+
+	/* One headline at a time: it may take two lines instead of ending after a few words. */
+	.arnsmesu-news-ticker--fade .arnsmesu-news-ticker__text {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		font-size: .875rem;
+		line-height: 1.2;
+		white-space: normal;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.arnsmesu-news-item__media .arnsmesu-news-item__image,
+	.arnsmesu-news-item__placeholder,
+	.arnsmesu-news-item__title a,
+	.arnsmesu-news-ticker--fade .arnsmesu-news-ticker__item {
+		transition: none;
+	}
+
+	/* Nothing moves and one headline shows until the runtime steps the band by hand. */
+	.arnsmesu-news-ticker--scroll .arnsmesu-news-ticker__item + .arnsmesu-news-ticker__item {
+		display: none;
+	}
+}

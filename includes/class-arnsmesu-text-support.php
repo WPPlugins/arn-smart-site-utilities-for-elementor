@@ -78,6 +78,19 @@ final class ARNSMESU_Text_Support {
 		return in_array( $value, array( 'ltr', 'rtl' ), true ) ? ' dir="' . esc_attr( $value ) . '"' : '';
 	}
 
+	/**
+	 * Direction of a short value built from digits, symbols and maybe words
+	 * (a time range, a number with its prefix and suffix): "ltr" while it has no
+	 * right-to-left letter, so "09:00 – 18:00" or "96%" keep their order on a
+	 * right-to-left page, otherwise "auto" (the value follows its first letter).
+	 *
+	 * @param string $value Text as entered.
+	 * @return string ltr or auto.
+	 */
+	public static function value_direction( $value ) {
+		return preg_match( '/[\x{0590}-\x{08FF}\x{FB1D}-\x{FDFF}\x{FE70}-\x{FEFF}]/u', (string) $value ) ? 'auto' : 'ltr';
+	}
+
 	public static function isolate( $value, $direction = 'auto' ) {
 		$direction = in_array( $direction, array( 'ltr', 'rtl' ), true ) ? $direction : 'auto';
 		return '<bdi dir="' . esc_attr( $direction ) . '">' . esc_html( $value ) . '</bdi>';

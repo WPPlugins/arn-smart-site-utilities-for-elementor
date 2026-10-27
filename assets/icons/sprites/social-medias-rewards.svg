@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 168">
+<view id="pack-social-medias-rewards-cup-2" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8 4H16C16.5523 4 17 4.44772 17 5V11C17 13.7614 14.7614 16 12 16V16C9.23858 16 7 13.7614 7 11V5C7 4.44772 7.44772 4 8 4Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.6732 12.7801L18.5652 11.8341C19.751 11.2412 20.5 10.0293 20.5 8.70363V7.36672C20.5 6.88347 20.1083 6.49172 19.625 6.49172H17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 20V16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 20H8" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.32677 12.7801L5.43477 11.8341C4.24903 11.2412 3.50001 10.0293 3.5 8.70363V7.36672C3.5 6.88347 3.89175 6.49172 4.375 6.49172H7" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-social-medias-rewards-thumbs-up-appreciate-applaud" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.225 15.496H7.843C7.534 15.496 7.284 15.246 7.284 14.937V10.555C7.284 10.246 7.534 9.996 7.843 9.996H9.225C9.534 9.996 9.784 10.246 9.784 10.597V14.979C9.784 15.245 9.534 15.496 9.225 15.496Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.784 14.311L10.866 15.208C11.09 15.394 11.373 15.496 11.664 15.496H15.247C15.696 15.496 16.091 15.198 16.215 14.766L16.947 12.204C17.058 11.817 16.993 11.4 16.77 11.065C16.518 10.686 16.095 10.459 15.642 10.459H15.022H13.977L13.982 8.757C13.986 7.492 12.325 7.022 11.665 8.101L9.783 11.182" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.607 3.271L14.057 2.562C14.726 2.235 15.535 2.497 15.884 3.156L16.641 4.582C16.841 4.958 17.203 5.221 17.623 5.295L19.213 5.574C19.947 5.703 20.446 6.39 20.342 7.128L20.116 8.726C20.056 9.148 20.195 9.574 20.491 9.88L21.613 11.04C22.131 11.575 22.131 12.425 21.613 12.961L20.491 14.121C20.195 14.427 20.056 14.853 20.116 15.275L20.342 16.873C20.446 17.611 19.947 18.298 19.213 18.427L17.623 18.706C17.203 18.78 16.841 19.043 16.641 19.419L15.884 20.845C15.535 21.503 14.727 21.766 14.057 21.439L12.607 20.73C12.224 20.543 11.777 20.543 11.394 20.73L9.944 21.439C9.275 21.766 8.466 21.504 8.117 20.845L7.36 19.418C7.16 19.042 6.798 18.779 6.378 18.705L4.788 18.426C4.054 18.297 3.555 17.61 3.659 16.872L3.885 15.274C3.945 14.852 3.806 14.426 3.51 14.12L2.388 12.96C1.87 12.425 1.87 11.575 2.388 11.039L3.51 9.879C3.806 9.573 3.945 9.147 3.885 8.725L3.66 7.127C3.555 6.39 4.055 5.702 4.789 5.574L6.379 5.295C6.798 5.221 7.16 4.958 7.36 4.582L8.117 3.156C8.466 2.498 9.274 2.235 9.944 2.562L11.394 3.271C11.776 3.458 12.224 3.458 12.607 3.271Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-social-medias-rewards-thumbs-up-chat-message" viewBox="0 48 24 24"/>
+<svg y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.58582 19L11.2929 20.7071C11.6834 21.0976 12.3166 21.0976 12.7071 20.7071L14.4142 19H18C19.6569 19 21 17.6569 21 16V6C21 4.34315 19.6569 3 18 3H6C4.34315 3 3 4.34315 3 6V16C3 17.6569 4.34315 19 6 19H9.58582Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0999 9.24792V14.9484" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.902 15C15.6061 15 16.2155 14.5102 16.3669 13.8225L16.9644 11.1083C17.062 10.6645 16.9533 10.2003 16.6685 9.84613C16.3838 9.49194 15.9539 9.28591 15.4995 9.28589H13.9166V7.15299C13.9166 6.77413 13.7025 6.42781 13.3636 6.25846L13.1106 6.13205C12.5007 5.82733 11.7591 6.06757 11.4437 6.67205L10.0999 9.24792H8C7.58579 9.24792 7.25 9.58371 7.25 9.99792V14.25C7.25 14.6642 7.58579 15 8 15H14.902Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-social-medias-rewards-thumbs-up-favorite-heart-circle" viewBox="0 72 24 24"/>
+<svg y="72" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.3303 3.01724L19.5 3.18955L19.6754 3.00414C19.9731 2.68654 20.3877 2.50443 20.823 2.50006C21.2583 2.49569 21.6764 2.66944 21.9804 2.981L22.0161 3.01721C22.6613 3.68029 22.6613 4.73659 22.0161 5.39967L20.2618 7.18094C20.0609 7.38506 19.7864 7.50001 19.5 7.50001C19.2136 7.50001 18.9392 7.38506 18.7382 7.18094L16.984 5.39971C16.3387 4.73662 16.3387 3.68032 16.984 3.01724V3.01724C17.2934 2.70289 17.7161 2.52588 18.1572 2.52588C18.5982 2.52588 19.0209 2.70289 19.3303 3.01724Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.8947 3.2125C9.97301 2.36047 5.96 4.20184 4.04837 7.73053C2.13673 11.2592 2.78626 15.6265 5.64207 18.4461C8.49787 21.2658 12.8731 21.8596 16.3771 19.9031C19.8811 17.9467 21.6712 13.9106 20.7693 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0999 10.2479V15.9484" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.902 16C15.6061 16 16.2155 15.5102 16.3669 14.8225L16.9644 12.1083C17.062 11.6645 16.9533 11.2003 16.6685 10.8461C16.3838 10.4919 15.9539 10.2859 15.4995 10.2859H13.9166V8.15299C13.9166 7.77413 13.7025 7.42781 13.3636 7.25846L13.1106 7.13205C12.5007 6.82733 11.7591 7.06757 11.4437 7.67205L10.1 10.2479H8C7.58579 10.2479 7.25 10.5837 7.25 10.9979V15.25C7.25 15.6642 7.58579 16 8 16H14.902Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-social-medias-rewards-thumbs-up-like-1" viewBox="0 96 24 24"/>
+<svg y="96" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.944 19H5.056C4.473 19 4 18.527 4 17.944V10.556C4 9.973 4.473 9.5 5.056 9.5H6.944C7.527 9.5 8 9.973 8 10.556V17.944C8 18.527 7.527 19 6.944 19V19Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 10.572L11.649 5.821C12.328 4.936 13.654 4.914 14.363 5.775V5.775C14.628 6.096 14.772 6.5 14.772 6.916V10.187H17.868C18.469 10.187 19.03 10.487 19.364 10.986L19.693 11.477C19.988 11.918 20.074 12.467 19.927 12.976L18.568 17.698C18.346 18.469 17.641 19 16.839 19H10.55C10.05 19 9.572 18.792 9.232 18.426L8 17.1" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-social-medias-rewards-thumbs-up-like-2" viewBox="0 120 24 24"/>
+<svg y="120" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.597 21.998H2.748C2.335 21.998 2 21.663 2 21.25V15.387C2 14.974 2.335 14.639 2.748 14.639H4.597C5.01 14.639 5.345 14.974 5.345 15.443V21.306C5.345 21.663 5.01 21.998 4.597 21.998Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.345 20.412L6.793 21.613C7.093 21.862 7.471 21.998 7.861 21.998H12.728C13.286 21.998 13.777 21.628 13.93 21.091L14.997 17.358C15.098 17.005 15.038 16.624 14.834 16.319L14.494 15.812C14.262 15.465 13.872 15.258 13.455 15.258H10.956L10.963 12.98C10.968 11.288 8.745 10.659 7.863 12.103L5.345 16.225" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.85 6.995C16.847 6.995 16.845 6.997 16.845 7C16.845 7.003 16.847 7.005 16.85 7.005C16.853 7.005 16.855 7.003 16.855 7C16.855 6.997 16.853 6.995 16.85 6.995" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.85 6.997C14.847 6.997 14.845 6.999 14.845 7.002C14.845 7.005 14.847 7.007 14.85 7.007C14.853 7.007 14.855 7.005 14.855 7.002C14.855 6.999 14.853 6.997 14.85 6.997" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.85 6.997C18.847 6.997 18.845 6.999 18.845 7.002C18.845 7.005 18.847 7.007 18.85 7.007C18.853 7.007 18.855 7.005 18.855 7.002C18.855 6.999 18.853 6.997 18.85 6.997" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M21.364 8.954C21.653 8.329 21.826 7.639 21.826 6.904C21.826 4.196 19.63 2 16.922 2C14.214 2 12.018 4.196 12.018 6.904C12.018 9.612 14.214 11.808 16.922 11.808C17.651 11.808 18.336 11.639 18.958 11.354L22 12L21.364 8.954Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-social-medias-rewards-thumbs-up-shine" viewBox="0 144 24 24"/>
+<svg y="144" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.522 3.55883V2.50001" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.75734 7.79413H6.69852" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.3456 7.79413H17.2868" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.34559 4.61766L8.59689 3.86896" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.6985 4.61766L16.4472 3.86896" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.24973 12.3865V20.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.6691 12.3865H16.9165C17.5618 12.3865 18.1723 12.6791 18.5765 13.182C18.9808 13.6849 19.1352 14.344 18.9965 14.9742L18.1482 18.8281C17.9332 19.8045 17.068 20.5 16.0682 20.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0682 20.5H6.26799C5.67987 20.5 5.20309 20.0232 5.20309 19.4351V13.4514C5.2031 12.8633 5.67987 12.3865 6.26799 12.3865H9.25984" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.669 12.3865V9.43127C14.669 8.89332 14.365 8.40156 13.8838 8.16112L13.5245 7.98163C12.6585 7.54892 11.6054 7.89008 11.1577 8.74844L9.25986 12.3865" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

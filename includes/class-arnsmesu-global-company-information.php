@@ -22,6 +22,9 @@ final class ARNSMESU_Global_Company_Information {
 		'arnsmesu_company_chamber'    => 'global_company_chamber_number',
 	);
 
+	/** Fields that read left to right (phone numbers), isolated so a right-to-left page keeps their order. */
+	const LTR_FIELDS = array( 'company_phone_1', 'company_phone_2', 'company_whatsapp' );
+
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'register_shortcodes' ), 20 );
 	}
@@ -159,6 +162,8 @@ final class ARNSMESU_Global_Company_Information {
 		$display = '' !== (string) $args['label'] ? (string) $args['label'] : $value;
 		if ( 'company_address' === $field && 'yes' === $args['multiline'] && '' === (string) $args['label'] ) {
 			$output = nl2br( esc_html( $display ) );
+		} elseif ( in_array( $field, self::LTR_FIELDS, true ) && '' === (string) $args['label'] ) {
+			$output = '<span class="arnsmesu-ltr" dir="ltr">' . esc_html( $display ) . '</span>';
 		} else {
 			$output = esc_html( $display );
 		}
@@ -186,7 +191,16 @@ final class ARNSMESU_Global_Company_Information {
 		return '<a class="' . esc_attr( sanitize_html_class( $a['class'] ) ) . '" href="' . esc_url( $url ) . '"' . $target . '>' . esc_html( $label ) . '</a>';
 	}
 
-	public static function company_whatsapp( $atts ) { $a = shortcode_atts( array( 'label'=>'', 'fallback'=>'' ), $atts, 'arnsmesu_company_whatsapp' ); $number = self::value( 'company_whatsapp', $a['fallback'] ); if ( ! $number ) return ''; return '<a class="arnsmesu-company-whatsapp" href="' . esc_url( self::link( 'whatsapp' ) ) . '">' . esc_html( $a['label'] ? $a['label'] : $number ) . '</a>'; }
+	public static function company_whatsapp( $atts ) {
+		$a      = shortcode_atts( array( 'label' => '', 'fallback' => '' ), $atts, 'arnsmesu_company_whatsapp' );
+		$number = self::value( 'company_whatsapp', $a['fallback'] );
+		if ( ! $number ) {
+			return '';
+		}
+		// The number itself reads left to right, also on right-to-left pages; a label follows the page.
+		$direction = $a['label'] ? '' : ' dir="ltr"';
+		return '<a class="arnsmesu-company-whatsapp" href="' . esc_url( self::link( 'whatsapp' ) ) . '"' . $direction . '>' . esc_html( $a['label'] ? $a['label'] : $number ) . '</a>';
+	}
 	public static function company_map( $atts ) { $a = shortcode_atts( array( 'label'=>__( 'View on map', 'arn-smart-site-utilities-for-elementor' ), 'fallback'=>'' ), $atts, 'arnsmesu_company_map' ); $url = self::link( 'map', $a['fallback'] ); return $url ? '<a class="arnsmesu-company-map" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $a['label'] ) . '</a>' : ''; }
 	public static function company_social( $atts ) { $a = shortcode_atts( array( 'network'=>'', 'label'=>'', 'fallback'=>'' ), $atts, 'arnsmesu_company_social' ); $network = sanitize_key( $a['network'] ); $url = self::link( $network, $a['fallback'] ); return $url ? '<a class="arnsmesu-company-social arnsmesu-company-social--' . esc_attr( $network ) . '" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $a['label'] ? $a['label'] : ucfirst( $network ) ) . '</a>' : ''; }
 
@@ -198,7 +212,7 @@ final class ARNSMESU_Global_Company_Information {
 		foreach ( $phones as $phone ) {
 			$tel = preg_replace( '/[^0-9+]/', '', $phone );
 			$output[] = sprintf(
-				'<a class="arnsmesu-company-phone number_ltr_black" href="tel:%1$s">%2$s</a>',
+				'<a class="arnsmesu-company-phone number_ltr_black" href="tel:%1$s" dir="ltr">%2$s</a>',
 				esc_attr( $tel ),
 				esc_html( $phone )
 			);

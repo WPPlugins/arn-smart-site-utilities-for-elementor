@@ -1,0 +1,483 @@
+/*
+ * ARN Hero Slider — the same styles as the ARN Smart Vendix widget
+ * (frontend-hero.css there). The Zoom and Reveal transitions, Ken Burns, the
+ * content animations, swipe and drag, the scroll indicator, the bottom shape,
+ * caption boxes, gradient overlays, button hover effects and the slide radius
+ * are Vendix only.
+ */
+
+.arnsmesu-hero {
+	position: relative;
+	direction: ltr;
+	width: 100%;
+	min-height: 100vh;
+	overflow: hidden;
+	background: var(--vendix-color-bg-dark, #111827);
+	color: #fff;
+}
+
+.arnsmesu-hero__track,
+.arnsmesu-hero__slide,
+.arnsmesu-hero__media,
+.arnsmesu-hero__overlay,
+.arnsmesu-hero__content {
+	position: absolute;
+	inset: 0;
+}
+
+.arnsmesu-hero__track,
+.arnsmesu-hero__slide,
+.arnsmesu-hero__media {
+	overflow: hidden;
+}
+
+.arnsmesu-hero__slide {
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.8s ease, visibility 0.8s ease;
+	transition-duration: var(--arnsmesu-transition-speed, 0.8s);
+}
+
+.arnsmesu-hero__slide.is-active {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* Two classes keep the image size above Elementor's ".elementor img" rule. */
+.arnsmesu-hero .arnsmesu-hero__media img {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: var(--arnsmesu-hero-image-width, 100%);
+	height: var(--arnsmesu-hero-image-height, 100%);
+	min-width: 0;
+	min-height: 0;
+	max-height: none;
+	display: block;
+	object-fit: var(--arnsmesu-hero-image-fit, cover);
+	object-position: var(--arnsmesu-hero-image-x, 50%) var(--arnsmesu-hero-image-y, 50%);
+	translate: -50% -50%;
+}
+
+.arnsmesu-hero__content {
+	display: flex;
+	align-items: center;
+}
+
+.arnsmesu-hero__container {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	margin: 0 auto;
+	display: flex;
+	padding: clamp(24px, 6vw, 100px);
+}
+
+.arnsmesu-hero:not(.arnsmesu-hero--contained) .arnsmesu-hero__container {
+	max-width: none;
+}
+
+.arnsmesu-hero__content--left .arnsmesu-hero__container {
+	justify-content: flex-start;
+}
+
+.arnsmesu-hero__content--center .arnsmesu-hero__container {
+	justify-content: center;
+}
+
+.arnsmesu-hero__content--right .arnsmesu-hero__container {
+	justify-content: flex-end;
+}
+
+.arnsmesu-hero__content--left {
+	text-align: start;
+}
+
+.arnsmesu-hero__content--center {
+	justify-content: center;
+	text-align: center;
+}
+
+.arnsmesu-hero__content--right {
+	justify-content: flex-end;
+	text-align: end;
+}
+
+.arnsmesu-hero__inner {
+	position: relative;
+	z-index: 2;
+	max-width: 760px;
+}
+
+/*
+ * The weight is explicit because block themes lighten headings. Hyphenation
+ * gives long words a proper break before the core "anywhere" safety break.
+ */
+.arnsmesu-hero__inner h1,
+.arnsmesu-hero__inner h2 {
+	margin: 0 0 20px;
+	color: inherit;
+	font-size: clamp(42px, 6vw, 92px);
+	font-weight: var(--vendix-heading-weight, 700);
+	line-height: 0.98;
+	letter-spacing: -0.035em;
+	hyphens: auto;
+}
+
+.arnsmesu-hero__subtitle {
+	margin: 0 0 14px;
+	color: inherit;
+	font-size: clamp(20px, 2.2vw, 34px);
+	line-height: 1.2;
+	font-weight: 600;
+}
+
+.arnsmesu-hero__inner p {
+	margin: 0 0 30px;
+	font-size: clamp(17px, 1.6vw, 24px);
+	line-height: 1.5;
+	max-width: 680px;
+}
+
+.arnsmesu-hero__content--center .arnsmesu-hero__inner p {
+	margin-inline: auto;
+}
+
+.arnsmesu-hero__cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 48px;
+	padding: 13px 24px;
+	border: 1px solid rgba(255, 255, 255, 0.7);
+	border-style: solid;
+	border-radius: 999px;
+	color: #fff;
+	text-decoration: none;
+	background-color: rgba(0, 0, 0, 0.15);
+	backdrop-filter: blur(8px);
+	transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.arnsmesu-hero__cta-content {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: inherit;
+}
+
+.arnsmesu-hero__buttons {
+	display: flex;
+	flex-direction: var(--arnsmesu-hero-buttons-direction, row);
+	flex-wrap: var(--arnsmesu-hero-buttons-wrap, wrap);
+	align-items: center;
+	justify-content: flex-start;
+	gap: var(--arnsmesu-hero-buttons-gap, 12px);
+}
+
+.arnsmesu-hero__content--center .arnsmesu-hero__buttons {
+	justify-content: center;
+}
+
+.arnsmesu-hero__content--right .arnsmesu-hero__buttons {
+	justify-content: flex-end;
+}
+
+.arnsmesu-hero__navigation {
+	position: absolute;
+	top: var(--arnsmesu-arrow-top, 50%);
+	z-index: 5;
+	display: flex;
+	pointer-events: none;
+	transform: translateY(-50%);
+}
+
+/* Two classes keep theme button:hover / [type="button"]:hover fills off the arrows. */
+.arnsmesu-hero .arnsmesu-hero__arrow {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border-style: solid;
+	border-width: 1px;
+	border-color: rgba(255, 255, 255, 0.5);
+	border-radius: 50%;
+	background-color: rgba(0, 0, 0, 0.22);
+	color: #fff;
+	cursor: pointer;
+	pointer-events: auto;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.arnsmesu-hero__arrow:hover {
+	transform: translateY(-2px);
+}
+
+.arnsmesu-hero__arrow svg {
+	display: block;
+	fill: currentColor;
+}
+
+/* In RTL the previous arrow sits on the right, so directional icons are mirrored. */
+.arnsmesu-hero--rtl .arnsmesu-hero__arrow svg,
+.arnsmesu-hero--rtl .arnsmesu-hero__arrow i {
+	transform: scaleX(-1);
+}
+
+.arnsmesu-hero--nav-split .arnsmesu-hero__navigation {
+	inset-inline: 0;
+	justify-content: space-between;
+	padding-inline: var(--arnsmesu-arrow-offset, 24px);
+}
+
+.arnsmesu-hero--nav-left-stack .arnsmesu-hero__navigation {
+	inset-inline-start: var(--arnsmesu-arrow-offset, 24px);
+	flex-direction: column;
+}
+
+.arnsmesu-hero--nav-right-stack .arnsmesu-hero__navigation {
+	inset-inline-end: var(--arnsmesu-arrow-offset, 24px);
+	flex-direction: column;
+}
+
+/*
+ * Stacked arrows sit at the side of the slide (desktop only): the text keeps clear of
+ * them. The content area takes the room, as the text box has its own margin controls.
+ */
+@media (min-width: 1025px) {
+	.arnsmesu-hero--has-arrows.arnsmesu-hero--nav-left-stack .arnsmesu-hero__content,
+	.arnsmesu-hero--has-arrows.arnsmesu-hero--nav-right-stack .arnsmesu-hero__content {
+		padding-inline: calc(var(--arnsmesu-arrow-offset, 24px) + var(--arnsmesu-hero-arrow-width, 48px));
+	}
+}
+
+/*
+ * Arrows on both sides (desktop only; smaller screens hide them): the text keeps
+ * 16px clear of them on either side, in both reading directions. A spacer at each
+ * end of the text row takes only what the arrow needs beyond the room the layout
+ * already leaves there: (100cqi - 100%) / 2 is half the difference between the
+ * slide width and the width of the text row. Text already clear of the arrows
+ * does not move.
+ */
+@media (min-width: 1025px) {
+	@supports (width: 1cqi) {
+		.arnsmesu-hero--has-arrows.arnsmesu-hero--nav-split .arnsmesu-hero__content {
+			container-type: inline-size;
+		}
+
+		.arnsmesu-hero--has-arrows.arnsmesu-hero--nav-split .arnsmesu-hero__container::before,
+		.arnsmesu-hero--has-arrows.arnsmesu-hero--nav-split .arnsmesu-hero__container::after {
+			content: "";
+			flex: 0 0 max(0px, calc(var(--arnsmesu-arrow-offset, 24px) + var(--arnsmesu-hero-arrow-width, 48px) + 16px - (100cqi - 100%) / 2));
+		}
+	}
+}
+
+.arnsmesu-hero__dots {
+	position: absolute;
+	left: 50%;
+	bottom: 20px;
+	z-index: 5;
+	display: flex;
+	transform: translateX(-50%);
+}
+
+/*
+ * Each button is a 26 px touch target; ::before draws the small dot. The root
+ * class keeps theme button:hover / [type="button"]:hover fills off the dots.
+ */
+.arnsmesu-hero .arnsmesu-hero__dots button {
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	cursor: pointer;
+}
+
+.arnsmesu-hero__dots button::before {
+	content: "";
+	width: 9px;
+	height: 9px;
+	box-sizing: border-box;
+	border: 1px solid #fff;
+	border-radius: 50%;
+}
+
+.arnsmesu-hero__dots button.is-active::before {
+	background: #fff;
+}
+
+@media (max-width: 1024px) {
+	.arnsmesu-hero__navigation {
+		display: none;
+	}
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-hero__container {
+		padding: 28px;
+	}
+
+	.arnsmesu-hero__inner h1,
+	.arnsmesu-hero__inner h2 {
+		font-size: clamp(30px, 9vw, 64px);
+	}
+
+	.arnsmesu-hero__content {
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+}
+
+/*
+ * Reduced motion: slide changes take 0.15s. Every slide transition reads its
+ * duration from --arnsmesu-transition-speed, which the hero's inline style sets,
+ * so the track gives its slides the short value.
+ */
+@media (prefers-reduced-motion: reduce) {
+	.arnsmesu-hero__track {
+		--arnsmesu-transition-speed: 0.15s;
+	}
+}
+
+.arnsmesu-hero--rtl {
+	direction: rtl;
+}
+
+.arnsmesu-hero--transition-fade .arnsmesu-hero__slide {
+	opacity: 0;
+}
+
+.arnsmesu-hero--transition-fade .arnsmesu-hero__slide.is-active {
+	opacity: 1;
+}
+
+.arnsmesu-hero--transition-slide .arnsmesu-hero__slide {
+	opacity: 1;
+	visibility: visible;
+	transform: translateX(100%);
+	transition: transform var(--arnsmesu-transition-speed, 0.8s) ease;
+}
+
+.arnsmesu-hero--rtl.arnsmesu-hero--transition-slide .arnsmesu-hero__slide {
+	transform: translateX(-100%);
+}
+
+.arnsmesu-hero--transition-slide .arnsmesu-hero__slide.is-active {
+	transform: translateX(0);
+}
+
+/*
+ * Slide changes (frontend-sliders.js). The incoming slide starts on the side it
+ * comes from (is-from-right / is-from-left: the end side going forward, the
+ * start side going back, mirrored on right-to-left pages) and stays on top
+ * (is-front) until the transition has run, while the leaving slide goes out the
+ * other way (is-to-left / is-to-right). is-instant places the slides without a
+ * transition.
+ */
+.arnsmesu-hero.is-instant .arnsmesu-hero__slide {
+	transition: none;
+}
+
+.arnsmesu-hero .arnsmesu-hero__slide.is-front {
+	z-index: 1;
+}
+
+.arnsmesu-hero--transition-slide .arnsmesu-hero__slide.is-from-right,
+.arnsmesu-hero--transition-slide .arnsmesu-hero__slide.is-to-right {
+	transform: translateX(100%);
+}
+
+.arnsmesu-hero--transition-slide .arnsmesu-hero__slide.is-from-left,
+.arnsmesu-hero--transition-slide .arnsmesu-hero__slide.is-to-left {
+	transform: translateX(-100%);
+}
+
+.arnsmesu-hero__overlay--solid {
+	background: color-mix(in srgb, var(--arnsmesu-overlay-color-1, #000) calc(var(--arnsmesu-overlay, 0.42) * 100%), transparent);
+}
+
+/* --arnsmesu-slider-intro-order: the step of the first load animation (below). */
+.arnsmesu-hero__animate--2 {
+	--arnsmesu-slider-intro-order: 1;
+}
+
+.arnsmesu-hero__animate--3 {
+	--arnsmesu-slider-intro-order: 2;
+}
+
+.arnsmesu-hero__animate--4 {
+	--arnsmesu-slider-intro-order: 3;
+}
+
+/*
+ * First load animation, timed like the Vendix hero widgets: the first slide's
+ * background fades in and its text rises, 0.8s each, from 0.18s with 90ms
+ * steps. The stylesheet plays it as soon as the hero is drawn, on the page and
+ * in the editor (each new render), so nothing waits for the script or flickers.
+ * frontend-sliders.js holds a hero that starts below the screen
+ * (is-intro-waiting: the hold keeps it hidden) until it comes into view, then
+ * the animation starts from the beginning, and ends it (is-intro-done) once it
+ * has run and on the first slide change. Without the script the animation plays
+ * once at load and the hero stays; reduced motion shows it at once. The
+ * background animates the picture box. The motion is vertical, the same in both
+ * reading directions.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	.arnsmesu-hero.is-intro-waiting {
+		--arnsmesu-slider-intro-name: arnsmesuSliderIntroHold;
+		--arnsmesu-hero-intro-media: arnsmesuSliderIntroHold;
+	}
+
+	.arnsmesu-hero:not(.is-intro-done) .arnsmesu-hero__slide:first-child .arnsmesu-hero__media {
+		animation: var(--arnsmesu-hero-intro-media, arnsmesuSliderIntroFade) 0.9s cubic-bezier(0.22, 0.7, 0.18, 1) both;
+	}
+
+	.arnsmesu-hero:not(.is-intro-done) .arnsmesu-hero__slide:first-child .arnsmesu-hero__animate {
+		animation: var(--arnsmesu-slider-intro-name, arnsmesuSliderIntroFadeUp) 0.8s cubic-bezier(0.22, 0.7, 0.18, 1) both;
+		animation-delay: calc(0.18s + var(--arnsmesu-slider-intro-order, 0) * 90ms);
+	}
+}
+
+@keyframes arnsmesuSliderIntroFadeUp {
+	from {
+		opacity: 0;
+		translate: 0 22px;
+	}
+}
+
+@keyframes arnsmesuSliderIntroFade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes arnsmesuSliderIntroHold {
+	from,
+	to {
+		opacity: 0;
+	}
+}
+
+.arnsmesu-hero__cta svg {
+	display: block;
+	width: var(--arnsmesu-hero-button-icon-size, 14px);
+	height: var(--arnsmesu-hero-button-icon-size, 14px);
+	fill: currentColor;
+}
+
+.arnsmesu-hero__cta i {
+	font-size: var(--arnsmesu-hero-button-icon-size, 14px);
+}
+
+.arnsmesu-hero--button-full .arnsmesu-hero__cta {
+	width: 100%;
+}

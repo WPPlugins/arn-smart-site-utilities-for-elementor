@@ -59,7 +59,8 @@
         const slug = field(row, "slug"); if (slug && suggestion.filename_base) slug.value = suggestion.filename_base;
         const confidence = typeof suggestion.confidence === "number" ? " · " + Math.round(suggestion.confidence * 100) + "%" : "";
         const warnings = Array.isArray(suggestion.warnings) && suggestion.warnings.length ? " · " + suggestion.warnings.join("; ") : "";
-        note(row, window.arnsmesuMedia.i18n.previewed + confidence + warnings, false);
+        const usage = data.usage ? " · " + data.usage : "";
+        note(row, window.arnsmesuMedia.i18n.previewed + confidence + warnings + usage, false);
         return data;
       }).catch(function (error) { note(row, error.message, true); throw error; });
     }

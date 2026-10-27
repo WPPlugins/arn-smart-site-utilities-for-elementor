@@ -6,8 +6,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (shell && settingsForm) {
     const standalonePanels = {
+      design: "arnsmesu-panel-design",
       icons: "arnsmesu-panel-icons",
-      media: "arnsmesu-panel-media",
       visibility: "arnsmesu-panel-visibility",
     };
 
@@ -23,6 +23,15 @@ document.addEventListener("DOMContentLoaded", function () {
         panel.classList.add("is-active");
       }
     }
+
+    // options.php sends the browser back to the form's _wp_http_referer; with the open section
+    // (#…) on it, the screen opens again on the section that was saved instead of the first one.
+    settingsForm.addEventListener("submit", function () {
+      const referer = settingsForm.querySelector("input[name='_wp_http_referer']");
+      if (referer && window.location.hash) {
+        referer.value = referer.value.split("#")[0] + window.location.hash;
+      }
+    });
   }
 
   document.querySelectorAll("[data-arnsmesu-tablist]").forEach(function (tablist) {
@@ -97,19 +106,46 @@ document.addEventListener("DOMContentLoaded", function () {
   if (engineToggle) engineToggle.addEventListener("change", syncEngineState);
   syncEngineState();
 
-  const mediaEngineRadios = document.querySelectorAll("[data-arnsmesu-media-engine-radio]");
-  const mediaEnginePanels = document.querySelectorAll("[data-arnsmesu-media-engine-panel]");
-  function syncMediaEnginePanels() {
-    const checked = document.querySelector("[data-arnsmesu-media-engine-radio]:checked");
-    const value = checked ? checked.value : "";
-    mediaEnginePanels.forEach(function (panel) {
-      panel.hidden = panel.dataset.arnsmesuMediaEnginePanel !== value;
+  document.querySelectorAll("[data-arnsmesu-qm-add]").forEach(function (button) {
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      var rows = document.querySelector("[data-arnsmesu-qm-rows]");
+      var template = document.querySelector("[data-arnsmesu-qm-template]");
+      if (!rows || !template) { return; }
+      var uid = "new_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 10000).toString(36);
+      // Clone the server-rendered row and give its field names (and ids) the new row key.
+      var row = template.content.cloneNode(true).firstElementChild;
+      if (!row) { return; }
+      [row].concat(Array.from(row.querySelectorAll("*"))).forEach(function (element) {
+        Array.from(element.attributes).forEach(function (attribute) {
+          if (attribute.value.indexOf("__INDEX__") !== -1) {
+            element.setAttribute(attribute.name, attribute.value.split("__INDEX__").join(uid));
+          }
+        });
+      });
+      rows.appendChild(row);
     });
-  }
-  if (mediaEngineRadios.length) {
-    mediaEngineRadios.forEach(function (radio) { radio.addEventListener("change", syncMediaEnginePanels); });
-    syncMediaEnginePanels();
-  }
+  });
+
+  document.addEventListener("click", function (event) {
+    var removeButton = event.target.closest("[data-arnsmesu-qm-js-remove]");
+    if (!removeButton) { return; }
+    event.preventDefault();
+    var row = removeButton.closest(".arnsmesu-qm-row");
+    if (row) { row.remove(); }
+  });
+
+  // Copy buttons: copy the value of the field they name (the Site Banner shortcode).
+  document.querySelectorAll("[data-arnsmesu-copy]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var field = document.getElementById(button.dataset.arnsmesuCopy);
+      if (!field) { return; }
+      field.select();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(field.value);
+      }
+    });
+  });
 
   document.querySelectorAll(".arnsmesu-media-button").forEach(function (button) {
     button.addEventListener("click", function () {
@@ -317,8 +353,20 @@ document.addEventListener("DOMContentLoaded", function () {
       filteredIcons.slice(0, visibleLimit).forEach(function (icon) {
         const label = document.createElement("label");
         label.className = "arnsmesu-icon-item" + (isDefault ? " is-default" : (myIcons.has(icon.id) ? " is-added" : ""));
-        label.innerHTML = (isDefault ? "" : '<input type="checkbox" value="' + icon.id + '"' + (myIcons.has(icon.id) || staged.has(icon.id) ? " checked" : "") + ">") + '<span class="arn-icon arn-icon-' + icon.id + '" aria-hidden="true"></span><small></small>';
-        label.querySelector("small").textContent = icon.label;
+        if (!isDefault) {
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.value = icon.id;
+          input.checked = myIcons.has(icon.id) || staged.has(icon.id);
+          label.appendChild(input);
+        }
+        const glyph = document.createElement("span");
+        glyph.className = "arn-icon arn-icon-" + icon.id;
+        glyph.setAttribute("aria-hidden", "true");
+        label.appendChild(glyph);
+        const caption = document.createElement("small");
+        caption.textContent = icon.label;
+        label.appendChild(caption);
         const checkbox = label.querySelector("input");
         if (checkbox) checkbox.addEventListener("change", function (event) {
           const top = window.scrollY;
@@ -343,13 +391,27 @@ document.addEventListener("DOMContentLoaded", function () {
       pageStatus.textContent = filteredIcons.length ? "Showing " + shown.toLocaleString() + " of " + filteredIcons.length.toLocaleString() + " icons — scroll to load more" : "No matching icons";
       if (preserveScroll) grid.scrollTop = previousScrollTop;
     }
+    /** Category row button: a bold name and an empty count line the caller fills. */
+    function categoryButton(name) {
+      const button = document.createElement("button");
+      button.type = "button";
+      const title = document.createElement("strong");
+      title.textContent = name;
+      button.appendChild(title);
+      button.appendChild(document.createElement("small"));
+      return button;
+    }
     function renderCategories() {
       categoriesRoot.innerHTML = "";
-      categorySelect.innerHTML = '<option value="' + defaultCategory + '">Default Icons (' + (catalog.default_icons || []).length + ')</option>';
+      categorySelect.innerHTML = "";
+      const defaultOption = document.createElement("option");
+      defaultOption.value = defaultCategory;
+      defaultOption.textContent = "Default Icons (" + (catalog.default_icons || []).length + ")";
+      categorySelect.appendChild(defaultOption);
       const saved = new Set((arnsmesuIconManager.enabledCategories || []).map(String));
       const defaultRow = document.createElement("div");
       defaultRow.className = "arnsmesu-icon-category is-default";
-      defaultRow.innerHTML = '<button type="button"><strong>Default Icons</strong><small></small></button>';
+      defaultRow.appendChild(categoryButton("Default Icons"));
       defaultRow.querySelector("small").textContent = (catalog.default_icons || []).length.toLocaleString() + " icons";
       defaultRow.querySelector("button").addEventListener("click", function (event) {
         event.preventDefault();
@@ -366,8 +428,17 @@ document.addEventListener("DOMContentLoaded", function () {
         const category = catalog.categories[slug];
         const row = document.createElement("div");
         row.className = "arnsmesu-icon-category";
-        row.innerHTML = '<button type="button"><strong></strong><small></small></button><label class="arnsmesu-switch"><input type="checkbox" name="' + arnsmesuIconManager.optionKey + '[enabled_icon_categories][]" value="' + slug + '"' + (saved.has(slug) ? " checked" : "") + '><span></span></label>';
-        row.querySelector("strong").textContent = category.label;
+        row.appendChild(categoryButton(category.label));
+        const toggle = document.createElement("label");
+        toggle.className = "arnsmesu-switch";
+        const toggleInput = document.createElement("input");
+        toggleInput.type = "checkbox";
+        toggleInput.name = arnsmesuIconManager.optionKey + "[enabled_icon_categories][]";
+        toggleInput.value = slug;
+        toggleInput.checked = saved.has(slug);
+        toggle.appendChild(toggleInput);
+        toggle.appendChild(document.createElement("span"));
+        row.appendChild(toggle);
         row.querySelector("small").textContent = category.count.toLocaleString() + " icons";
         row.querySelector("button").addEventListener("click", function (event) {
           event.preventDefault();

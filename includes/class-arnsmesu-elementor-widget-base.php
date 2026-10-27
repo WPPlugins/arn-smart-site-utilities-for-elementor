@@ -14,4 +14,64 @@ abstract class ARNSMESU_Elementor_Widget_Base extends \Elementor\Widget_Base {
 	public function has_widget_inner_wrapper(): bool {
 		return false;
 	}
+
+	/**
+	 * Marker of a widget that comes with sample content, the same hidden setting ARN
+	 * Smart Vendix saves for its copy of the widget. Elementor saves it even at its
+	 * default value. Vendix applies its older defaults to an element without the
+	 * marker, so every widget of this plugin that has sample content adds it: an
+	 * element built here then keeps its look when Vendix draws it.
+	 *
+	 * @return void
+	 */
+	protected function add_sample_marker() {
+		$this->add_control(
+			'sample_content',
+			array(
+				'type'         => \Elementor\Controls_Manager::HIDDEN,
+				'default'      => 'yes',
+				'save_default' => true,
+			)
+		);
+	}
+
+	/**
+	 * HTML tag choice for card and item titles, so the page keeps a correct
+	 * H1–H6 outline. The default keeps the tag the widget always printed.
+	 */
+	protected function item_title_tag_options() {
+		return array( 'h1' => 'H1', 'h2' => 'H2', 'h3' => 'H3', 'h4' => 'H4', 'h5' => 'H5', 'h6' => 'H6', 'div' => 'DIV', 'p' => 'P', 'span' => 'SPAN' );
+	}
+
+	protected function add_item_title_tag_control( $id, $label, $default = 'h3', $extra = array() ) {
+		$this->add_control( $id, array_merge( array(
+			'label'       => $label,
+			'type'        => \Elementor\Controls_Manager::SELECT,
+			'default'     => $default,
+			'options'     => $this->item_title_tag_options(),
+			'description' => __( 'Pick the level that fits the page outline: one H1 per page, then H2, H3…', 'arn-smart-site-utilities-for-elementor' ),
+		), $extra ) );
+	}
+
+	protected function item_title_tag( $settings, $id, $default = 'h3' ) {
+		$tag = isset( $settings[ $id ] ) ? (string) $settings[ $id ] : $default;
+		return array_key_exists( $tag, $this->item_title_tag_options() ) ? $tag : $default;
+	}
+
+	/**
+	 * Editor icon for a Start or End alignment option.
+	 *
+	 * Start and End follow the reading direction, so on an RTL site Start is
+	 * the right side. Like Elementor's own alignment controls, the icon is
+	 * swapped on RTL sites so it shows where the item will actually go.
+	 *
+	 * @param string $prefix Elementor icon prefix, e.g. "eicon-h-align-" or "eicon-text-align-".
+	 * @param string $side   "start" or "end".
+	 * @return string
+	 */
+	protected static function inline_side_icon( $prefix, $side ) {
+		$left_is_start = ! is_rtl();
+		$is_start      = 'start' === $side;
+		return $prefix . ( $is_start === $left_is_start ? 'left' : 'right' );
+	}
 }

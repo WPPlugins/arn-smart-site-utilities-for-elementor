@@ -1,0 +1,930 @@
+/*
+ * Setup wizard (VDX-F-008): ARN Utilities → Setup. Loaded on that screen only.
+ * Logical properties throughout, so the wizard mirrors in right-to-left admin.
+ * Colors: the WordPress admin palette and the Vendix orange. White text and the
+ * controls and borders that show a state use the strong orange (at least 4.5:1 with
+ * white); the light orange is only for halos and backgrounds.
+ */
+
+.arnsmesu-setup {
+	--arnsmesu-setup-text: #1d2327;
+	--arnsmesu-setup-muted: #646970;
+	--arnsmesu-setup-border: #dcdcde;
+	--arnsmesu-setup-field: #8c8f94;
+	--arnsmesu-setup-off: #c3c4c7;
+	--arnsmesu-setup-soft: #f6f7f7;
+	--arnsmesu-setup-stripe: #f0f0f1;
+	--arnsmesu-setup-stripes: repeating-linear-gradient(45deg, var(--arnsmesu-setup-soft), var(--arnsmesu-setup-soft) 10px, var(--arnsmesu-setup-stripe) 10px, var(--arnsmesu-setup-stripe) 20px);
+	--arnsmesu-setup-blue: var(--wp-admin-theme-color, #2271b1);
+	--arnsmesu-setup-blue-soft: #f0f6fc;
+	--arnsmesu-setup-blue-line: #c5d9ed;
+	--arnsmesu-setup-green: #008a20;
+	--arnsmesu-setup-green-soft: #edfaef;
+	--arnsmesu-setup-green-line: #b8e6bf;
+	--arnsmesu-setup-red: #d63638;
+	--arnsmesu-setup-red-soft: #fcf0f1;
+	--arnsmesu-setup-red-line: #ffabaf;
+	--arnsmesu-setup-amber: #8a6100;
+	--arnsmesu-setup-amber-soft: #fcf9e8;
+	--arnsmesu-setup-amber-line: #f2d675;
+	--arnsmesu-setup-vx-strong: #b85300;
+	--arnsmesu-setup-vx-stronger: #9a4500;
+	--arnsmesu-setup-vx-soft: #fff4e5;
+	max-width: 1180px;
+	color: var(--arnsmesu-setup-text);
+}
+
+/* The wizard: step list beside the step ---------------------------------------- */
+
+.arnsmesu-setup__wizard {
+	display: grid;
+	grid-template-columns: 230px minmax(0, 1fr);
+	min-height: 520px;
+	margin-block-start: 20px;
+	border: 1px solid var(--arnsmesu-setup-border);
+	border-radius: 10px;
+	overflow: hidden;
+	background: #fff;
+}
+
+.arnsmesu-setup__steps {
+	padding-block: 22px;
+	border-inline-end: 1px solid var(--arnsmesu-setup-border);
+	background: var(--arnsmesu-setup-soft);
+}
+
+.arnsmesu-setup__brand {
+	margin: 0;
+	padding-block: 0 18px;
+	padding-inline: 22px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.arnsmesu-setup__brand > span:first-child {
+	color: var(--arnsmesu-setup-vx-strong);
+}
+
+/* The "Free" mark of the brand and the "Pro" mark of the Vendix Pro levels. */
+.arnsmesu-setup__badge {
+	display: inline-block;
+	margin-inline-start: 4px;
+	padding: 0 6px;
+	border: 1px solid var(--arnsmesu-setup-border);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--arnsmesu-setup-muted);
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 16px;
+	vertical-align: middle;
+}
+
+.arnsmesu-setup__badge.is-pro {
+	border-color: var(--arnsmesu-setup-vx-strong);
+	color: var(--arnsmesu-setup-vx-strong);
+}
+
+.arnsmesu-setup__steps ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: arnsmesu-setup-step;
+}
+
+.arnsmesu-setup__steps li {
+	position: relative;
+	margin: 0;
+	padding-block: 8px;
+	padding-inline: 54px 22px;
+	color: var(--arnsmesu-setup-muted);
+	counter-increment: arnsmesu-setup-step;
+}
+
+.arnsmesu-setup__steps li::before {
+	content: counter(arnsmesu-setup-step);
+	position: absolute;
+	inset-block-start: 7px;
+	inset-inline-start: 22px;
+	box-sizing: border-box;
+	width: 22px;
+	height: 22px;
+	border: 1px solid var(--arnsmesu-setup-border);
+	border-radius: 50%;
+	background: #fff;
+	font-size: 11px;
+	line-height: 20px;
+	text-align: center;
+}
+
+.arnsmesu-setup__steps li.is-done {
+	color: var(--arnsmesu-setup-text);
+}
+
+.arnsmesu-setup__steps li.is-done::before {
+	content: "✓";
+	border-color: var(--arnsmesu-setup-green);
+	background: var(--arnsmesu-setup-green);
+	color: #fff;
+}
+
+.arnsmesu-setup__steps li.is-current {
+	background: var(--arnsmesu-setup-vx-soft);
+	color: var(--arnsmesu-setup-text);
+	font-weight: 600;
+}
+
+.arnsmesu-setup__steps li.is-current::before {
+	border-color: var(--arnsmesu-setup-vx-strong);
+	background: var(--arnsmesu-setup-vx-strong);
+	color: #fff;
+}
+
+.arnsmesu-setup__steps li a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.arnsmesu-setup__steps li a:hover,
+.arnsmesu-setup__steps li a:focus {
+	color: var(--arnsmesu-setup-blue);
+	text-decoration: underline;
+}
+
+.arnsmesu-setup__exits {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-block: 22px 0;
+	margin-inline: 22px;
+}
+
+.arnsmesu-setup__exit {
+	color: var(--arnsmesu-setup-muted);
+	font-size: 12px;
+}
+
+.arnsmesu-setup__main {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+/* The step progress replaces the step list on narrow screens. */
+.arnsmesu-setup__progress {
+	display: none;
+	padding: 12px 16px;
+	border-block-end: 1px solid var(--arnsmesu-setup-border);
+	background: var(--arnsmesu-setup-soft);
+}
+
+.arnsmesu-setup__progress p {
+	margin: 0;
+}
+
+.arnsmesu-setup__progress progress {
+	display: block;
+	width: 100%;
+	height: 6px;
+	margin-block-start: 6px;
+	border: 0;
+	border-radius: 3px;
+	background: var(--arnsmesu-setup-border);
+	appearance: none;
+	overflow: hidden;
+}
+
+.arnsmesu-setup__progress progress::-webkit-progress-bar {
+	border-radius: 3px;
+	background: var(--arnsmesu-setup-border);
+}
+
+.arnsmesu-setup__progress progress::-webkit-progress-value {
+	border-radius: 3px;
+	background: var(--arnsmesu-setup-vx-strong);
+}
+
+.arnsmesu-setup__progress progress::-moz-progress-bar {
+	border-radius: 3px;
+	background: var(--arnsmesu-setup-vx-strong);
+}
+
+.arnsmesu-setup__form {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+}
+
+.arnsmesu-setup__body {
+	flex: 1;
+	padding: 30px 36px;
+}
+
+.arnsmesu-setup__body h2,
+.arnsmesu-setup__panel h2 {
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 21px;
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+.arnsmesu-setup__lead {
+	margin: 0 0 22px;
+	color: var(--arnsmesu-setup-muted);
+	font-size: 14px;
+}
+
+.arnsmesu-setup__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-block: 14px;
+	padding-inline: 36px;
+	border-block-start: 1px solid var(--arnsmesu-setup-border);
+	background: var(--arnsmesu-setup-soft);
+}
+
+.arnsmesu-setup__foot-end {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* The screen while Vendix Pro is active: one card. */
+.arnsmesu-setup__panel {
+	margin-block-start: 20px;
+	padding: 30px 36px;
+	border: 1px solid var(--arnsmesu-setup-border);
+	border-radius: 10px;
+	background: #fff;
+}
+
+/* Buttons ------------------------------------------------------------------------ */
+
+.arnsmesu-setup__btn {
+	display: inline-block;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 6px 14px;
+	border: 1px solid var(--arnsmesu-setup-blue);
+	border-radius: 4px;
+	background: #fff;
+	color: var(--arnsmesu-setup-blue);
+	font: inherit;
+	font-size: 13px;
+	line-height: 1.6;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.arnsmesu-setup__btn:hover,
+.arnsmesu-setup__btn:focus {
+	background: var(--arnsmesu-setup-blue-soft);
+	color: var(--arnsmesu-setup-blue);
+}
+
+.arnsmesu-setup__btn:focus-visible {
+	outline: 2px solid var(--arnsmesu-setup-blue);
+	outline-offset: 1px;
+}
+
+.arnsmesu-setup__btn.is-primary {
+	border-color: var(--arnsmesu-setup-vx-strong);
+	background: var(--arnsmesu-setup-vx-strong);
+	color: #fff;
+}
+
+.arnsmesu-setup__btn.is-primary:hover,
+.arnsmesu-setup__btn.is-primary:focus {
+	border-color: var(--arnsmesu-setup-vx-stronger);
+	background: var(--arnsmesu-setup-vx-stronger);
+	color: #fff;
+}
+
+.arnsmesu-setup__btn.is-link {
+	border-color: transparent;
+	background: transparent;
+}
+
+.arnsmesu-setup__btn.is-link:hover,
+.arnsmesu-setup__btn.is-link:focus {
+	text-decoration: underline;
+}
+
+.arnsmesu-setup__btn.is-danger {
+	border-color: var(--arnsmesu-setup-red);
+	color: var(--arnsmesu-setup-red);
+}
+
+.arnsmesu-setup__btn.is-danger:hover,
+.arnsmesu-setup__btn.is-danger:focus {
+	background: var(--arnsmesu-setup-red-soft);
+	color: var(--arnsmesu-setup-red);
+}
+
+.arnsmesu-setup__btn[disabled] {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.arnsmesu-setup__btn[hidden] {
+	display: none;
+}
+
+.arnsmesu-setup__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 18px 0 0;
+}
+
+/* Cards, rows and statuses ------------------------------------------------------ */
+
+.arnsmesu-setup__cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.arnsmesu-setup__card {
+	padding: 16px;
+	border: 1px solid var(--arnsmesu-setup-border);
+	border-radius: 10px;
+	background: #fff;
+}
+
+/* The chosen card and option: the strong orange (3:1 and more on white for a state), the light one as a halo. */
+.arnsmesu-setup__card:has(input:checked) {
+	border-color: var(--arnsmesu-setup-vx-strong);
+	box-shadow: 0 0 0 2px var(--arnsmesu-setup-vx-soft);
+}
+
+.arnsmesu-setup__card h3 {
+	margin: 0 0 4px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.arnsmesu-setup__card p {
+	margin: 0 0 10px;
+	color: var(--arnsmesu-setup-muted);
+}
+
+.arnsmesu-setup__card ul {
+	margin: 6px 0 0;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
+.arnsmesu-setup__card li {
+	margin-block-end: 4px;
+}
+
+.arnsmesu-setup__thumb {
+	display: grid;
+	place-items: center;
+	height: 86px;
+	margin: 0 0 12px;
+	border-radius: 8px;
+	background: var(--arnsmesu-setup-stripes);
+	color: var(--arnsmesu-setup-field);
+}
+
+.arnsmesu-setup__thumb .dashicons {
+	width: 32px;
+	height: 32px;
+	font-size: 32px;
+}
+
+.arnsmesu-setup__levels {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.arnsmesu-setup__level,
+.arnsmesu-setup__option,
+.arnsmesu-setup__toggle,
+.arnsmesu-setup__check {
+	position: relative;
+	cursor: pointer;
+}
+
+.arnsmesu-setup__level > span {
+	display: inline-block;
+	padding: 4px 10px;
+	border: 1px solid var(--arnsmesu-setup-border);
+	border-radius: 14px;
+	background: #fff;
+	font-size: 12px;
+}
+
+.arnsmesu-setup__level input:checked + span {
+	border-color: var(--arnsmesu-setup-vx-strong);
+	background: var(--arnsmesu-setup-vx-strong);
+	color: #fff;
+}
+
+/* A Vendix Pro level: shown, not a choice. */
+.arnsmesu-setup__level.is-pro {
+	cursor: default;
+}
+
+.arnsmesu-setup__level.is-pro > span {
+	border-style: dashed;
+	background: var(--arnsmesu-setup-soft);
+	color: var(--arnsmesu-setup-muted);
+}
+
+.arnsmesu-setup__level input:focus-visible + span,
+.arnsmesu-setup__option input:focus-visible + span,
+.arnsmesu-setup__toggle input:focus-visible + .arnsmesu-setup__track,
+.arnsmesu-setup__check input:focus-visible + .arnsmesu-setup__box {
+	outline: 2px solid var(--arnsmesu-setup-blue);
+	outline-offset: 2px;
+}
+
+.arnsmesu-setup__rows {
+	border: 1px solid var(--arnsmesu-setup-border);
+	border-radius: 8px;
+}
+
+.arnsmesu-setup__rows--spaced {
+	margin-block-start: 18px;
+}
+
+.arnsmesu-setup__rows--notes {
+	border-color: var(--arnsmesu-setup-amber-line);
+	background: var(--arnsmesu-setup-amber-soft);
+}
+
+.arnsmesu-setup__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 11px 14px;
+	border-block-end: 1px solid var(--arnsmesu-setup-border);
+}
+
+.arnsmesu-setup__row:last-child {
+	border-block-end: 0;
+}
+
+/* A row that is a group of choices (What do you sell?): a fieldset without its own frame. */
+.arnsmesu-setup__row--choice {
+	flex-wrap: wrap;
+	min-inline-size: 0;
+	margin: 0;
+	border-inline: 0;
+	border-block-start: 0;
+}
+
+.arnsmesu-setup__row--choice:disabled {
+	opacity: 0.6;
+}
+
+.arnsmesu-setup__row strong {
+	display: block;
+	font-weight: 600;
+}
+
+.arnsmesu-setup__row-label {
+	flex: 1;
+	cursor: pointer;
+}
+
+.arnsmesu-setup__row--choice .arnsmesu-setup__row-label {
+	cursor: default;
+}
+
+.arnsmesu-setup__desc {
+	display: block;
+	color: var(--arnsmesu-setup-muted);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.arnsmesu-setup__group-title {
+	margin: 18px 0 6px;
+	padding: 0;
+	color: var(--arnsmesu-setup-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.arnsmesu-setup__lead + .arnsmesu-setup__group-title,
+.arnsmesu-setup__lead + .arnsmesu-setup__choices {
+	margin-block-start: 0;
+}
+
+.arnsmesu-setup__status {
+	flex: none;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.arnsmesu-setup__status.is-ok {
+	color: var(--arnsmesu-setup-green);
+}
+
+.arnsmesu-setup__status.is-warn {
+	color: var(--arnsmesu-setup-amber);
+}
+
+.arnsmesu-setup__status.is-error {
+	color: var(--arnsmesu-setup-red);
+}
+
+.arnsmesu-setup__note {
+	margin: 12px 0 0;
+	color: var(--arnsmesu-setup-muted);
+	font-size: 12px;
+}
+
+/* Feature switches: the checkbox stays for keyboards and screen readers, the track shows it. */
+.arnsmesu-setup__toggle {
+	flex: none;
+}
+
+.arnsmesu-setup__track {
+	display: block;
+	position: relative;
+	width: 36px;
+	height: 20px;
+	border-radius: 10px;
+	background: var(--arnsmesu-setup-off);
+	cursor: pointer;
+}
+
+.arnsmesu-setup__track::after {
+	content: "";
+	position: absolute;
+	inset-block-start: 2px;
+	inset-inline-start: 2px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #fff;
+	transition: inset-inline-start 0.15s ease;
+}
+
+.arnsmesu-setup__toggle input:checked + .arnsmesu-setup__track {
+	background: var(--arnsmesu-setup-vx-strong);
+}
+
+.arnsmesu-setup__toggle input:checked + .arnsmesu-setup__track::after {
+	inset-inline-start: 18px;
+}
+
+.arnsmesu-setup__toggle input:disabled + .arnsmesu-setup__track {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Check boxes of the Look and Apply steps. */
+.arnsmesu-setup__check {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 10px 0;
+}
+
+.arnsmesu-setup__box {
+	flex: none;
+	box-sizing: border-box;
+	width: 16px;
+	height: 16px;
+	margin-block-start: 2px;
+	border: 1px solid var(--arnsmesu-setup-field);
+	border-radius: 3px;
+	background: #fff;
+}
+
+.arnsmesu-setup__check input:checked + .arnsmesu-setup__box {
+	border-color: var(--arnsmesu-setup-vx-strong);
+	background: var(--arnsmesu-setup-vx-strong);
+	box-shadow: inset 0 0 0 3px #fff;
+}
+
+.arnsmesu-setup__check input:disabled + .arnsmesu-setup__box {
+	opacity: 0.5;
+}
+
+.arnsmesu-setup__summary + .arnsmesu-setup__check {
+	margin-block-start: 18px;
+}
+
+/* Notes ------------------------------------------------------------------------- */
+
+.arnsmesu-setup__callout {
+	margin: 0 0 18px;
+	padding: 12px 14px;
+	border: 1px solid var(--arnsmesu-setup-blue-line);
+	border-radius: 8px;
+	background: var(--arnsmesu-setup-blue-soft);
+}
+
+.arnsmesu-setup__callout.is-warn {
+	border-color: var(--arnsmesu-setup-amber-line);
+	background: var(--arnsmesu-setup-amber-soft);
+}
+
+.arnsmesu-setup__callout.is-ok {
+	border-color: var(--arnsmesu-setup-green-line);
+	background: var(--arnsmesu-setup-green-soft);
+}
+
+.arnsmesu-setup__callout.is-error {
+	border-color: var(--arnsmesu-setup-red-line);
+	background: var(--arnsmesu-setup-red-soft);
+}
+
+.arnsmesu-setup__check + .arnsmesu-setup__callout,
+.arnsmesu-setup__run + .arnsmesu-setup__callout,
+.arnsmesu-setup__callout + .arnsmesu-setup__callout {
+	margin-block-start: 14px;
+}
+
+.arnsmesu-setup__summary {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+}
+
+/* Look: colors and fonts --------------------------------------------------------------- */
+
+.arnsmesu-setup__choices {
+	min-inline-size: 0;
+	margin: 18px 0 0;
+	padding: 0;
+	border: 0;
+}
+
+.arnsmesu-setup__choices legend.arnsmesu-setup__group-title {
+	margin: 0 0 6px;
+}
+
+.arnsmesu-setup__swatches,
+.arnsmesu-setup__fonts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.arnsmesu-setup__swatch,
+.arnsmesu-setup__font {
+	display: block;
+	box-sizing: border-box;
+	border: 1px solid var(--arnsmesu-setup-border);
+	border-radius: 8px;
+}
+
+.arnsmesu-setup__swatch {
+	width: 108px;
+	padding: 8px;
+	font-size: 11px;
+	text-align: center;
+}
+
+.arnsmesu-setup__swatch svg {
+	display: block;
+	margin: 0 auto 6px;
+}
+
+.arnsmesu-setup__font {
+	width: 170px;
+	padding: 10px;
+}
+
+.arnsmesu-setup__font b {
+	display: block;
+	font-size: 16px;
+}
+
+.arnsmesu-setup__option input:checked + span {
+	border-color: var(--arnsmesu-setup-vx-strong);
+	box-shadow: 0 0 0 2px var(--arnsmesu-setup-vx-soft);
+}
+
+/* Company --------------------------------------------------------------------------- */
+
+.arnsmesu-setup__fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px 20px;
+}
+
+.arnsmesu-setup__field.is-wide {
+	grid-column: 1 / -1;
+}
+
+.arnsmesu-setup__field label {
+	display: block;
+	margin: 0 0 4px;
+	font-weight: 600;
+}
+
+.arnsmesu-setup__field input,
+.arnsmesu-setup__field textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+}
+
+.arnsmesu-setup__optional {
+	color: var(--arnsmesu-setup-muted);
+	font-weight: 400;
+}
+
+.arnsmesu-setup__logo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.arnsmesu-setup__logo input {
+	flex: 1 1 220px;
+	width: auto;
+}
+
+.arnsmesu-setup__logo-preview {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 120px;
+	height: 48px;
+	border-radius: 8px;
+	background: var(--arnsmesu-setup-stripes);
+	overflow: hidden;
+}
+
+.arnsmesu-setup__logo-preview img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+/* Apply progress ---------------------------------------------------------------------- */
+
+.arnsmesu-setup__run {
+	margin: 18px 0 0;
+	padding: 0;
+	border: 1px solid var(--arnsmesu-setup-border);
+	border-radius: 8px;
+	list-style: none;
+}
+
+.arnsmesu-setup__run li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 0;
+	padding: 9px 14px;
+	border-block-end: 1px solid var(--arnsmesu-setup-border);
+	color: var(--arnsmesu-setup-muted);
+}
+
+.arnsmesu-setup__run li:last-child {
+	border-block-end: 0;
+}
+
+.arnsmesu-setup__run li.is-running {
+	background: var(--arnsmesu-setup-vx-soft);
+	color: var(--arnsmesu-setup-text);
+	font-weight: 600;
+}
+
+.arnsmesu-setup__run li.is-done,
+.arnsmesu-setup__run li.is-failed {
+	color: var(--arnsmesu-setup-text);
+}
+
+.arnsmesu-setup__run small {
+	display: block;
+	color: var(--arnsmesu-setup-amber);
+	font-weight: 400;
+}
+
+/* Undo window ------------------------------------------------------------------------- */
+
+.arnsmesu-setup__dialog {
+	box-sizing: border-box;
+	width: calc(100% - 32px);
+	max-width: 560px;
+	padding: 22px 24px;
+	border: 0;
+	border-radius: 10px;
+	background: #fff;
+	color: var(--arnsmesu-setup-text);
+}
+
+.arnsmesu-setup__dialog::backdrop {
+	background: rgba(29, 35, 39, 0.55);
+}
+
+.arnsmesu-setup__dialog h3 {
+	margin: 0 0 8px;
+	font-size: 17px;
+}
+
+.arnsmesu-setup__undo-list {
+	margin: 8px 0 14px;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
+.arnsmesu-setup__dialog-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+/* Narrow screens: one column, the step progress instead of the step list; Exit and Undo stay. */
+@media (max-width: 900px) {
+	.arnsmesu-setup__wizard {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.arnsmesu-setup__steps {
+		padding-block: 10px;
+		padding-inline: 16px;
+		border-block-end: 1px solid var(--arnsmesu-setup-border);
+		border-inline-end: 0;
+	}
+
+	.arnsmesu-setup__brand,
+	.arnsmesu-setup__steps ol {
+		display: none;
+	}
+
+	.arnsmesu-setup__exits {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		margin: 0;
+	}
+
+	.arnsmesu-setup__progress {
+		display: block;
+	}
+
+	.arnsmesu-setup__cards,
+	.arnsmesu-setup__fields,
+	.arnsmesu-setup__summary {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.arnsmesu-setup__body,
+	.arnsmesu-setup__panel {
+		padding: 18px 16px;
+	}
+
+	.arnsmesu-setup__body h2,
+	.arnsmesu-setup__panel h2 {
+		font-size: 18px;
+	}
+
+	.arnsmesu-setup__lead {
+		font-size: 13px;
+	}
+
+	.arnsmesu-setup__foot {
+		padding: 12px 16px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.arnsmesu-setup__track::after {
+		transition: none;
+	}
+}
+
+/* High contrast mode: the chosen options and switches keep a visible mark in system colors. */
+@media (forced-colors: active) {
+	.arnsmesu-setup__card:has(input:checked),
+	.arnsmesu-setup__option input:checked + span,
+	.arnsmesu-setup__level input:checked + span {
+		outline: 3px solid Highlight;
+	}
+
+	.arnsmesu-setup__track,
+	.arnsmesu-setup__box {
+		border: 1px solid ButtonText;
+	}
+
+	.arnsmesu-setup__toggle input:checked + .arnsmesu-setup__track,
+	.arnsmesu-setup__check input:checked + .arnsmesu-setup__box {
+		background: Highlight;
+	}
+
+	.arnsmesu-setup__track::after {
+		background: ButtonText;
+	}
+}

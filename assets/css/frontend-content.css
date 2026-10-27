@@ -75,7 +75,8 @@
 	vertical-align: middle;
 	fill: currentColor;
 }
-.arnsmesu-list-block__marker-image  {
+/* Two classes keep the size above Elementor's ".elementor img { height: auto }". */
+.arnsmesu-list-block__marker .arnsmesu-list-block__marker-image  {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -122,6 +123,12 @@
 .arnsmesu-list-block--simple .arnsmesu-list-block__item  {
 	background: transparent;
 }
+/* Cards: each item on its own light card; the item Background, Border and Border radius controls replace it. */
+.arnsmesu-list-block--cards .arnsmesu-list-block__item  {
+	border: 1px solid var(--vendix-color-border, #d9dde5);
+	border-radius: 12px;
+	background: var(--vendix-color-bg-light, #f7f8fa);
+}
 .arnsmesu-list-block--simple.arnsmesu-list-block--alternating .arnsmesu-list-block__item:nth-child(even)  {
 	background: rgba(0, 0, 0, 0.025);
 }
@@ -150,6 +157,16 @@
 	column-gap: var(--arnsmesu-feature-column-gap);
 	row-gap: var(--arnsmesu-feature-row-gap);
 	width: 100%;
+}
+/*
+ * Fewer features than columns (--arnsmesu-feature-count from the markup): only as
+ * many columns as features, so no column stays empty and a single feature
+ * spans the full width. Browsers without min() in repeat() keep the rule above.
+ */
+@supports (grid-template-columns: repeat(min(1, 2), 1fr))  {
+	.arnsmesu-feature-block  {
+		grid-template-columns: repeat(min(var(--arnsmesu-feature-columns), var(--arnsmesu-feature-count, var(--arnsmesu-feature-columns))), minmax(0, 1fr));
+	}
 }
 .arnsmesu-feature-block__item  {
 	position: relative;
@@ -369,8 +386,13 @@
 .arnsmesu-feature-block--cards .arnsmesu-feature-block__number span  {
 	display: none;
 }
+/*
+ * The logical border already mirrors the corner on right-to-left pages; with
+ * the box turned 45deg the mark then needs no turn of its own (a turn here
+ * mirrored it a second time).
+ */
 [dir="rtl"] .arnsmesu-feature-block--cards .arnsmesu-feature-block__number:before  {
-	transform: rotate(90deg);
+	transform: none;
 }
 .arnsmesu-feature-block--cards .arnsmesu-feature-block__content  {
 	width: 100%;
@@ -590,10 +612,14 @@
 	padding: 7px 9px;
 	border-radius: 999px;
 }
+/*
+ * The inline button follows the text alignment of the content: centered on
+ * Centered Cards and the process steps, the content alignment control, or the
+ * button's own alignment control (text-align on this wrapper).
+ */
 .arnsmesu-feature-block__button-wrap  {
-	display: flex;
+	display: block;
 	width: 100%;
-	justify-content: flex-start;
 	margin-top: auto;
 	padding-top: 22px;
 }
@@ -603,11 +629,27 @@
 	flex-direction: column;
 	width: 100%;
 }
+/*
+ * Equal-height cards: the content column must fill the whole card and lay its
+ * children out as a column, otherwise the button wrapper's `margin-top:auto`
+ * has nothing to push against and the button sits right under the description
+ * instead of on a shared bottom line. Previously only the image-card and
+ * service layouts did this.
+ */
+.arnsmesu-feature-block--equal-height .arnsmesu-feature-block__content {
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+}
+.arnsmesu-feature-block--equal-height.arnsmesu-feature-block--image-with-icon .arnsmesu-feature-block__body {
+	align-items: stretch;
+}
 .arnsmesu-feature-block__button  {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 9px;
+	vertical-align: top;
 	font-weight: 700;
 	text-decoration: none;
 	color: inherit;
@@ -623,6 +665,11 @@
 .arnsmesu-feature-block__button-icon svg  {
 	display: block;
 	fill: currentColor;
+}
+/* Directional button icons point forward in RTL as well. */
+[dir="rtl"] .arnsmesu-feature-block__button-icon svg,
+[dir="rtl"] .arnsmesu-feature-block__button-icon i  {
+	transform: scaleX(-1);
 }
 .arnsmesu-feature-block__button:hover .arnsmesu-feature-block__button-icon  {
 	transform: translateX(4px);
@@ -757,7 +804,7 @@
 	z-index: 1;
 	top: calc(var(--arnsmesu-process-node-size) / 2 + 16px + var(--arnsmesu-process-connector-offset-y));
 	inset-inline-start: calc(50% + var(--arnsmesu-process-node-size) / 2);
-	width: calc(100% + var(--arnsmesu-feature-gap) - var(--arnsmesu-process-node-size));
+	width: calc((100% + var(--arnsmesu-feature-gap) - var(--arnsmesu-process-node-size)) * var(--arnsmesu-feature-connector, 1));
 	border-top: var(--arnsmesu-process-connector-width) solid var(--arnsmesu-process-connector-color);
 }
 .arnsmesu-feature-block--compact-process.arnsmesu-feature-block--connector-dotted .arnsmesu-feature-block__item:not(.is-last)::after,
@@ -774,10 +821,25 @@
 	color: var(--arnsmesu-process-connector-color);
 	font-size: 22px;
 	line-height: 1;
+	scale: var(--arnsmesu-feature-connector, 1);
 }
 [dir="rtl"] .arnsmesu-feature-block--compact-process.arnsmesu-feature-block--connector-arrow .arnsmesu-feature-block__item:not(.is-last)::after,
 [dir="rtl"] .arnsmesu-feature-block--timeline-horizontal.arnsmesu-feature-block--connector-arrow .arnsmesu-feature-block__item:not(.is-last)::after  {
 	content: "←";
+}
+/*
+ * A horizontal connector leads to the next feature in the same row. The
+ * feature that ends a row gets none (--arnsmesu-feature-connector: 0): its line
+ * would run past the grid edge and widen the page. --arnsmesu-feature-index
+ * (1, 2, 3…) comes from the markup; a row holds as many features as there are
+ * columns, or all of them when there are fewer. Browsers without mod() draw
+ * every connector but the last, as before.
+ */
+@supports (width: calc(1px * mod(3, 2)))  {
+	.arnsmesu-feature-block--compact-process .arnsmesu-feature-block__item,
+	.arnsmesu-feature-block--timeline-horizontal .arnsmesu-feature-block__item  {
+		--arnsmesu-feature-connector: min(1, mod(var(--arnsmesu-feature-index, 1), min(var(--arnsmesu-feature-columns), var(--arnsmesu-feature-count, var(--arnsmesu-feature-columns)))));
+	}
 }
 .arnsmesu-feature-block--timeline-vertical  {
 	grid-template-columns: 1fr !important;
@@ -833,27 +895,6 @@
 	box-sizing: border-box;
 }
 /* Final widget set. */
-.arnsmesu-widget-intro  {
-	margin-block-end: 28px;
-}
-.arnsmesu-widget-intro>*  {
-	margin-block-start: 0;
-}
-.arnsmesu-widget-intro__upper-title  {
-	font-size: .78rem;
-	font-weight: 700;
-	letter-spacing: .12em;
-	text-transform: uppercase;
-}
-.arnsmesu-widget-intro__title  {
-	margin: 0 0 10px;
-}
-.arnsmesu-widget-intro__subtitle  {
-	font-weight: 600;
-}
-.arnsmesu-widget-intro__description  {
-	color: var(--arnsmesu-color-muted,inherit);
-}
 .arnsmesu-get-in-touch__groups  {
 	display: grid;
 	gap: 28px;
@@ -891,6 +932,12 @@
 	line-height: 0;
 	transition: color .2s,background-color .2s,border-color .2s,box-shadow .2s;
 }
+/* The Icon Size control has no default: an inline SVG icon takes the text size, like a font icon. */
+.arnsmesu-contact-item__icon svg  {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
 .arnsmesu-contact-item__content  {
 	display: flex;
 	flex-direction: column;
@@ -899,17 +946,24 @@
 	min-width: 0;
 	box-sizing: border-box;
 }
-.arnsmesu-get-in-touch--social-icons .arnsmesu-contact-item--social .arnsmesu-contact-item__content  {
+/* Only a link that has an icon hides its text; without one it would be an invisible link. */
+.arnsmesu-get-in-touch--social-icons .arnsmesu-contact-item--social:has(.arnsmesu-contact-item__icon:not(:empty)) .arnsmesu-contact-item__content  {
 	display: none;
 }
+/* An icon-only link stays a comfortable touch target even with a small icon. */
 .arnsmesu-get-in-touch--social-icons .arnsmesu-contact-item--social  {
 	align-items: center;
 	display: inline-flex;
 	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
 }
+/* A value set to LTR or RTL (phone numbers are LTR) keeps its own direction; "Auto / Inherit" follows the page. */
 .arnsmesu-contact-item__value bdi  {
-	direction: inherit;
 	unicode-bidi: isolate;
+}
+.arnsmesu-contact-item__value bdi[dir="auto"]  {
+	direction: inherit;
 }
 .arnsmesu-contact-item__label  {
 	font-weight: 700;
@@ -928,36 +982,9 @@
   transition: none!important;
   }
 }
-/* Corporate controls and logical Process / Timeline layouts. */
-.arnsmesu-widget-intro  {
-	min-width: 0;
-	margin-inline: 0;
-	margin-block: 0 32px;
-}
-.arnsmesu-widget-intro__eyebrow  {
-	margin-block-end: 8px;
-	font-size: 0.78rem;
-	font-weight: 750;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-}
-.arnsmesu-widget-intro__title  {
-	margin: 0;
-}
-.arnsmesu-widget-intro__subtitle  {
-	margin-block-start: 8px;
-	font-weight: 650;
-}
-.arnsmesu-widget-intro__description  {
-	margin-block-start: 12px;
-}
-.arnsmesu-widget-intro__description >:first-child  {
-	margin-block-start: 0;
-}
-.arnsmesu-widget-intro__description >:last-child  {
-	margin-block-end: 0;
-}
-@media(max-width:767px)  {.arnsmesu-widget-intro  {
-  margin-block-end: 24px;
-  }
+/* Title HTML tag choice: a heading keeps the spacing of the former <div>. */
+:where(h1, h2, h3, h4, h5, h6, p).arnsmesu-feature-block__title,
+:where(h1, h2, h3, h4, h5, h6, p).arnsmesu-list-block__title {
+	margin-top: 0;
+	margin-bottom: 0;
 }

@@ -10,13 +10,58 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+/**
+ * Removes this plugin's data on the current site.
+ *
+ * @return bool Whether the administrator chose full cleanup on this site.
+ */
 function arnsmesu_uninstall_site_data() {
+	global $wpdb;
 	$delete_all_data = (bool) get_option( 'arnsmesu_delete_data_on_uninstall', 0 );
 
+	// Search & Replace lock and unfinished jobs are temporary state.
+	delete_option( 'arnsmesu_replace_lock' );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time uninstall lookup of temporary job options.
+	$replace_jobs = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'arnsmesu_replace_job_' ) . '%' ) );
+	foreach ( (array) $replace_jobs as $replace_job ) {
+		delete_option( $replace_job );
+	}
+	// The setup wizard's choices, the backup of its last apply and the one-time redirect.
+	foreach ( array( 'arnsmesu_setup_state', 'arnsmesu_setup_backup', 'arnsmesu_setup_redirect' ) as $setup_option ) {
+		delete_option( $setup_option );
+	}
+
 	if ( $delete_all_data ) {
-		foreach ( array( 'arnsmesu_settings', 'arnsmesu_version' ) as $option_name ) {
+		foreach ( array( 'arnsmesu_settings', 'arnsmesu_version', 'arnsmesu_site_report', 'arnsmesu_ai_usage', 'arnsmesu_replace_runs', 'arnsmesu_replace_db', 'arnsmesu_hf_index', 'arnsmesu_handover_seen' ) as $option_name ) {
 			delete_option( $option_name );
 		}
+		// The Search & Replace change log (old values kept for undo).
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- The plugin's own table, removed on uninstall only.
+		$wpdb->query( 'DROP TABLE IF EXISTS `' . $wpdb->prefix . 'arnsmesu_replace_log`' );
+
+		// Google fonts the Design System downloaded to uploads/arnsmesu-fonts.
+		require_once __DIR__ . '/includes/class-arnsmesu-google-fonts.php';
+		ARNSMESU_Google_Fonts::remove_all();
+
+		// Header & Footer layouts and Admin Notes; their meta goes with them.
+		do {
+			$post_ids = get_posts(
+				array(
+					'post_type'              => array( 'arnsmesu_layout', 'arnsmesu_note' ),
+					'post_status'            => 'any',
+					'posts_per_page'         => 100,
+					'fields'                 => 'ids',
+					'orderby'                => 'ID',
+					'order'                  => 'ASC',
+					'no_found_rows'          => true,
+					'update_post_meta_cache' => false,
+					'update_post_term_cache' => false,
+				)
+			);
+			foreach ( $post_ids as $post_id ) {
+				wp_delete_post( (int) $post_id, true );
+			}
+		} while ( ! empty( $post_ids ) );
 
 		foreach ( array(
 			'_arnsmesu_aeo_mode',
@@ -57,9 +102,16 @@ function arnsmesu_uninstall_site_data() {
 			'_arnsmesu_media_history',
 			'_arnsmesu_media_original_state',
 			'_arnsmesu_media_last_change_id',
+			'_arnsmesu_ai_usage',
+			'_arnsmesu_preview_links',
+			// The marks of the setup wizard on the pages it made (the pages stay: they are content).
+			'_arnsmesu_setup',
+			'_arnsmesu_setup_page',
 		) as $meta_key ) {
 			delete_post_meta_by_key( $meta_key );
 		}
+		// The setup wizard's mark on the menu it made (the menu stays).
+		delete_metadata( 'term', 0, '_arnsmesu_setup', '', true );
 	}
 
 	delete_option( 'arnsmesu_delete_data_on_uninstall' );
@@ -73,14 +125,29 @@ function arnsmesu_uninstall_site_data() {
 			wp_unschedule_event( (int) $timestamp, 'arnsmesu_media_auto_alt', (array) ( $event['args'] ?? array() ) );
 		}
 	}
+
+	return $delete_all_data;
 }
 
+// Sites where full cleanup was chosen; the shared ARN Free AI data (settings, encrypted keys, usage) goes only there.
+$arnsmesu_cleanup_sites = array();
 if ( is_multisite() ) {
 	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $arnsmesu_site_id ) {
 		switch_to_blog( (int) $arnsmesu_site_id );
-		arnsmesu_uninstall_site_data();
+		if ( arnsmesu_uninstall_site_data() ) {
+			$arnsmesu_cleanup_sites[] = (int) $arnsmesu_site_id;
+		}
 		restore_current_blog();
 	}
-} else {
-	arnsmesu_uninstall_site_data();
+} elseif ( arnsmesu_uninstall_site_data() ) {
+	$arnsmesu_cleanup_sites[] = get_current_blog_id();
+}
+
+// The closed setup reminder of every user (user meta is shared by the sites of a network).
+delete_metadata( 'user', 0, 'arnsmesu_setup_notice_dismissed', '', true );
+
+if ( $arnsmesu_cleanup_sites ) {
+	// Called once; it does nothing while another installed plugin still bundles ARN Free AI.
+	require_once __DIR__ . '/includes/arn-free-ai/uninstall.php';
+	arn_free_ai_uninstall( __DIR__, $arnsmesu_cleanup_sites );
 }

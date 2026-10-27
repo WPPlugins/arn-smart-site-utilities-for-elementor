@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 216">
+<view id="pack-crypto-currency-crypto-currency-bitcoin-shield" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.7301 14.7511V8.74864" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.7913 7.74823V8.74865" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.7913 14.7511V15.7516" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.7301 11.7499H13.2316C14.0603 11.7499 14.7322 12.4217 14.7322 13.2505V13.2505C14.7322 14.0793 14.0603 14.7511 13.2316 14.7511H9.7301V11.7499V11.7499Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.7301 8.74864H12.8814C13.7102 8.74864 14.382 9.42049 14.382 10.2493V10.2493C14.382 11.078 13.7102 11.7499 12.8814 11.7499H9.7301V8.74864V8.74864Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3.49646 10.7665C3.49646 15.1939 6.2448 19.1561 10.3916 20.7072L10.4217 20.7184C11.4396 21.0992 12.561 21.0988 13.5787 20.7174L13.603 20.7083C17.7536 19.1528 20.5035 15.1855 20.5035 10.7531V7.02816C20.5035 6.15292 19.9347 5.37926 19.0992 5.11831L12.5965 3.08724C12.2081 2.96592 11.7919 2.96592 11.4035 3.08724L4.90078 5.11825C4.06534 5.37919 3.49646 6.15285 3.49646 7.0281V10.7665Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-crypto-currency-crypto-currency-coins-arow-up" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="14.5566" cy="16.5575" r="4.44629" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 8.3985C12 9.39341 9.98496 10.1992 7.49902 10.1992C5.01219 10.1992 2.99715 9.39341 2.99715 8.3985" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.49812 13.8008C5.01219 13.8008 2.99715 12.9949 2.99715 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.9991 4.797H12V10.1993" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.49812 17.4023C5.01219 17.4023 2.99625 16.5964 2.99625 15.6015" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="7.49812" cy="4.797" rx="4.50187" ry="1.80075" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99624 4.797V15.6015" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.0029 3.99667V8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 5.9975L19.0029 3.99667L17.0021 5.9975" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-crypto-currency-crypto-currency-credit-card" viewBox="0 48 24 24"/>
+<svg y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.99625 6.99792H21.0038" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99834 17.0021H5.9975C4.33996 17.0021 2.99625 15.6584 2.99625 14.0008V5.9975C2.99625 4.33996 4.33996 2.99625 5.9975 2.99625H18.0025C19.66 2.99625 21.0038 4.33996 21.0038 5.9975V8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.99875 10.9996H6.99792" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.0627 13.4398L20.5641 15.9405C20.8455 16.2218 21.0038 16.6035 21.0038 17.0015C21.0038 17.3995 20.8458 17.7812 20.5644 18.0627L18.0637 20.5641C17.7823 20.8455 17.4007 21.0038 17.0027 21.0038C16.6047 21.0038 16.2229 20.8458 15.9415 20.5644L13.4401 18.0637C13.1586 17.7823 13.0004 17.4007 13.0004 17.0027C13.0004 16.6047 13.1584 16.2229 13.4398 15.9415L15.9405 13.4401C16.2218 13.1586 16.6035 13.0004 17.0015 13.0004C17.3995 13.0004 17.7812 13.1584 18.0627 13.4398V13.4398Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-crypto-currency-crypto-currency-lock-protection-circle" viewBox="0 72 24 24"/>
+<svg y="72" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 20.0033C7.02737 20.0033 2.99625 15.9722 2.99625 10.9996C2.99625 6.02695 7.02737 1.99583 12 1.99583C16.9726 1.99583 21.0038 6.02695 21.0038 10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.0606 7.4373L15.562 9.93796C15.8435 10.2193 16.0017 10.601 16.0017 10.999C16.0017 11.397 15.8437 11.7787 15.5623 12.0602L13.0616 14.5616C12.7802 14.843 12.3986 15.0013 12.0006 15.0013C11.6026 15.0013 11.2208 14.8433 10.9394 14.5619L8.43802 12.0612C8.15655 11.7798 7.99833 11.3981 7.99833 11.0001C7.99833 10.6021 8.15633 10.2204 8.43772 9.93896L10.9384 7.4376C11.2198 7.15613 11.6014 6.99791 11.9994 6.99791C12.3974 6.99791 12.7792 7.15591 13.0606 7.4373V7.4373Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16.0017" y="18.0025" width="6.0025" height="4.00167" rx="1.25" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.2522 18.0025V16.752C17.2522 15.7851 18.036 15.0013 19.0029 15.0013V15.0013C19.9698 15.0013 20.7537 15.7851 20.7537 16.752V18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-crypto-currency-crypto-currency-server" viewBox="0 96 24 24"/>
+<svg y="96" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4.99708 5.9975V16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5.9975 20.0033H3.99666C3.44423 20.0031 2.99645 19.5553 2.99625 19.0029V17.0021C2.99645 16.4496 3.44423 16.0019 3.99666 16.0017H5.9975C6.54993 16.0019 6.99771 16.4496 6.99791 17.0021V19.0029C6.99771 19.5553 6.54993 20.0031 5.9975 20.0033V20.0033Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5.9975 20.0033H3.99666C3.44423 20.0031 2.99645 19.5553 2.99625 19.0029V17.0021C2.99645 16.4496 3.44423 16.0019 3.99666 16.0017H5.9975C6.54993 16.0019 6.99771 16.4496 6.99791 17.0021V19.0029C6.99771 19.5553 6.54993 20.0031 5.9975 20.0033V20.0033Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20.0033 5.9975H18.0025C17.4501 5.9973 17.0023 5.54952 17.0021 4.99708V2.99625C17.0023 2.44382 17.4501 1.99603 18.0025 1.99583H20.0033C20.5558 1.99603 21.0035 2.44382 21.0037 2.99625V4.99708C21.0035 5.54952 20.5558 5.9973 20.0033 5.9975Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5.9975 5.9975H3.99666C3.44423 5.9973 2.99645 5.54952 2.99625 4.99708V2.99625C2.99645 2.44382 3.44423 1.99603 3.99666 1.99583H5.9975C6.54993 1.99603 6.99771 2.44382 6.99791 2.99625V4.99708C6.99771 5.54952 6.54993 5.9973 5.9975 5.9975Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5.9975 5.9975H3.99666C3.44423 5.9973 2.99645 5.54952 2.99625 4.99708V2.99625C2.99645 2.44382 3.44423 1.99603 3.99666 1.99583H5.9975C6.54993 1.99603 6.99771 2.44382 6.99791 2.99625V4.99708C6.99771 5.54952 6.54993 5.9973 5.9975 5.9975Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99791 18.0025H8.99874" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.5015 19.4531C16.4742 19.453 16.4519 19.4751 16.4519 19.5024V19.5031C16.4519 19.5307 16.4742 19.5531 16.5019 19.5531C16.5295 19.5531 16.5519 19.5307 16.5519 19.5031C16.5519 19.4755 16.5295 19.4531 16.5019 19.4531H16.5015" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="10.9996" width="9.00375" height="11.0046" rx="2" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0025 16.5019H15.0013" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.0013 14.0008H18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.0021 3.99667H6.99791" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.0029 5.9975V7.99833" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-crypto-currency-crypto-currency-square-shield" viewBox="0 120 24 24"/>
+<svg y="120" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3.49646 10.7665C3.49646 15.1939 6.2448 19.1561 10.3916 20.7072L10.4217 20.7184C11.4396 21.0992 12.561 21.0988 13.5787 20.7174L13.603 20.7083C17.7536 19.1528 20.5035 15.1855 20.5035 10.7531V7.02816C20.5035 6.15292 19.9347 5.37926 19.0992 5.11831L12.5965 3.08724C12.2081 2.96592 11.7919 2.96592 11.4035 3.08724L4.90078 5.11825C4.06534 5.37919 3.49646 6.15285 3.49646 7.0281V10.7665Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.0606 8.43771L15.562 10.9384C15.8435 11.2198 16.0017 11.6014 16.0017 11.9994C16.0017 12.3974 15.8437 12.7792 15.5623 13.0606L13.0616 15.562C12.7802 15.8435 12.3986 16.0017 12.0006 16.0017C11.6026 16.0017 11.2208 15.8437 10.9394 15.5623L8.43801 13.0616C8.15654 12.7802 7.99832 12.3986 7.99832 12.0006C7.99832 11.6026 8.15632 11.2208 8.43771 10.9394L10.9384 8.43801C11.2198 8.15654 11.6014 7.99832 11.9994 7.99832C12.3974 7.99832 12.7792 8.15632 13.0606 8.43771V8.43771Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-crypto-currency-document-bitcoin-chart-analitycs" viewBox="0 144 24 24"/>
+<svg y="144" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.0033 10.9996V4.99708C20.0033 3.89205 19.1075 2.99625 18.0025 2.99625H4.99708C3.89205 2.99625 2.99625 3.89205 2.99625 4.99708V19.0029C2.99625 20.1079 3.89205 21.0037 4.99708 21.0037H10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0025 22.0042C15.7924 22.0042 14.0008 20.2125 14.0008 18.0025C14.0008 15.7924 15.7924 14.0008 18.0025 14.0008C20.2126 14.0008 22.0042 15.7924 22.0042 18.0025C22.0042 20.2125 20.2126 22.0042 18.0025 22.0042" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.8321 20.8321L18.0025 18.0025V14.007" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 14.0008V7.99832" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.05912 6.99791V7.99833" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.05912 14.0008V15.0012" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.99792 10.9996H10.4994C11.3281 10.9996 12 11.6714 12 12.5002V12.5002C12 13.329 11.3281 14.0008 10.4994 14.0008H6.99792V10.9996Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.99792 7.99832H10.1492C10.978 7.99832 11.6499 8.67017 11.6499 9.49895V9.49895C11.6499 10.3277 10.978 10.9996 10.1492 10.9996H6.99792V7.99832Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-crypto-currency-mobile-crypto-currency-send-pay-fast" viewBox="0 168 24 24"/>
+<svg y="168" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.99917 6.99792H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 9.99916H14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.7099 4.28956L21.711 6.29013C22.1018 6.68076 22.1019 7.31419 21.7112 7.70493L19.7107 9.70604C19.5231 9.89369 19.2687 9.99916 19.0033 9.99916C18.738 9.99916 18.4835 9.89383 18.2959 9.70624L16.2948 7.7057C15.9041 7.31507 15.904 6.68164 16.2946 6.2909L18.2951 4.28979C18.6857 3.89904 19.3192 3.89894 19.7099 4.28956Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 3.96379H14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 18.0025H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 13.0004V18.5027C16.0017 19.884 14.8819 21.0037 13.5006 21.0037H6.49771C5.11642 21.0037 3.99667 19.884 3.99667 18.5027V5.49729C3.99667 4.116 5.11642 2.99625 6.49771 2.99625H7.99833" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-crypto-currency-monitor-crypto-currency" viewBox="0 192 24 24"/>
+<svg y="192" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.0038 12V14.429C21.004 15.1113 20.7331 15.7658 20.2507 16.2483C19.7684 16.7309 19.114 17.0021 18.4317 17.0021H5.56833C4.88616 17.0021 4.23193 16.7311 3.74957 16.2488C3.2672 15.7664 2.99625 15.1122 2.99625 14.43V5.56832C2.99625 4.88615 3.2672 4.23192 3.74957 3.74956C4.23193 3.2672 4.88616 2.99625 5.56833 2.99625H7.99834" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 17.0021L14.501 21.0037" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99917 17.0021L9.49896 21.0037" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.14139 21.0037H15.8586" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99918 6.03037H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 9.03161H14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.7099 3.32202L21.711 5.32259C21.8987 5.51018 22.0042 5.76463 22.0042 6.02995C22.0042 6.29528 21.8988 6.54976 21.7112 6.7374L19.7107 8.73853C19.5231 8.92618 19.2686 9.03165 19.0033 9.03165C18.738 9.03165 18.4835 8.92632 18.2959 8.73873L16.2948 6.73816C15.9041 6.34753 15.904 5.7141 16.2946 5.32336L18.2952 3.32222C18.6858 2.93151 19.3192 2.93142 19.7099 3.32202Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 2.99624H14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

@@ -14,8 +14,9 @@ final class ARNSMESU_Frontend {
 		// Elementor's editor UI and preview run in separate documents. Register
 		// the ARN icon library here as well, then make it a preview-only
 		// dependency of the shared widget stylesheet. This keeps every widget and
-		// linked ARN Template icon visible inside the iframe without loading the
-		// large icon catalog on ordinary pages that do not need it.
+		// linked ARN Template icon visible inside the iframe, where the editor
+		// draws icons by class name, without loading the large icon catalog on
+		// ordinary pages: there each icon carries its own SVG address.
 		if ( class_exists( 'ARNSMESU_Icon_Library' ) ) {
 			ARNSMESU_Icon_Library::register_styles();
 		}
@@ -28,7 +29,7 @@ final class ARNSMESU_Frontend {
 		if ( $is_elementor_preview && class_exists( 'ARNSMESU_Icon_Library' ) ) {
 			// The preview iframe may render linked templates and previously saved icons
 			// that are not part of the current settings selection. Load every local pack
-			// only in the editor; ordinary frontend requests remain category-selective.
+			// only in the editor; ordinary frontend requests load only the shared icon rule.
 			$frontend_style_dependencies = ARNSMESU_Icon_Library::style_handles( true );
 		}
 
@@ -47,6 +48,14 @@ final class ARNSMESU_Frontend {
 			'arnsmesu-company-content' => 'frontend-company-content.css',
 			'arnsmesu-site-widgets' => 'frontend-site-widgets.css',
 			'arnsmesu-media'      => 'frontend-media.css',
+			'arnsmesu-counter'    => 'frontend-counter.css',
+			'arnsmesu-cta'        => 'frontend-cta.css',
+			'arnsmesu-breadcrumbs' => 'frontend-breadcrumbs.css',
+			'arnsmesu-content-grid' => 'frontend-content-grid.css',
+			'arnsmesu-news'       => 'frontend-news.css',
+			'arnsmesu-carousel'   => 'frontend-carousel.css',
+			'arnsmesu-hero'       => 'frontend-hero.css',
+			'arnsmesu-corporate'  => 'frontend-corporate.css',
 		);
 		foreach ( $style_modules as $handle => $filename ) {
 			wp_register_style( $handle, ARNSMESU_URL . 'assets/css/' . $filename, array( 'arnsmesu-frontend' ), ARNSMESU_VERSION );
@@ -64,6 +73,8 @@ final class ARNSMESU_Frontend {
 			'arnsmesu-navigation-runtime'   => 'frontend-navigation.js',
 			'arnsmesu-effects-runtime'      => 'frontend-effects.js',
 			'arnsmesu-site-widgets-runtime' => 'frontend-site-widgets.js',
+			'arnsmesu-news-runtime'         => 'frontend-news.js',
+			'arnsmesu-sliders-runtime'      => 'frontend-sliders.js',
 		);
 		foreach ( $script_modules as $handle => $filename ) {
 			$dependencies = array( 'elementor-frontend', 'arnsmesu-frontend' );

@@ -1,0 +1,289 @@
+/* Condition picker (ARNSMESU_Condition_Picker, condition-picker.js): the single pages, posts and terms of the Header & Footer display rules. */
+
+.arnsmesu-picker {
+	min-width: 0;
+}
+
+/* The field: the chips of the chosen values, then the text field. */
+.arnsmesu-picker__combo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	min-height: 30px;
+	padding: 2px 6px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	cursor: text;
+}
+
+.arnsmesu-picker__combo:focus-within {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.arnsmesu-picker__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-picker__chips:empty {
+	display: none;
+}
+
+.arnsmesu-picker__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	max-width: 100%;
+	margin: 0;
+	padding-block: 1px;
+	padding-inline: 8px 2px;
+	border-radius: 3px;
+	background: #eef4fa;
+	color: #135e96;
+	line-height: 1.6;
+}
+
+.arnsmesu-picker__chip-label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.arnsmesu-picker__chip small {
+	color: #646970;
+	white-space: nowrap;
+}
+
+.arnsmesu-picker__chip-remove {
+	padding: 0 5px;
+	border: 0;
+	border-radius: 2px;
+	background: none;
+	color: #646970;
+	font-size: 14px;
+	line-height: 1.4;
+	cursor: pointer;
+}
+
+.arnsmesu-picker__chip-remove:hover,
+.arnsmesu-picker__chip-remove:focus {
+	color: #b32d2e;
+}
+
+.arnsmesu-picker__chip-remove:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+
+/* A value whose post or term is gone: its condition never matches. */
+.arnsmesu-picker__chip.is-missing {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+/* The text field draws no frame of its own: the field around it shows the focus. */
+.arnsmesu-picker input.arnsmesu-picker__input,
+.arnsmesu-picker input.arnsmesu-picker__input:focus {
+	flex: 1 1 80px;
+	min-width: 80px;
+	min-height: 24px;
+	margin: 0;
+	padding: 0 2px;
+	border: 0;
+	outline: 0;
+	box-shadow: none;
+	background: transparent;
+}
+
+/* The list under the field, in the flow of the page (the panel scrolls with it). */
+.arnsmesu-picker__popup {
+	margin-block-start: 4px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.arnsmesu-picker__list {
+	max-height: 320px;
+	overflow-y: auto;
+}
+
+.arnsmesu-picker__list.is-loading .arnsmesu-picker__option {
+	opacity: 0.45;
+}
+
+.arnsmesu-picker__group {
+	padding: 6px 10px 2px;
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.arnsmesu-picker__option {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 10px;
+	cursor: pointer;
+}
+
+.arnsmesu-picker__option.is-active {
+	background: #2271b1;
+	color: #fff;
+}
+
+.arnsmesu-picker__option.is-active .arnsmesu-picker__path,
+.arnsmesu-picker__option.is-active .arnsmesu-picker__meta {
+	color: #dbe9f6;
+}
+
+.arnsmesu-picker__option.is-picked {
+	color: #646970;
+	cursor: default;
+}
+
+.arnsmesu-picker__lead {
+	min-width: 16px;
+	color: #00a32a;
+	text-align: center;
+}
+
+.arnsmesu-picker__text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-picker__path {
+	display: block;
+	color: #646970;
+	font-size: 12px;
+}
+
+.arnsmesu-picker__meta {
+	color: #646970;
+	font-size: 12px;
+	white-space: nowrap;
+	unicode-bidi: isolate;
+}
+
+.arnsmesu-picker__status {
+	display: inline-block;
+	margin-inline-start: 6px;
+	padding: 0 6px;
+	border-radius: 8px;
+	background: #f0f0f1;
+	color: #646970;
+	font-size: 11px;
+}
+
+/* The part that matches the search: a background only, so Arabic letters stay joined. */
+.arnsmesu-picker__option mark {
+	padding: 0;
+	background: #fff3bf;
+	color: inherit;
+}
+
+.arnsmesu-picker__option.is-active mark {
+	background: transparent;
+	text-decoration: underline;
+}
+
+.arnsmesu-picker__thumb {
+	display: block;
+	width: 32px;
+	height: 32px;
+	border-radius: 3px;
+	object-fit: cover;
+}
+
+/* "Show 20 more" and "Try again". */
+.arnsmesu-picker__option.is-action .arnsmesu-picker__text {
+	color: #2271b1;
+	text-decoration: underline;
+}
+
+.arnsmesu-picker__option.is-action.is-active .arnsmesu-picker__text {
+	color: #fff;
+}
+
+.arnsmesu-picker__empty,
+.arnsmesu-picker__searching {
+	padding: 10px 12px;
+}
+
+.arnsmesu-picker__empty b {
+	display: block;
+	margin-block-end: 4px;
+}
+
+.arnsmesu-picker__searching {
+	color: #646970;
+}
+
+.arnsmesu-picker__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 10px;
+	border-block-start: 1px solid #dcdcde;
+	background: #f6f7f7;
+	color: #646970;
+	font-size: 12px;
+}
+
+.arnsmesu-picker__foot:empty {
+	display: none;
+}
+
+.arnsmesu-picker__keys kbd {
+	display: inline-block;
+	min-width: 18px;
+	margin: 0;
+	padding: 0 4px;
+	border: 1px solid #c3c4c7;
+	border-block-end-width: 2px;
+	border-radius: 3px;
+	background: #fff;
+	color: #1d2327;
+	font-size: 11px;
+	line-height: 16px;
+	text-align: center;
+}
+
+.arnsmesu-picker__notice {
+	margin: 6px 0 0;
+	padding: 6px 10px;
+	border: 1px solid #dcdcde;
+	border-inline-start: 4px solid #dba617;
+	background: #fcf9e8;
+}
+
+/* Phones: touch targets of at least 40 px; no key hints. */
+@media (max-width: 782px) {
+	.arnsmesu-picker__option {
+		min-height: 40px;
+		padding-block: 8px;
+	}
+
+	.arnsmesu-picker__chip-remove {
+		min-width: 40px;
+		min-height: 40px;
+	}
+
+	.arnsmesu-picker__keys {
+		display: none;
+	}
+}

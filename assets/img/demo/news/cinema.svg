@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+	<defs>
+		<linearGradient id="cinema-sky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#141c33"/>
+			<stop offset="0.7" stop-color="#3a3f66"/>
+			<stop offset="1" stop-color="#8d6a7a"/>
+		</linearGradient>
+		<linearGradient id="cinema-film" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#f3c98b"/>
+			<stop offset="1" stop-color="#e27d5f"/>
+		</linearGradient>
+	</defs>
+	<rect width="1600" height="900" fill="url(#cinema-sky)"/>
+	<g fill="#f7f8fa">
+		<circle cx="160" cy="90" r="3"/>
+		<circle cx="420" cy="60" r="2"/>
+		<circle cx="620" cy="130" r="3"/>
+		<circle cx="1000" cy="70" r="2"/>
+		<circle cx="1420" cy="110" r="3"/>
+		<circle cx="1530" cy="50" r="2"/>
+	</g>
+	<circle cx="1250" cy="120" r="34" fill="#f3e6c4"/>
+	<!-- Lighthouse and trees behind the park -->
+	<rect x="160" y="300" width="44" height="260" fill="#e9e4dc"/>
+	<rect x="160" y="370" width="44" height="30" fill="#d71920"/>
+	<rect x="152" y="276" width="60" height="28" fill="#374151"/>
+	<path d="M212 290 L520 230 L520 350 Z" fill="#f3e6c4" opacity="0.16"/>
+	<g fill="#1f2a3f">
+		<circle cx="60" cy="540" r="90"/>
+		<circle cx="300" cy="560" r="80"/>
+		<circle cx="1360" cy="540" r="100"/>
+		<circle cx="1540" cy="560" r="90"/>
+	</g>
+	<rect y="560" width="1600" height="340" fill="#1d3a2e"/>
+	<!-- String lights -->
+	<path d="M0 200 C300 290 500 290 800 210 C1100 290 1300 290 1600 200" fill="none" stroke="#4b5563" stroke-width="3"/>
+	<g fill="#f2c46b">
+		<circle cx="100" cy="232" r="9"/>
+		<circle cx="240" cy="262" r="9"/>
+		<circle cx="400" cy="274" r="9"/>
+		<circle cx="560" cy="262" r="9"/>
+		<circle cx="700" cy="236" r="9"/>
+		<circle cx="900" cy="236" r="9"/>
+		<circle cx="1040" cy="262" r="9"/>
+		<circle cx="1200" cy="274" r="9"/>
+		<circle cx="1360" cy="262" r="9"/>
+		<circle cx="1500" cy="232" r="9"/>
+	</g>
+	<!-- The screen: a film of a sailing boat at sunset -->
+	<g>
+		<rect x="470" y="300" width="14" height="300" fill="#374151"/>
+		<rect x="1116" y="300" width="14" height="300" fill="#374151"/>
+		<rect x="450" y="250" width="700" height="380" rx="6" fill="#111827"/>
+		<rect x="470" y="270" width="660" height="340" fill="url(#cinema-film)"/>
+		<circle cx="800" cy="470" r="60" fill="#fbe3b0"/>
+		<rect x="470" y="470" width="660" height="140" fill="#5c5f7d"/>
+		<g stroke="#f3c98b" stroke-width="4" stroke-linecap="round" opacity="0.7">
+			<path d="M740 500 H860 M760 530 H840 M560 560 H640 M960 580 H1060"/>
+		</g>
+		<path d="M890 470 V360 L960 470 Z" fill="#f7f8fa"/>
+		<path d="M882 470 V380 L840 470 Z" fill="#e5e7eb"/>
+		<path d="M820 470 H990 L970 500 H840 Z" fill="#111827"/>
+	</g>
+	<!-- Audience on blankets -->
+	<g>
+		<path d="M240 760 H620 L600 820 H220 Z" fill="#d71920" opacity="0.85"/>
+		<path d="M760 780 H1120 L1140 840 H740 Z" fill="#d8b25b" opacity="0.85"/>
+		<path d="M1220 740 H1480 L1500 790 H1200 Z" fill="#3d7ea6" opacity="0.85"/>
+	</g>
+	<g fill="#0d1424">
+		<circle cx="320" cy="690" r="26"/>
+		<path d="M286 780 C286 730 354 730 354 780 Z"/>
+		<circle cx="410" cy="700" r="22"/>
+		<path d="M380 780 C380 738 440 738 440 780 Z"/>
+		<circle cx="520" cy="694" r="25"/>
+		<path d="M488 780 C488 734 552 734 552 780 Z"/>
+		<circle cx="850" cy="710" r="26"/>
+		<path d="M816 800 C816 750 884 750 884 800 Z"/>
+		<circle cx="940" cy="724" r="18"/>
+		<path d="M916 800 C916 762 964 762 964 800 Z"/>
+		<circle cx="1040" cy="710" r="25"/>
+		<path d="M1008 800 C1008 754 1072 754 1072 800 Z"/>
+		<circle cx="1300" cy="676" r="24"/>
+		<path d="M1268 760 C1268 716 1332 716 1332 760 Z"/>
+		<circle cx="1400" cy="680" r="24"/>
+		<path d="M1368 760 C1368 718 1432 718 1432 760 Z"/>
+	</g>
+	<!-- Projector beam from the back of the lawn -->
+	<path d="M800 900 L620 620 H980 Z" fill="#f3e6c4" opacity="0.08"/>
+</svg>

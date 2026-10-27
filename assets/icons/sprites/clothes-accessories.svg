@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 120">
+<view id="pack-clothes-accessories-backpack" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.5 19V11.5C19.5 8.18629 16.8137 5.5 13.5 5.5H10.5C7.18629 5.5 4.5 8.18629 4.5 11.5V19C4.5 20.1046 5.39543 21 6.5 21H17.5C18.6046 21 19.5 20.1046 19.5 19Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.5 10H13.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 14H19.5V15C19.5 16.1046 18.6046 17 17.5 17H6.5C5.39543 17 4.5 16.1046 4.5 15V14Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 6.04473V4.66667V4.66667C8 3.19391 9.1939 2.00001 10.6667 2H13.3333C14.8061 2.00001 16 3.19391 16 4.66666V4.66666V6.04444" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-clothes-accessories-down-puffer-jacket" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.9874 13.0002L17.9875 19.543C17.9974 20.441 17.4001 21.2326 16.5338 21.4694C13.5442 22.1769 10.4308 22.1769 7.44123 21.4694C6.57493 21.2326 5.97757 20.441 5.98749 19.543L5.98764 13.0002" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.9875 5.25V21.9998" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.98738 19H3C2.44773 19 2.00003 18.5523 2 18V12.7147C2 12.242 2.08378 11.7731 2.24744 11.3297L3.27833 8.5366C3.64177 7.55188 4.37772 6.74947 5.32743 6.30246L7.28543 5.38086C7.8183 5.13005 8.39998 5 8.98893 5H15.1057C15.6946 5 16.2763 5.13005 16.8092 5.38086L18.7317 6.28575C19.7024 6.74265 20.4489 7.57034 20.8034 8.58292L21.7753 11.3582C21.924 11.7831 22 12.23 22 12.6802C22 12.6802 22 16.2196 22 18.0009C22 18.266 21.8946 18.5202 21.707 18.7076C21.5195 18.895 21.2651 19.0002 21 19H17.9876" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.5 2H14.5C15.0523 2 15.5 2.44772 15.5 3V5H8.5V3C8.5 2.44772 8.94772 2 9.5 2Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-clothes-accessories-satchel-bag" viewBox="0 48 24 24"/>
+<svg y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.17957 6.99792H17.8204C19.5785 6.99792 21.0037 8.42314 21.0037 10.1812V18.0025C21.0037 19.66 19.66 21.0038 18.0025 21.0038H5.9975C4.33995 21.0038 2.99625 19.66 2.99625 18.0025V10.1812C2.99625 8.42314 4.42147 6.99792 6.17957 6.99792Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 10.9996C16.0311 13.6674 7.96888 13.6674 2.99625 10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 8.99875V4.99708C7.99833 3.89205 8.89413 2.99625 9.99916 2.99625H14.0008C15.1059 2.99625 16.0017 3.89205 16.0017 4.99708V8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.5006 17.0021H10.4994" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-clothes-accessories-trousers-jeans" viewBox="0 72 24 24"/>
+<svg y="72" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.1094 15.4974L13.1094 16.1641C12.4376 16.612 11.5624 16.612 10.8906 16.1641L9.8906 15.4974C9.3342 15.1265 9 14.502 9 13.8333V11.5C9 10.9477 9.44772 10.5 10 10.5H14C14.5523 10.5 15 10.9477 15 11.5V13.8333C15 14.502 14.6658 15.1265 14.1094 15.4974Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 7H5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 7V4" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 7V4" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20 18V5C20 4.44772 19.5523 4 19 4H5.99999C5.44771 4 4.99999 4.44772 4.99999 5V7L3.34248 10.7435C2.98196 11.5578 2.90348 12.4692 3.11948 13.3331L4.40748 18.4851C4.63007 19.3754 5.43 20 6.34771 20H18C19.1046 20 20 19.1046 20 18Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-clothes-accessories-watch-clock" viewBox="0 96 24 24"/>
+<svg y="96" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.4682 10.6701L12.1264 12.3282L14.225 11.8198" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.2247 13.639L3.21039 16.6533C2.92486 16.9388 2.92486 17.4018 3.21039 17.6874L6.31268 20.7895C6.59824 21.075 7.06118 21.075 7.34674 20.7895L10.3524 17.7838" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.6391 6.22471L16.6534 3.21046C16.9389 2.92494 17.4019 2.92494 17.6874 3.21046L20.7897 6.31258C21.0752 6.59816 21.0752 7.06112 20.7897 7.3467L17.7754 10.3609" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="12" cy="12" r="6.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

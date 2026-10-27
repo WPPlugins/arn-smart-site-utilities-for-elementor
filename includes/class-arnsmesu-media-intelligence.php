@@ -1,12 +1,14 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-/** Media inventory, AI preview, batch application and restore controller. */
+/**
+ * Media inventory, AI preview, batch application and restore controller.
+ * The list is the "Media Library" tab of the AI Media page; it has no menu entry of its own.
+ */
 final class ARNSMESU_Media_Intelligence {
 	const PAGE = 'arn-smart-site-utilities-for-elementor-media';
 
 	public static function init() {
-		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ), 20 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'wp_ajax_arnsmesu_media_suggest', array( __CLASS__, 'ajax_suggest' ) );
 		add_action( 'wp_ajax_arnsmesu_media_apply', array( __CLASS__, 'ajax_apply' ) );
@@ -15,12 +17,11 @@ final class ARNSMESU_Media_Intelligence {
 		add_action( 'arnsmesu_media_auto_alt', array( __CLASS__, 'run_auto_alt' ) );
 	}
 
-	public static function add_menu() {
-		add_submenu_page( 'arn-smart-site-utilities-for-elementor', __( 'Media Intelligence', 'arn-smart-site-utilities-for-elementor' ), __( 'Media Intelligence', 'arn-smart-site-utilities-for-elementor' ), 'upload_files', self::PAGE, array( __CLASS__, 'render_page' ) );
-	}
-
 	public static function enqueue_assets( $hook ) {
-		if ( 'arn-smart-site-utilities-for-elementor_page_' . self::PAGE !== $hook ) { return; }
+		// The submenu hook starts with the menu title, so only the page part is compared.
+		// While ARN WebPix Pro owns media work the AI Media page shows only a link to WebPix.
+		$page_suffix = '_page_' . self::PAGE;
+		if ( substr( (string) $hook, -strlen( $page_suffix ) ) !== $page_suffix || ARNSMESU_AI_Media::webpix_owns_media() ) { return; }
 		wp_enqueue_style( 'arnsmesu-media-intelligence', ARNSMESU_URL . 'assets/css/media-intelligence.css', array(), ARNSMESU_VERSION );
 		wp_enqueue_script( 'arnsmesu-media-intelligence', ARNSMESU_URL . 'assets/js/media-intelligence.js', array(), ARNSMESU_VERSION, true );
 		wp_localize_script( 'arnsmesu-media-intelligence', 'arnsmesuMedia', array(
@@ -29,7 +30,18 @@ final class ARNSMESU_Media_Intelligence {
 		) );
 	}
 
-	public static function render_page() {
+	/** True when the page was opened from the library's own filters or pagination. */
+	public static function library_requested() {
+		foreach ( array( 'media_type', 'media_status', 's', 'paged' ) as $key ) {
+			if ( isset( $_GET[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab choice.
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** The "Media Library" tab of the AI Media page. The caller handles the ARN WebPix case. */
+	public static function render_library() {
 		if ( ! current_user_can( 'upload_files' ) ) { return; }
 		$type = isset( $_GET['media_type'] ) ? sanitize_key( wp_unslash( $_GET['media_type'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only filter.
 		$status = isset( $_GET['media_status'] ) ? sanitize_key( wp_unslash( $_GET['media_status'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only filter.
@@ -41,11 +53,11 @@ final class ARNSMESU_Media_Intelligence {
 		if ( 'missing_alt' === $status ) { $args['post_mime_type'] = 'image'; $args['meta_query'] = array( 'relation' => 'OR', array( 'key' => '_wp_attachment_image_alt', 'compare' => 'NOT EXISTS' ), array( 'key' => '_wp_attachment_image_alt', 'value' => '', 'compare' => '=' ) ); }
 		if ( 'generic_filename' === $status ) { $args['meta_query'] = array( array( 'key' => '_wp_attached_file', 'value' => '(^|/)(img|dsc|image|photo|screenshot|scan)[-_ ]?[0-9a-f-]*\\.[a-z0-9]+$', 'compare' => 'REGEXP' ) ); }
 		if ( 'changed' === $status ) { $args['meta_query'] = array( array( 'key' => '_arnsmesu_media_last_change_id', 'compare' => 'EXISTS' ) ); }
-		$query = new WP_Query( $args ); $settings = ARNSMESU_Admin::get_settings();
+		$query = new WP_Query( $args );
 		// phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 		?>
-		<div class="wrap arnsmesu-media-admin" data-arnsmesu-media-screen>
-			<header class="arnsmesu-media-header"><div><h1><?php esc_html_e( 'AI Media Intelligence', 'arn-smart-site-utilities-for-elementor' ); ?></h1><p><?php esc_html_e( 'Preview filename, title, slug and image alt changes before applying them. Every physical rename is journaled and reversible.', 'arn-smart-site-utilities-for-elementor' ); ?></p></div><span><?php echo esc_html( ARNSMESU_AI_Media::providers()[ $settings['media_ai_provider'] ] ?? __( 'Provider not configured', 'arn-smart-site-utilities-for-elementor' ) ); ?></span></header>
+		<div class="arnsmesu-media-admin" data-arnsmesu-media-screen>
+			<p class="description"><?php esc_html_e( 'Preview filename, title, slug and image alt changes before applying them. Every physical rename is journaled and reversible.', 'arn-smart-site-utilities-for-elementor' ); ?></p>
 			<form method="get" class="arnsmesu-media-filters">
 				<input type="hidden" name="page" value="<?php echo esc_attr( self::PAGE ); ?>">
 				<input type="search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search media…', 'arn-smart-site-utilities-for-elementor' ); ?>">
@@ -77,14 +89,18 @@ final class ARNSMESU_Media_Intelligence {
 
 	private static function verify_ajax() {
 		check_ajax_referer( 'arnsmesu_media_intelligence', 'nonce' ); $id = isset( $_POST['attachment_id'] ) ? absint( $_POST['attachment_id'] ) : 0;
-		if ( ! $id || ! current_user_can( 'upload_files' ) || ! current_user_can( 'edit_post', $id ) ) { wp_send_json_error( array( 'message' => __( 'You cannot edit this media.', 'arn-smart-site-utilities-for-elementor' ) ), 403 ); }
+		// The list lives on the administrators' AI Media page: AI requests use the site's own AI key and a
+		// rename rewrites references in other people's content, so both stay with administrators.
+		if ( ! $id || ! current_user_can( 'manage_options' ) || ! current_user_can( 'upload_files' ) || ! current_user_can( 'edit_post', $id ) ) { wp_send_json_error( array( 'message' => __( 'You cannot edit this media.', 'arn-smart-site-utilities-for-elementor' ) ), 403 ); }
+		// Suggestions and file changes, including undo, belong to ARN WebPix Pro while it owns the media work.
+		if ( ARNSMESU_AI_Media::webpix_owns_media() ) { wp_send_json_error( array( 'message' => __( 'ARN WebPix manages media AI on this site. Use WebPix → Media AI.', 'arn-smart-site-utilities-for-elementor' ) ), 409 ); }
 		return $id;
 	}
 
 	public static function ajax_suggest() {
 		$id = self::verify_ajax(); $suggestion = ARNSMESU_AI_Media::suggest( $id ); if ( is_wp_error( $suggestion ) ) { wp_send_json_error( array( 'message' => $suggestion->get_error_message() ) ); }
 		update_post_meta( $id, '_arnsmesu_media_ai_suggestion', $suggestion ); update_post_meta( $id, '_arnsmesu_media_ai_provider', $suggestion['provider'] );
-		wp_send_json_success( array( 'suggestion' => $suggestion ) );
+		wp_send_json_success( array( 'suggestion' => $suggestion, 'usage' => ARNSMESU_AI_Media::last_usage_line() ) );
 	}
 
 	public static function ajax_apply() {
@@ -101,13 +117,20 @@ final class ARNSMESU_Media_Intelligence {
 	}
 
 	public static function schedule_auto_alt( $attachment_id ) {
-		$settings = ARNSMESU_Admin::get_settings(); if ( empty( $settings['media_auto_alt_enabled'] ) || 'none' === ( $settings['media_ai_provider'] ?? 'none' ) || 0 !== strpos( (string) get_post_mime_type( $attachment_id ), 'image/' ) ) { return; }
+		// While licensed ARN WebPix Pro owns the media work it writes the alt text of new uploads; doing it twice would only cost AI requests.
+		if ( ARNSMESU_AI_Media::webpix_owns_media() ) { return; }
+		// Without a ready ARN Free AI connection there is nothing to prepare: the suggestion would only repeat the file name.
+		$settings = ARNSMESU_Admin::get_settings();
+		if ( empty( $settings['media_auto_alt_enabled'] ) || 0 !== strpos( (string) get_post_mime_type( $attachment_id ), 'image/' ) || ! ARNSMESU_AI_Media::ai_ready() ) {
+			return;
+		}
 		wp_schedule_single_event( time() + 20, 'arnsmesu_media_auto_alt', array( absint( $attachment_id ) ) );
 	}
 
 	public static function run_auto_alt( $attachment_id ) {
-		$settings = ARNSMESU_Admin::get_settings();
-		if ( 'none' === ( $settings['media_ai_provider'] ?? 'none' ) || get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) { return; }
+		if ( ARNSMESU_AI_Media::webpix_owns_media() || get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) || ! ARNSMESU_AI_Media::ai_ready() ) {
+			return;
+		}
 		$suggestion = ARNSMESU_AI_Media::suggest( $attachment_id ); if ( is_wp_error( $suggestion ) || empty( $suggestion['alt_text'] ) || (float) $suggestion['confidence'] < 0.75 ) { update_post_meta( $attachment_id, '_arnsmesu_media_review_status', 'review' ); return; }
 		$result = ARNSMESU_Media_Transaction::apply( $attachment_id, array( 'filename_base' => pathinfo( wp_basename( get_attached_file( $attachment_id ) ), PATHINFO_FILENAME ), 'title' => get_the_title( $attachment_id ), 'slug' => get_post_field( 'post_name', $attachment_id ), 'alt_text' => $suggestion['alt_text'], 'rename_file' => false, 'update_title' => false, 'update_slug' => false, 'update_alt' => true ) );
 		update_post_meta( $attachment_id, '_arnsmesu_media_review_status', is_wp_error( $result ) ? 'error' : 'complete' );

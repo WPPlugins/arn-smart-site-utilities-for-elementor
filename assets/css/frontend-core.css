@@ -35,8 +35,8 @@
 .arnsmesu-widget-notice {
 	padding: 14px;
 	border: 1px dashed #aab2bf;
-	background: #f7f8fa;
-	color: #445;
+	background: var(--vendix-color-bg-light, #f7f8fa);
+	color: var(--vendix-color-text, #374151);
 	font-size: 13px;
 }
 
@@ -52,7 +52,7 @@
 	unicode-bidi: isolate;
 }
 
-.arnsmesu-site-utility bdi {
+.arnsmesu-design-system bdi {
 	unicode-bidi: isolate;
 }
 
@@ -71,13 +71,79 @@
 .arnsmesu-advanced-heading__eyebrow,
 .arnsmesu-advanced-heading__title,
 .arnsmesu-advanced-heading__description,
+.arnsmesu-hero__title,
+.arnsmesu-hero__subtitle,
 .arnsmesu-list-block__title,
 .arnsmesu-feature-block__title,
+.arnsmesu-counter__title,
+.arnsmesu-cta-container__title,
+.arnsmesu-price .arnsmesu-item-title,
+.arnsmesu-process__title,
+.arnsmesu-team .arnsmesu-item-title,
+.arnsmesu-testimonial__name,
 .arnsmesu-faq__question,
 .arnsmesu-icon-heading__title {
 	max-width: 100%;
 	min-width: 0;
 	overflow-wrap: anywhere;
+}
+
+/*
+ * Section Heading block (ARNSMESU_Elementor_Section_Heading). Widgets in every
+ * style module print it, so it lives here with the core styles every widget loads.
+ */
+.arnsmesu-widget-intro {
+	min-width: 0;
+	margin-inline: 0;
+	margin-block: 0 32px;
+}
+
+.arnsmesu-widget-intro > * {
+	margin-block-start: 0;
+}
+
+.arnsmesu-widget-intro__upper-title {
+	font-size: .78rem;
+	font-weight: 700;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+}
+
+.arnsmesu-widget-intro__eyebrow {
+	margin-block-end: 8px;
+	font-size: .78rem;
+	font-weight: 750;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+/* Two classes: a theme rule such as ".entry-content h2" does not add its margins. */
+.arnsmesu-widget-intro .arnsmesu-widget-intro__title {
+	margin: 0;
+}
+
+.arnsmesu-widget-intro__subtitle {
+	margin-block-start: 8px;
+	font-weight: 650;
+}
+
+.arnsmesu-widget-intro__description {
+	margin-block-start: 12px;
+	color: var(--vendix-color-muted, inherit);
+}
+
+.arnsmesu-widget-intro__description > :first-child {
+	margin-block-start: 0;
+}
+
+.arnsmesu-widget-intro__description > :last-child {
+	margin-block-end: 0;
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-widget-intro {
+		margin-block-end: 24px;
+	}
 }
 
 /*

@@ -1,0 +1,189 @@
+== Changelog ==
+
+= 1.6.0 =
+
+* Improved: smaller package: the icon library ships as one file per category (about 290 files in the plugin instead of 3,950), so installs and updates unpack faster. Icons look the same.
+* Improved: icons on pages carry their own drawing, so they need no extra request; the Elementor icon picker and the Icon Manager screen load no icon files either.
+* Improved: the Elementor editor no longer preloads the ARN icon stylesheets; Elementor loads them when the icon picker opens or a saved icon is shown.
+* Improved: ARN Breadcrumbs shows WooCommerce's own trail on store pages (shop, product categories, products), as the Vendix theme does.
+* Improved: while ARN Smart Vendix runs the Company Data, the Design System, the Smart Features tools, the WooCommerce tools or Media Intelligence, the settings screen of that part says so at the top and links to the matching Vendix screen. The settings stay editable and apply again once Vendix is turned off. The Design System card of the dashboard says "Managed by Vendix" meanwhile.
+* Improved: a Google font file shared by several weights (a variable font) is downloaded once.
+* Fixed: a save spends at most 20 seconds on Google Fonts. Once Google does not answer, the fonts left are tried again with the next save, so the settings screen no longer waits for every font to time out.
+* Fixed: saving the settings again without changes retries a Google font whose download failed for a while, as its warning says.
+* Fixed: a font Google does not offer gets its own warning (choose another font; saving again does not help) and is not asked for again until the font choice changes.
+* Fixed: a Google font download that is cut short leaves no font files behind in the uploads folder.
+* Compatibility: with ARN Smart Vendix (Pro) 1.16.0 or later, Quick Menu, Admin Notes, Draft Preview Links, Disable Comments and the Site Banner move to Vendix only with a Vendix licence that includes Banners. Otherwise this plugin keeps running them while it is active, and Vendix runs them once this plugin is deactivated.
+
+= 1.5.0 =
+
+* New: Guided setup under ARN Utilities → Setup. Pick Business, News & Magazine or Online Store, the features to turn on, colors, fonts, an optional simple header and footer and your company details; the setup applies them step by step and can add sample pages and a Main menu.
+* New: Undo setup restores the previous Site Utilities settings, theme site type, front page and menu locations, and moves the pages and layouts the setup made to the Trash.
+* New: for an online store the setup installs and activates WooCommerce when you click, sets the product fields for what you sell and can turn on product identifiers.
+* New: after the first activation the setup opens once; a dismissible reminder on the plugin's screens and the "Guided Setup" row of the dashboard lead back to it. The Vendix theme's welcome page starts this setup. With Vendix Pro active, its own setup takes over.
+* New: ARN Hero Slider widget: full-width slides with desktop and mobile images, title, subtitle, description, up to three buttons, an overlay, autoplay, fade and slide transitions, arrows and dots.
+* New: ARN CTA widget: badge, title, text and one or two buttons.
+* New: ARN Counter widget: animated or static values, prefix and suffix, decimals and a thousands separator.
+* New: ARN Testimonials widget: testimonial cards in a grid with rating, photo, company logo, source link and quote mark.
+* New: ARN Logo Carousel widget: an endless logo strip or a static grid, with speed, pause on hover and focus, visible logo count, grayscale and hover styles.
+* New: ARN Team Members widget: Classic Cards and Compact List layouts with photo, role, short text, email, LinkedIn and profile links.
+* New: ARN Pricing Table widget: Clean Split and Featured Plan designs, featured plan with badge, currency, plan image or icon and feature list.
+* New: ARN Contact Cards widget: Branch Cards and Compact Rows layouts with phone, email, address, working hours, a directions link and a button.
+* New: ARN Process / Timeline widget: Horizontal Steps and Vertical Timeline, marker content and shape, connecting line.
+* New: ARN Post / Content Grid widget: the latest posts, pages or other content as Clean Cards or a Horizontal List, with excerpt, topic label and an empty-state message.
+* New: ARN Breadcrumbs widget: the automatic trail in the Minimal and Rounded Trail layouts; with the Vendix theme it replaces the theme's trail on its page and BreadcrumbList follows it.
+* New: News widgets (Smart Features → News Widgets, off by default): ARN Section Header, ARN News Blocks (three newspaper layouts) and ARN News Ticker (a breaking news band with a pause button).
+* New: the new widgets come with sample content and drawings in the Elementor editor; their styles and scripts load only on pages that use them.
+* New: Design System (ARN Utilities → Design System): brand colors, link colors, body and heading fonts, for ARN widgets and layouts or the whole site; Google fonts are downloaded once and served from the site itself, visitors never connect to Google. A Google font that has only one weight (Bebas Neue, for example) is downloaded too, and the browser draws the other weights from it.
+* New: the Design System colors are offered to the Vendix theme (1.3.2 or later) for its editor color palette; with ARN Smart Vendix (Pro) 1.16.0 or later active, its colors are used.
+* New: Site Banner (Smart Features): one image banner with a link, new tab and sponsored or nofollow options, placed with `[arnsmesu_banner]`.
+* New: Header & Footer works with the Vendix theme: layouts take the theme's own header and footer places, on the theme's plain checkout a layout of a broad rule gives way to a plain header and footer, and the theme's sticky blog sidebar stays below a sticky header.
+* New: search results and 404 pages are never indexed.
+* New: an empty Company Data value shows administrators a "Fill this in ARN Utilities → Company Data." note in ARN Company Information and in the Header & Footer placeholders ({phone}, {phone2}, {email}, {address}); visitors see nothing. The default label of the email row in ARN Company Information is "Company Email".
+* Changed: the company email (ARN Utilities → Company Data, now named "Company email") is empty by default instead of the WordPress admin email. While it is empty, `[arnsmesu_site_mail]`, Header & Footer, ARN Company Information and the structured data show no email address. An email saved before stays as it is.
+* Changed: Quick Menu has no limit on the number of links.
+* Changed: the dashboard shows the real widget count and the Design System status instead of the WordPress Updates card.
+* Changed: ARN icons are drawn from one small stylesheet; the icon pack stylesheets no longer load on the front end. Elementor's cache is cleared once during the update, and pages a page cache kept from an earlier version still show their icons.
+* Removed: unused stylesheet rules for animated buttons that no Free widget prints.
+* Fixed: with the SEO engine on, pages follow "Discourage search engines" again, and the plugin's robots values join the one robots tag of WordPress instead of a second tag (Draft Preview Links too).
+* Fixed: BreadcrumbList is left out where no trail is shown.
+* Fixed: Quick Menu category and tag filters list the posts of that term.
+* Fixed: Store Type physical mode applies to every product and variation save (REST API, imports, quick and bulk edit).
+* Fixed: warning notices in the plugin screens are yellow again.
+* Fixed: ARN Button and Advanced Heading follow the site and theme accent colors when their color fields are empty.
+* Fixed: Feature Block rows with fewer items than columns use the full width, a one-column layout stays one column on tablets and phones, numbers count correctly and the button follows the content alignment.
+* Fixed: FAQ prints one FAQPage schema per page, and empty "Open all" and "Close all" labels use the translated defaults.
+* Fixed: phone and WhatsApp numbers read left to right on right-to-left sites, including in dynamic tags and in Header & Footer (the Contact element, the {phone} and {phone2} placeholders and the copyright line); Business Hours rows wrap cleanly on small screens.
+* Fixed: Get in Touch shows brand icons for social links in the icons layout; Header Tools never prints an empty wishlist or compare link.
+* Fixed: Advanced Heading and Navigation Menu show a notice in the editor instead of an empty area; the mobile menu toggle and social links have a 44 px touch target.
+* Fixed: the ARN icon library shows its label icon in the Elementor icon picker.
+* Fixed: Header & Footer keyboard and screen reader support: the mobile side panel and the search layer open above the admin bar and other fixed page tools and keep the focus inside until they close; menu items with a sub-menu announce it, Escape closes an open sub-menu and returns the focus to its link, and a tap elsewhere closes it on touch screens; on right-to-left sites the search layer's close button no longer covers the search field.
+* Fixed: Header & Footer: links to a spot on the page land below a sticky header, and on phones with the admin bar shown a sticky header sticks to the top of the window with no gap.
+* Fixed: the "Title HTML Tag" help text showed broken characters.
+* Privacy: the setup never fills in or shows the site administrator's email address as the company email. When Company Data still holds it (the old default) and the setup's email field is left empty, the setup removes it so it is not published; Undo setup brings it back.
+* Compatibility: pages built with this plugin keep working when ARN Smart Vendix (Pro) 1.15.0 or later is active: Vendix draws the widgets with the same look and takes over the SEO output, so the page prints one set of tags, and where Vendix draws its own header or footer this plugin does not print a second one. With Vendix 1.16.0 or later active, the design colors and fonts come from the Vendix Design System alone, and the company shortcodes and Dynamic Tags, Quick Menu, Admin Notes, Draft Preview Links, Disable Comments, Site Banner, Store Type, Product Identifiers and AI Media Intelligence run in Vendix alone, so none of them runs twice.
+
+= 1.3.1 =
+
+* Fixed: Header & Footer layouts created outside the builder (imports, or a layout whose type, model or rules are written after the post) now appear on the site right away instead of after the next save or status change.
+* Fixed: sites with more than 200 published headers and footers now show all of them; the layout list used by the site is built in batches without an upper limit.
+* Changed: saving a layout in the builder rebuilds the layout list only once, and deleting a draft no longer rebuilds it.
+
+= 1.3.0 =
+
+* New: the AI connection moved to Settings → ARN Free AI, shared by ARN Free plugins: provider, your own API key, model, prices and monthly limits in one place. API keys are now stored encrypted and are never shown again; each provider has "Remove saved key", "Load models" and "Test connection".
+* New: Kimi (Moonshot AI) is available as a provider.
+* Changed: existing AI settings, keys, prices, monthly limits and usage totals move to Settings → ARN Free AI automatically the first time an administrator opens a wp-admin page; the old plain-text keys are removed from the plugin settings.
+* Changed: AI Media → AI Connection now shows whether AI is set up, this month's AI use of the plugin and a link to Settings → ARN Free AI.
+* Changed: automatic alt text for new uploads now also works with WordPress AI.
+* Changed: when no AI provider was chosen before the update (automatic alt text never ran then), "Automatically prepare missing alt text" is turned off once, so new uploads do not start going to an AI provider on their own.
+* Removed: the `wp-config.php` constants `ARNSMESU_<PROVIDER>_API_KEY` are no longer read; use `ARN_FREE_AI_<PROVIDER>_KEY` (the settings screen warns while an old constant is defined).
+* Removed: the filters `arnsmesu_ai_provider_supports_image` and `arnsmesu_allow_insecure_ai_endpoint`. They are replaced by the image confirmation on the Settings → ARN Free AI screen and the `arn_free_ai_allow_insecure_endpoint` filter.
+
+= 1.2.0 =
+
+* New: Header & Footer Builder (rows, columns, header and footer elements, display rules, sticky and transparent header, mobile panel, live preview).
+* New: Search & Replace with preview, undo of the last 5 runs, old domain scan and cache purge (administrators only; Super Admins on Multisite).
+* New: Admin Notes on the dashboard.
+* New: Draft Preview Links with 1 hour, 24 hours or 7 days expiry and revoke.
+* New: Social Sharing Preview in the SEO box.
+* New: page language check in the page analysis (site language, Polylang, WPML).
+* Navigation Menu: Header/Inner menu type, 10 item styles, custom links with active page, border and line colors and thickness. Existing menu settings keep working.
+* Media AI is left to ARN Smart WebPix (Pro) when it is active and manages media AI.
+* Fixed: words glued together in automatic meta descriptions.
+* Fixed: Navigation Menu "Dropdown Background" now applies to sub-menus and the mobile panel.
+* Fixed: the AI Media page printed twice; it is now one page with General, Media Library and AI Connection tabs, and the media list scripts load.
+* RTL: Start/End alignment icons follow the reading direction; button icon motion, Feature Block arrow, List Block default alignment and Navigation Menu sub-menu indent follow the site direction.
+* Security: media AI requests and renames are limited to administrators; nonce and input sanitizing fixes; admin scripts build HTML with DOM methods.
+
+= 1.1.10 =
+
+* Fix: saving a page in Elementor no longer shows "Server Error". The visibility analysis renders the page after it is saved, and Elementor printed the page CSS during that render, which was appended to the save response. The page was always saved, but the editor could not read the reply. Any output produced while the analysis renders a page is now discarded.
+
+= 1.1.9 =
+
+* ARN WebPix compatibility: when a media file is renamed, its WebP/AVIF copies made by WebPix (uploads/arn-nextgen and the older folders) are renamed with it, and WebPix's file index and path cache are updated. The copies keep being served without reconversion, no orphan copies are left behind, and undoing the rename moves them back.
+
+= 1.1.8 =
+
+* AI requests that get a "busy" answer (HTTP 429, 500, 502, 503, 504) are retried twice after a short wait; if they still fail, a plain-language message replaces the raw provider JSON.
+* Media suggestions ask for alt text of at most 125 characters that says what the image shows. Longer alt text gets a warning and is never saved automatically.
+
+= 1.1.7 =
+
+* AI provider list shows what each provider can do (Text + Image, Text, or Text + Image on some models) and warns when the chosen provider cannot read images. Media suggestions send WordPress's medium-large copy (about 768 px) instead of the original, which costs fewer tokens and also works for files over 6 MB. When the image cannot be sent (for example DeepSeek), the AI is told so, the alt text is marked as a guess and it is never saved automatically.
+* AI usage and cost: every AI request (media suggestions, automatic alt text, connection tests) is counted. Token numbers come from the provider; WordPress AI is estimated. An optional price per 1M input/output tokens per provider shows the cost. The AI Connection screen shows this month, previous months, by feature and by provider, with a Clear button, and each media suggestion shows what it used. An optional monthly limit (tokens and/or USD) pauses AI requests when reached; connection tests still work.
+* Feature Block and List Block: new "Title HTML Tag" setting (H1–H6, DIV, P, SPAN) so item titles can be real headings in the page outline. The default stays DIV, so existing pages do not change; a heading tag keeps the same spacing.
+
+= 1.1.6 =
+
+* AI connection screen: the provider is now picked from one list (Off, OpenAI, Anthropic Claude, Google Gemini, xAI Grok, Mistral, DeepSeek, OpenAI-compatible) and only the chosen provider's fields are shown. Every provider still keeps its own key and model. Fixed: the "Active" label showed on every provider.
+* A notice now reminds you to click Save Vendix Settings when the AI screen has unsaved changes.
+* If the active provider's model was stored before 1.1.5, it is now used instead of reporting a missing model.
+
+= 1.1.5 =
+
+* AI connection screen rebuilt (AI Media > AI Connection): choose the active provider, and every provider now has its own card with its own API key and model, so several can be filled in and only one is active. The separate API Keys tab is gone. New Load models (the provider lists the models your key can use, so nobody has to guess changing names) and Test connection buttons, also for WordPress AI. Each provider remembers its own model.
+
+= 1.1.4 =
+
+* Simplified the Free edition: the AEO / GEO / AIO settings tab, the Site Report tab and the page-level "E-E-A-T & Evidence" and "AEO / GEO / AIO" tabs are now part of Vendix Pro. Free keeps SEO, Schema, Sitemap, social previews and the page readiness score (rebalanced to Search Relevance, Technical Discoverability and Content Experience).
+* Existing values saved in those fields are not deleted; they are simply no longer used by Free.
+
+= 1.1.3 =
+
+* Feature Block: with "Equal height cards" on, the button is now pinned to the bottom edge of every card in all layouts (Classic, Icon Left, Minimal, Numbered, Cards, Feature Grid, Image with Icon and the process layouts), so buttons line up across a row even when the descriptions differ in length. Previously only the Image Card and Service layouts did this.
+
+= 1.1.2 =
+
+* Fixed the page analysis silently falling back to raw, unrendered post content when Elementor's renderer produced no output outside a normal front-end request (e.g. when saving from wp-admin) — the analyzer now sets up the correct post context first, so it reads the same content a visitor sees.
+* The heading-hierarchy check no longer zeroes out a page's score just because a level was skipped (a common, often intentional design pattern); it now gives partial credit whenever the page has real subheading structure, and the recommendation text reflects that this is a minor, optional cleanup rather than a hard requirement.
+
+= 1.1.1 =
+
+* Fixed the automatic meta description fallback pulling breadcrumb text ("Home/Site Name ...") ahead of the real page content on builder-generated pages.
+* Added `SoftwareApplication` as a selectable Schema type for product and plugin pages.
+* Added a Site Report tab under SEO & Visibility: on demand, scans every published page for duplicate titles, duplicate descriptions, missing H1, pages unreachable from any menu or internal link (orphans), and pages left on automatic Schema.
+
+= 1.1.0 =
+
+* **Disable Comments** — turns off new comments site-wide with one switch, without ever deleting existing comments. Optional: hide the Comments menu and admin bar bubble, and remove comment widgets from the Dashboard.
+* **Quick Menu** — build no-code admin menu shortcuts to filtered product/post lists (post type, status, taxonomy, stock status, product type, or a custom query). Links are rebuilt from the site's own address, never a stored domain. Free: up to 2 active links.
+* **WooCommerce Store Type** — declare the store Physical, Virtual, Digital, or Mixed, and the product editor adjusts to match: Physical removes the Virtual/Downloadable checkboxes, Virtual/Digital pre-check the right boxes for new products. Product types (Simple/Variable/Grouped/External) can be restricted independently of store mode.
+* **Product Identifiers & Cost** — eight independent fields (MPN, Barcode/GTIN, GTIP, Manufacturer, Supplier, Cost, Shipping Cost, Other Costs), each with its own admin field, variation support, list column, Quick Edit, frontend display and Schema.org output. GTIN reuses WooCommerce's native Global Unique ID field when available (8.0+).
+* Cost tracking includes a live, unsaved profit-margin preview on the product edit screen and an exact, tax-aware margin in the product list, computed with WooCommerce's own pricing logic. Cost data is never shown on the frontend or added to structured data.
+
+= 1.0.0 =
+
+* Initial Free release of ARN Smart Site Utilities for Elementor.
+* Added compatibility with WordPress 7.1 and supported Elementor versions.
+* Added 15 essential Elementor widgets for production website building.
+* Added Navigation Menu, Header Search, Header Tools, and Site Logo as standalone header-compatible widgets.
+* Added centralized company information for reusable business, contact, location, social, and policy data.
+* Added Elementor Dynamic Tags and shortcodes for connecting centralized information to website content.
+* Added a focused Icon Manager containing Default Icons and Interface Essentials.
+* Included approximately 3,800 unique icons across the approved Free collections.
+* Opened Icon Manager with Default Icons selected by default.
+* Added direct switching between Default Icons and Interface Essentials.
+* Added responsive infinite scrolling with safe 120-icon loading batches.
+* Added an end-of-collection guard to prevent repeated loading loops.
+* Preserved selected My Icons while additional icon batches are loaded.
+* Removed unnecessary icon-selection controls and checkmarks from Default Icons.
+* Removed unrelated icon catalogs, stylesheets, category data, and SVG assets from the Free package.
+* Added SEO and Visibility analysis for supported WordPress content.
+* Added SEO, Schema, AEO, GEO, AIO, and E-E-A-T evaluation tools.
+* Added review-first AI Media workflows for supported media metadata improvements.
+* Added Company Data, Icon Manager, AI Media, SEO and Visibility, and Settings administration areas.
+* Added reliable administration asset loading across every Site Utilities submenu page.
+* Resolved Elementor Dynamic Tag fallback control collisions.
+* Added protected Header Tools SVG output through an explicit allowlist.
+* Added safer multisite uninstall processing.
+* Removed unused Pro widget runtimes, styles, Design System settings, and compatibility remnants.
+* Removed all license gates and private-update functionality from the Free package.
+* Excluded ARN Smart Vendix Pro workflows, Design System controls, Form Guard, project profiles, presets, and import/export tools.
+* Excluded the former Vendix Header/Footer Builder from the Free package.
+* Preserved settings, company data, authored content, and Elementor data during deactivation.
+* Added explicit opt-in uninstall cleanup for permanent removal of plugin data.
+* Preserved clear data boundaries between the Free product and ARN Smart Vendix Pro.
+* Added ARN Smart product-family documentation and direct product-page links.
+* Added a clear upgrade path to ARN Smart Vendix Pro.
+* Completed Plugin Checker, security, performance, compatibility, and WordPress.org documentation improvements.

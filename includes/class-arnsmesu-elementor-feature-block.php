@@ -61,6 +61,7 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 			'type' => \Elementor\Controls_Manager::TEXT,
 			'default' => __( 'Learn More', 'arn-smart-site-utilities-for-elementor' ),
 			'label_block' => true,
+			'description' => __( 'The button appears when "Show button" is on in the Layout settings, this feature has a link and "Make whole card clickable" is off.', 'arn-smart-site-utilities-for-elementor' ),
 		) );
 		$repeater->add_control( 'button_icon', array(
 			'label' => __( 'Button icon', 'arn-smart-site-utilities-for-elementor' ),
@@ -80,6 +81,7 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 				array( 'number' => '04', 'title' => __( '24/7 Online Support', 'arn-smart-site-utilities-for-elementor' ), 'description' => __( 'Responsive support whenever your business needs it.', 'arn-smart-site-utilities-for-elementor' ) ),
 			),
 		) );
+		$this->add_item_title_tag_control( 'title_tag', __( 'Title HTML Tag', 'arn-smart-site-utilities-for-elementor' ), 'div' );
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'layout_section', array( 'label' => __( 'Layout', 'arn-smart-site-utilities-for-elementor' ) ) );
@@ -107,6 +109,9 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 			'default' => '2', 'tablet_default' => '2', 'mobile_default' => '1',
 			'options' => array( '1'=>'1', '2'=>'2', '3'=>'3', '4'=>'4', '5'=>'5', '6'=>'6' ),
 			'selectors' => array( '{{WRAPPER}} .arnsmesu-feature-block' => '--arnsmesu-feature-columns: {{VALUE}};' ),
+			'description' => __( 'Fewer features than columns share the full width. One column on desktop stays one column on tablets and phones unless they have their own value.', 'arn-smart-site-utilities-for-elementor' ),
+			// The markup carries the one-column rule (grid_style()), so the preview re-renders on change.
+			'render_type' => 'template',
 		) );
 		$this->add_responsive_control( 'gap', array(
 			'label' => __( 'Column Gap', 'arn-smart-site-utilities-for-elementor' ),
@@ -684,12 +689,14 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 			'label'=>__( 'Alignment', 'arn-smart-site-utilities-for-elementor' ),
 			'type'=>\Elementor\Controls_Manager::CHOOSE,
 			'options'=>array(
-				'flex-start'=>array( 'title'=>__( 'Left', 'arn-smart-site-utilities-for-elementor' ), 'icon'=>'eicon-h-align-left' ),
+				'flex-start'=>array( 'title'=>__( 'Start', 'arn-smart-site-utilities-for-elementor' ), 'icon'=>self::inline_side_icon( 'eicon-h-align-', 'start' ) ),
 				'center'=>array( 'title'=>__( 'Center', 'arn-smart-site-utilities-for-elementor' ), 'icon'=>'eicon-h-align-center' ),
-				'flex-end'=>array( 'title'=>__( 'Right', 'arn-smart-site-utilities-for-elementor' ), 'icon'=>'eicon-h-align-right' ),
+				'flex-end'=>array( 'title'=>__( 'End', 'arn-smart-site-utilities-for-elementor' ), 'icon'=>self::inline_side_icon( 'eicon-h-align-', 'end' ) ),
 			),
-			'default'=>'flex-start',
-			'selectors'=>array( '{{WRAPPER}} .arnsmesu-feature-block__button-wrap'=>'justify-content: {{VALUE}};' ),
+			'description'=>__( 'Empty: the button follows the content alignment (centered on Centered Cards and process steps).', 'arn-smart-site-utilities-for-elementor' ),
+			// No default: a fixed "Start" pushed the button aside on centered cards. Saved values keep their names; the wrapper aligns its inline button.
+			'selectors_dictionary'=>array( 'flex-start'=>'start', 'center'=>'center', 'flex-end'=>'end' ),
+			'selectors'=>array( '{{WRAPPER}} .arnsmesu-feature-block__button-wrap'=>'text-align: {{VALUE}};' ),
 		) );
 		$this->add_responsive_control( 'button_width', array(
 			'label'=>__( 'Width', 'arn-smart-site-utilities-for-elementor' ),
@@ -824,14 +831,15 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 			if ( $line && 'before' === ( $settings['line_position'] ?? 'after' ) ) {
 				echo $line; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
 			}
-			echo '<div class="arnsmesu-feature-block__title">';
+			$title_tag = $this->item_title_tag( $settings, 'title_tag', 'div' );
+			echo '<' . esc_attr( $title_tag ) . ' class="arnsmesu-feature-block__title">';
 			if ( ! empty( $item['link']['url'] ) && 'yes' !== $settings['whole_card_link'] ) {
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Link attributes are escaped by the helper; title is escaped by format_multiline_title().
 				echo '<a href="' . esc_url( $item['link']['url'] ) . '"' . $this->get_link_attributes( $item['link'] ) . '>' . $title . '</a>';
 			} else {
 				echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by format_multiline_title().
 			}
-			echo '</div>';
+			echo '</' . esc_attr( $title_tag ) . '>';
 			if ( $line && 'after' === ( $settings['line_position'] ?? 'after' ) ) {
 				echo $line; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
 			}
@@ -854,6 +862,31 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 		}
 	}
 
+	/**
+	 * Inline custom properties of the grid.
+	 *
+	 * --arnsmesu-feature-count lets the stylesheet drop the columns no feature
+	 * fills. One column on desktop with no column count saved for any other
+	 * screen is one column everywhere: the tablet default (2) used to halve a
+	 * single-column block on tablets.
+	 *
+	 * @param array $settings   Widget settings.
+	 * @param int   $item_count Number of features.
+	 * @return string
+	 */
+	private function grid_style( array $settings, $item_count ) {
+		$style = '--arnsmesu-feature-count: ' . max( 1, (int) $item_count ) . ';';
+		if ( '1' !== (string) ( $settings['columns'] ?? '' ) ) {
+			return $style;
+		}
+		foreach ( (array) $this->get_data( 'settings' ) as $key => $value ) {
+			if ( 0 === strpos( (string) $key, 'columns_' ) && '' !== (string) $value ) {
+				return $style;
+			}
+		}
+		return $style . ' --arnsmesu-feature-columns: 1;';
+	}
+
 	protected function render() {
 		$s = $this->get_settings_for_display();
 		if ( empty( $s['items'] ) ) { return; }
@@ -874,21 +907,27 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 		if ( 'timeline-process' === $s['layout'] ) {
 			$classes[] = 'arnsmesu-feature-block--timeline-' . sanitize_html_class( $s['process_direction'] );
 		}
+		$item_count = count( $s['items'] );
 		$this->add_render_attribute( 'wrapper', 'class', $classes );
+		$this->add_render_attribute( 'wrapper', 'style', $this->grid_style( $s, $item_count ) );
+
+		// Horizontal process connectors need the position of each item to skip the end of a row.
+		$numbered = 'compact-process' === $s['layout'] || ( 'timeline-process' === $s['layout'] && 'horizontal' === $s['process_direction'] );
 
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes registered render attributes.
 		echo '<div ' . $this->get_render_attribute_string( 'wrapper' ) . '>';
-		$item_count = count( $s['items'] );
 		foreach ( $s['items'] as $index => $item ) {
 			$linked = 'yes' === $s['whole_card_link'] && ! empty( $item['link']['url'] );
 			$item_classes = array( 'arnsmesu-feature-block__item' );
 			if ( $index === $item_count - 1 ) { $item_classes[] = 'is-last'; }
+			$item_style = $numbered ? ' style="--arnsmesu-feature-index: ' . ( (int) $index + 1 ) . ';"' : '';
 
 			if ( $linked ) {
-				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Link attributes are escaped by the helper.
-				echo '<a class="' . esc_attr( implode( ' ', $item_classes ) ) . '" href="' . esc_url( $item['link']['url'] ) . '"' . $this->get_link_attributes( $item['link'] ) . '>';
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Link attributes are escaped by the helper; the style holds an integer.
+				echo '<a class="' . esc_attr( implode( ' ', $item_classes ) ) . '"' . $item_style . ' href="' . esc_url( $item['link']['url'] ) . '"' . $this->get_link_attributes( $item['link'] ) . '>';
 			} else {
-				echo '<div class="' . esc_attr( implode( ' ', $item_classes ) ) . '">';
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The style holds an integer.
+				echo '<div class="' . esc_attr( implode( ' ', $item_classes ) ) . '"' . $item_style . '>';
 			}
 
 			$layout = $s['layout'];

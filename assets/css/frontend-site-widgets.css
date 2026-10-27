@@ -1,9 +1,419 @@
-.arnsmesu-header-search{display:flex;align-items:center;width:100%;min-width:160px;overflow:hidden;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#111827}.arnsmesu-header-search input{min-width:0;flex:1;padding:10px 12px;border:0!important;outline:0!important;background:transparent!important;color:inherit}.arnsmesu-header-search button{display:grid;place-items:center;width:44px;align-self:stretch;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}.vendix-header-search-icon .arnsmesu-header-search{width:44px!important;min-width:44px;border:0}.vendix-header-search-icon .arnsmesu-header-search input{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.vendix-header-search-icon .arnsmesu-header-search button{height:44px}.arnsmesu-header-search svg,.arnsmesu-header-tool svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.arnsmesu-header-tools{display:flex;align-items:center;gap:10px}.arnsmesu-header-tool{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#f4f4f5;color:inherit;text-decoration:none}.arnsmesu-header-tool>span{position:absolute;inset-block-start:-5px;inset-inline-end:-4px;display:grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:99px;background:#ff8500;color:#fff;font-size:10px;font-weight:700}
+.arnsmesu-header-search {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	min-width: 160px;
+	overflow: hidden;
+	border: 1px solid var(--vendix-color-border, #d9dde5);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--vendix-color-heading, #111827);
+}
+
+.arnsmesu-header-search input {
+	min-width: 0;
+	flex: 1;
+	padding: 10px 12px;
+	border: 0!important;
+	outline: 0!important;
+	background: transparent!important;
+	color: inherit;
+}
+
+.arnsmesu-header-search button {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	align-self: stretch;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+/* The vendix-header-search-icon class typed into CSS Classes: the button alone, the field for screen readers. */
+.vendix-header-search-icon .arnsmesu-header-search {
+	width: 44px!important;
+	min-width: 44px;
+	border: 0;
+}
+
+.vendix-header-search-icon .arnsmesu-header-search input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.vendix-header-search-icon .arnsmesu-header-search button {
+	height: 44px;
+}
+
+.arnsmesu-header-search svg,.arnsmesu-header-tool svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.arnsmesu-header-tools{display:flex;align-items:center;gap:10px}.arnsmesu-header-tool{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--vendix-color-bg-light, #f7f8fa);color:inherit;text-decoration:none}.arnsmesu-header-tool>span{position:absolute;inset-block-start:-5px;inset-inline-end:-4px;display:grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:99px;background:var(--vendix-color-primary, var(--vt-accent, #d71920));color:#fff;font-size:10px;font-weight:700}
 .arnsmesu-site-logo{display:flex;min-width:0}.arnsmesu-site-logo a{display:inline-flex;max-width:100%;color:inherit;text-decoration:none}.arnsmesu-site-logo img{display:block;max-width:100%;height:auto}.arnsmesu-site-logo__text{font-weight:700}
-.arnsmesu-navigation{position:relative}.arnsmesu-nav-toggle{display:none;align-items:center;gap:8px;border:0;background:transparent;font:inherit;cursor:pointer}.arnsmesu-nav-toggle__icon{display:grid;gap:4px;width:22px}.arnsmesu-nav-toggle__icon i{display:block;height:2px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
-.arnsmesu-nav-menu{display:flex;align-items:center;gap:var(--arnsmesu-nav-gap,28px);margin:0;padding:0;list-style:none}.arnsmesu-nav-menu li{position:relative;margin:0}.arnsmesu-nav-menu a{display:flex;align-items:center;padding:10px 0;color:inherit;text-decoration:none;transition:color .2s ease}.arnsmesu-nav-menu .sub-menu{position:absolute;inset-block-start:100%;inset-inline-start:0;z-index:30;min-width:220px;margin:0;padding:10px 16px;list-style:none;background:#fff;box-shadow:0 14px 35px rgba(15,23,42,.12);opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s ease}.arnsmesu-nav-menu li:hover>.sub-menu,.arnsmesu-nav-menu li:focus-within>.sub-menu{opacity:1;visibility:visible;transform:none}.arnsmesu-navigation--indicators .menu-item-has-children>a:after{content:"⌄";margin-inline-start:7px;font-size:.8em}
-@media(max-width:1024px){.arnsmesu-navigation--collapse-tablet .arnsmesu-nav-toggle{display:inline-flex}.arnsmesu-navigation--collapse-tablet .arnsmesu-navigation__panel{display:none}}
-@media(max-width:767px){.arnsmesu-navigation--collapse-mobile .arnsmesu-nav-toggle{display:inline-flex}.arnsmesu-navigation--collapse-mobile .arnsmesu-navigation__panel{display:none}}
-.arnsmesu-navigation--collapse-always .arnsmesu-nav-toggle{display:inline-flex}.arnsmesu-navigation--collapse-always .arnsmesu-navigation__panel{display:none}
-.arnsmesu-navigation.is-open .arnsmesu-navigation__panel{display:block;position:absolute;inset-block-start:calc(100% + 10px);inset-inline-end:0;z-index:40;min-width:min(320px,90vw);padding:18px;background:#fff;box-shadow:0 18px 45px rgba(15,23,42,.16)}.arnsmesu-navigation.is-open .arnsmesu-nav-menu{display:flex;flex-direction:column;align-items:stretch;gap:4px}.arnsmesu-navigation.is-open .arnsmesu-nav-menu .sub-menu{position:static;display:block;min-width:0;padding:4px 0 4px 18px;box-shadow:none;opacity:1;visibility:visible;transform:none}.arnsmesu-navigation.is-open .arnsmesu-nav-toggle__icon i:nth-child(1){transform:translateY(6px) rotate(45deg)}.arnsmesu-navigation.is-open .arnsmesu-nav-toggle__icon i:nth-child(2){opacity:0}.arnsmesu-navigation.is-open .arnsmesu-nav-toggle__icon i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-@media(prefers-reduced-motion:reduce){.arnsmesu-navigation *{transition:none!important}}
+/* ARN Navigation Menu. Elementor controls set the --arnsmesu-nav-* values on .arnsmesu-navigation; presets supply the defaults.
+ * The accent: the widget setting, the Elementor global accent, the accent of the Vendix theme, then #6d4fe0. */
+.arnsmesu-navigation {
+	--arnsmesu-nav-ui-accent: var(--arnsmesu-nav-accent, var(--e-global-color-accent, var(--vt-accent, #6d4fe0)));
+	--arnsmesu-nav-line-shape: inset 0 0 0 var(--arnsmesu-nav-line, 1px);
+	position: relative;
+}
+
+/* Two classes keep theme button rules (padding, nowrap, hover fill) off the menu toggle. */
+.arnsmesu-navigation .arnsmesu-nav-toggle {
+	display: none;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 6px;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--arnsmesu-nav-color, currentColor);
+	font: inherit;
+	white-space: normal;
+	cursor: pointer;
+}
+
+.arnsmesu-nav-toggle__icon {
+	display: grid;
+	gap: 4px;
+	width: 22px;
+}
+
+.arnsmesu-nav-toggle__icon i {
+	display: block;
+	height: 2px;
+	background: currentColor;
+	transition: transform .2s ease, opacity .2s ease;
+}
+
+.arnsmesu-navigation__panel {
+	display: flex;
+}
+
+.arnsmesu-nav-menu {
+	display: flex;
+	flex-grow: var(--arnsmesu-nav-grow, 0);
+	align-items: center;
+	justify-content: var(--arnsmesu-nav-justify, flex-start);
+	gap: var(--arnsmesu-nav-gap, var(--arnsmesu-nav-preset-gap, 28px));
+	margin: 0;
+	margin-inline-start: var(--arnsmesu-nav-margin-start, 0);
+	margin-inline-end: var(--arnsmesu-nav-margin-end, auto);
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-nav-menu li {
+	position: relative;
+	margin: 0;
+}
+
+.arnsmesu-nav-menu a {
+	display: flex;
+	align-items: center;
+	padding: 10px 0;
+	color: var(--arnsmesu-nav-color, var(--arnsmesu-nav-preset-color, currentColor));
+	text-decoration: none;
+	transition: color .2s ease;
+}
+
+.arnsmesu-nav-menu li:not(.current-menu-item) > a:hover,
+.arnsmesu-nav-menu li:not(.current-menu-item) > a:focus-visible {
+	color: var(--arnsmesu-nav-hover-color, var(--arnsmesu-nav-color, var(--arnsmesu-nav-preset-hover-color, currentColor)));
+}
+
+.arnsmesu-nav-menu .current-menu-item > a {
+	color: var(--arnsmesu-nav-active-color, var(--arnsmesu-nav-preset-active-color));
+}
+
+/* Top-level items carry the preset shape; sub-menu links stay plain. */
+.arnsmesu-nav-menu > li {
+	flex-grow: var(--arnsmesu-nav-grow, 0);
+}
+
+/*
+ * The item border or line is an inset shadow so it never changes the item size.
+ * --arnsmesu-nav-line-shape draws a full border by default and only the bottom edge for underline styles;
+ * each state only swaps --arnsmesu-nav-item-line (colour) and --arnsmesu-nav-item-glow (outer shadow).
+ */
+.arnsmesu-nav-menu > li > a {
+	--arnsmesu-nav-item-line: var(--arnsmesu-nav-line-color, transparent);
+	--arnsmesu-nav-item-glow: 0 0 transparent;
+	justify-content: center;
+	padding: var(--arnsmesu-nav-item-padding, var(--arnsmesu-nav-preset-padding, 10px 0));
+	border-radius: var(--arnsmesu-nav-radius, var(--arnsmesu-nav-preset-radius, 0));
+	background-color: var(--arnsmesu-nav-bg, transparent);
+	box-shadow: var(--arnsmesu-nav-line-shape) var(--arnsmesu-nav-item-line), var(--arnsmesu-nav-item-glow);
+	transition: color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.arnsmesu-nav-menu > li:not(.current-menu-item) > a:hover,
+.arnsmesu-nav-menu > li:not(.current-menu-item) > a:focus-visible {
+	--arnsmesu-nav-item-line: var(--arnsmesu-nav-hover-line-color, var(--arnsmesu-nav-line-color, transparent));
+	background-color: var(--arnsmesu-nav-hover-bg, var(--arnsmesu-nav-bg, transparent));
+}
+
+.arnsmesu-nav-menu > .current-menu-item > a {
+	--arnsmesu-nav-item-line: var(--arnsmesu-nav-active-line-color, var(--arnsmesu-nav-preset-active-line-color, var(--arnsmesu-nav-line-color, transparent)));
+	--arnsmesu-nav-item-glow: var(--arnsmesu-nav-preset-active-glow, 0 0 transparent);
+	background-color: var(--arnsmesu-nav-active-bg, var(--arnsmesu-nav-preset-active-bg, var(--arnsmesu-nav-bg, transparent)));
+}
+
+/* Item style presets. */
+.arnsmesu-navigation--style-plain {
+	--arnsmesu-nav-preset-active-color: var(--arnsmesu-nav-hover-color, var(--arnsmesu-nav-accent, var(--arnsmesu-nav-color, currentColor)));
+}
+
+/* Dividers use the border / line colour and thickness for the divider itself, not for an item border. */
+.arnsmesu-navigation--style-divider {
+	--arnsmesu-nav-line-shape: inset 0 0 0 0;
+	--arnsmesu-nav-preset-gap: 0px;
+	--arnsmesu-nav-preset-padding: 8px 18px;
+	--arnsmesu-nav-preset-active-color: var(--arnsmesu-nav-ui-accent);
+}
+
+.arnsmesu-navigation--style-divider .arnsmesu-nav-menu > li + li::before {
+	content: "";
+	position: absolute;
+	inset-block: 25%;
+	inset-inline-start: calc(var(--arnsmesu-nav-gap, 0px) / -2);
+	border-inline-start: var(--arnsmesu-nav-line, 1px) solid var(--arnsmesu-nav-line-color, rgba(17, 24, 39, .14));
+	transform: translateX(-50%);
+}
+
+[dir="rtl"] .arnsmesu-navigation--style-divider .arnsmesu-nav-menu > li + li::before {
+	transform: translateX(50%);
+}
+
+.arnsmesu-navigation--style-underline,
+.arnsmesu-navigation--style-underline-track {
+	--arnsmesu-nav-line-shape: inset 0 calc(var(--arnsmesu-nav-line, 2px) * -1) 0 0;
+	--arnsmesu-nav-preset-padding: 10px 16px;
+	--arnsmesu-nav-preset-active-color: var(--arnsmesu-nav-ui-accent);
+	--arnsmesu-nav-preset-active-line-color: var(--arnsmesu-nav-ui-accent);
+}
+
+.arnsmesu-navigation--style-underline {
+	--arnsmesu-nav-preset-gap: 8px;
+}
+
+.arnsmesu-navigation--style-underline-track {
+	--arnsmesu-nav-preset-gap: 0px;
+}
+
+.arnsmesu-navigation--style-underline-track .arnsmesu-nav-menu {
+	box-shadow: inset 0 -1px 0 var(--arnsmesu-nav-track, rgba(17, 24, 39, .12));
+}
+
+.arnsmesu-navigation--style-outline,
+.arnsmesu-navigation--style-soft,
+.arnsmesu-navigation--style-solid {
+	--arnsmesu-nav-preset-gap: 8px;
+	--arnsmesu-nav-preset-padding: 7px 16px;
+}
+
+.arnsmesu-navigation--style-outline {
+	--arnsmesu-nav-preset-radius: 999px;
+	--arnsmesu-nav-preset-active-color: var(--arnsmesu-nav-ui-accent);
+	--arnsmesu-nav-preset-active-line-color: var(--arnsmesu-nav-ui-accent);
+}
+
+.arnsmesu-navigation--style-soft {
+	--arnsmesu-nav-preset-radius: 8px;
+	--arnsmesu-nav-preset-active-color: var(--arnsmesu-nav-ui-accent);
+	--arnsmesu-nav-preset-active-bg: color-mix(in srgb, var(--arnsmesu-nav-ui-accent) 10%, transparent);
+	--arnsmesu-nav-preset-active-glow: 0 2px 8px color-mix(in srgb, var(--arnsmesu-nav-ui-accent) 18%, transparent);
+}
+
+.arnsmesu-navigation--style-solid {
+	--arnsmesu-nav-preset-radius: 6px;
+	--arnsmesu-nav-preset-active-color: #fff;
+	--arnsmesu-nav-preset-active-bg: var(--arnsmesu-nav-ui-accent);
+}
+
+.arnsmesu-navigation--style-segment-light,
+.arnsmesu-navigation--style-segment-tint,
+.arnsmesu-navigation--style-segment-solid {
+	--arnsmesu-nav-preset-gap: 0px;
+	--arnsmesu-nav-preset-padding: 8px 18px;
+}
+
+.arnsmesu-navigation--style-segment-light .arnsmesu-nav-menu,
+.arnsmesu-navigation--style-segment-tint .arnsmesu-nav-menu,
+.arnsmesu-navigation--style-segment-solid .arnsmesu-nav-menu {
+	padding: var(--arnsmesu-nav-track-padding, 0px);
+	border-radius: calc(var(--arnsmesu-nav-radius, 0px) + var(--arnsmesu-nav-track-padding, 0px));
+	background-color: var(--arnsmesu-nav-track, var(--vendix-color-bg-light, #f7f8fa));
+}
+
+.arnsmesu-navigation--style-segment-light {
+	--arnsmesu-nav-preset-color: var(--vendix-color-muted, #6b7280);
+	--arnsmesu-nav-preset-hover-color: var(--vendix-color-text, #374151);
+	--arnsmesu-nav-preset-active-color: var(--vendix-color-heading, #111827);
+	--arnsmesu-nav-preset-active-bg: #fff;
+	--arnsmesu-nav-preset-active-glow: 0 1px 3px rgba(17, 24, 39, .08);
+}
+
+.arnsmesu-navigation--style-segment-tint {
+	--arnsmesu-nav-preset-color: var(--arnsmesu-nav-ui-accent);
+	--arnsmesu-nav-preset-active-color: #fff;
+	--arnsmesu-nav-preset-active-bg: var(--arnsmesu-nav-ui-accent);
+}
+
+.arnsmesu-navigation--style-segment-tint .arnsmesu-nav-menu {
+	background-color: var(--arnsmesu-nav-track, color-mix(in srgb, var(--arnsmesu-nav-ui-accent) 10%, transparent));
+}
+
+.arnsmesu-navigation--style-segment-solid {
+	--arnsmesu-nav-preset-color: var(--vendix-color-text, #374151);
+	--arnsmesu-nav-preset-active-color: #fff;
+	--arnsmesu-nav-preset-active-bg: var(--arnsmesu-nav-ui-accent);
+}
+
+/* Inner page menu: what happens when the items do not fit. */
+.arnsmesu-navigation--scroll .arnsmesu-navigation__panel {
+	margin: -4px;
+	padding: 4px;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+
+.arnsmesu-navigation--scroll .arnsmesu-navigation__panel::-webkit-scrollbar {
+	display: none;
+}
+
+.arnsmesu-navigation--scroll .arnsmesu-nav-menu {
+	flex-shrink: 0;
+	flex-wrap: nowrap;
+}
+
+.arnsmesu-navigation--scroll .arnsmesu-nav-menu > li > a {
+	white-space: nowrap;
+}
+
+.arnsmesu-navigation--wrap .arnsmesu-nav-menu {
+	flex-wrap: wrap;
+}
+
+.arnsmesu-nav-menu .sub-menu {
+	position: absolute;
+	inset-block-start: 100%;
+	inset-inline-start: 0;
+	z-index: 30;
+	min-width: 220px;
+	margin: 0;
+	padding: 10px 16px;
+	list-style: none;
+	background: var(--arnsmesu-nav-dropdown-bg, #fff);
+	box-shadow: 0 14px 35px rgba(15, 23, 42, .12);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(8px);
+	transition: .2s ease;
+}
+
+.arnsmesu-nav-menu li:hover > .sub-menu,
+.arnsmesu-nav-menu li:focus-within > .sub-menu {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+}
+
+.arnsmesu-navigation--indicators .menu-item-has-children > a:after {
+	content: "⌄";
+	margin-inline-start: 7px;
+	font-size: .8em;
+}
+
+@media (max-width: 1024px) {
+	.arnsmesu-navigation--collapse-tablet .arnsmesu-nav-toggle {
+		display: inline-flex;
+	}
+
+	.arnsmesu-navigation--collapse-tablet .arnsmesu-navigation__panel {
+		display: none;
+	}
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-navigation--collapse-mobile .arnsmesu-nav-toggle {
+		display: inline-flex;
+	}
+
+	.arnsmesu-navigation--collapse-mobile .arnsmesu-navigation__panel {
+		display: none;
+	}
+}
+
+.arnsmesu-navigation--collapse-always .arnsmesu-nav-toggle {
+	display: inline-flex;
+}
+
+.arnsmesu-navigation--collapse-always .arnsmesu-navigation__panel {
+	display: none;
+}
+
+.arnsmesu-navigation.is-open .arnsmesu-navigation__panel {
+	display: block;
+	position: absolute;
+	inset-block-start: calc(100% + 10px);
+	inset-inline-end: 0;
+	z-index: 40;
+	min-width: min(320px, 90vw);
+	padding: 18px;
+	background: var(--arnsmesu-nav-dropdown-bg, #fff);
+	box-shadow: 0 18px 45px rgba(15, 23, 42, .16);
+}
+
+.arnsmesu-navigation.is-open .arnsmesu-nav-menu {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 4px;
+	margin-inline: 0;
+}
+
+.arnsmesu-navigation.is-open .arnsmesu-nav-menu > li > a {
+	justify-content: flex-start;
+}
+
+.arnsmesu-navigation--style-divider.is-open .arnsmesu-nav-menu > li + li::before {
+	content: none;
+}
+
+.arnsmesu-navigation.is-open .arnsmesu-nav-menu .sub-menu {
+	position: static;
+	display: block;
+	min-width: 0;
+	padding-block: 4px;
+	padding-inline: 18px 0;
+	box-shadow: none;
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+}
+
+.arnsmesu-navigation.is-open .arnsmesu-nav-toggle__icon i:nth-child(1) {
+	transform: translateY(6px) rotate(45deg);
+}
+
+.arnsmesu-navigation.is-open .arnsmesu-nav-toggle__icon i:nth-child(2) {
+	opacity: 0;
+}
+
+.arnsmesu-navigation.is-open .arnsmesu-nav-toggle__icon i:nth-child(3) {
+	transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.arnsmesu-navigation * {
+		transition: none !important;
+	}
+}

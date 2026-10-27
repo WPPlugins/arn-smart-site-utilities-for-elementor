@@ -1,0 +1,19 @@
+{
+	"pack-navigation-maps-arrow-direction-add-plus": [141, 1206],
+	"pack-navigation-maps-arrow-direction-checkmark": [1429, 1113],
+	"pack-navigation-maps-arrow-direction-circle": [2621, 1518],
+	"pack-navigation-maps-arrow-direction-location-signal": [4227, 1103],
+	"pack-navigation-maps-arrow-location-direction": [5411, 685],
+	"pack-navigation-maps-arrow-location-map-direction": [6182, 734],
+	"pack-navigation-maps-arrow-location-map-direction-1": [7004, 437],
+	"pack-navigation-maps-arrow-location-map-direction-2": [7529, 568],
+	"pack-navigation-maps-arrow-location-map-direction-3": [8185, 856],
+	"pack-navigation-maps-arrow-right-circle": [9117, 1885],
+	"pack-navigation-maps-direction-arrow": [11075, 978],
+	"pack-navigation-maps-direction-arrow-road": [12131, 944],
+	"pack-navigation-maps-direction-pin-arrow": [13152, 1486],
+	"pack-navigation-maps-globe-arrow-direction": [14717, 1236],
+	"pack-navigation-maps-location-pin-rotate": [16030, 1297],
+	"pack-navigation-maps-pin-rotate": [17395, 1424],
+	"pack-navigation-maps-point-direction-arrow": [18898, 1464]
+}

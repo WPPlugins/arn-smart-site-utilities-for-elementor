@@ -1,0 +1,311 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 864">
+<view id="pack-cleaning-housekeeping-broom" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.49853 22.0042V20.0033" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.5015 22.0042V20.0033" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.767 22.0042H7.23301C6.66382 22.0042 6.12154 21.7619 5.74192 21.3378C5.3623 20.9137 5.18129 20.3479 5.24418 19.7822L5.60233 16.5599C5.82761 14.5336 7.54024 13.0007 9.57899 13.0004H14.421C16.4617 12.9981 18.1772 14.5317 18.4027 16.5599L18.7608 19.7822C18.8238 20.3488 18.6421 20.9154 18.2614 21.3396C17.8807 21.7639 17.337 22.0057 16.767 22.0042V22.0042Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.99583V1.99583C12.8288 1.99583 13.5006 2.66768 13.5006 3.49646V9.49896C13.5006 9.77521 13.2767 9.99916 13.0004 9.99916H10.9996C10.7233 9.99916 10.4994 9.77521 10.4994 9.49896V3.49646C10.4994 2.66768 11.1712 1.99583 12 1.99583Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.2509 13.0004H9.74905C9.41447 13.0004 9.10203 12.8332 8.91648 12.5548C8.73094 12.2764 8.69686 11.9236 8.82567 11.6148L9.24284 10.6144C9.39829 10.2418 9.76248 9.99913 10.1662 9.99916H13.8338C14.2375 9.99913 14.6017 10.2418 14.7571 10.6144L15.1743 11.6148C15.3031 11.9236 15.269 12.2764 15.0835 12.5548C14.898 12.8332 14.5855 13.0004 14.2509 13.0004V13.0004Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 22.0042V20.0033" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-broom-circle" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.4124 8.58758L16.4138 7.58616" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.1403 12.3341L15.4124 12.063C16.3719 11.1032 16.3719 9.54741 15.4124 8.58758V8.58758C14.4526 7.62814 12.8968 7.62814 11.937 8.58758L11.6659 8.85969L7.13997 10.0862C6.66497 10.2193 6.35791 10.6789 6.41667 11.1687C6.82052 14.5299 9.47006 17.1795 12.8313 17.5833C13.3211 17.6421 13.7807 17.335 13.9138 16.86L15.1403 12.3341Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="12" cy="12" r="9.00375" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.1403 12.3341L11.6659 8.85969" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-cleaning-home-drop" viewBox="0 48 24 24"/>
+<svg y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.7172 9.61101V3.99667C19.7172 3.44415 19.2693 2.99625 18.7168 2.99625H16.859C16.3065 2.99625 15.8586 3.44415 15.8586 3.99667V6.30363" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99625 10.7135L10.6995 4.11071C11.4482 3.47027 12.5518 3.47027 13.3005 4.11071L21.0038 10.7135" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17.8024 15.7746L18.7028 16.9751C19.0438 17.4298 19.0987 18.0382 18.8445 18.5465C18.5903 19.0549 18.0707 19.3761 17.5023 19.3761V19.3761C16.9339 19.3761 16.4143 19.0549 16.1601 18.5465C15.9059 18.0382 15.9608 17.4298 16.3018 16.9751L17.2022 15.7746C17.2625 15.6953 17.3518 15.6433 17.4506 15.6299C17.5493 15.6166 17.6492 15.6431 17.7284 15.7035C17.756 15.7239 17.7809 15.7478 17.8024 15.7746Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.5023 22.0042C15.6815 22.0042 14.0399 20.9073 13.3431 19.2251C12.6463 17.5428 13.0315 15.6065 14.319 14.319C15.6065 13.0315 17.5429 12.6463 19.2251 13.3431C20.9073 14.0399 22.0042 15.6815 22.0042 17.5023C22.0042 19.9886 19.9886 22.0042 17.5023 22.0042" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.28279 9.611V19.0029C4.28279 20.1079 5.17859 21.0037 6.28362 21.0037H10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-cleaning-product-plate" viewBox="0 72 24 24"/>
+<svg y="72" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.2893 6.29762C12.9541 4.48377 16.4797 4.57473 19.0474 6.52358C21.6151 8.47244 22.6511 11.8436 21.6209 14.8981C20.5907 17.9526 17.7246 20.0077 14.501 20.0034C13.619 20.0078 12.7438 19.8483 11.92 19.5331" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 19.0029V8.99875C12 7.3412 10.6563 5.9975 8.99875 5.9975H5.9975C4.33996 5.9975 2.99625 7.3412 2.99625 8.99875V19.0029C2.99625 20.1079 3.89205 21.0037 4.99708 21.0037H9.99917C11.1042 21.0037 12 20.1079 12 19.0029Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7.49812" cy="13.5006" r="1.50063" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.49896 5.9975H5.49729V3.99667C5.49729 3.44415 5.94519 2.99625 6.49771 2.99625H8.49854C9.05106 2.99625 9.49896 3.44415 9.49896 3.99667V5.9975Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-cleaning-rush-stars" viewBox="0 96 24 24"/>
+<svg y="96" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.3223 17.6812C6.88953 17.2484 6.88953 16.5467 7.3223 16.114L16.114 7.3223C16.5467 6.88953 17.2484 6.88953 17.6812 7.3223L18.6785 8.31966C19.1113 8.75243 19.1113 9.45409 18.6785 9.88686L9.88685 18.6785C9.45408 19.1113 8.75242 19.1113 8.31965 18.6785L7.3223 17.6812Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.99709 3.99667H6.99792" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.99749 2.99625V4.99708" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99791 8.99875H8.99874" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 7.99833V9.99916" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.6417 15.5015L20.5605 18.4202C21.1515 19.0112 21.1515 19.9695 20.5605 20.5605V20.5605C19.9694 21.1515 19.0112 21.1515 18.4202 20.5605L15.5014 17.6417" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.6417 15.5015L16.431 12.1344" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.1344 16.4309L15.5014 17.6417" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.5014 17.6417L17.6417 15.5015" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.9996 2.99625L13.0004 4.99708" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.49729 12.5002L2.99625 9.99917" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-cleaning-sign" viewBox="0 120 24 24"/>
+<svg y="120" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12.114" cy="12.2501" r="3.25135" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.412 9.95214L9.81609 14.5481" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.59775 21.0037H3.99667C3.70753 21.0037 3.43261 20.8783 3.24275 20.6603C3.05288 20.4422 2.96664 20.1527 3.00625 19.8663L5.10713 4.72297C5.24379 3.73484 6.08742 2.99832 7.08495 2.99625H16.915C17.9141 2.99625 18.76 3.73333 18.8969 4.72297L20.9977 19.8663C21.0375 20.1534 20.9507 20.4436 20.7599 20.6618C20.5692 20.88 20.2932 21.0047 20.0033 21.0037H17.4022C16.9418 21.0037 16.5409 20.6895 16.4308 20.2424L16.0017 18.5027H7.99833L7.57015 20.2424C7.46003 20.6899 7.05853 21.0042 6.59775 21.0037Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.1128 2.99625H15.1153V4.99708C15.1153 5.5496 14.6674 5.9975 14.1149 5.9975H10.1132C9.5607 5.9975 9.1128 5.5496 9.1128 4.99708V2.99625Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-cleaning-spray" viewBox="0 144 24 24"/>
+<svg y="144" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="12" r="9.00375" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.99875 7.99833H12C12.5525 7.99833 13.0004 8.44623 13.0004 8.99875V10.9996C13.0004 11.5521 12.5525 12 12 12H6.99791C6.4454 12 5.9975 11.5521 5.9975 10.9996V10.9996C5.9975 9.34204 7.3412 7.99833 8.99875 7.99833Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.9996 12V15.0013" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 15.0013V12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 8.49854L15.5015 8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.5015 10.9996L16.0017 11.4998" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.5023 9.99917H18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 20.7787V18.0025C14.0008 16.345 12.6571 15.0013 10.9996 15.0013H6.99792C5.89289 15.0013 4.99709 15.8971 4.99709 17.0021V17.6564" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-cleaning-spray-action" viewBox="0 168 24 24"/>
+<svg y="168" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.49687 1.99583H12.6128C12.9344 1.99583 13.2364 2.15042 13.4244 2.4113C13.6124 2.67217 13.6636 3.00754 13.5619 3.31261L13.0795 4.75982C13.0297 4.90918 12.9125 5.02639 12.7631 5.07618L10.6832 5.76947C10.2747 5.90564 9.99917 6.28795 9.99917 6.71856V8.58434C9.99917 8.84966 10.1046 9.10412 10.2922 9.29173L13.8292 12.8287C14.5797 13.5792 15.0012 14.5971 15.0012 15.6584V20.0033C15.0012 21.1084 14.1054 22.0042 13.0004 22.0042H5.9975C4.89247 22.0042 3.99667 21.1084 3.99667 20.0033V12.6058C3.99667 12.2108 4.11359 11.8246 4.33271 11.4959L5.66146 9.50281C5.88057 9.17414 5.9975 8.78796 5.9975 8.39295V6.8263C5.9975 6.29564 5.7867 5.78672 5.41147 5.41149L4.14318 4.14318C4.04937 4.04937 3.99667 3.92214 3.99667 3.78947V2.49604C3.99667 2.21979 4.22062 1.99583 4.49687 1.99583Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.7142 5.42579L13.0004 7.99833" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.6023 2.19592L17.0021 2.79617" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.0021 5.19717L17.6023 5.79742" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.4031 3.99667H20.0033" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99917 8.99875H5.99751" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-cleaning-window-shine" viewBox="0 192 24 24"/>
+<svg y="192" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="2.99625" y="2.99625" width="18.0075" height="18.0075" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 2.99625V21.0037" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.49813 6.49771C7.49813 7.05022 7.05023 7.49812 6.49771 7.49812C7.05023 7.49812 7.49813 7.94603 7.49813 8.49854C7.49813 7.94603 7.94603 7.49812 8.49854 7.49812C7.94603 7.49812 7.49813 7.05022 7.49813 6.49771Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.5019 15.0013C16.5019 15.5538 16.054 16.0017 15.5015 16.0017C16.054 16.0017 16.5019 16.4496 16.5019 17.0021C16.5019 16.4496 16.9498 16.0017 17.5023 16.0017C16.9498 16.0017 16.5019 15.5538 16.5019 15.0013Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-cleaning-woman" viewBox="0 216 24 24"/>
+<svg y="216" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.99625 21.0037V20.6196C2.99625 19.1887 4.00617 17.9568 5.40926 17.6764L8.25644 17.1071C8.49169 17.06 8.736 17.1083 8.93573 17.2412V17.2412C10.7911 18.4787 13.2089 18.4787 15.0643 17.2412V17.2412C15.264 17.1083 15.5083 17.06 15.7436 17.1071L18.5907 17.6764C19.9938 17.9568 21.0038 19.1887 21.0038 20.6196V21.0037" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.6401 14.0008H17.0021C17.8309 14.0008 18.5027 13.329 18.5027 12.5002V8.49854C18.5027 4.9072 15.5913 1.99583 12 1.99583V1.99583C8.40865 1.99583 5.49729 4.9072 5.49729 8.49854V12.5002C5.49729 13.329 6.16914 14.0008 6.99792 14.0008H9.3599" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.99917 6.61676H14.0008C15.1059 6.61676 16.0017 7.51256 16.0017 8.61759V10.9996C16.0017 13.2096 14.2101 15.0013 12 15.0013V15.0013C9.78994 15.0013 7.99834 13.2096 7.99834 10.9996V8.61759C7.99834 7.51256 8.89414 6.61676 9.99917 6.61676Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 21.0037H17.0021" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 21.0038V17.1581" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99834 21.0038V17.1581" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.1019 14.406L14.8452 17.3792" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.90012 14.406L9.15681 17.3792" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-cleaning-woman-checkmark" viewBox="0 240 24 24"/>
+<svg y="240" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.6397 13.0004H16.0017C16.8304 13.0004 17.5023 12.3286 17.5023 11.4998V7.49812C17.5023 3.90678 14.5909 0.995415 10.9996 0.995415V0.995415C7.40824 0.995415 4.49687 3.90678 4.49687 7.49812V11.4998C4.49687 11.8978 4.65498 12.2795 4.9364 12.5609C5.21782 12.8423 5.59951 13.0004 5.9975 13.0004H8.35948" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.99875 5.61634H13.0004C14.1054 5.61634 15.0013 6.51214 15.0013 7.61717V9.99917C15.0013 12.2092 13.2096 14.0008 10.9996 14.0008V14.0008C8.78952 14.0008 6.99792 12.2092 6.99792 9.99917V7.61717C6.99792 6.51214 7.89372 5.61634 8.99875 5.61634Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.9975 20.0033H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 20.0033V16.1577" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.89971 13.4056L8.1564 16.3788" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="17.5023" cy="19.0029" r="3.50146" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.6694 18.4194L17.2113 19.8783L16.3351 19.0029" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 17.0663C10.5892 17.3463 9.12509 17.0489 7.93531 16.2408C7.73558 16.1079 7.49127 16.0596 7.25602 16.1067L4.40884 16.676C3.00575 16.9564 1.99583 18.1883 1.99583 19.6192V20.0033" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.1015 13.4056L13.5004 15.0013" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-floor-brush" viewBox="0 264 24 24"/>
+<svg y="264" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.4994 14.0008V3.49646C10.4994 2.66768 11.1712 1.99583 12 1.99583V1.99583C12.8288 1.99583 13.5006 2.66768 13.5006 3.49646V14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6.99791" y="14.0008" width="10.0042" height="3.00125" rx="1" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.0021 16.0017H19.5031C20.3319 16.0017 21.0037 16.6735 21.0037 17.5023V19.5031C21.0037 20.3319 20.3319 21.0037 19.5031 21.0037H4.49687C3.6681 21.0037 2.99625 20.3319 2.99625 19.5031V17.5023C2.99625 16.6735 3.6681 16.0017 4.49687 16.0017H6.99791" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-hand-cleaning-star-shining" viewBox="0 288 24 24"/>
+<svg y="288" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5.9975 21.0037H3.99666C3.44415 21.0037 2.99625 20.5558 2.99625 20.0033V14.0008C2.99625 13.4483 3.44415 13.0004 3.99666 13.0004H5.9975C6.55001 13.0004 6.99791 13.4483 6.99791 14.0008V20.0033C6.99791 20.5558 6.55001 21.0037 5.9975 21.0037Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.0004 17.0021H15.3344C15.7673 17.0021 16.1885 16.8617 16.5349 16.6019L18.9519 14.7892C19.5555 14.3362 20.4003 14.3964 20.9337 14.9302V14.9302C21.218 15.2141 21.3777 15.5994 21.3777 16.0012C21.3777 16.4029 21.218 16.7882 20.9337 17.0721V17.0721L18.8588 19.146C18.3002 19.7047 17.5887 20.0855 16.814 20.2404L13.8828 20.8267C13.3016 20.9429 12.702 20.9285 12.127 20.7847L9.47594 20.1224C9.15895 20.0429 8.83334 20.0029 8.50654 20.0033H6.99791" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.0004 17.0021H14.486C15.3231 17.0021 16.0017 16.3235 16.0017 15.4865V15.4865V15.1863C16.0017 14.4912 15.5286 13.8852 14.8542 13.7167L12.5612 13.1425C12.1886 13.0487 11.806 13.001 11.4218 13.0004V13.0004C10.494 13.0005 9.58715 13.2755 8.81567 13.7907L6.99791 15.0012" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.732 4.45486C16.8861 4.17348 17.1814 3.99855 17.5023 3.99855C17.8231 3.99855 18.1184 4.17348 18.2726 4.45486L18.9529 5.69737C19.034 5.84498 19.1554 5.96644 19.303 6.04752L20.5465 6.7268C20.8285 6.88052 21.0039 7.17599 21.0039 7.49712C21.0039 7.81826 20.8285 8.11373 20.5465 8.26745L19.303 8.94973C19.155 9.02986 19.0334 9.15112 18.9529 9.29887L18.2726 10.5414C18.1184 10.8228 17.8231 10.9977 17.5023 10.9977C17.1814 10.9977 16.8861 10.8228 16.732 10.5414L16.0517 9.29887C15.9715 9.15061 15.8498 9.02894 15.7015 8.94873L14.459 8.26845C14.1771 8.11473 14.0016 7.81926 14.0016 7.49812C14.0016 7.17699 14.1771 6.88152 14.459 6.7278L15.7015 6.04852C15.8493 5.96771 15.9709 5.84619 16.0517 5.69837L16.732 4.45486Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.9483 3.32239C8.0588 3.12189 8.2696 2.99737 8.49853 2.99737C8.72746 2.99737 8.93826 3.12189 9.04876 3.32239L9.53396 4.21076C9.59161 4.31639 9.67843 4.40321 9.78407 4.46086L10.6724 4.94606C10.8735 5.05612 10.9985 5.26708 10.9985 5.49629C10.9985 5.7255 10.8735 5.93647 10.6724 6.04652L9.78407 6.53272C9.67843 6.59037 9.59161 6.67719 9.53396 6.78283L9.04876 7.6702C8.93871 7.87126 8.72774 7.99629 8.49853 7.99629C8.26932 7.99629 8.05835 7.87126 7.9483 7.6702L7.4621 6.78183C7.40506 6.67574 7.31808 6.58877 7.21199 6.53172L6.32462 6.04652C6.12356 5.93647 5.99854 5.7255 5.99854 5.49629C5.99854 5.26708 6.12356 5.05612 6.32462 4.94606L7.21199 4.46086C7.31787 4.40353 7.40477 4.31663 7.4621 4.21076L7.9483 3.32239Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-hand-drop-star" viewBox="0 312 24 24"/>
+<svg y="312" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.94811 3.32156C8.05863 3.12096 8.26952 2.99637 8.49854 2.99637C8.72757 2.99637 8.93846 3.12096 9.04897 3.32156L9.53436 4.21046C9.59203 4.31615 9.67888 4.40302 9.78456 4.46071L10.6733 4.9462C10.8744 5.05634 10.9995 5.26742 10.9995 5.49675C10.9995 5.72607 10.8744 5.93715 10.6733 6.0473L9.78456 6.53379C9.67888 6.59148 9.59202 6.67835 9.53436 6.78404L9.04897 7.67193C8.93891 7.8731 8.72786 7.9982 8.49854 7.9982C8.26923 7.9982 8.05818 7.8731 7.94811 7.67193L7.46173 6.78304C7.40467 6.6769 7.31766 6.58987 7.21153 6.53279L6.32383 6.0473C6.12268 5.93715 5.99762 5.72607 5.99762 5.49675C5.99762 5.26742 6.12268 5.05634 6.32383 4.9462L7.21153 4.46071C7.31745 4.40334 7.40439 4.31639 7.46173 4.21046L7.94811 3.32156Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.3013 10.0006V10.0006C14.3362 8.89773 14.3362 7.25092 15.3013 6.14802L16.9737 4.23677C17.1072 4.08419 17.3 3.99667 17.5028 3.99667C17.7055 3.99667 17.8984 4.08419 18.0319 4.23677L19.7043 6.14803C20.6693 7.25093 20.6693 8.89774 19.7043 10.0006V10.0006C19.1488 10.6355 18.3463 10.9996 17.5028 10.9996C16.6592 10.9996 15.8568 10.6355 15.3013 10.0006V10.0006Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5.9975 21.0037H3.99666C3.44423 21.0035 2.99645 20.5558 2.99625 20.0033V14.0008C2.99645 13.4484 3.44423 13.0006 3.99666 13.0004H5.9975C6.54993 13.0006 6.99771 13.4484 6.99791 14.0008V20.0033C6.99771 20.5558 6.54993 21.0035 5.9975 21.0037V21.0037Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.0004 17.0021H14.9612C15.3942 17.0023 15.8155 16.8619 16.1617 16.6019L18.5787 14.7892C19.1822 14.3369 20.0263 14.397 20.5596 14.9302V14.9302C20.844 15.2143 21.0038 15.5997 21.0038 16.0017C21.0038 16.4036 20.844 16.7891 20.5596 17.0731L18.4857 19.147C17.9269 19.7055 17.2155 20.0862 16.4409 20.2414L13.5096 20.8277C12.9285 20.9439 12.3288 20.9295 11.7539 20.7857L9.10279 20.1234C8.78585 20.0435 8.46024 20.0032 8.13339 20.0033H6.99792" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.0004 17.0021H14.486C14.888 17.0022 15.2736 16.8425 15.5579 16.5583C15.8421 16.274 16.0018 15.8884 16.0017 15.4864V15.1833C16.0018 14.4881 15.5287 13.8821 14.8542 13.7137L12.5612 13.1405C12.1885 13.0475 11.8059 13.0004 11.4218 13.0004V13.0004C10.4941 13.0001 9.58725 13.2748 8.81567 13.7897L6.99792 15.0012" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-house-cleaning-star" viewBox="0 336 24 24"/>
+<svg y="336" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.99918 20.0033V15.0012C9.99918 14.4487 10.4471 14.0008 10.9996 14.0008H13.0004" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99625 10.5797L10.6979 3.97815C11.4472 3.33588 12.5528 3.33588 13.3021 3.97815L21.0038 10.5797" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 20.0033H2.99625" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.6251 5.9693V3.74656C15.6251 3.33217 15.961 2.99625 16.3754 2.99625H18.9674C19.3818 2.99625 19.7177 3.33217 19.7177 3.74656V9.47734" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.28229 9.47734V20.0033" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.5027 21.0037C18.5027 19.0699 16.9351 17.5023 15.0013 17.5023C16.9351 17.5023 18.5027 15.9346 18.5027 14.0008C18.5027 15.9346 20.0704 17.5023 22.0042 17.5023C20.0704 17.5023 18.5027 19.0699 18.5027 21.0037Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-house-shine-square" viewBox="0 360 24 24"/>
+<svg y="360" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.91071 12.1671V17.0021H15.1583V12.2151" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.9153 12.8654L12 9.99916L16.0847 12.8654" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="2.99625" y="2.99625" width="18.0075" height="18.0075" rx="5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.5015 7.48712L14.7942 8.19441" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 5.9865V6.98691" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.49854 7.48712L9.20583 8.19441" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-liquid-soap-circle" viewBox="0 384 24 24"/>
+<svg y="384" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.0012 7.99833H9.82708C9.29647 7.99845 8.78764 8.20932 8.41249 8.58458L7.99832 8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.501 14.0008H9.49896V12C9.49896 11.4475 9.94686 10.9996 10.4994 10.9996H13.5006C14.0531 10.9996 14.501 11.4475 14.501 12V14.0008Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.9975 18.7098V17.7164C5.9975 15.6643 7.661 14.0008 9.71305 14.0008H14.287C16.339 14.0008 18.0025 15.6643 18.0025 17.7164V18.7098" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="12" cy="12" r="9.00375" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 7.99833V10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-office-building-cleaning-star-checkmark-circle" viewBox="0 408 24 24"/>
+<svg y="408" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.0012 12.5002V7.99833C15.0012 7.44582 14.5533 6.99792 14.0008 6.99792H9.99917C9.44665 6.99792 8.99875 7.44582 8.99875 7.99833V10.3699" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.5856 9.35189C20.8587 10.2082 20.9998 11.1012 21.0037 12C21.0037 16.9726 16.9726 21.0037 12 21.0037C7.02736 21.0037 2.99625 16.9726 2.99625 12C2.99625 7.02736 7.02736 2.99625 12 2.99625C12.8988 3.00024 13.7918 3.14125 14.6481 3.41442" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.8013 5.05911L19.0029 6.25961L21.0027 4.25877" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 16.0017H16.0017C16.5542 16.0017 17.0021 15.5538 17.0021 15.0012V13.0004C17.0021 12.7242 16.7781 12.5002 16.5019 12.5002H14.501C14.2248 12.5002 14.0008 12.7242 14.0008 13.0004V16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.9997 16.0017L10.9743 10.9966C10.9729 10.6507 10.7927 10.33 10.4981 10.1488C10.2034 9.96749 9.83598 9.95134 9.52653 10.106L7.55095 11.0938C7.21201 11.2632 6.99791 11.6097 6.99791 11.9886V15.0012C6.99791 15.5538 7.44581 16.0017 7.99833 16.0017H14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-office-building-cleaning-star-square" viewBox="0 432 24 24"/>
+<svg y="432" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.5031 0.995415C19.5031 2.92922 17.9355 4.49687 16.0017 4.49687C17.9355 4.49687 19.5031 6.06453 19.5031 7.99833C19.5031 6.06453 21.0708 4.49687 23.0046 4.49687C21.0708 4.49687 19.5031 2.92922 19.5031 0.995415Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 10.9996V16.0017C21.0037 18.7642 18.7642 21.0037 16.0017 21.0037H7.99833C5.23576 21.0037 2.99625 18.7642 2.99625 16.0017V7.99833C2.99625 5.23576 5.23576 2.99625 7.99833 2.99625H13.0004" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.0012 12.5002V7.99833C15.0012 7.44582 14.5533 6.99792 14.0008 6.99792H9.99917C9.44665 6.99792 8.99875 7.44582 8.99875 7.99833V10.3699" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 17.0021H16.0017C16.5542 17.0021 17.0021 16.5542 17.0021 16.0017V13.0004C17.0021 12.7242 16.7781 12.5002 16.5019 12.5002H14.501C14.2248 12.5002 14.0008 12.7242 14.0008 13.0004V17.0021" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.9997 17.0021L10.9743 10.9966C10.9729 10.6507 10.7927 10.33 10.4981 10.1488C10.2034 9.96749 9.83598 9.95134 9.52653 10.106L7.55095 11.0938C7.21201 11.2632 6.99791 11.6097 6.99791 11.9886V16.0017C6.99791 16.5542 7.44581 17.0021 7.99833 17.0021H14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-office-building-shine" viewBox="0 456 24 24"/>
+<svg y="456" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.0037 12C21.0037 16.9726 16.9726 21.0037 12 21.0037C7.02736 21.0037 2.99625 16.9726 2.99625 12C2.99625 7.02737 7.02736 2.99625 12 2.99625" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.3426 2.388C18.4745 2.14649 18.7278 1.99625 19.0029 1.99625C19.2781 1.99625 19.5313 2.14649 19.6632 2.388L20.2464 3.45344C20.3154 3.58038 20.4196 3.68463 20.5466 3.75356L21.611 4.33581C21.853 4.46783 22.0035 4.72145 22.0035 4.99708C22.0035 5.27271 21.853 5.52633 21.611 5.65836L20.5466 6.2416C20.4194 6.31025 20.3151 6.41457 20.2464 6.54173L19.6632 7.60617C19.5313 7.84768 19.2781 7.99791 19.0029 7.99791C18.7278 7.99791 18.4745 7.84768 18.3426 7.60617L17.7594 6.54072C17.6908 6.41357 17.5864 6.30925 17.4593 6.2406L16.3948 5.65836C16.1529 5.52633 16.0023 5.27271 16.0023 4.99708C16.0023 4.72145 16.1529 4.46783 16.3948 4.33581L17.4593 3.75356C17.5862 3.68463 17.6905 3.58038 17.7594 3.45344L18.3426 2.388Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 6.49771V8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.49896 12V9.99917C9.49896 9.44665 9.94686 8.99875 10.4994 8.99875H13.5006C14.0531 8.99875 14.501 9.44665 14.501 9.99917V12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 19.4861V13.0004C6.99792 12.4479 7.44583 12 7.99834 12H16.0017C16.5542 12 17.0021 12.4479 17.0021 13.0004V19.4861" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.49896 15.2514H14.501" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.49896 17.7524H14.501" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-office-cleaning-star" viewBox="0 480 24 24"/>
+<svg y="480" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 21.504C6.7511 21.504 2.49603 17.2489 2.49603 12C2.49603 6.75112 6.7511 2.49605 12 2.49605C17.2489 2.49605 21.504 6.75112 21.504 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.0013 18.0025C16.9351 18.0025 18.5027 16.4348 18.5027 14.501" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.5027 21.504C18.5027 19.5702 16.9351 18.0025 15.0013 18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.0042 18.0025C20.0704 18.0025 18.5027 19.5702 18.5027 21.504" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.5027 14.501C18.5027 16.4348 20.0704 18.0025 22.0042 18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 6.49771V8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.49896 12V9.99917C9.49896 9.44665 9.94686 8.99875 10.4994 8.99875H13.5006C14.0531 8.99875 14.501 9.44665 14.501 9.99917V12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 20.0821V13.0004C6.99792 12.4479 7.44583 12 7.99834 12H16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99918 15.0012H13.5006" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99918 18.0025H10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-room-service-sign-clean" viewBox="0 504 24 24"/>
+<svg y="504" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.87869 12.8253L13.7287 9.79908C14.5216 9.30316 15.0027 8.43334 15.0012 7.49813V7.49813C15.0012 6.11684 13.8815 4.99708 12.5002 4.99708V4.99708C11.1189 4.99708 9.99916 6.11684 9.99916 7.49813V7.49813C9.99916 8.3269 9.32731 8.99875 8.49853 8.99875V8.99875C7.66976 8.99875 6.99791 8.3269 6.99791 7.49813V7.49813C6.99791 4.45929 9.46137 1.99583 12.5002 1.99583V1.99583C15.539 1.99583 18.0025 4.45929 18.0025 7.49813V20.0033C18.0025 21.1084 17.1067 22.0042 16.0017 22.0042H8.99874C7.89371 22.0042 6.99791 21.1084 6.99791 20.0033V16.2188C6.99791 14.839 7.70868 13.5566 8.87869 12.8253Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.1729 16.1127L12.3942 17.8915L11.3277 16.824" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-shirt-cleaning" viewBox="0 528 24 24"/>
+<svg y="528" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 8.99875L8.96887 9.75653C8.43286 9.89054 7.8897 9.56464 7.75569 9.02863L7.13922 6.56274C7.04693 6.19358 7.06183 5.80575 7.18216 5.44475L7.77031 3.6803C7.90649 3.27179 8.28878 2.99625 8.71939 2.99625H15.2806C15.7112 2.99625 16.0935 3.2718 16.2297 3.68031L16.91 5.72116C16.9701 5.90166 16.9776 6.09558 16.9314 6.28016L16.2443 9.02866C16.1103 9.56467 15.5671 9.89057 15.0311 9.75656L12 8.99875Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 12V8.99876C21.0037 7.34121 19.66 5.99751 18.0025 5.99751H16.9613" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.08027 5.99751H5.9975C4.33995 5.99751 2.99625 7.34121 2.99625 8.99876V18.0025C2.99625 19.66 4.33995 21.0038 5.9975 21.0038H13.0004" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.8716 3.19134L12 8.99876L8.12839 3.19134" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.05 15.0012C12.05 15.0289 12.0276 15.0513 12 15.0513C11.9724 15.0513 11.95 15.0289 11.95 15.0012C11.95 14.9736 11.9724 14.9512 12 14.9512" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 14.9512C12.0276 14.9512 12.05 14.9736 12.05 15.0012V15.0012" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.05 12C12.05 12.0276 12.0276 12.05 12 12.05C11.9724 12.05 11.95 12.0276 11.95 12C11.95 11.9724 11.9724 11.95 12 11.95" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 11.95C12.0276 11.95 12.05 11.9724 12.05 12V12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.5027 21.504C18.5027 19.5702 16.9351 18.0025 15.0013 18.0025C16.9351 18.0025 18.5027 16.4348 18.5027 14.501C18.5027 16.4348 20.0704 18.0025 22.0042 18.0025C20.0704 18.0025 18.5027 19.5702 18.5027 21.504Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-sign-warning" viewBox="0 552 24 24"/>
+<svg y="552" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.2976 17.1786H3.70242" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 20.0033L17.381 5.51223C17.1583 4.62152 16.358 3.99667 15.4399 3.99667H8.56011C7.642 3.99667 6.8417 4.62152 6.61903 5.51223L2.99625 20.0033" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.56012 3.99667H15.0801C15.5422 3.99667 15.9785 4.20956 16.2629 4.57379C16.5473 4.93801 16.648 5.41295 16.5359 5.86124L13.0004 20.0033" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.403 10.3846L10.9709 8.11298" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.74828 12.8926C9.68688 12.8926 9.6371 12.9424 9.63709 13.0038V13.0052C9.63823 13.0668 9.68896 13.1159 9.75058 13.115C9.81219 13.1142 9.86149 13.0636 9.86085 13.002C9.86022 12.9404 9.80989 12.8909 9.74827 12.8913" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-soap-bubbles-cleaning" viewBox="0 576 24 24"/>
+<svg y="576" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="18.0025" cy="9.99917" r="3.00125" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="11.4998" cy="17.5023" r="3.50146" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="6.99792" cy="6.99792" r="4.00167" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0033 17.5029C20.003 17.779 19.779 18.0026 19.5029 18.0025C19.2268 18.0024 19.003 17.7786 19.0029 17.5025C19.0028 17.2264 19.2264 17.0024 19.5025 17.0021C19.6354 17.0019 19.7629 17.0546 19.8568 17.1486C19.9508 17.2426 20.0035 17.3701 20.0033 17.5029" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.0013 3.49709C15.0009 3.77319 14.7769 3.99679 14.5008 3.99667C14.2247 3.99656 14.001 3.77277 14.0008 3.49667C14.0007 3.22058 14.2243 2.9966 14.5004 2.99625C14.6333 2.99609 14.7608 3.0488 14.8547 3.14276C14.9487 3.23672 15.0014 3.36421 15.0013 3.49709" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.49751 15.0019C4.49716 15.278 4.27318 15.5016 3.99709 15.5015C3.721 15.5013 3.49721 15.2775 3.49709 15.0015C3.49698 14.7254 3.72058 14.5014 3.99667 14.501C4.12955 14.5009 4.25704 14.5536 4.35101 14.6475C4.44497 14.7415 4.49769 14.869 4.49752 15.0019" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-soap-plates" viewBox="0 600 24 24"/>
+<svg y="600" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.9407 4.99709C9.00469 4.95959 7.08499 5.35716 5.32315 6.16047C2.2206 7.71178 2.2206 10.2269 5.32315 11.7781C6.48266 12.3212 7.72514 12.6658 8.99875 12.7974" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 19.0029V13.0004C12 11.3429 13.3437 9.99918 15.0013 9.99918H18.0025C19.66 9.99918 21.0037 11.3429 21.0037 13.0004V19.0029C21.0037 20.108 20.1079 21.0038 19.0029 21.0038H14.0008C12.8958 21.0038 12 20.108 12 19.0029Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.5031 4.99708L18.7957 4.28968C18.6081 4.10207 18.3536 3.99667 18.0883 3.99667H14.501" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.5019 3.99667V6.99792" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.501 7.99833C14.501 7.44582 14.9489 6.99792 15.5015 6.99792H17.5023C18.0548 6.99792 18.5027 7.44582 18.5027 7.99833V9.99917H14.501V7.99833Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.99875 16.4004C7.51288 16.2468 6.06334 15.8448 4.71058 15.2112C4.28301 15.0005 3.87647 14.7496 3.49646 14.4619" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.99875 20.0033C7.51288 19.8498 6.06334 19.4478 4.71058 18.8142C4.28301 18.6035 3.87647 18.3526 3.49646 18.0648" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-task-list-star" viewBox="0 624 24 24"/>
+<svg y="624" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.99833 3.99667H5.9975C4.89247 3.99667 3.99667 4.89247 3.99667 5.9975V19.0029C3.99667 20.1079 4.89247 21.0037 5.9975 21.0037H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="7.99833" y="1.99583" width="8.00333" height="4.00167" rx="1" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 3.99667H18.0025C19.1075 3.99667 20.0033 4.89247 20.0033 5.9975V10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 9.99917H10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.0004 14.0008H10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 9.87412C7.92927 9.87412 7.87328 9.93011 7.87328 9.99917C7.87328 10.0682 7.92927 10.1242 7.99833 10.1242C8.0674 10.1242 8.12339 10.0682 8.12339 9.99917C8.12339 9.93011 8.0674 9.87412 7.99833 9.87412" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 13.8758C7.92927 13.8758 7.87328 13.9318 7.87328 14.0008C7.87328 14.0699 7.92927 14.1259 7.99833 14.1259C8.0674 14.1259 8.12339 14.0699 8.12339 14.0008C8.12339 13.9318 8.0674 13.8758 7.99833 13.8758" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.0025 14.0008C18.0025 16.2109 16.2109 18.0025 14.0008 18.0025C16.2109 18.0025 18.0025 19.7941 18.0025 22.0042C18.0025 19.7941 19.7941 18.0025 22.0042 18.0025C19.7941 18.0025 18.0025 16.2109 18.0025 14.0008Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-toilet" viewBox="0 648 24 24"/>
+<svg y="648" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.9125 14.0008C17.7162 15.232 17.1307 16.368 16.2418 17.2422C14.6561 18.8318 12.3149 19.4018 10.1759 18.7191C8.0369 18.0363 6.45895 16.2152 6.08754 14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5.99698 14.0008C5.30662 14.0008 4.74698 13.4407 4.74698 12.7503C4.74698 12.06 5.30662 11.4998 5.99698 11.4998H18.003C18.6934 11.4998 19.253 12.06 19.253 12.7503C19.253 13.4407 18.6934 14.0008 18.003 14.0008H5.99698Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.49896 2.99625H14.501C16.1586 2.99625 17.5023 4.33996 17.5023 5.9975V11.4998H6.49771V5.9975C6.49771 4.33996 7.84142 2.99625 9.49896 2.99625Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.5311 5.9975H13.5306" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0817 17.3922L16.762 20.8037C16.8221 21.098 16.7467 21.4038 16.5566 21.6365C16.3666 21.8693 16.082 22.0042 15.7816 22.0042H8.21842C7.91797 22.0042 7.6334 21.8693 7.44336 21.6365C7.25332 21.4038 7.17792 21.098 7.23801 20.8037L7.91829 17.3922" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-toilet-paper" viewBox="0 672 24 24"/>
+<svg y="672" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.99583 9.99917V9.99917C1.99583 9.17039 2.66769 8.49854 3.49646 8.49854H7.49813C7.77438 8.49854 7.99833 8.72249 7.99833 8.99875V10.9996C7.99833 11.2758 7.77438 11.4998 7.49813 11.4998H3.49646C2.66769 11.4998 1.99583 10.8279 1.99583 9.99917Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 9.99917V19.0029C12 20.1079 12.8958 21.0037 14.0008 21.0037H19.0029C20.1079 21.0037 21.0038 20.1079 21.0038 19.0029V9.99917C21.0038 6.68379 19.212 3.99667 17.0021 3.99667H7.99834" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.12672 8.49854C4.56691 5.91747 6.13756 3.99667 7.99834 3.99667C10.2093 3.99667 12 6.68779 12 9.99917C12 13.3105 10.2093 16.0017 7.99834 16.0017C6.13756 16.0017 4.56691 14.0809 4.12672 11.4998" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-trowel-brush" viewBox="0 696 24 24"/>
+<svg y="696" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="19.0029" y="1.99583" width="3.00125" height="19.0079" rx="1.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.20758 10.2693H6.19758L6.05752 4.99708C6.0468 4.3037 6.40681 3.65726 7.00193 3.30129C7.59706 2.94531 8.33689 2.93387 8.94274 3.27127C9.54859 3.60868 9.92842 4.24367 9.93914 4.93706V4.99708L9.79908 10.2693H9.78908" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.99833 9.99916V9.99916C4.68324 9.99916 1.99583 12.6866 1.99583 16.0017V20.0033C1.99583 20.5558 2.44373 21.0037 2.99625 21.0037H13.0004C13.5529 21.0037 14.0008 20.5558 14.0008 20.0033V16.0017C14.0008 12.6866 11.3134 9.99916 7.99833 9.99916Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 18.0025H1.99583" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.082 3.01326L16.2418 2.30596C15.9433 2.23217 15.6274 2.29973 15.3853 2.48917C15.1431 2.67862 15.0015 2.9689 15.0013 3.27637V10.7195C15.0015 11.0269 15.1431 11.3172 15.3853 11.5067C15.6274 11.6961 15.9433 11.7637 16.2418 11.6899L19.0029 10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-vacuum" viewBox="0 720 24 24"/>
+<svg y="720" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.1145 16.5019V12C13.1145 10.895 14.0103 9.99917 15.1153 9.99917H16.1157C18.8783 9.99917 21.1178 12.2387 21.1178 15.0012V19.0029C21.1178 20.1079 20.222 21.0037 19.117 21.0037H14.6151" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.65594 18.0025H7.56615C8.42034 18.0025 9.1128 18.695 9.1128 19.5491V20.0033C9.1128 20.5558 8.6649 21.0037 8.11238 21.0037H4.11071C3.5582 21.0037 3.1103 20.5558 3.1103 20.0033V19.5491C3.1103 18.6953 3.80214 18.0031 4.65594 18.0025Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="14.6151" cy="18.5027" r="2.50104" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.11155 18.0025V7.49813C6.11155 5.01181 8.12711 2.99625 10.6134 2.99625V2.99625C13.0997 2.99625 15.1153 5.01181 15.1153 7.49813V9.99917" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-vacuum2" viewBox="0 744 24 24"/>
+<svg y="744" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.0021 20.0033H12.5002C11.3952 20.0033 10.4994 19.1075 10.4994 18.0025V17.0021C10.4994 14.2395 12.7389 12 15.5015 12H19.5031C20.6082 12 21.504 12.8958 21.504 14.0008V18.5027" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="19.0029" cy="18.5027" r="2.50104" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3.49646 18.0025H6.49771C7.32648 18.0025 7.99833 18.6744 7.99833 19.5031V20.0033C7.99833 20.5559 7.55043 21.0038 6.99792 21.0038H2.99625C2.44374 21.0038 1.99583 20.5559 1.99583 20.0033V19.5031C1.99583 18.6744 2.66769 18.0025 3.49646 18.0025Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.2486 12.1776L15.2019 7.72894C15.4495 6.57352 15.1617 5.3681 14.4188 4.44918C13.6759 3.53025 12.5576 2.99626 11.3759 2.99626V2.99626C9.53167 2.99481 7.93729 4.28258 7.55068 6.08586C6.58208 10.606 4.99709 18.0025 4.99709 18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-wash-bucket" viewBox="0 768 24 24"/>
+<svg y="768" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.0021 7.99834H3.9971C3.69222 7.99834 3.40398 8.13734 3.21417 8.37593C3.02436 8.61452 2.95371 8.92664 3.02226 9.22371L5.56178 20.2283C5.66654 20.6822 6.07075 21.0038 6.53662 21.0038H15.4626C15.9284 21.0038 16.3326 20.6822 16.4374 20.2283L18.9769 9.22371C19.0454 8.92664 18.9748 8.61453 18.785 8.37594C18.5952 8.13736 18.3069 7.99834 18.0021 7.99834Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.99707 7.99834V6.6901C4.99209 5.02001 6.11154 3.55562 7.72446 3.12234C9.33738 2.68907 11.0399 3.39538 11.8725 4.84317H14.2317C15.7617 4.84317 17.0021 6.08352 17.0021 7.61356V7.99834" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.9996 12L17.6831 15.7199C18.216 16.0159 18.8466 16.0814 19.429 15.9013C20.0113 15.7211 20.4948 15.3109 20.7674 14.7657V14.7657C21.3025 13.6955 20.8998 12.3937 19.8538 11.8126L18.5484 11.0805" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-wash-floor-broom" viewBox="0 792 24 24"/>
+<svg y="792" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.0806 20.0033H4.83041C4.31011 20.0033 3.87666 19.6045 3.83345 19.086L2.99977 9.08184C2.97653 8.80303 3.0711 8.52724 3.26054 8.32136C3.44997 8.11548 3.71696 7.99834 3.99672 7.99834H15.5015" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.0004 7.99833V6.9321C13.0004 4.9983 11.4328 3.43064 9.49896 3.43064V3.43064C7.56515 3.43064 5.9975 4.9983 5.9975 6.9321V7.99833" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.2829 15.0013H14.7213C13.7675 15.0013 12.9464 15.6745 12.7593 16.6097L12.0198 20.3073C11.961 20.6012 12.0371 20.906 12.2271 21.1378C12.4171 21.3696 12.701 21.504 13.0008 21.504H21.0034C21.3031 21.504 21.5871 21.3696 21.7771 21.1378C21.9671 20.906 22.0432 20.6012 21.9844 20.3073L21.2449 16.6097C21.0578 15.6745 20.2366 15.0013 19.2829 15.0013Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17.0021 2.49605V2.49605C17.8308 2.49605 18.5027 3.1679 18.5027 3.99667V14.501C18.5027 14.7773 18.2787 15.0013 18.0025 15.0013H16.0017C15.7254 15.0013 15.5014 14.7773 15.5014 14.501V3.99667C15.5014 3.1679 16.1733 2.49605 17.0021 2.49605Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.5234 18.0025H12.4807" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-wash-floor-brush-broom" viewBox="0 816 24 24"/>
+<svg y="816" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.0004 20.0033H20.17C20.6903 20.0033 21.1237 19.6045 21.167 19.086L22.0006 9.08184C22.0239 8.80303 21.9293 8.52724 21.7399 8.32136C21.5504 8.11548 21.2834 7.99834 21.0037 7.99834H8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M11.5995 17.0021H3.39676C2.91988 17.0021 2.5093 17.3387 2.41577 17.8063L2.01561 19.8071C1.95683 20.101 2.03291 20.4058 2.22293 20.6376C2.41295 20.8694 2.69688 21.0038 2.99659 21.0038H11.9996C12.2994 21.0038 12.5833 20.8694 12.7733 20.6376C12.9633 20.4058 13.0394 20.101 12.9806 19.8071L12.5805 17.8063C12.4869 17.3387 12.0764 17.0021 11.5995 17.0021Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.0029 7.99833V6.9321C19.0029 4.9983 17.4353 3.43064 15.5015 3.43064V3.43064C13.5677 3.43064 12 4.9983 12 6.9321V7.99833" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.49812 1.99583V1.99583C8.32689 1.99583 8.99875 2.66769 8.99875 3.49646V16.5019C8.99875 16.7781 8.7748 17.0021 8.49854 17.0021H6.49771C6.22145 17.0021 5.9975 16.7781 5.9975 16.5019V3.49646C5.9975 2.66769 6.66935 1.99583 7.49812 1.99583Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-cleaning-housekeeping-window-cleaning-brush" viewBox="0 840 24 24"/>
+<svg y="840" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20.5626 20.5629V20.5629C19.9746 21.1509 19.0213 21.1509 18.4333 20.5629L14.5292 16.6588L16.6585 14.5295L20.5626 18.4336C21.1506 19.0216 21.1506 19.9749 20.5626 20.5629V20.5629Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 21.0037H7.99833C5.23576 21.0037 2.99625 18.7642 2.99625 16.0017V7.99833C2.99625 5.23576 5.23576 2.99625 7.99833 2.99625H16.0017C18.7642 2.99625 21.0037 5.23576 21.0037 7.99833V14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.1573 10.3533L16.6589 14.5291" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.3533 15.1573L14.5291 16.6589" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.298 15.9075C5.89654 15.5061 5.89654 14.8552 6.298 14.4537L14.4535 6.29821C14.855 5.89675 15.5059 5.89675 15.9073 6.29821L16.8325 7.22339C17.234 7.62485 17.234 8.27574 16.8325 8.6772L8.67699 16.8327C8.27553 17.2342 7.62463 17.2342 7.22318 16.8327L6.298 15.9075Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

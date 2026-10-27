@@ -1,0 +1,360 @@
+/*
+ * ARN Logo Carousel and ARN Testimonials — the same styles as the ARN Smart
+ * Vendix widgets (frontend-carousel.css there). The strip direction, faded
+ * edges, logo names and the testimonials carousel are Vendix only.
+ */
+
+/* ARN Logo Carousel */
+.arnsmesu-logo-carousel {
+	--arnsmesu-logo-columns: 5;
+	--arnsmesu-logo-gap: 48px;
+	--arnsmesu-logo-item-height: 100px;
+	--arnsmesu-logo-height: 58px;
+	--arnsmesu-logo-duration: 28s;
+	--arnsmesu-logo-hover-scale: 1.04;
+	--arnsmesu-logo-item-width: 180px;
+	position: relative;
+	width: 100%;
+}
+
+/*
+ * The carousel logo width is measured against this strip (container query
+ * units). Sized by its content (a row container), the strip is as wide as the
+ * visible logos at their full width, not as wide as its padding.
+ */
+.arnsmesu-logo-carousel__viewport {
+	width: 100%;
+	overflow: hidden;
+	container-type: inline-size;
+	contain-intrinsic-inline-size: calc(var(--arnsmesu-logo-columns) * var(--arnsmesu-logo-item-width) + (var(--arnsmesu-logo-columns) - 1) * var(--arnsmesu-logo-gap));
+}
+
+.arnsmesu-logo-carousel__track {
+	display: flex;
+	width: max-content;
+	will-change: transform;
+	animation: arnsmesuLogoScroll var(--arnsmesu-logo-duration) linear infinite;
+}
+
+.arnsmesu-logo-carousel--pause-hover:hover .arnsmesu-logo-carousel__track {
+	animation-play-state: paused;
+}
+
+/* A logo link with the keyboard focus holds the strip. */
+.arnsmesu-logo-carousel--pause-interaction:focus-within .arnsmesu-logo-carousel__track {
+	animation-play-state: paused;
+}
+
+.arnsmesu-logo-carousel__group {
+	display: flex;
+	flex-shrink: 0;
+	align-items: stretch;
+	gap: var(--arnsmesu-logo-gap);
+	padding-inline-end: var(--arnsmesu-logo-gap);
+}
+
+.arnsmesu-logo-carousel__item {
+	display: flex;
+	flex: 0 0 var(--arnsmesu-logo-item-width);
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	height: var(--arnsmesu-logo-item-height);
+	overflow: hidden;
+	transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/*
+ * "Visible logos" in the carousel, per screen: a logo is at most
+ * --arnsmesu-logo-item-width wide and narrow enough for that many logos to fit
+ * the strip. Wide screens keep the full width (and show more logos); tablets
+ * and phones show their own count. Without container query units the logos
+ * keep the full width.
+ */
+@supports (width: 1cqi) {
+	.arnsmesu-logo-carousel__track .arnsmesu-logo-carousel__item {
+		flex-basis: min(var(--arnsmesu-logo-item-width), (100cqi - (var(--arnsmesu-logo-columns) - 1) * var(--arnsmesu-logo-gap)) / var(--arnsmesu-logo-columns));
+	}
+}
+
+.arnsmesu-logo-carousel__link {
+	display: flex;
+	width: 100%;
+	height: 100%;
+	align-items: center;
+	justify-content: inherit;
+	color: inherit;
+	text-decoration: none;
+	flex-direction: column;
+}
+
+.arnsmesu-logo-carousel__image {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: var(--arnsmesu-logo-height);
+	object-fit: contain;
+	transition: filter 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+
+.arnsmesu-logo-carousel__item:hover .arnsmesu-logo-carousel__image {
+	transform: scale(var(--arnsmesu-logo-hover-scale));
+}
+
+.arnsmesu-logo-carousel__item:focus-within .arnsmesu-logo-carousel__image {
+	transform: scale(var(--arnsmesu-logo-hover-scale));
+}
+
+.arnsmesu-logo-carousel__link:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+
+.arnsmesu-logo-carousel--grayscale .arnsmesu-logo-carousel__image {
+	filter: grayscale(1);
+}
+
+.arnsmesu-logo-carousel--grayscale.arnsmesu-logo-carousel--color-hover .arnsmesu-logo-carousel__item:hover .arnsmesu-logo-carousel__image {
+	filter: grayscale(0);
+}
+
+.arnsmesu-logo-carousel__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--arnsmesu-logo-columns), minmax(0, 1fr));
+	gap: var(--arnsmesu-logo-gap);
+}
+
+.arnsmesu-logo-carousel__grid .arnsmesu-logo-carousel__item {
+	width: 100%;
+	min-width: 0;
+}
+
+@keyframes arnsmesuLogoScroll {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+
+	to {
+		transform: translate3d(-50%, 0, 0);
+	}
+}
+
+/* In RTL the track overflows to the left, so the loop runs from 0 to +50%. */
+@keyframes arnsmesuLogoScrollRtl {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+
+	to {
+		transform: translate3d(50%, 0, 0);
+	}
+}
+
+[dir="rtl"] .arnsmesu-logo-carousel__track {
+	animation-name: arnsmesuLogoScrollRtl;
+}
+
+/* The strip moves to the left in both reading directions. */
+[dir="rtl"] .arnsmesu-logo-carousel--direction-left .arnsmesu-logo-carousel__track {
+	animation-direction: reverse;
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-logo-carousel {
+		--arnsmesu-logo-gap: 24px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.arnsmesu-logo-carousel__track {
+		animation-play-state: paused;
+	}
+}
+
+/* ARN Testimonials */
+.arnsmesu-testimonials {
+	--arnsmesu-testimonial-columns: 3;
+	--arnsmesu-testimonial-gap: 24px;
+	position: relative;
+	min-width: 0;
+}
+
+.arnsmesu-testimonials__track {
+	display: grid;
+	grid-template-columns: repeat(var(--arnsmesu-testimonial-columns), minmax(0, 1fr));
+	gap: var(--arnsmesu-testimonial-gap);
+}
+
+.arnsmesu-testimonial {
+	position: relative;
+	display: flex;
+	min-width: 0;
+	height: 100%;
+	flex-direction: column;
+	padding: 30px;
+	background: #fff;
+	overflow: hidden;
+}
+
+/*
+ * Stars and quote mark in a darker shade of the accent color (about 3:1 on a
+ * white card, still clear on a dark one); Rating / Quote Color replaces it.
+ */
+.arnsmesu-testimonial__mark {
+	position: absolute;
+	inset-block-start: 12px;
+	inset-inline-end: 22px;
+	color: color-mix(in srgb, var(--vendix-color-accent, var(--vt-accent, #d8b25b)) 75%, var(--vendix-color-heading, #111827));
+	font: 700 72px/1 Georgia, serif;
+	opacity: 0.18;
+	pointer-events: none;
+}
+
+.arnsmesu-testimonial__rating {
+	position: relative;
+	margin-block-end: 16px;
+	color: color-mix(in srgb, var(--vendix-color-accent, var(--vt-accent, #d8b25b)) 75%, var(--vendix-color-heading, #111827));
+	font-size: 18px;
+	letter-spacing: 2px;
+}
+
+.arnsmesu-testimonial__quote {
+	position: relative;
+	margin: 0 0 24px;
+	padding: 0;
+	border: 0;
+	font: inherit;
+	flex: 1;
+}
+
+.arnsmesu-testimonial__footer {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-block-start: auto;
+}
+
+/* Two classes keep the round photo and the logo size above Elementor's ".elementor img" rule. */
+.arnsmesu-testimonial .arnsmesu-testimonial__photo {
+	width: 52px;
+	height: 52px;
+	flex: 0 0 auto;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.arnsmesu-testimonial__person {
+	min-width: 0;
+	flex: 1;
+}
+
+.arnsmesu-testimonial__name {
+	font-weight: 700;
+}
+
+.arnsmesu-testimonial__role {
+	margin-block-start: 3px;
+	font-size: 0.9em;
+	opacity: 0.72;
+}
+
+.arnsmesu-testimonial .arnsmesu-testimonial__logo {
+	width: auto;
+	max-width: 80px;
+	height: 34px;
+	object-fit: contain;
+}
+
+.arnsmesu-testimonial__source {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.arnsmesu-testimonial:has(.arnsmesu-testimonial__source):focus-within,
+.arnsmesu-testimonial:has(.arnsmesu-testimonial__source):hover {
+	transform: translateY(-2px);
+}
+
+.arnsmesu-testimonial__source:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -4px;
+}
+
+@media (max-width: 1024px) {
+	.arnsmesu-testimonials {
+		--arnsmesu-testimonial-columns: 2;
+	}
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-testimonials {
+		--arnsmesu-testimonial-columns: 1;
+	}
+
+	.arnsmesu-testimonial .arnsmesu-testimonial__logo {
+		max-width: 64px;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.arnsmesu-testimonial {
+		transition: transform 0.2s ease;
+	}
+}
+
+/*
+ * First load animation of Logo Carousel and Testimonials, timed like the
+ * Vendix slider widgets: the logos or the cards rise one after another, 0.8s
+ * each, from 0.18s with 90ms steps. The stylesheet plays it as soon as the
+ * widget is drawn, on the page and in the editor (each new render), so nothing
+ * waits for the script or flickers. frontend-sliders.js holds a widget that
+ * starts below the screen (is-intro-waiting: the hold keeps the items hidden)
+ * until it comes into view, then the animation starts from the beginning, and
+ * ends it (is-intro-done) once it has run. Without the script the animation
+ * plays once at load and the items stay; reduced motion shows them at once.
+ * The motion is vertical, the same in both reading directions.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	.arnsmesu-logo-carousel.is-intro-waiting,
+	.arnsmesu-testimonials.is-intro-waiting {
+		--arnsmesu-slider-intro-name: arnsmesuSliderIntroHold;
+	}
+
+	.arnsmesu-logo-carousel:not(.is-intro-done) .arnsmesu-logo-carousel__item,
+	.arnsmesu-testimonials:not(.is-intro-done) .arnsmesu-testimonial {
+		animation: var(--arnsmesu-slider-intro-name, arnsmesuSliderIntroFadeUp) 0.8s cubic-bezier(0.22, 0.7, 0.18, 1) both;
+		animation-delay: calc(0.18s + var(--arnsmesu-slider-intro-order, 0) * 90ms);
+	}
+
+	/* One step per item; the fourth and later items come together. */
+	.arnsmesu-logo-carousel__item:nth-child(2),
+	.arnsmesu-testimonial:nth-child(2) {
+		--arnsmesu-slider-intro-order: 1;
+	}
+
+	.arnsmesu-logo-carousel__item:nth-child(3),
+	.arnsmesu-testimonial:nth-child(3) {
+		--arnsmesu-slider-intro-order: 2;
+	}
+
+	.arnsmesu-logo-carousel__item:nth-child(n+4),
+	.arnsmesu-testimonial:nth-child(n+4) {
+		--arnsmesu-slider-intro-order: 3;
+	}
+}
+
+@keyframes arnsmesuSliderIntroFadeUp {
+	from {
+		opacity: 0;
+		translate: 0 22px;
+	}
+}
+
+@keyframes arnsmesuSliderIntroHold {
+	from,
+	to {
+		opacity: 0;
+	}
+}

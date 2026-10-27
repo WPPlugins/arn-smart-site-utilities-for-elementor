@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 456">
+<view id="pack-shopping-ecommerce-bag-shopping-thumbs-up" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.9975 10.9996V8.99876C5.9975 7.89373 6.8933 6.99792 7.99833 6.99792H19.0029C20.1079 6.99792 21.0037 7.89373 21.0037 8.99876V19.0029C21.0037 20.108 20.1079 21.0038 19.0029 21.0038H16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99916 6.99791V5.99749C9.99916 4.06369 11.5668 2.49603 13.5006 2.49603V2.49603C14.4293 2.49603 15.3199 2.86494 15.9765 3.52159C16.6332 4.17824 17.0021 5.06885 17.0021 5.99749V5.99749V6.99791" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.74739 16.5237L7.46984 13.7185C7.82128 13.1461 8.51025 12.877 9.15661 13.0596C9.80296 13.2422 10.2493 13.832 10.2493 14.5037V15.9646" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.2493 15.9647H11.4989C11.9698 15.9647 12.4133 16.1857 12.6969 16.5616C12.9805 16.9376 13.0711 17.4248 12.9418 17.8776L12.2558 20.2782C12.1331 20.7077 11.7406 21.0038 11.2939 21.0038H7.62817C7.33633 21.0038 7.0536 20.9021 6.82858 20.7162L5.74739 19.8233" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="2.99625" y="15.5015" width="2.75115" height="5.50229" rx="0.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-basket-arrow-circle" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.99832 18.0025L9.99915 20.0033L7.99832 22.0042" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99916 20.0033H3.99666" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 20.7747C17.7421 19.9229 20.5324 16.7937 20.9519 12.9798C21.3713 9.16581 19.3276 5.50507 15.8609 3.86064C12.3941 2.21621 8.26617 2.94942 5.57781 5.68712C2.88946 8.42482 2.23144 12.5654 3.93864 16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.1309 15.5015H9.86811C9.55238 15.5013 9.27582 15.2899 9.19283 14.9852L8.52455 12.5342C8.4231 12.1613 8.64294 11.7767 9.01575 11.6749C9.07532 11.6581 9.13694 11.6497 9.19883 11.6498H14.8012C15.1879 11.6498 15.5015 11.9634 15.5015 12.3501C15.5011 12.4123 15.4927 12.4742 15.4764 12.5342L14.8082 14.9852C14.725 15.2906 14.4473 15.5022 14.1309 15.5015V15.5015Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.12779 11.6669L11.1076 8.95072C11.4665 8.46048 12.1549 8.3539 12.6453 8.71262C12.7362 8.77953 12.8164 8.85981 12.8834 8.95072L14.8712 11.6689" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-basket-circle-arrow" viewBox="0 48 24 24"/>
+<svg y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 17L20 19L18 21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 10.5H7" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.5 10.5L8.23926 14.64C8.3798 15.4269 9.0642 16 9.86359 16H14.1364C14.9358 16 15.6202 15.4269 15.7607 14.64L16.5 10.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 8L15.6923 10.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 8L8.30774 10.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 19H20" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 12C3 16.9706 7.02944 21 12 21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.7676 14C20.9207 13.3443 20.9987 12.6733 21 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-discount-oupon" viewBox="0 72 24 24"/>
+<svg y="72" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.607 3.27099L14.057 2.56199C14.726 2.23499 15.535 2.49699 15.884 3.15599L16.641 4.58199C16.841 4.95799 17.203 5.22099 17.623 5.29499L19.213 5.57399C19.947 5.70299 20.446 6.38999 20.342 7.12799L20.116 8.72599C20.056 9.14799 20.195 9.57399 20.491 9.87999L21.613 11.04C22.131 11.575 22.131 12.425 21.613 12.961L20.491 14.121C20.195 14.427 20.056 14.853 20.116 15.275L20.342 16.873C20.446 17.611 19.947 18.298 19.213 18.427L17.623 18.706C17.203 18.78 16.841 19.043 16.641 19.419L15.884 20.845C15.535 21.503 14.727 21.766 14.057 21.439L12.607 20.73C12.224 20.543 11.777 20.543 11.394 20.73L9.944 21.439C9.275 21.766 8.466 21.504 8.117 20.845L7.36 19.418C7.16 19.042 6.798 18.779 6.378 18.705L4.788 18.426C4.054 18.297 3.555 17.61 3.659 16.872L3.885 15.274C3.945 14.852 3.806 14.426 3.51 14.12L2.388 12.96C1.87 12.425 1.87 11.575 2.388 11.039L3.51 9.87899C3.806 9.57299 3.945 9.14699 3.885 8.72499L3.66 7.12699C3.555 6.38999 4.055 5.70199 4.789 5.57399L6.379 5.29499C6.798 5.22099 7.16 4.95799 7.36 4.58199L8.117 3.15599C8.466 2.49799 9.274 2.23499 9.944 2.56199L11.394 3.27099C11.776 3.45799 12.224 3.45799 12.607 3.27099Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.533 14.5V14.5C13.845 14.5 13.287 13.942 13.287 13.254V10.747C13.287 10.059 13.845 9.50101 14.533 9.50101V9.50101C15.221 9.50101 15.779 10.059 15.779 10.747V13.254C15.779 13.942 15.221 14.5 14.533 14.5Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.196 13.811C8.467 14.224 8.921 14.5 9.454 14.5C10.308 14.5 11 13.808 11 12.955C11 12.265 10.44 11.705 9.75 11.705H8.375L8.625 9.5H10.786" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-discount-oupon-1" viewBox="0 96 24 24"/>
+<svg y="96" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.607 3.27099L14.057 2.56199C14.726 2.23499 15.535 2.49699 15.884 3.15599L16.641 4.58199C16.841 4.95799 17.203 5.22099 17.623 5.29499L19.213 5.57399C19.947 5.70299 20.446 6.38999 20.342 7.12799L20.116 8.72599C20.056 9.14799 20.195 9.57399 20.491 9.87999L21.613 11.04C22.131 11.575 22.131 12.425 21.613 12.961L20.491 14.121C20.195 14.427 20.056 14.853 20.116 15.275L20.342 16.873C20.446 17.611 19.947 18.298 19.213 18.427L17.623 18.706C17.203 18.78 16.841 19.043 16.641 19.419L15.884 20.845C15.535 21.503 14.727 21.766 14.057 21.439L12.607 20.73C12.224 20.543 11.777 20.543 11.394 20.73L9.944 21.439C9.275 21.766 8.466 21.504 8.117 20.845L7.36 19.418C7.16 19.042 6.798 18.779 6.378 18.705L4.788 18.426C4.054 18.297 3.555 17.61 3.659 16.872L3.885 15.274C3.945 14.852 3.806 14.426 3.51 14.12L2.388 12.96C1.87 12.425 1.87 11.575 2.388 11.039L3.51 9.87899C3.806 9.57299 3.945 9.14699 3.885 8.72499L3.66 7.12699C3.555 6.38999 4.055 5.70199 4.789 5.57399L6.379 5.29499C6.798 5.22099 7.16 4.95799 7.36 4.58199L8.117 3.15599C8.466 2.49799 9.274 2.23499 9.944 2.56199L11.394 3.27099C11.776 3.45799 12.224 3.45799 12.607 3.27099Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.22099 10.46C8.37999 9.91 8.86599 9.5 9.46699 9.5C10.195 9.5 10.786 10.09 10.786 10.819C10.786 11.471 10.257 12 9.60499 12C10.257 12 10.786 12.529 10.786 13.181C10.786 13.909 10.196 14.5 9.46699 14.5C8.86599 14.5 8.37999 14.09 8.22099 13.54" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.533 14.5V14.5C13.845 14.5 13.287 13.942 13.287 13.254V10.747C13.287 10.059 13.845 9.50101 14.533 9.50101V9.50101C15.221 9.50101 15.779 10.059 15.779 10.747V13.254C15.779 13.942 15.221 14.5 14.533 14.5Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-discount-oupon-2" viewBox="0 120 24 24"/>
+<svg y="120" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.607 3.27099L14.057 2.56199C14.726 2.23499 15.535 2.49699 15.884 3.15599L16.641 4.58199C16.841 4.95799 17.203 5.22099 17.623 5.29499L19.213 5.57399C19.947 5.70299 20.446 6.38999 20.342 7.12799L20.116 8.72599C20.056 9.14799 20.195 9.57399 20.491 9.87999L21.613 11.04C22.131 11.575 22.131 12.425 21.613 12.961L20.491 14.121C20.195 14.427 20.056 14.853 20.116 15.275L20.342 16.873C20.446 17.611 19.947 18.298 19.213 18.427L17.623 18.706C17.203 18.78 16.841 19.043 16.641 19.419L15.884 20.845C15.535 21.503 14.727 21.766 14.057 21.439L12.607 20.73C12.224 20.543 11.777 20.543 11.394 20.73L9.944 21.439C9.275 21.766 8.466 21.504 8.117 20.845L7.36 19.418C7.16 19.042 6.798 18.779 6.378 18.705L4.788 18.426C4.054 18.297 3.555 17.61 3.659 16.872L3.885 15.274C3.945 14.852 3.806 14.426 3.51 14.12L2.388 12.96C1.87 12.425 1.87 11.575 2.388 11.039L3.51 9.87899C3.806 9.57299 3.945 9.14699 3.885 8.72499L3.66 7.12699C3.555 6.38999 4.055 5.70199 4.789 5.57399L6.379 5.29499C6.798 5.22099 7.16 4.95799 7.36 4.58199L8.117 3.15599C8.466 2.49799 9.274 2.23499 9.944 2.56199L11.394 3.27099C11.776 3.45799 12.224 3.45799 12.607 3.27099Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.533 14.5V14.5C13.845 14.5 13.287 13.942 13.287 13.254V10.747C13.287 10.059 13.845 9.50101 14.533 9.50101V9.50101C15.221 9.50101 15.779 10.059 15.779 10.747V13.254C15.779 13.942 15.221 14.5 14.533 14.5Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.24099 14.5L10.758 10.165C10.872 9.84 10.63 9.5 10.286 9.5H8.22099" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-oupon-discount" viewBox="0 144 24 24"/>
+<svg y="144" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.89813 14.1009L14.0999 9.89912" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.29 13.9538C14.384 14.0479 14.384 14.1999 14.29 14.293C14.1959 14.387 14.0439 14.387 13.9508 14.293C13.8568 14.1989 13.8568 14.0469 13.9508 13.9538C14.0439 13.8598 14.1959 13.8598 14.29 13.9538" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0482 9.70704C10.1422 9.80108 10.1422 9.95315 10.0482 10.0462C9.95415 10.1402 9.80209 10.1402 9.70905 10.0462C9.61601 9.95215 9.61501 9.80008 9.70905 9.70704C9.80309 9.61401 9.95515 9.61301 10.0482 9.70704" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.48095 19.7442C9.77608 19.7052 10.0742 19.7852 10.3093 19.9663L11.3927 20.7977C11.7509 21.0728 12.2491 21.0728 12.6063 20.7977L13.7307 19.9343C13.9408 19.7732 14.2059 19.7022 14.468 19.7372L15.8746 19.9223C16.3218 19.9813 16.753 19.7322 16.9261 19.315L17.4673 18.0065C17.5683 17.7614 17.7624 17.5673 18.0075 17.4663L19.316 16.9251C19.7332 16.753 19.9823 16.3208 19.9233 15.8736L19.7452 14.5181C19.7062 14.2229 19.7862 13.9248 19.9673 13.6897L20.7987 12.6063C21.0738 12.2481 21.0738 11.7499 20.7987 11.3927L19.9353 10.2683C19.7742 10.0582 19.7032 9.79308 19.7382 9.53097L19.9233 8.12439C19.9823 7.6772 19.7332 7.24602 19.316 7.07295L18.0075 6.53172C17.7624 6.43068 17.5683 6.2366 17.4673 5.9915L16.9261 4.68295C16.754 4.26578 16.3218 4.01668 15.8746 4.0757L14.468 4.26078C14.2059 4.29679 13.9408 4.22576 13.7317 4.0657L12.6073 3.20234C12.2491 2.92722 11.7509 2.92722 11.3938 3.20234L10.2693 4.0657C10.0592 4.22576 9.79408 4.29679 9.53197 4.26278L8.12539 4.0777C7.6782 4.01868 7.24702 4.26778 7.07395 4.68496L6.53373 5.9935C6.43168 6.2376 6.2376 6.43168 5.9935 6.53373L4.68496 7.07395C4.26778 7.24702 4.01868 7.6782 4.0777 8.12539L4.26278 9.53197C4.29679 9.79408 4.22576 10.0592 4.0657 10.2683L3.20234 11.3927C2.92722 11.7509 2.92722 12.2491 3.20234 12.6063L4.0657 13.7307C4.22676 13.9408 4.29779 14.2059 4.26278 14.468L4.0777 15.8746C4.01868 16.3218 4.26778 16.753 4.68496 16.9261L5.9935 17.4673C6.2386 17.5683 6.43268 17.7624 6.53373 18.0075L7.07495 19.316C7.24702 19.7332 7.6792 19.9823 8.12639 19.9233L9.48095 19.7442" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-oupon-discount-1" viewBox="0 168 24 24"/>
+<svg y="168" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.0037 18.0025C21.0037 19.6602 19.6602 21.0038 18.0025 21.0038" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 18.0025C21.0037 19.6602 19.6602 21.0038 18.0025 21.0038" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99625 5.9975C2.99625 4.33981 4.33981 2.99625 5.9975 2.99625" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99625 5.9975C2.99625 4.33981 4.33981 2.99625 5.9975 2.99625" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.9975 21.0038C4.33981 21.0038 2.99625 19.6602 2.99625 18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0025 2.99625C19.6602 2.99625 21.0037 4.33981 21.0037 5.9975" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99624 13.6257V14.8762" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99624 9.12381V10.3743" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 10.3743V9.12381" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 14.8762V13.6257" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.6257 21.0037H14.8762" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.12379 21.0037H10.3743" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.3743 2.99626H9.12379" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.8762 2.99626H13.6257" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.89812 14.1009L14.0999 9.89913" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.2899 13.9538C14.384 14.0479 14.384 14.1999 14.2899 14.293C14.1959 14.387 14.0438 14.387 13.9508 14.293C13.8568 14.1989 13.8568 14.0469 13.9508 13.9538C14.0438 13.8598 14.1959 13.8598 14.2899 13.9538" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0482 9.70705C10.1422 9.80109 10.1422 9.95316 10.0482 10.0462C9.95414 10.1402 9.80207 10.1402 9.70904 10.0462C9.616 9.95215 9.615 9.80009 9.70904 9.70705C9.80308 9.61401 9.95514 9.61301 10.0482 9.70705" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-sale-discount-arrow-circle" viewBox="0 192 24 24"/>
+<svg y="192" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M11.8745 7.99835H14.6647C15.4031 7.99835 16.0017 8.59709 16.0017 9.33555V12.125C16.0012 12.48 15.8598 12.8202 15.6084 13.0709L12.0692 16.6105C11.5467 17.1326 10.7 17.1326 10.1776 16.6105L7.38945 13.823C6.86738 13.3005 6.86738 12.4538 7.38945 11.9313L10.9287 8.39161C11.1793 8.14026 11.5196 7.9988 11.8745 7.99835Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.1516 10.8482C13.1711 10.8678 13.1711 10.8994 13.1516 10.919C13.132 10.9385 13.1004 10.9385 13.0808 10.9189C13.0613 10.8994 13.0613 10.8678 13.0808 10.8482C13.1003 10.8287 13.132 10.8287 13.1515 10.8482L13.1516 10.8482" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 22.0042L14.0008 20.0033L16.0017 18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0033 20.0033H14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0567 16.0016C21.7633 12.5667 21.1055 8.4276 18.4181 5.69098C15.7307 2.95435 11.6042 2.22153 8.13888 3.86548C4.67352 5.50943 2.63075 9.16891 3.05023 12.9814C3.46971 16.7939 6.25927 19.9217 9.99916 20.7729" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-sale-label-arrow-down-square" viewBox="0 216 24 24"/>
+<svg y="216" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.536 10.464C13.5555 10.4836 13.5555 10.5152 13.536 10.5347C13.5164 10.5543 13.4848 10.5542 13.4653 10.5347C13.4457 10.5152 13.4457 10.4835 13.4652 10.464C13.4847 10.4445 13.5164 10.4444 13.5359 10.4639L13.536 10.464" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M11.9554 7.91693H14.7455C15.1002 7.91693 15.4403 8.05784 15.691 8.30862C15.9418 8.55939 16.0826 8.8995 16.0826 9.25413V12.0436C16.0822 12.3985 15.9407 12.7388 15.6894 12.9894L12.1501 16.5291C11.6276 17.0512 10.7809 17.0512 10.2585 16.5291L7.47036 13.7416C6.94828 13.2191 6.94828 12.3724 7.47036 11.8498L11.0096 8.31022C11.2602 8.05885 11.6004 7.91737 11.9554 7.91693Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.0012 21.0037H7.99833C5.23576 21.0037 2.99625 18.7642 2.99625 16.0016V7.9983C2.99625 5.23572 5.23576 2.99622 7.99833 2.99622H16.0017C18.7642 2.99622 21.0037 5.23572 21.0037 7.9983V13.0004" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.0029 16.0016V20.0033" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.0021 18.0025L19.0029 20.0033L21.0037 18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-sale-label-arrow-up-square" viewBox="0 240 24 24"/>
+<svg y="240" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.536 10.464C13.5555 10.4836 13.5555 10.5152 13.536 10.5347C13.5164 10.5543 13.4848 10.5542 13.4653 10.5347C13.4457 10.5152 13.4457 10.4835 13.4652 10.464C13.4847 10.4445 13.5164 10.4444 13.5359 10.4639L13.536 10.464" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M11.9554 7.91693H14.7456C15.1002 7.91693 15.4403 8.05784 15.691 8.30862C15.9418 8.55939 16.0826 8.8995 16.0826 9.25413V12.0436C16.0822 12.3985 15.9407 12.7388 15.6894 12.9894L12.1501 16.5291C11.6276 17.0512 10.7809 17.0512 10.2585 16.5291L7.47036 13.7416C6.94828 13.2191 6.94828 12.3724 7.47036 11.8498L11.0096 8.31022C11.2602 8.05885 11.6004 7.91737 11.9554 7.91693Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.0013 21.0037H7.99833C5.23576 21.0037 2.99625 18.7642 2.99625 16.0016V7.9983C2.99625 5.23572 5.23576 2.99622 7.99833 2.99622H16.0017C18.7642 2.99622 21.0037 5.23572 21.0037 7.9983V13.0004" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.0029 20.0033V16.0016" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 18.0025L19.0029 16.0016L17.0021 18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-search-loupe-discount-sale" viewBox="0 264 24 24"/>
+<svg y="264" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="7.99834" cy="5.99752" r="4.00167" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.16915 8.82666L2.99625 10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99625 15.0012V18.0025C2.99625 19.66 4.33995 21.0037 5.9975 21.0037H7.99833" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0016 2.99622H18.0025C19.66 2.99622 21.0037 4.33992 21.0037 5.99747V8.99872" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.449 17.5535L17.5528 14.4498" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.2509 14.3257C14.2511 14.2843 14.2847 14.2508 14.3261 14.2509C14.3675 14.251 14.401 14.2846 14.401 14.326C14.401 14.3673 14.3675 14.4009 14.3261 14.401C14.2847 14.4011 14.2511 14.3676 14.2509 14.3262V14.3257" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="10.9996" y="10.9996" width="10.0042" height="10.0042" rx="3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.7524 17.6776C17.7522 17.719 17.7186 17.7524 17.6772 17.7524C17.6358 17.7523 17.6023 17.7187 17.6023 17.6773C17.6023 17.6359 17.6358 17.6024 17.6772 17.6023C17.7186 17.6022 17.7522 17.6357 17.7524 17.6771V17.6776" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-service-support" viewBox="0 288 24 24"/>
+<svg y="288" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20 21H4C2.895 21 2 20.105 2 19V17.634C2 16.529 2.895 15.634 4 15.634H20C21.105 15.634 22 16.529 22 17.634V19C22 20.105 21.105 21 20 21Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.46583 3.60717C10.2754 4.41672 10.2754 5.72928 9.46583 6.53883C8.65627 7.34838 7.34372 7.34838 6.53417 6.53883C5.72461 5.72927 5.72461 4.41672 6.53417 3.60717C7.34373 2.79761 8.65628 2.79761 9.46583 3.60717" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.063 15.634L4.722 11.672C4.882 10.707 5.717 10 6.695 10H9.324C10.294 10 11.124 10.696 11.293 11.651L12 15.634" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.683 15.634V11C14.683 10.448 15.131 10 15.683 10H19C19.552 10 20 10.448 20 11V15.634" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-shopping-bag-select-cursor-arrow-circle" viewBox="0 312 24 24"/>
+<svg y="312" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 10.5C10 11.6046 10.8954 12.5 12 12.5C13.1046 12.5 14 11.6046 14 10.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 12V10C17 8.61929 15.8807 7.5 14.5 7.5H9.5C8.11929 7.5 7 8.61929 7 10V14C7 15.3807 8.11929 16.5 9.5 16.5H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 12C2.99295 14.5631 4.0821 17.007 5.99284 18.7155C7.90358 20.4239 10.4536 21.234 13 20.9413" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.9413 13C20.9793 12.668 20.9989 12.3342 21 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M21.3874 18.3939L19.6536 19.1226C19.4154 19.2227 19.2258 19.4122 19.1256 19.6504L18.3947 21.3878C18.2307 21.7775 17.8393 22.022 17.4171 21.9984C16.9949 21.9747 16.6332 21.688 16.5137 21.2824L15.042 16.2837C14.9387 15.9326 15.0354 15.5531 15.2942 15.2943C15.5529 15.0355 15.9324 14.9387 16.2835 15.042L21.2822 16.5128C21.6879 16.6322 21.9747 16.994 21.9983 17.4163C22.0219 17.8385 21.7773 18.23 21.3874 18.3939Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-shopping-bag-store-move-arrow" viewBox="0 336 24 24"/>
+<svg y="336" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.0004 21V19" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 21H22" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 21V15.8657" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 21V15.8655" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.6448 15.9996C14.1358 15.9994 14.6005 15.7776 14.9094 15.396C14.996 15.2503 15.1529 15.161 15.3223 15.161C15.4917 15.161 15.6486 15.2503 15.7352 15.396C16.044 15.7778 16.5088 15.9996 16.9998 15.9996C17.4909 15.9996 17.9556 15.7778 18.2645 15.396C18.351 15.2503 18.5079 15.161 18.6773 15.161C18.8468 15.161 19.0037 15.2503 19.0902 15.396C19.3992 15.7776 19.8639 15.9994 20.3549 15.9996C21.1157 15.9941 21.7754 15.4723 21.956 14.7333C22.0422 14.3661 21.9899 13.98 21.8091 13.649L21.3925 12.8243C21.1371 12.3188 20.619 12 20.0526 12H13.9469C13.3809 12 12.8631 12.3185 12.608 12.8237L12.1909 13.6494C12.0101 13.9804 11.9578 14.3665 12.044 14.7336C12.2246 15.4727 12.8844 15.9945 13.6451 16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 13H5.5C4.11929 13 3 11.8807 3 10.5V5.5C3 4.11929 4.11929 3 5.5 3H11.5C12.8807 3 14 4.11929 14 5.5V9" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4 15.9996V16C4.00005 16.7956 4.31615 17.5586 4.87876 18.1211C5.44137 18.6837 6.2044 18.9997 7 18.9996H9" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.5 17.4996L9 18.9996L7.5 20.4996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 6.5C6.5 7.60457 7.39543 8.5 8.5 8.5C9.60457 8.5 10.5 7.60457 10.5 6.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-store-clock-arrows" viewBox="0 360 24 24"/>
+<svg y="360" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.49812 3.49646L8.99875 4.99708L7.49812 6.49771" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.99874 4.99707H6.99791C6.20198 4.99702 5.43863 5.31315 4.87578 5.87593C4.31294 6.4387 3.99671 7.20201 3.99666 7.99794V7.99832" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.5023 20.5031L16.0017 19.0025L17.5023 17.5019" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 19.0025H18.0025C18.7984 19.0026 19.5618 18.6865 20.1246 18.1237C20.6875 17.5609 21.0037 16.7976 21.0037 16.0017V16.0013" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.99667 16.1508V21.0037" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 21.0037V16.1508" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 21.0038V19.0029" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.51646 21.0037H12.4802" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.51287 16.2442V16.2442C3.98583 16.2436 3.49684 15.9696 3.22104 15.5205C2.94524 15.0714 2.92209 14.5113 3.15989 14.041L3.81885 12.7391C4.04877 12.2865 4.51298 12.001 5.02061 12H10.9734C11.4818 11.9997 11.9474 12.2849 12.1781 12.7381L12.8371 14.04C13.0749 14.5103 13.0517 15.0704 12.7759 15.5195C12.5001 15.9686 12.0111 16.2426 11.4841 16.2432C10.7366 16.2434 10.072 15.7673 9.83168 15.0595C9.81567 15.0232 9.77973 14.9997 9.74004 14.9997C9.70036 14.9997 9.66442 15.0232 9.64841 15.0595C9.40841 15.7671 8.74422 16.2432 7.99698 16.2432C7.24974 16.2432 6.58555 15.7671 6.34555 15.0595C6.32955 15.0232 6.2936 14.9997 6.25392 14.9997C6.21424 14.9997 6.17829 15.0232 6.16229 15.0595C5.92172 15.7672 5.2573 16.2431 4.50987 16.2432" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="17.5023" cy="6.49772" r="4.50187" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.2012 4.51489V6.79884H19.0969" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-store-refresh-arrows" viewBox="0 384 24 24"/>
+<svg y="384" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.9996 20.9137H2.99625" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.21676 10.7795V20.9137" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.7032 10.7775C20.472 10.806 21.1999 10.431 21.623 9.78851C22.0461 9.14598 22.103 8.32916 21.7731 7.63417L20.0554 4.25577C19.6427 3.47225 18.826 2.98585 17.9405 2.99624H6.05953C5.17387 2.98616 4.357 3.47242 3.94365 4.25577L2.22693 7.63417C1.89699 8.32916 1.95389 9.14598 2.37699 9.78851C2.8001 10.431 3.528 10.806 4.29679 10.7775C5.60017 10.8793 6.74366 9.91539 6.86386 8.61358V8.56556C6.96928 9.88153 8.11384 10.8677 9.43093 10.7775C10.7488 10.8689 11.8946 9.88236 12 8.56556C12.1054 9.88153 13.25 10.8677 14.5671 10.7775C15.8842 10.8677 17.0287 9.88153 17.1341 8.56556V8.61358C17.2554 9.91569 18.3994 10.8793 19.7032 10.7775V10.7775Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0033 13.0004L20.0194 10.7795" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 17.7924L19.9333 16.722L18.8629 17.7924" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.9333 16.722V19.5761C19.9311 20.3648 19.2914 21.0032 18.5027 21.0037H16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.0004 18.2126L14.0709 19.283L15.1413 18.2126" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0709 19.283V16.4288C14.0706 16.0496 14.2213 15.6859 14.4898 15.418C14.7582 15.1502 15.1222 15.0002 15.5015 15.0012H18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-thumbs-up-shop" viewBox="0 408 24 24"/>
+<svg y="408" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 20V9.78" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.943 21H3.561C3.252 21 3.002 20.75 3.002 20.441V16.059C3.002 15.75 3.252 15.5 3.561 15.5H4.943C5.252 15.5 5.502 15.75 5.502 16.101V20.483C5.502 20.75 5.252 21 4.943 21V21Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.502 19.815L6.584 20.712C6.808 20.898 7.091 21 7.382 21H10.965C11.414 21 11.809 20.702 11.933 20.27L12.665 17.708C12.776 17.321 12.711 16.904 12.488 16.569C12.236 16.19 11.813 15.963 11.36 15.963H10.74H9.85" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.301 9.778C2.603 9.766 1.496 8.085 2.232 6.636L3.948 3.259C4.338 2.489 5.16 2 6.062 2H17.938C18.84 2 19.662 2.489 20.053 3.259L21.769 6.636C22.505 8.085 21.398 9.766 19.7 9.778C18.283 9.778 17.134 8.81 17.134 7.615V7.567C17.134 8.788 15.985 9.778 14.568 9.778C13.149 9.778 12 8.788 12 7.567C12 8.788 10.851 9.778 9.434 9.778C8.017 9.778 6.868 8.788 6.868 7.567V7.615C6.867 8.81 5.718 9.778 4.301 9.778Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 20H21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.85 15.963V14.368C9.85 13.004 8.059 12.501 7.348 13.664L5.502 16.685" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-shopping-ecommerce-thumbs-up-store" viewBox="0 432 24 24"/>
+<svg y="432" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.0038 15.0013V19.289C21.0032 20.2358 20.2358 21.0032 19.289 21.0038H15.0013" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99625 8.99875V4.71096C2.9968 3.76418 3.76418 2.9968 4.71096 2.99625H8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3.93764 19.9873H2.55507C2.24621 19.9873 1.99583 19.7369 1.99583 19.4281V15.0443C1.99583 14.7354 2.24621 14.485 2.55507 14.485H3.93764C4.0924 14.4875 4.23947 14.5529 4.34498 14.6662C4.45048 14.7794 4.50533 14.9307 4.49688 15.0853V19.4691C4.47874 19.7635 4.23252 19.9916 3.93764 19.9873V19.9873Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.49687 15.6705L6.34364 12.6483C6.65948 12.1346 7.2776 11.8925 7.85829 12.0551C8.43898 12.2177 8.84152 12.7455 8.84469 13.3486V14.9442H10.3553C10.8093 14.9444 11.233 15.1721 11.4838 15.5505C11.707 15.886 11.7717 16.3025 11.6609 16.6899L10.9286 19.253C10.8046 19.6851 10.4096 19.9829 9.96015 19.9833H6.37766C6.08542 19.9837 5.80228 19.8817 5.57732 19.6952L4.49687 18.8028" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.0404 6.14555V10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.9637 7.99833V6.14555" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.2494 4.99707H15.3064C15.5445 5.73371 16.2304 6.23282 17.0046 6.23282C17.7788 6.23282 18.4647 5.73371 18.7028 4.99707H18.7598C18.9609 5.76046 19.6725 6.27612 20.4605 6.22959C20.9775 6.2487 21.467 5.99656 21.7517 5.56452C22.0363 5.13247 22.0747 4.5832 21.8531 4.11571L21.1938 2.81517C20.9367 2.31062 20.4175 1.99375 19.8513 1.99581H14.1489C13.5836 1.99564 13.0662 2.31313 12.8103 2.81717L12.1521 4.11771C11.9298 4.58517 11.968 5.13479 12.2527 5.56703C12.5375 5.99927 13.0274 6.25129 13.5446 6.23159C14.3345 6.27908 15.0481 5.76234 15.2494 4.99707Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.9637 10.9996V6.14555" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.0021 10.9996V8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.4442 10.9996H21.56" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

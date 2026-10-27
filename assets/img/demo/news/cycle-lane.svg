@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+	<defs>
+		<linearGradient id="cycle-lane-sky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#9cc8e8"/>
+			<stop offset="1" stop-color="#eaf3f8"/>
+		</linearGradient>
+		<linearGradient id="cycle-lane-sea" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#5d9bb8"/>
+			<stop offset="1" stop-color="#3a7894"/>
+		</linearGradient>
+	</defs>
+	<rect width="1600" height="900" fill="url(#cycle-lane-sky)"/>
+	<circle cx="1320" cy="140" r="56" fill="#fff4cf"/>
+	<g fill="#ffffff" opacity="0.85">
+		<ellipse cx="320" cy="130" rx="120" ry="28"/>
+		<ellipse cx="840" cy="90" rx="90" ry="22"/>
+	</g>
+	<!-- Sea and beach -->
+	<rect y="360" width="1600" height="120" fill="url(#cycle-lane-sea)"/>
+	<g stroke="#d9eef7" stroke-width="4" stroke-linecap="round" opacity="0.7">
+		<path d="M120 400 H240 M520 430 H620 M980 400 H1100 M1300 440 H1420"/>
+	</g>
+	<rect y="470" width="1600" height="90" fill="#ead7b0"/>
+	<!-- Beach huts -->
+	<g>
+		<rect x="140" y="400" width="90" height="90" fill="#d71920"/>
+		<path d="M128 404 L185 360 L242 404 Z" fill="#8f1016"/>
+		<rect x="170" y="430" width="30" height="60" fill="#f7f8fa"/>
+		<rect x="270" y="400" width="90" height="90" fill="#d8b25b"/>
+		<path d="M258 404 L315 360 L372 404 Z" fill="#a8843a"/>
+		<rect x="300" y="430" width="30" height="60" fill="#f7f8fa"/>
+		<rect x="400" y="400" width="90" height="90" fill="#3d7ea6"/>
+		<path d="M388 404 L445 360 L502 404 Z" fill="#2b5c7a"/>
+		<rect x="430" y="430" width="30" height="60" fill="#f7f8fa"/>
+	</g>
+	<!-- Promenade wall and the new red cycle lane -->
+	<rect y="550" width="1600" height="30" fill="#c9c2b4"/>
+	<path d="M0 580 H1600 V900 H0 Z" fill="#d7d2c8"/>
+	<path d="M0 640 H1600 V800 H0 Z" fill="#c4473f"/>
+	<path d="M0 720 H1600" stroke="#f7f8fa" stroke-width="8" stroke-dasharray="70 50"/>
+	<path d="M0 644 H1600 M0 796 H1600" stroke="#f7f8fa" stroke-width="6"/>
+	<!-- Painted bike sign on the lane -->
+	<g fill="none" stroke="#f7f8fa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+		<circle cx="270" cy="760" r="22"/>
+		<circle cx="350" cy="760" r="22"/>
+		<path d="M270 760 L296 724 H336 L350 760 M296 724 L316 760 H350 M330 712 H346"/>
+	</g>
+	<!-- Cyclist -->
+	<g>
+		<g fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="920" cy="690" r="46"/>
+			<circle cx="1080" cy="690" r="46"/>
+			<path d="M920 690 L970 610 H1050 L1080 690 M970 610 L1010 690 H1080 M1040 590 H1070"/>
+			<path d="M960 600 H990"/>
+		</g>
+		<circle cx="1010" cy="690" r="10" fill="#374151"/>
+		<path d="M1000 520 L980 600 L1010 690" fill="none" stroke="#374151" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M1002 520 L1052 580" fill="none" stroke="#d8b25b" stroke-width="16" stroke-linecap="round"/>
+		<path d="M992 450 L1004 530" stroke="#d8b25b" stroke-width="40" stroke-linecap="round"/>
+		<circle cx="1000" cy="420" r="26" fill="#8a5a33"/>
+		<path d="M972 410 C976 380 1028 380 1030 410 Z" fill="#d71920"/>
+	</g>
+	<!-- Lamp posts and a bench -->
+	<g>
+		<rect x="600" y="430" width="10" height="150" fill="#374151"/>
+		<path d="M590 430 H620 L614 410 H596 Z" fill="#374151"/>
+		<rect x="1360" y="430" width="10" height="150" fill="#374151"/>
+		<path d="M1350 430 H1380 L1374 410 H1356 Z" fill="#374151"/>
+		<rect x="1180" y="560" width="130" height="12" rx="4" fill="#8a5a33"/>
+		<rect x="1180" y="530" width="130" height="10" rx="4" fill="#8a5a33"/>
+		<rect x="1190" y="572" width="8" height="10" fill="#374151"/>
+		<rect x="1292" y="572" width="8" height="10" fill="#374151"/>
+	</g>
+</svg>

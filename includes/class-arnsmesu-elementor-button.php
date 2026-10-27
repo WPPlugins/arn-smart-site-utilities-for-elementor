@@ -40,9 +40,9 @@ final class ARNSMESU_Elementor_Button extends ARNSMESU_Elementor_Widget_Base {
 		$this->add_responsive_control( 'alignment', array(
 			'label' => __( 'Alignment', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::CHOOSE,
 			'options' => array(
-				'flex-start' => array( 'title' => __( 'Left', 'arn-smart-site-utilities-for-elementor' ), 'icon' => 'eicon-h-align-left' ),
+				'flex-start' => array( 'title' => __( 'Start', 'arn-smart-site-utilities-for-elementor' ), 'icon' => self::inline_side_icon( 'eicon-h-align-', 'start' ) ),
 				'center' => array( 'title' => __( 'Center', 'arn-smart-site-utilities-for-elementor' ), 'icon' => 'eicon-h-align-center' ),
-				'flex-end' => array( 'title' => __( 'Right', 'arn-smart-site-utilities-for-elementor' ), 'icon' => 'eicon-h-align-right' ),
+				'flex-end' => array( 'title' => __( 'End', 'arn-smart-site-utilities-for-elementor' ), 'icon' => self::inline_side_icon( 'eicon-h-align-', 'end' ) ),
 			),
 			'default' => 'flex-start', 'selectors' => array( '{{WRAPPER}} .arnsmesu-button-wrap' => 'justify-content: {{VALUE}};' ),
 		) );
@@ -82,9 +82,11 @@ final class ARNSMESU_Elementor_Button extends ARNSMESU_Elementor_Widget_Base {
 
 		$this->start_controls_tabs( 'state_tabs' );
 		$this->start_controls_tab( 'normal_tab', array( 'label' => __( 'Normal', 'arn-smart-site-utilities-for-elementor' ) ) );
-		$this->add_control( 'normal_text_color', array( 'label' => __( 'Text Color', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => '#ffffff', 'selectors' => array( '{{WRAPPER}} .arnsmesu-button' => 'color: {{VALUE}};' ) ) );
-		$this->add_control( 'normal_background_color', array( 'label' => __( 'Background Color', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => '#161616', 'selectors' => array( '{{WRAPPER}} .arnsmesu-button' => 'background-color: {{VALUE}};' ) ) );
-		$this->add_control( 'accent_color', array( 'label' => __( 'Gradient / Glow Color', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => '#d71920', 'selectors' => array( '{{WRAPPER}} .arnsmesu-button' => '--arnsmesu-button-accent:{{VALUE}};--arnsmesu-button-bg:{{VALUE}};' ) ) );
+		$this->add_control( 'normal_text_color', array( 'label' => __( 'Text Color', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .arnsmesu-button' => 'color: {{VALUE}};' ) ) );
+		// No default: empty, the filled styles take the design system dark background from the stylesheet.
+		$this->add_control( 'normal_background_color', array( 'label' => __( 'Background Color', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .arnsmesu-button' => 'background-color: {{VALUE}};' ) ) );
+		// No default: empty, the design system primary color comes from the stylesheet.
+		$this->add_control( 'accent_color', array( 'label' => __( 'Gradient / Glow Color', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .arnsmesu-button' => '--arnsmesu-button-accent:{{VALUE}};--arnsmesu-button-bg:{{VALUE}};' ) ) );
 		$this->add_control( 'normal_border_color', array( 'label' => __( 'Border Color', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .arnsmesu-button' => 'border-color: {{VALUE}};' ) ) );
 		$this->add_group_control( \Elementor\Group_Control_Box_Shadow::get_type(), array( 'name' => 'normal_shadow', 'selector' => '{{WRAPPER}} .arnsmesu-button' ) );
 		$this->end_controls_tab();

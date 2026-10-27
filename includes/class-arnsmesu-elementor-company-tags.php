@@ -17,7 +17,16 @@ final class ARNSMESU_Elementor_Company_Text_Tag extends ARNSMESU_Elementor_Compa
 	public function render() {
 		$settings = $this->get_settings();
 		$fallback = ! empty( $settings['company_fallback'] ) ? $settings['company_fallback'] : ( $settings['fallback'] ?? '' );
-		echo esc_html( ARNSMESU_Global_Company_Information::value( $settings['field'], $fallback ) );
+		$value    = ARNSMESU_Global_Company_Information::value( $settings['field'], $fallback );
+		/*
+		 * A phone number reads left to right. The tag may land in HTML, in an
+		 * attribute or in plain text, so on a right-to-left page it is isolated
+		 * with the Unicode isolate characters (LRI ... PDI) instead of markup.
+		 */
+		if ( '' !== $value && is_rtl() && in_array( $settings['field'], ARNSMESU_Global_Company_Information::LTR_FIELDS, true ) ) {
+			$value = "\u{2066}" . $value . "\u{2069}";
+		}
+		echo esc_html( $value );
 	}
 }
 

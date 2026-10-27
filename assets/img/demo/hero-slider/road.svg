@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+	<!-- The truck sits low and in the middle: the slide text reads on either side above it. -->
+	<defs>
+		<linearGradient id="road-sky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#0b1424"/>
+			<stop offset="0.6" stop-color="#22385c"/>
+			<stop offset="0.8" stop-color="#7d6248"/>
+			<stop offset="1" stop-color="#d8b25b"/>
+		</linearGradient>
+		<radialGradient id="road-sun" cx="0.5" cy="0.5" r="0.5">
+			<stop offset="0" stop-color="#ffe2a8" stop-opacity="0.75"/>
+			<stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/>
+		</radialGradient>
+		<linearGradient id="road-ground" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#121c2d"/>
+			<stop offset="1" stop-color="#070b13"/>
+		</linearGradient>
+		<linearGradient id="road-beam" x1="1" y1="0" x2="0" y2="0">
+			<stop offset="0" stop-color="#fff1c9" stop-opacity="0.5"/>
+			<stop offset="1" stop-color="#fff1c9" stop-opacity="0"/>
+		</linearGradient>
+	</defs>
+	<rect width="1600" height="900" fill="url(#road-sky)"/>
+	<circle cx="1000" cy="680" r="260" fill="url(#road-sun)"/>
+	<g fill="#1a2840">
+		<rect x="380" y="600" width="34" height="80"/>
+		<rect x="420" y="570" width="46" height="110"/>
+		<rect x="474" y="620" width="30" height="60"/>
+		<rect x="512" y="590" width="40" height="90"/>
+		<rect x="1040" y="610" width="38" height="70"/>
+		<rect x="1086" y="575" width="52" height="105"/>
+		<rect x="1146" y="625" width="30" height="55"/>
+		<rect x="1184" y="595" width="44" height="85"/>
+	</g>
+	<path d="M0 670 C260 640 520 665 800 655 C1080 645 1340 668 1600 660 V900 H0 Z" fill="#14213a"/>
+	<rect y="700" width="1600" height="200" fill="url(#road-ground)"/>
+	<rect y="750" width="1600" height="120" fill="#1d2738"/>
+	<rect y="750" width="1600" height="5" fill="#3a4a63"/>
+	<rect y="865" width="1600" height="5" fill="#3a4a63"/>
+	<g fill="#d8b25b" opacity="0.8">
+		<rect x="20" y="807" width="90" height="6"/>
+		<rect x="200" y="807" width="90" height="6"/>
+		<rect x="1280" y="807" width="90" height="6"/>
+		<rect x="1460" y="807" width="90" height="6"/>
+	</g>
+	<g stroke="#3a4a63" stroke-width="6" fill="none">
+		<path d="M200 750 V600 H236"/>
+		<path d="M1400 750 V600 H1364"/>
+	</g>
+	<g fill="#ffe2a8">
+		<circle cx="240" cy="604" r="7"/>
+		<circle cx="1360" cy="604" r="7"/>
+	</g>
+	<path d="M560 760 L140 730 L140 840 Z" fill="url(#road-beam)"/>
+	<g>
+		<rect x="690" y="650" width="420" height="130" rx="6" fill="#7f8b9d"/>
+		<rect x="690" y="740" width="420" height="12" fill="#d71920"/>
+		<g stroke="#6b778a" stroke-width="3">
+			<path d="M774 660 V732 M858 660 V732 M942 660 V732 M1026 660 V732"/>
+		</g>
+		<path d="M690 690 H610 L570 735 V780 H690 Z" fill="#d71920"/>
+		<path d="M670 700 H616 L590 732 H670 Z" fill="#9fb4d1"/>
+		<rect x="570" y="770" width="120" height="10" fill="#8d1218"/>
+		<rect x="564" y="748" width="10" height="16" fill="#ffd98f"/>
+		<rect x="1106" y="752" width="8" height="18" fill="#ff6b5b"/>
+	</g>
+	<g fill="#0b1018">
+		<circle cx="625" cy="786" r="27"/>
+		<circle cx="740" cy="786" r="27"/>
+		<circle cx="1000" cy="786" r="27"/>
+		<circle cx="1064" cy="786" r="27"/>
+	</g>
+	<g fill="#6b7280">
+		<circle cx="625" cy="786" r="10"/>
+		<circle cx="740" cy="786" r="10"/>
+		<circle cx="1000" cy="786" r="10"/>
+		<circle cx="1064" cy="786" r="10"/>
+	</g>
+</svg>

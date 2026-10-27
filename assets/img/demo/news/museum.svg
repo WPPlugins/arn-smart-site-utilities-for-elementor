@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+	<defs>
+		<linearGradient id="museum-sky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#a9c6de"/>
+			<stop offset="1" stop-color="#f1ede4"/>
+		</linearGradient>
+		<linearGradient id="museum-brick" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#b8664a"/>
+			<stop offset="1" stop-color="#94503a"/>
+		</linearGradient>
+	</defs>
+	<rect width="1600" height="900" fill="url(#museum-sky)"/>
+	<g fill="#ffffff" opacity="0.8">
+		<ellipse cx="220" cy="120" rx="120" ry="28"/>
+		<ellipse cx="1400" cy="160" rx="110" ry="26"/>
+	</g>
+	<!-- The old customs house -->
+	<rect x="360" y="260" width="880" height="420" fill="url(#museum-brick)"/>
+	<path d="M330 262 L800 120 L1270 262 Z" fill="#efe6d6"/>
+	<path d="M380 250 L800 140 L1220 250 Z" fill="#94503a"/>
+	<circle cx="800" cy="212" r="34" fill="#f7f8fa" stroke="#374151" stroke-width="6"/>
+	<path d="M800 212 V192 M800 212 L814 220" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+	<rect x="340" y="250" width="920" height="22" fill="#efe6d6"/>
+	<rect x="340" y="470" width="920" height="14" fill="#efe6d6"/>
+	<g fill="#3d4e63">
+		<rect x="410" y="310" width="80" height="120" rx="40"/>
+		<rect x="530" y="310" width="80" height="120" rx="40"/>
+		<rect x="990" y="310" width="80" height="120" rx="40"/>
+		<rect x="1110" y="310" width="80" height="120" rx="40"/>
+		<rect x="410" y="520" width="80" height="100" rx="6"/>
+		<rect x="530" y="520" width="80" height="100" rx="6"/>
+		<rect x="990" y="520" width="80" height="100" rx="6"/>
+		<rect x="1110" y="520" width="80" height="100" rx="6"/>
+	</g>
+	<g stroke="#efe6d6" stroke-width="4">
+		<path d="M450 310 V430 M570 310 V430 M1030 310 V430 M1150 310 V430"/>
+	</g>
+	<!-- Doors, steps and the new museum banners -->
+	<rect x="700" y="300" width="200" height="380" fill="#efe6d6"/>
+	<rect x="730" y="480" width="140" height="200" rx="70" fill="#5a3a26"/>
+	<path d="M800 480 V680" stroke="#3f281a" stroke-width="4"/>
+	<g fill="#d71920">
+		<path d="M660 290 H690 V420 L675 404 L660 420 Z"/>
+		<path d="M910 290 H940 V420 L925 404 L910 420 Z"/>
+	</g>
+	<g fill="#d8b25b">
+		<circle cx="675" cy="330" r="8"/>
+		<circle cx="925" cy="330" r="8"/>
+	</g>
+	<rect x="680" y="680" width="240" height="20" fill="#d9d2c4"/>
+	<rect x="660" y="700" width="280" height="20" fill="#cfc7b6"/>
+	<!-- Quay in front -->
+	<rect y="720" width="1600" height="180" fill="#bdb5a6"/>
+	<g stroke="#a89f8e" stroke-width="3">
+		<path d="M0 780 H1600 M0 840 H1600"/>
+	</g>
+	<!-- The restored pilot boat on its cradle -->
+	<g>
+		<path d="M1240 640 H1540 C1530 690 1500 720 1440 728 H1320 C1280 724 1250 690 1240 640 Z" fill="#1f3d6b"/>
+		<path d="M1244 660 H1536" stroke="#f7f8fa" stroke-width="8"/>
+		<rect x="1340" y="580" width="110" height="60" rx="6" fill="#f7f8fa"/>
+		<rect x="1356" y="594" width="30" height="24" rx="4" fill="#9fb3c2"/>
+		<rect x="1400" y="594" width="30" height="24" rx="4" fill="#9fb3c2"/>
+		<path d="M1395 580 V510" stroke="#374151" stroke-width="6"/>
+		<path d="M1399 512 h40 v22 h-40 Z" fill="#d8b25b"/>
+		<path d="M1300 728 L1280 800 M1480 728 L1500 800 M1270 800 H1510" stroke="#6b4426" stroke-width="12" stroke-linecap="round"/>
+	</g>
+	<!-- Anchor on the quay -->
+	<g fill="none" stroke="#374151" stroke-width="14" stroke-linecap="round">
+		<path d="M200 640 V800"/>
+		<path d="M150 760 C160 810 240 810 250 760"/>
+		<path d="M170 670 H230"/>
+	</g>
+	<circle cx="200" cy="626" r="16" fill="none" stroke="#374151" stroke-width="10"/>
+	<!-- Visitors -->
+	<g>
+		<circle cx="560" cy="742" r="20" fill="#6b4426"/>
+		<rect x="540" y="764" width="40" height="86" rx="18" fill="#3d7ea6"/>
+		<circle cx="1000" cy="746" r="20" fill="#374151"/>
+		<rect x="980" y="768" width="40" height="84" rx="18" fill="#d8b25b"/>
+		<circle cx="1044" cy="770" r="12" fill="#8a5a33"/>
+		<rect x="1032" y="784" width="24" height="52" rx="10" fill="#d71920"/>
+	</g>
+</svg>

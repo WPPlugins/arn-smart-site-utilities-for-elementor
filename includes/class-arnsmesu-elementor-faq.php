@@ -31,8 +31,9 @@ final class ARNSMESU_Elementor_FAQ extends ARNSMESU_Elementor_Widget_Base {
 		$this->add_control( 'first_open', array( 'label' => __( 'Initially open item', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::NUMBER, 'min' => 0, 'default' => 1, 'description' => __( 'Use 0 to start with every item closed.', 'arn-smart-site-utilities-for-elementor' ) ) );
 		$this->add_control( 'multiple_open', array( 'label' => __( 'Allow multiple open', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::SWITCHER, 'return_value' => 'yes', 'default' => '' ) );
 		$this->add_control( 'show_toggle_all', array( 'label' => __( 'Show open/close all control', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::SWITCHER, 'return_value' => 'yes', 'default' => '', 'condition' => array( 'multiple_open' => 'yes' ) ) );
-		$this->add_control( 'open_all_text', array( 'label' => __( 'Open all text', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Open all', 'arn-smart-site-utilities-for-elementor' ), 'condition' => array( 'multiple_open' => 'yes', 'show_toggle_all' => 'yes' ) ) );
-		$this->add_control( 'close_all_text', array( 'label' => __( 'Close all text', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Close all', 'arn-smart-site-utilities-for-elementor' ), 'condition' => array( 'multiple_open' => 'yes', 'show_toggle_all' => 'yes' ) ) );
+		// Placeholders, not defaults: Elementor would save the English labels with every FAQ. Empty fields use the translated labels.
+		$this->add_control( 'open_all_text', array( 'label' => __( 'Open all text', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::TEXT, 'placeholder' => __( 'Open all', 'arn-smart-site-utilities-for-elementor' ), 'condition' => array( 'multiple_open' => 'yes', 'show_toggle_all' => 'yes' ) ) );
+		$this->add_control( 'close_all_text', array( 'label' => __( 'Close all text', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::TEXT, 'placeholder' => __( 'Close all', 'arn-smart-site-utilities-for-elementor' ), 'condition' => array( 'multiple_open' => 'yes', 'show_toggle_all' => 'yes' ) ) );
 		$this->add_control( 'enable_deep_link', array( 'label' => __( 'Enable item URL hash', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::SWITCHER, 'return_value' => 'yes', 'default' => '' ) );
 		$this->add_control( 'enable_schema', array( 'label' => __( 'Enable FAQ schema', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::SWITCHER, 'return_value' => 'yes', 'default' => 'yes' ) );
 		$this->add_control( 'open_icon', array( 'label' => __( 'Open icon', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::ICONS, 'default' => array( 'value' => 'fas fa-plus', 'library' => 'fa-solid' ) ) );
@@ -49,7 +50,7 @@ final class ARNSMESU_Elementor_FAQ extends ARNSMESU_Elementor_Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'question_style', array( 'label' => __( 'Question', 'arn-smart-site-utilities-for-elementor' ), 'tab' => \Elementor\Controls_Manager::TAB_STYLE ) );
-		$this->add_responsive_control( 'question_alignment', array( 'label' => __( 'Text Alignment', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::CHOOSE, 'default' => 'start', 'options' => array( 'start' => array( 'title' => __( 'Start', 'arn-smart-site-utilities-for-elementor' ), 'icon' => 'eicon-text-align-left' ), 'center' => array( 'title' => __( 'Center', 'arn-smart-site-utilities-for-elementor' ), 'icon' => 'eicon-text-align-center' ), 'end' => array( 'title' => __( 'End', 'arn-smart-site-utilities-for-elementor' ), 'icon' => 'eicon-text-align-right' ) ), 'selectors' => array( '{{WRAPPER}} .arnsmesu-faq__question' => 'text-align:{{VALUE}};' ) ) );
+		$this->add_responsive_control( 'question_alignment', array( 'label' => __( 'Text Alignment', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::CHOOSE, 'default' => 'start', 'options' => array( 'start' => array( 'title' => __( 'Start', 'arn-smart-site-utilities-for-elementor' ), 'icon' => self::inline_side_icon( 'eicon-text-align-', 'start' ) ), 'center' => array( 'title' => __( 'Center', 'arn-smart-site-utilities-for-elementor' ), 'icon' => 'eicon-text-align-center' ), 'end' => array( 'title' => __( 'End', 'arn-smart-site-utilities-for-elementor' ), 'icon' => self::inline_side_icon( 'eicon-text-align-', 'end' ) ) ), 'selectors' => array( '{{WRAPPER}} .arnsmesu-faq__question' => 'text-align:{{VALUE}};' ) ) );
 		$this->add_control( 'q_color', array( 'label' => __( 'Color', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .arnsmesu-faq__question' => 'color:{{VALUE}};' ) ) );
 		$this->add_control( 'q_open_color', array( 'label' => __( 'Open color', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .arnsmesu-faq__item.is-open .arnsmesu-faq__question' => 'color:{{VALUE}};' ) ) );
 		$this->add_group_control( \Elementor\Group_Control_Typography::get_type(), array( 'name' => 'q_typo', 'selector' => '{{WRAPPER}} .arnsmesu-faq__question' ) );
@@ -60,7 +61,7 @@ final class ARNSMESU_Elementor_FAQ extends ARNSMESU_Elementor_Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'answer_style', array( 'label' => __( 'Answer', 'arn-smart-site-utilities-for-elementor' ), 'tab' => \Elementor\Controls_Manager::TAB_STYLE ) );
-		$this->add_responsive_control( 'answer_alignment', array( 'label' => __( 'Text Alignment', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::CHOOSE, 'default' => 'start', 'options' => array( 'start' => array( 'title' => __( 'Start', 'arn-smart-site-utilities-for-elementor' ), 'icon' => 'eicon-text-align-left' ), 'center' => array( 'title' => __( 'Center', 'arn-smart-site-utilities-for-elementor' ), 'icon' => 'eicon-text-align-center' ), 'end' => array( 'title' => __( 'End', 'arn-smart-site-utilities-for-elementor' ), 'icon' => 'eicon-text-align-right' ) ), 'selectors' => array( '{{WRAPPER}} .arnsmesu-faq__answer-inner' => 'text-align:{{VALUE}};' ) ) );
+		$this->add_responsive_control( 'answer_alignment', array( 'label' => __( 'Text Alignment', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::CHOOSE, 'default' => 'start', 'options' => array( 'start' => array( 'title' => __( 'Start', 'arn-smart-site-utilities-for-elementor' ), 'icon' => self::inline_side_icon( 'eicon-text-align-', 'start' ) ), 'center' => array( 'title' => __( 'Center', 'arn-smart-site-utilities-for-elementor' ), 'icon' => 'eicon-text-align-center' ), 'end' => array( 'title' => __( 'End', 'arn-smart-site-utilities-for-elementor' ), 'icon' => self::inline_side_icon( 'eicon-text-align-', 'end' ) ) ), 'selectors' => array( '{{WRAPPER}} .arnsmesu-faq__answer-inner' => 'text-align:{{VALUE}};' ) ) );
 		$this->add_control( 'a_color', array( 'label' => __( 'Color', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .arnsmesu-faq__answer-inner' => 'color:{{VALUE}};' ) ) );
 		$this->add_group_control( \Elementor\Group_Control_Typography::get_type(), array( 'name' => 'a_typo', 'selector' => '{{WRAPPER}} .arnsmesu-faq__answer-inner' ) );
 		$this->add_responsive_control( 'answer_padding', array( 'label' => __( 'Padding', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', 'em', '%' ), 'selectors' => array( '{{WRAPPER}} .arnsmesu-faq__answer-inner' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
@@ -100,11 +101,15 @@ final class ARNSMESU_Elementor_FAQ extends ARNSMESU_Elementor_Widget_Base {
 		if ( empty( $rendered ) ) {
 			return;
 		}
+		$open_all_text  = trim( (string) ( $settings['open_all_text'] ?? '' ) );
+		$close_all_text = trim( (string) ( $settings['close_all_text'] ?? '' ) );
+		$open_all_text  = '' !== $open_all_text ? $open_all_text : __( 'Open all', 'arn-smart-site-utilities-for-elementor' );
+		$close_all_text = '' !== $close_all_text ? $close_all_text : __( 'Close all', 'arn-smart-site-utilities-for-elementor' );
 		?>
 		<div class="arnsmesu-faq-wrap">
 			<?php $this->arnsmesu_render_section_heading( $settings ); ?>
 			<?php if ( $show_toggle ) : ?>
-				<button class="arnsmesu-faq__toggle-all" type="button" data-open-text="<?php echo esc_attr( $settings['open_all_text'] ?? __( 'Open all', 'arn-smart-site-utilities-for-elementor' ) ); ?>" data-close-text="<?php echo esc_attr( $settings['close_all_text'] ?? __( 'Close all', 'arn-smart-site-utilities-for-elementor' ) ); ?>"><?php echo esc_html( $settings['open_all_text'] ?? __( 'Open all', 'arn-smart-site-utilities-for-elementor' ) ); ?></button>
+				<button class="arnsmesu-faq__toggle-all" type="button" data-open-text="<?php echo esc_attr( $open_all_text ); ?>" data-close-text="<?php echo esc_attr( $close_all_text ); ?>"><?php echo esc_html( $open_all_text ); ?></button>
 			<?php endif; ?>
 			<div class="arnsmesu-faq" data-faq-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
 				<?php foreach ( $rendered as $index => $item ) :
@@ -132,8 +137,59 @@ final class ARNSMESU_Elementor_FAQ extends ARNSMESU_Elementor_Widget_Base {
 				?>
 			</div>
 		</div>
-		<?php if ( ! empty( $schema ) ) : ?>
-			<script type="application/ld+json"><?php echo str_replace( '</', '<\/', wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', '@id' => ARNSMESU_Meta::canonical_url( $post_id ) . '#faq-' . sanitize_html_class( $this->get_id() ), 'mainEntity' => $schema ), JSON_UNESCAPED_UNICODE ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON is encoded and closing tags are neutralized. ?></script>
-		<?php endif;
+		<?php
+		if ( ! empty( $schema ) ) {
+			self::add_page_questions( $schema, $post_id );
+		}
+	}
+
+	/** Questions of every FAQ widget on the page, for one FAQPage. */
+	private static $page_questions = array();
+
+	/** Page the questions belong to (its canonical address names the FAQPage). */
+	private static $page_post_id = 0;
+
+	/**
+	 * Search engines expect one FAQPage per page: the FAQ widgets of a page add
+	 * their questions here and the footer prints them once. A widget rendered
+	 * after the footer has started (or without one) prints its own, as before.
+	 *
+	 * @param array $questions Question nodes.
+	 * @param int   $post_id   Queried object ID.
+	 * @return void
+	 */
+	private static function add_page_questions( array $questions, $post_id ) {
+		if ( did_action( 'wp_footer' ) ) {
+			self::print_schema( $questions, $post_id );
+			return;
+		}
+		if ( ! self::$page_questions ) {
+			self::$page_post_id = (int) $post_id;
+			add_action( 'wp_footer', array( __CLASS__, 'print_page_schema' ), 20 );
+		}
+		foreach ( $questions as $question ) {
+			// The same question in two widgets is listed once.
+			self::$page_questions[ $question['name'] ] = $question;
+		}
+	}
+
+	/** The page's FAQPage in the footer. */
+	public static function print_page_schema() {
+		if ( ! self::$page_questions ) {
+			return;
+		}
+		self::print_schema( array_values( self::$page_questions ), self::$page_post_id );
+		self::$page_questions = array();
+	}
+
+	private static function print_schema( array $questions, $post_id ) {
+		$data = array(
+			'@context'   => 'https://schema.org',
+			'@type'      => 'FAQPage',
+			'@id'        => ARNSMESU_Meta::canonical_url( $post_id ) . '#faq',
+			'mainEntity' => $questions,
+		);
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON is encoded and closing tags are neutralized.
+		echo '<script type="application/ld+json">' . str_replace( '</', '<\/', wp_json_encode( $data, JSON_UNESCAPED_UNICODE ) ) . '</script>';
 	}
 }

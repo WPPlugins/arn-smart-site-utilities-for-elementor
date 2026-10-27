@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+	<defs>
+		<linearGradient id="market-sky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#cfe0ef"/>
+			<stop offset="1" stop-color="#f2efe8"/>
+		</linearGradient>
+		<linearGradient id="market-floor" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#cbbfae"/>
+			<stop offset="1" stop-color="#a99a85"/>
+		</linearGradient>
+	</defs>
+	<rect width="1600" height="900" fill="url(#market-sky)"/>
+	<!-- Iron hall: arched roof and glass -->
+	<path d="M160 420 C160 180 1440 180 1440 420 Z" fill="#dfe7ee"/>
+	<g fill="none" stroke="#374151" stroke-width="12">
+		<path d="M160 420 C160 180 1440 180 1440 420"/>
+		<path d="M400 420 C420 260 700 222 800 220 C900 222 1180 260 1200 420"/>
+	</g>
+	<g stroke="#374151" stroke-width="6">
+		<path d="M480 260 V420 M640 228 V420 M800 220 V420 M960 228 V420 M1120 260 V420"/>
+	</g>
+	<rect x="140" y="410" width="1320" height="26" fill="#111827"/>
+	<g fill="#111827">
+		<rect x="180" y="436" width="20" height="300"/>
+		<rect x="790" y="436" width="20" height="300"/>
+		<rect x="1400" y="436" width="20" height="300"/>
+	</g>
+	<rect y="736" width="1600" height="164" fill="url(#market-floor)"/>
+	<!-- Stalls with striped awnings -->
+	<g>
+		<path d="M240 500 H540 L520 560 H260 Z" fill="#d71920"/>
+		<path d="M300 500 H360 L352 560 H296 Z M420 500 H480 L472 560 H416 Z" fill="#f7f8fa"/>
+		<rect x="260" y="560" width="260" height="176" fill="#a8713f"/>
+		<g fill="#e6a23c"><circle cx="300" cy="600" r="18"/><circle cx="336" cy="604" r="18"/><circle cx="318" cy="580" r="18"/></g>
+		<g fill="#7aa35a"><circle cx="420" cy="602" r="20"/><circle cx="460" cy="598" r="20"/><circle cx="440" cy="578" r="20"/></g>
+	</g>
+	<g>
+		<path d="M860 500 H1160 L1140 560 H880 Z" fill="#d8b25b"/>
+		<path d="M920 500 H980 L972 560 H916 Z M1040 500 H1100 L1092 560 H1036 Z" fill="#f7f8fa"/>
+		<rect x="880" y="560" width="260" height="176" fill="#8a5a33"/>
+		<g fill="#d9a066">
+			<ellipse cx="930" cy="600" rx="40" ry="20"/>
+			<ellipse cx="1010" cy="594" rx="40" ry="22"/>
+			<ellipse cx="1090" cy="600" rx="40" ry="20"/>
+		</g>
+		<g stroke="#a8713f" stroke-width="4" stroke-linecap="round">
+			<path d="M914 596 l12 -6 M994 590 l12 -6 M1074 596 l12 -6"/>
+		</g>
+	</g>
+	<!-- Hanging lamps and shoppers -->
+	<g fill="#f2c46b">
+		<circle cx="500" cy="470" r="14"/><circle cx="800" cy="470" r="14"/><circle cx="1100" cy="470" r="14"/>
+	</g>
+	<g>
+		<circle cx="640" cy="620" r="26" fill="#374151"/>
+		<rect x="612" y="650" width="56" height="110" rx="24" fill="#4b5563"/>
+		<circle cx="1260" cy="626" r="24" fill="#6b4426"/>
+		<rect x="1234" y="652" width="52" height="104" rx="22" fill="#d71920"/>
+		<rect x="1290" y="690" width="40" height="34" rx="6" fill="#d8b25b"/>
+	</g>
+</svg>

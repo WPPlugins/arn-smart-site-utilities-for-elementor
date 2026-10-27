@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 240">
+<view id="pack-money-cash-banknote-hand-arrow" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 11H16.2918C16.7575 11 17.2169 11.1084 17.6334 11.3167L18.2186 11.6093C18.7289 11.8645 19.1559 12.2599 19.4495 12.7491L22 17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 22L14.2486 20.942C13.4383 20.6304 12.7513 20.0636 12.2914 19.3272L9.24268 14.4452C8.84854 13.814 8.94205 12.9943 9.46822 12.4682V12.4682C9.77848 12.1579 10.2026 11.9888 10.6412 12.0006C11.0798 12.0123 11.4943 12.2038 11.7876 12.5302L14.0068 15H16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 13.8795V4.83334C13 4.34711 12.8069 3.88079 12.463 3.53697C12.1192 3.19316 11.6529 3 11.1667 3H3.83333C3.3471 3 2.88078 3.19316 2.53697 3.53697C2.19315 3.88079 2 4.34711 2 4.83334V17.0556C2 18.0681 2.82081 18.8889 3.83333 18.8889H11.7778" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.0858 12.3586C5.30638 11.5773 5.30715 10.3123 6.08752 9.53196C6.86789 8.75158 8.13289 8.75081 8.91422 9.53022" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 5H22" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19 3L17 5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19 7L17 5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-money-cash-banknote-send-arrow" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.5 12.5V9.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 12.5V9.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 18H6C4.34315 18 3 16.6569 3 15V7C3 5.34315 4.34315 4 6 4H18C19.6569 4 21 5.34315 21 7V13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19 21L21 19L19 17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 19H21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="12" cy="11" r="2" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-money-coins-percent-arrow-up" viewBox="0 48 24 24"/>
+<svg y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.7927 9.2052L15.2069 5.79105" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.5748 5.65456C11.575 5.60903 11.612 5.57224 11.6575 5.57232C11.703 5.5724 11.7399 5.60933 11.7399 5.65486C11.7399 5.70038 11.703 5.73731 11.6575 5.73739C11.612 5.73747 11.575 5.70068 11.5748 5.65516V5.65456" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 6.99792V5.29721C7.99833 3.47391 9.47641 1.99583 11.2997 1.99583H15.7015C17.5248 1.99583 19.0029 3.47391 19.0029 5.29721V9.69904C19.0029 11.5223 17.5248 13.0004 15.7015 13.0004H15.0012" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.4264 9.3417C15.4263 9.38722 15.3893 9.42401 15.3437 9.42393C15.2982 9.42385 15.2614 9.38692 15.2614 9.34139C15.2614 9.29587 15.2982 9.25894 15.3437 9.25886C15.3893 9.25878 15.4263 9.29557 15.4264 9.34109V9.3417" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.0029 16.0017V21.0037" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.0021 18.0025L19.0029 16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 18.0025L19.0029 16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99625 12.6003V19.4031C2.99739 20.2869 4.78785 21.0037 6.99791 21.0037C9.20797 21.0037 10.9984 20.2869 10.9996 19.4031V12.6003" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.9984 12.6002C10.9984 13.484 9.20683 14.2009 6.99677 14.2009C4.78671 14.2009 2.99625 13.484 2.99625 12.6002C2.99625 11.7153 4.78899 10.9996 6.99791 10.9996C9.20683 10.9996 10.9984 11.7164 10.9996 12.6002" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99682 16.0017C2.99682 16.8855 4.78728 17.6023 6.99734 17.6023C9.20741 17.6023 10.999 16.8855 10.999 16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-money-coins-percent-arrow-up-1" viewBox="0 72 24 24"/>
+<svg y="72" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.7927 9.2052L15.2069 5.79105" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.5748 5.65454C11.575 5.60902 11.612 5.57222 11.6575 5.57231C11.703 5.57239 11.7399 5.60932 11.7399 5.65484C11.7399 5.70036 11.703 5.73729 11.6575 5.73738C11.612 5.73746 11.575 5.70066 11.5748 5.65514V5.65454" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 6.9979V5.29719C7.99833 3.47389 9.47641 1.99582 11.2997 1.99582H15.7015C17.5248 1.99582 19.0029 3.47389 19.0029 5.29719V9.69903C19.0029 11.5223 17.5248 13.0004 15.7015 13.0004H15.0012" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.4264 9.3417C15.4263 9.38722 15.3893 9.42401 15.3437 9.42393C15.2982 9.42385 15.2614 9.38692 15.2614 9.34139C15.2614 9.29587 15.2982 9.25894 15.3437 9.25886C15.3893 9.25878 15.4263 9.29557 15.4264 9.34109V9.3417" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.0029 16.0016V21.0037" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.0021 18.0025L19.0029 16.0016" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 18.0025L19.0029 16.0016" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99625 12.6003V19.4031C2.99739 20.2869 4.78785 21.0037 6.99791 21.0037C9.20797 21.0037 10.9984 20.2869 10.9996 19.4031V12.6003" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.9984 12.6002C10.9984 13.484 9.20683 14.2009 6.99677 14.2009C4.78671 14.2009 2.99625 13.484 2.99625 12.6002C2.99625 11.7153 4.78899 10.9996 6.99791 10.9996C9.20683 10.9996 10.9984 11.7164 10.9996 12.6002" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99682 16.0016C2.99682 16.8854 4.78728 17.6023 6.99734 17.6023C9.20741 17.6023 10.999 16.8854 10.999 16.0016" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-money-money-banknote-arrow" viewBox="0 96 24 24"/>
+<svg y="96" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.5852 16.416C10.013 15.8438 9.84178 14.9832 10.1515 14.2355C10.4612 13.4878 11.1907 13.0004 12 13.0004C12.8093 13.0004 13.5389 13.4878 13.8485 14.2355C14.1582 14.9832 13.987 15.8438 13.4148 16.416C13.0396 16.7913 12.5307 17.0021 12 17.0021C11.4694 17.0021 10.9604 16.7913 10.5852 16.416" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.5023 17.0021V13.0004" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.49771 17.0021V13.0004" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 7.99833V2.99625" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 4.99708L12 2.99625L9.99918 4.99708" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 8.99875H19.0029C19.5336 8.9986 20.0426 9.20936 20.4179 9.58462C20.7931 9.95988 21.0038 10.4689 21.0038 10.9996V19.0029C21.0038 19.5336 20.7931 20.0426 20.4179 20.4179C20.0426 20.7931 19.5336 21.0039 19.0029 21.0037H4.99709C4.46639 21.0039 3.95738 20.7931 3.58212 20.4179C3.20686 20.0426 2.99625 19.5336 2.99625 19.0029V10.9996C2.99625 10.4689 3.20686 9.95988 3.58212 9.58462C3.95738 9.20936 4.46639 8.9986 4.99709 8.99875H7.99834" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-money-money-banknote-arrow-1" viewBox="0 120 24 24"/>
+<svg y="120" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.5852 16.416C10.013 15.8438 9.84178 14.9832 10.1515 14.2355C10.4612 13.4878 11.1907 13.0003 12 13.0003C12.8093 13.0003 13.5389 13.4878 13.8485 14.2355C14.1582 14.9832 13.987 15.8438 13.4148 16.416C13.0396 16.7913 12.5307 17.0021 12 17.0021C11.4694 17.0021 10.9604 16.7913 10.5852 16.416" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.5023 17.0021V13.0004" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.49771 17.0021V13.0004" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 7.99833V2.99625" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0008 4.99708L12 2.99625L9.99918 4.99708" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 8.99875H19.0029C19.5336 8.9986 20.0426 9.20936 20.4179 9.58462C20.7931 9.95988 21.0038 10.4689 21.0038 10.9996V19.0029C21.0038 19.5336 20.7931 20.0426 20.4179 20.4179C20.0426 20.7931 19.5336 21.0039 19.0029 21.0037H4.99709C4.46639 21.0039 3.95738 20.7931 3.58212 20.4179C3.20686 20.0426 2.99625 19.5336 2.99625 19.0029V10.9996C2.99625 10.4689 3.20686 9.95988 3.58212 9.58462C3.95738 9.20936 4.46639 8.9986 4.99709 8.99875H7.99834" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-money-money-banknote-back" viewBox="0 144 24 24"/>
+<svg y="144" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.99 17L13.99 19L15.99 21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.414 7.586C14.195 8.367 14.195 9.633 13.414 10.414C12.633 11.195 11.367 11.195 10.586 10.414C9.80499 9.633 9.80499 8.367 10.586 7.586C11.367 6.805 12.633 6.805 13.414 7.586" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 7.5V10.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.5 7.5V10.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 15H5C3.895 15 3 14.105 3 13V5C3 3.895 3.895 3 5 3H19C20.105 3 21 3.895 21 5V11" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 15H19C20.105 15 21 15.895 21 17V17C21 18.105 20.105 19 19 19H14" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-money-money-banknote-left-arrow-circle" viewBox="0 168 24 24"/>
+<svg y="168" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.0017 22.0042L14.0008 20.0033L16.0017 18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0033 20.0033H14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.40209 13.6859C6.95299 13.2368 6.95299 12.5087 7.40209 12.0596L12.0596 7.40208C12.5087 6.95297 13.2368 6.95297 13.6859 7.40208L16.5979 10.3141C17.047 10.7632 17.047 11.4913 16.5979 11.9404L11.9404 16.5979C11.4913 17.047 10.7632 17.047 10.3141 16.5979L7.40209 13.6859Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.2504 12.0003C12.2502 12.1384 12.1383 12.2502 12.0002 12.2501C11.8622 12.25 11.7503 12.1381 11.7502 12.0001C11.7502 11.8621 11.8619 11.7501 12 11.7499C12.0664 11.7498 12.1302 11.7762 12.1772 11.8231C12.2241 11.8701 12.2505 11.9339 12.2504 12.0003" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0568 16.0017C21.7633 12.5667 21.1055 8.42764 18.4181 5.69101C15.7307 2.95439 11.6042 2.22156 8.1389 3.86551C4.67354 5.50946 2.63077 9.16894 3.05025 12.9815C3.46972 16.794 6.25928 19.9218 9.99917 20.7729" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-money-money-banknote-left-arrow-circle-1" viewBox="0 192 24 24"/>
+<svg y="192" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.0017 22.0042L14.0008 20.0033L16.0017 18.0025" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0033 20.0033H14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.40209 13.6859C6.95299 13.2368 6.95299 12.5087 7.40209 12.0596L12.0596 7.40208C12.5087 6.95297 13.2368 6.95297 13.6859 7.40208L16.5979 10.3141C17.047 10.7632 17.047 11.4913 16.5979 11.9404L11.9404 16.5979C11.4913 17.047 10.7632 17.047 10.3141 16.5979L7.40209 13.6859Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.2504 12.0003C12.2502 12.1383 12.1383 12.2501 12.0002 12.2501C11.8622 12.25 11.7503 12.1381 11.7502 12.0001C11.7502 11.862 11.8619 11.75 12 11.7499C12.0664 11.7498 12.1302 11.7761 12.1772 11.8231C12.2241 11.8701 12.2505 11.9338 12.2504 12.0003" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0568 16.0016C21.7633 12.5667 21.1055 8.4276 18.4181 5.69098C15.7307 2.95436 11.6042 2.22153 8.1389 3.86548C4.67354 5.50943 2.63077 9.16891 3.05025 12.9814C3.46972 16.7939 6.25928 19.9217 9.99917 20.7729" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-money-money-banknote-repeat" viewBox="0 216 24 24"/>
+<svg y="216" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 15.9H3.9C2.85 15.9 2 15.05 2 14V4.9C2 3.85 2.85 3 3.9 3H19.1C20.15 3 21 3.85 21 4.9V11" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.489 17.5L20.989 16L19.489 17.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.989 16V19.401C20.989 20.281 20.269 21 19.39 21H17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.511 17.5L14.011 19L15.511 17.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.011 19V15.599C14.011 14.719 14.731 14 15.61 14H18" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.179 7.971C14.106 8.898 14.106 10.402 13.179 11.33C12.252 12.257 10.748 12.257 9.82 11.33C8.893 10.403 8.893 8.899 9.82 7.971C10.748 7.043 12.252 7.043 13.179 7.971" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 13H5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 6H17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

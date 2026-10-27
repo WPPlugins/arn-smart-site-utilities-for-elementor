@@ -1,0 +1,16 @@
+/* Site Utilities front-end tools: draft preview badge. */
+
+.arnsmesu-draft-badge {
+	position: fixed;
+	z-index: 99999;
+	top: 14px;
+	left: 14px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: #ff8a00;
+	color: #fff;
+	font: 600 12px/1.2 system-ui, sans-serif;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	pointer-events: none;
+}

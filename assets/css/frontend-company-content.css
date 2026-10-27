@@ -28,6 +28,12 @@
 	flex: 0 0 auto;
 	line-height: 1;
 }
+/* The Size control has no default: an inline SVG icon takes the text size, like a font icon. */
+.arnsmesu-company-information__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
 .arnsmesu-company-information__content {
 	display: flex;
 	flex-direction: column;
@@ -40,6 +46,14 @@
 .arnsmesu-company-information__label { font-weight: 600; }
 .arnsmesu-company-information__value,
 .arnsmesu-company-information__value a { overflow-wrap: anywhere; }
+/* Administrators only: shown in place of a value missing from Company Data. */
+.arnsmesu-company-information__missing {
+	padding: 2px 8px;
+	border: 1px dashed currentColor;
+	border-radius: 4px;
+	font-size: 12px;
+	opacity: .7;
+}
 
 @media (max-width: 767px) {
 	.arnsmesu-company-information--grid { grid-template-columns: repeat(var(--arnsmesu-company-columns, 1), minmax(0, 1fr)); }

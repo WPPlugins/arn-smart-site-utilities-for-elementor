@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+	<defs>
+		<linearGradient id="regatta-sky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#7fb0d6"/>
+			<stop offset="1" stop-color="#dcebf5"/>
+		</linearGradient>
+		<linearGradient id="regatta-water" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#3f7fa3"/>
+			<stop offset="1" stop-color="#1f4b6b"/>
+		</linearGradient>
+	</defs>
+	<rect width="1600" height="900" fill="url(#regatta-sky)"/>
+	<g fill="#ffffff" opacity="0.85">
+		<ellipse cx="1200" cy="120" rx="140" ry="30"/>
+		<ellipse cx="1320" cy="100" rx="80" ry="24"/>
+		<ellipse cx="300" cy="170" rx="100" ry="24"/>
+	</g>
+	<!-- Shore with the clubhouse and the crowd -->
+	<path d="M0 330 H1600 V420 H0 Z" fill="#6f8f6a"/>
+	<g>
+		<rect x="1180" y="250" width="260" height="110" fill="#f7f8fa"/>
+		<path d="M1160 256 L1310 196 L1460 256 Z" fill="#374151"/>
+		<g fill="#5b6b7f">
+			<rect x="1210" y="280" width="50" height="40"/>
+			<rect x="1290" y="280" width="50" height="40"/>
+			<rect x="1370" y="280" width="50" height="40"/>
+		</g>
+		<path d="M1310 196 V140" stroke="#374151" stroke-width="4"/>
+		<path d="M1314 142 h46 v28 h-46 Z" fill="#d71920"/>
+	</g>
+	<g>
+		<circle cx="120" cy="340" r="12" fill="#374151"/>
+		<circle cx="160" cy="344" r="12" fill="#d71920"/>
+		<circle cx="200" cy="340" r="12" fill="#d8b25b"/>
+		<circle cx="240" cy="344" r="12" fill="#374151"/>
+		<circle cx="280" cy="340" r="12" fill="#3d7ea6"/>
+		<circle cx="320" cy="344" r="12" fill="#d71920"/>
+		<circle cx="360" cy="340" r="12" fill="#6b4426"/>
+		<circle cx="400" cy="344" r="12" fill="#d8b25b"/>
+	</g>
+	<rect y="410" width="1600" height="490" fill="url(#regatta-water)"/>
+	<g stroke="#a9d0e6" stroke-width="4" stroke-linecap="round" opacity="0.5">
+		<path d="M60 470 H200 M340 520 H460 M140 800 H320 M1160 480 H1300 M1240 830 H1420"/>
+	</g>
+	<!-- Lane buoys and the finish line -->
+	<g fill="#d8b25b">
+		<circle cx="100" cy="560" r="10"/>
+		<circle cx="260" cy="560" r="10"/>
+		<circle cx="420" cy="560" r="10"/>
+		<circle cx="580" cy="560" r="10"/>
+		<circle cx="100" cy="760" r="10"/>
+		<circle cx="260" cy="760" r="10"/>
+		<circle cx="420" cy="760" r="10"/>
+		<circle cx="580" cy="760" r="10"/>
+	</g>
+	<g>
+		<rect x="1390" y="440" width="12" height="400" fill="#f7f8fa"/>
+		<path d="M1402 446 H1490 L1470 478 L1490 510 H1402 Z" fill="#d71920"/>
+	</g>
+	<!-- The winning four with their oars -->
+	<g>
+		<path d="M640 660 H1360 C1340 690 1300 700 1260 700 H700 C670 700 650 690 640 660 Z" fill="#f7f8fa"/>
+		<path d="M660 680 H1340" stroke="#d71920" stroke-width="8"/>
+		<g stroke="#8a5a33" stroke-width="8" stroke-linecap="round">
+			<path d="M760 650 L640 760"/>
+			<path d="M900 650 L780 760"/>
+			<path d="M1040 650 L920 760"/>
+			<path d="M1180 650 L1060 760"/>
+		</g>
+		<g fill="#d71920">
+			<path d="M620 750 L660 770 L640 792 L604 774 Z"/>
+			<path d="M760 750 L800 770 L780 792 L744 774 Z"/>
+			<path d="M900 750 L940 770 L920 792 L884 774 Z"/>
+			<path d="M1040 750 L1080 770 L1060 792 L1024 774 Z"/>
+		</g>
+		<g>
+			<circle cx="780" cy="560" r="22" fill="#6b4426"/>
+			<path d="M762 584 L750 650 H800 L796 584 Z" fill="#111827"/>
+			<circle cx="920" cy="560" r="22" fill="#8a5a33"/>
+			<path d="M902 584 L890 650 H940 L936 584 Z" fill="#111827"/>
+			<circle cx="1060" cy="560" r="22" fill="#374151"/>
+			<path d="M1042 584 L1030 650 H1080 L1076 584 Z" fill="#111827"/>
+			<circle cx="1200" cy="560" r="22" fill="#6b4426"/>
+			<path d="M1182 584 L1170 650 H1220 L1216 584 Z" fill="#111827"/>
+			<circle cx="1300" cy="616" r="18" fill="#8a5a33"/>
+			<rect x="1284" y="634" width="34" height="28" rx="10" fill="#d8b25b"/>
+		</g>
+	</g>
+	<path d="M560 700 C600 712 640 712 660 700 M1360 690 C1420 720 1500 724 1560 712" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+</svg>

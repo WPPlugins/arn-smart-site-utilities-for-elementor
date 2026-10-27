@@ -1,0 +1,351 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 840">
+<view id="pack-business-products-blackboard-business-chart" viewBox="0 0 24 24"/>
+<svg y="0" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.49811 13.2505H16.5019" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 13.2505V7.24802" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.0012 13.2505V9.24886" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 21.0037L15.0013 17.0021" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99832 21.0037L8.99874 17.0021" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.9279 17.0021H5.07211C3.92564 17.0021 2.99625 16.0727 2.99625 14.9262V5.07211C2.99625 3.92564 3.92564 2.99625 5.07211 2.99625H18.9269C19.4776 2.99598 20.0059 3.21457 20.3954 3.6039C20.7849 3.99323 21.0037 4.52138 21.0037 5.07211V14.9252C21.004 15.4759 20.7854 16.0042 20.3961 16.3937C20.0068 16.7832 19.4786 17.0021 18.9279 17.0021Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.99874 13.2505V10.2493" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-blackboard-chart" viewBox="0 24 24 24"/>
+<svg y="24" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="3" y="3" width="18" height="3" rx="1" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="6" width="16" height="11" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 17H3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 17V19" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="12" cy="20.5" r="1.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.5 11L8 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 10L13 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 13L10.5 11" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 12V10H14" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-business-chart" viewBox="0 48 24 24"/>
+<svg y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.538 6.925L16.467 11.996C16.076 12.387 15.443 12.387 15.053 11.996L12.912 9.855C12.521 9.464 11.888 9.464 11.498 9.855L5.538 15.815" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.538 20.854H2.462V3.146" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-business-chart-metrics" viewBox="0 72 24 24"/>
+<svg y="72" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 9V7H14" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5.778 3H18.222C19.204 3 20 3.895 20 5V19C20 20.105 19.204 21 18.222 21H5.778C4.796 21 4 20.105 4 19V5C4 3.895 4.796 3 5.778 3Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 13.5H16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 17H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 7L13 10L10.286 8L8 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-business-chart-metrics-laptop" viewBox="0 96 24 24"/>
+<svg y="96" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20 16H16.535C16.201 16 15.888 16.167 15.703 16.445L15.297 17.054C15.112 17.332 14.799 17.499 14.465 17.499H9.535C9.201 17.499 8.888 17.332 8.703 17.054L8.297 16.445C8.111 16.167 7.799 16 7.464 16H4C3.448 16 3 16.448 3 17V18C3 19.105 3.895 20 5 20H19C20.105 20 21 19.105 21 18V17C21 16.448 20.552 16 20 16V16Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 13V10.67" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 13V9.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 13V7.17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 16V5.571C20 4.703 19.204 4 18.222 4H5.778C4.796 4 4 4.703 4 5.571V16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-business-chart-research" viewBox="0 120 24 24"/>
+<svg y="120" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.747 6.187C19.663 9.103 19.663 13.831 16.747 16.747C13.831 19.663 9.103 19.663 6.187 16.747C3.271 13.831 3.271 9.103 6.187 6.187C9.103 3.271 13.831 3.271 16.747 6.187" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.92999 12.89V11.89" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.25 12.89V10.89" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.57 12.89V9.89" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 20L16.75 16.75" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-business-chart-search" viewBox="0 144 24 24"/>
+<svg y="144" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="16.0017" cy="5.9975" r="4.00167" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0037 10.9996L18.8308 8.82668" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 21.0038H18.0025C19.66 21.0038 21.0037 19.66 21.0037 18.0025V15.0013" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99625 10.9996V6.99792C2.99625 5.34037 4.33995 3.99667 5.9975 3.99667H7.99833" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="2.99625" y="17.2522" width="3.00125" height="3.75156" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="5.9975" y="13.0004" width="3.00125" height="8.00333" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="8.99875" y="15.2514" width="3.00125" height="5.7524" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-calendar-chart-analytics" viewBox="0 168 24 24"/>
+<svg y="168" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 11H11" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.5 3V6" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.5 3V6" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 21H6C4.34315 21 3 19.6569 3 18V7.5C3 5.84315 4.34315 4.5 6 4.5H18C19.6569 4.5 21 5.84315 21 7.5V11" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 17H14.5C14.7761 17 15 17.2239 15 17.5V21H12V17.5C12 17.2239 12.2239 17 12.5 17Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.5 13H17.5C17.7761 13 18 13.2239 18 13.5V21H15V13.5C15 13.2239 15.2239 13 15.5 13Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.5 15H20.5C20.7761 15 21 15.2239 21 15.5V21H18V15.5C18 15.2239 18.2239 15 18.5 15Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 15H8" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-calendar-schedule-stamp" viewBox="0 192 24 24"/>
+<svg y="192" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.0012 1.99583V3.99667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.99792 1.99583V3.99667" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.99625 7.99833H19.0029" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.0029 8.99875V5.9975C19.0029 4.33995 17.6592 2.99625 16.0017 2.99625H5.9975C4.33995 2.99625 2.99625 4.33995 2.99625 5.9975V15.0012C2.99625 16.6588 4.33995 18.0025 5.9975 18.0025H8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M21.0037 19.5892V18.7238C21.0039 18.293 20.7282 17.9105 20.3195 17.7744L18.0025 17.0021V15.0012L18.7028 14.5551C19.2164 14.2258 19.4547 13.5998 19.29 13.0124V13.0124C19.1219 12.4126 18.5744 11.9985 17.9515 12H15.0503C14.4284 11.9998 13.8825 12.4136 13.7147 13.0124V13.0124C13.5501 13.5998 13.7884 14.2258 14.302 14.5551L15.0013 15.0012V17.0021L12.6843 17.7744C12.2756 17.9105 11.9999 18.293 12 18.7238V19.5892C12 19.8545 12.1055 20.1089 12.2931 20.2965L12.7073 20.7106C12.8949 20.8983 13.1493 21.0037 13.4146 21.0037H19.5892C19.8545 21.0037 20.1089 20.8983 20.2965 20.7106L20.7106 20.2965C20.8983 20.1089 21.0037 19.8545 21.0037 19.5892Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-cash-documet-chart" viewBox="0 216 24 24"/>
+<svg y="216" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 9V5C4 3.89543 4.89543 3 6 3H18C19.1046 3 20 3.89543 20 5V18C20 19.1046 19.1046 20 18 20H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 9V7H14" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 10L10.5 8" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.5 8L9 9.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.0016 10L16 7" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 13H16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 16H16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 12V12.8079" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.5 14.4236C4.61684 13.431 5.50504 12.7135 6.5 12.8079" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.5 20V19.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.5 17.5764C8.38316 18.569 7.49496 19.2865 6.5 19.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.44907 14.0711C8.14815 13.267 7.35688 12.7542 6.5 12.8079" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.55093 17.9289C4.85185 18.733 5.64312 19.2459 6.5 19.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.5 14.4236V14.4236C4.5 15.1076 4.98282 15.6966 5.65357 15.8307L7.34643 16.1693C8.01718 16.3034 8.5 16.8924 8.5 17.5764V17.5764" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-cash-pin" viewBox="0 240 24 24"/>
+<svg y="240" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17.6567 5.35101V5.35101C20.7808 8.48997 20.7808 13.5636 17.6567 16.7025V16.7025L14.3448 20.0254C13.0558 21.3205 10.9609 21.3255 9.66582 20.0365L9.65482 20.0254L6.34292 16.7025C3.21877 13.5636 3.21875 8.49001 6.34286 5.35101V5.35101C9.45235 2.22681 14.5057 2.21488 17.6299 5.32436L17.6566 5.35101H17.6567Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 7.5V8.30786" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 9.92357C10.1168 8.931 11.005 8.21346 12 8.30785" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 15.5V14.6921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 13.0764C13.8832 14.069 12.995 14.7865 12 14.6921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.9491 9.57109C13.6482 8.76698 12.8569 8.25415 12 8.30787" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0509 13.4289C10.3518 14.233 11.1431 14.7459 12 14.6921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 9.92358V9.92358C10 10.6076 10.4828 11.1966 11.1536 11.3307L12.8464 11.6693C13.5172 11.8034 14 12.3924 14 13.0764V13.0764" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-chart-analytics-curcor" viewBox="0 264 24 24"/>
+<svg y="264" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20.3874 17.3939L18.6536 18.1226C18.4154 18.2227 18.2258 18.4122 18.1256 18.6504L17.3947 20.3877C17.2307 20.7775 16.8393 21.022 16.4171 20.9983C15.9949 20.9747 15.6332 20.688 15.5137 20.2824L14.042 15.2837C13.9387 14.9326 14.0354 14.5531 14.2942 14.2943C14.5529 14.0355 14.9324 13.9387 15.2835 14.042L20.2822 15.5128C20.6879 15.6322 20.9747 15.994 20.9983 16.4162C21.0219 16.8385 20.7773 17.23 20.3874 17.3939Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8 12.25H10C10.2761 12.25 10.5 12.4739 10.5 12.75V16H8C7.72386 16 7.5 15.7761 7.5 15.5V12.75C7.5 12.4739 7.72386 12.25 8 12.25Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 16H10.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.5 10.25H16C16.2761 10.25 16.5 10.4739 16.5 10.75V12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.5 12V8.5C13.5 8.22386 13.2761 8 13 8H11C10.7239 8 10.5 8.22386 10.5 8.5V16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-chart-analytics-curcor-user" viewBox="0 288 24 24"/>
+<svg y="288" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 8V6C20 4.34315 18.6569 3 17 3H5C3.34315 3 2 4.34315 2 6V15C2 16.6569 3.34315 18 5 18H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.5 10H8.5C8.77614 10 9 10.2239 9 10.5V14H6V10.5C6 10.2239 6.22386 10 6.5 10Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.5 6H11.5C11.7761 6 12 6.22386 12 6.5V14H9V6.5C9 6.22386 9.22386 6 9.5 6Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 10V8.5C15 8.22386 14.7761 8 14.5 8H12.5C12.2239 8 12 8.22386 12 8.5V14H13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M22.25 20.498V19.998C22.25 18.8934 21.3546 17.998 20.25 17.998H16.75C15.6454 17.998 14.75 18.8934 14.75 19.998V20.498C14.75 20.7741 14.9739 20.998 15.25 20.998H21.75C22.0261 20.998 22.25 20.7741 22.25 20.498Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="18.5" cy="13.5" r="2" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-chart-cirlce" viewBox="0 312 24 24"/>
+<svg y="312" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.49813 15.0012H16.5019" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 15.0012V7.99833" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.0012 15.0013V9.99917" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.99875 15.0012V10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="12" cy="12" r="9.00375" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-chart-cirlce-delete-cross" viewBox="0 336 24 24"/>
+<svg y="336" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.35207 15.4995H15.3554" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.3537 15.4995V9.49696" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.0029 8.99875C16.7929 8.99875 15.0013 7.20714 15.0013 4.99708C15.0013 2.78702 16.7929 0.995415 19.0029 0.995415C21.213 0.995415 23.0046 2.78702 23.0046 4.99708C23.0046 6.05839 22.583 7.07623 21.8325 7.82669C21.0821 8.57714 20.0642 8.99875 19.0029 8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.0013 4.75598C11.2509 3.05642 6.8218 4.28145 4.47784 7.66661C2.13387 11.0518 2.54558 15.6287 5.45604 18.5412C8.36649 21.4537 12.9431 21.8687 16.33 19.5271C19.7168 17.1855 20.9449 12.7573 19.248 9.00575" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.0029 8.99875C16.7929 8.99875 15.0013 7.20714 15.0013 4.99708C15.0013 2.78702 16.7929 0.995415 19.0029 0.995415C21.213 0.995415 23.0046 2.78702 23.0046 4.99708C23.0046 6.05839 22.583 7.07623 21.8325 7.82669C21.0821 8.57714 20.0642 8.99875 19.0029 8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0033 3.99667L18.0025 5.9975" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0025 3.99667L20.0033 5.9975" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.0218 15.4995V11.2117" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.68563 15.4995V12.069" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-chart-loap" viewBox="0 360 24 24"/>
+<svg y="360" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.0033 20.0033L16.802 16.802" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.99666 14.0008L9.99916 10.0432L13.0004 13.0444" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.0004 13.0444L19.0029 9.08678" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.02167 10.9996C4.22546 7.87035 6.357 5.19932 9.36302 4.30634C12.369 3.41335 15.6131 4.48746 17.4923 6.99791" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.9779 12C18.7741 15.1292 16.6426 17.8003 13.6366 18.6932C10.6305 19.5862 7.38644 18.5121 5.50729 16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-chart-present-document" viewBox="0 384 24 24"/>
+<svg y="384" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.99708 21.0037H19.0029C20.1079 21.0037 21.0037 20.1079 21.0037 19.0029V4.99708C21.0037 3.89205 20.1079 2.99625 19.0029 2.99625H7.82626C7.29614 2.99625 6.78773 3.20685 6.41267 3.58149L3.58249 6.41167C3.20699 6.78706 2.99625 7.2963 2.99625 7.82726V19.0029C2.99625 20.1079 3.89205 21.0037 4.99708 21.0037Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 2.99625V6.99791C7.99833 7.55043 7.55043 7.99833 6.99792 7.99833H2.99625" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="7.49812" y="12.2501" width="3.00125" height="3.75156" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="10.4994" y="7.99833" width="3.00125" height="8.00333" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="13.5006" y="10.2493" width="3.00125" height="5.7524" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-chat-message-cash" viewBox="0 408 24 24"/>
+<svg y="408" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3 12C2.99872 13.846 3.5682 15.6472 4.63043 17.1569L3.99843 20.0009L6.84231 19.3689C10.2391 21.743 14.8184 21.4893 17.9321 18.7544C21.0458 16.0195 21.8882 11.5113 19.9721 7.83656C18.056 4.16184 13.8774 2.27167 9.85247 3.25903C5.82755 4.24639 2.998 7.85574 3 12V12Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 8V8.80786" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 10.4236C10.1168 9.431 11.005 8.71346 12 8.80785" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 16V15.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 13.5764C13.8832 14.569 12.995 15.2865 12 15.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.9491 10.0711C13.6482 9.26698 12.8569 8.75415 12 8.80787" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0509 13.9289C10.3519 14.733 11.1431 15.2459 12 15.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 10.4236V10.4236C10 11.1076 10.4828 11.6966 11.1536 11.8307L12.8464 12.1693C13.5172 12.3034 14 12.8924 14 13.5764V13.5764" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-cv-resume-checkmark" viewBox="0 432 24 24"/>
+<svg y="432" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.0004 9.99917L14.1259 14.0008H14.8772L16.0017 9.99917" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="2.99625" y="2.99625" width="18.0075" height="18.0075" rx="5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.2823 9.99917H8.99874C8.44622 9.99917 7.99832 10.4471 7.99832 10.9996V13.0004C7.99832 13.5529 8.44622 14.0008 8.99874 14.0008H10.2823" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-document-cash-chart" viewBox="0 456 24 24"/>
+<svg y="456" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 10V5C20 3.89543 19.1046 3 18 3H5C3.89543 3 3 3.89543 3 5V19C3 20.1046 3.89543 21 5 21H10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 21C14.7909 21 13 19.2091 13 17C13 14.7909 14.7909 13 17 13C19.2091 13 21 14.7909 21 17C21 19.2091 19.2091 21 17 21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.8284 19.8284L17 17V13.0062" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 6V6.80786" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 8.42357C7.11684 7.431 8.00504 6.71346 9 6.80785" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 14V13.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 11.5764C10.8832 12.569 9.99496 13.2865 9 13.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.9491 8.07109C10.6482 7.26698 9.85688 6.75415 9 6.80787" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 8.42358V8.42358C7 9.10762 7.48282 9.69656 8.15357 9.83071L9.84643 10.1693C10.5172 10.3034 11 10.8924 11 11.5764V11.5764" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.05093 11.9289C7.35185 12.733 8.14312 13.2459 9 13.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-document-chart-checkmark" viewBox="0 480 24 24"/>
+<svg y="480" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.9996 21.0038H5.77541C4.73372 20.9383 3.93968 20.0451 3.99667 19.0029V4.99709C3.93968 3.9549 4.73372 3.06172 5.77541 2.99625H18.2246C19.2663 3.06172 20.0603 3.9549 20.0033 4.99709V10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99834 13.5006H10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99834 17.0021H10.9996" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.6938 16.758L17.2022 18.2456L16.3078 17.3532" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14.0008" y="14.0008" width="7.00292" height="7.00292" rx="2" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 6.99792L13.0004 9.99917L10.2853 7.99833L7.99834 9.99917" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.0017 8.99875V6.99792H14.0008" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-document-chart-hand" viewBox="0 504 24 24"/>
+<svg y="504" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 19.316V19.5C16 20.3284 15.3284 21 14.5 21H3.5C2.67157 21 2 20.3284 2 19.5V4.5C2 3.67157 2.67157 3 3.5 3H14.5C15.3284 3 16 3.67157 16 4.5V14" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 9H17.2918C17.7575 9 18.2169 9.10843 18.6334 9.31671L19.2874 9.64371C19.7544 9.87719 20.1523 10.2285 20.4419 10.6629L22 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 14L16.0019 13.997L13.6229 11.4763C13.3413 11.1779 12.9508 11.0061 12.5405 11.0002C12.1302 10.9942 11.735 11.1546 11.4448 11.4448V11.4448C10.9335 11.9561 10.8536 12.757 11.254 13.3592L14.2411 17.8527C14.7341 18.5943 15.4606 19.1502 16.3052 19.4323L21 21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.5 14H16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 13.5H7" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 16.5H9" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 6L9 9L7 8L5 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-document-chart-present" viewBox="0 528 24 24"/>
+<svg y="528" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.0033 12V7.82627C20.0033 7.29566 19.7923 6.78682 19.4171 6.41168L16.5879 3.5825C16.2128 3.20724 15.7039 2.99625 15.1733 2.99625H5.9975C4.89247 2.99625 3.99667 3.89206 3.99667 4.99709V19.0029C3.99667 20.1079 4.89247 21.0038 5.9975 21.0038H7.99833" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="10.9996" y="17.2522" width="3.00125" height="3.75156" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14.0008" y="13.0004" width="3.00125" height="8.00333" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="17.0021" y="15.2514" width="3.00125" height="5.7524" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 7.99834H15.0012" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.99833 11.4998H10.4994" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-document-checkmark" viewBox="0 552 24 24"/>
+<svg y="552" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6 3H18C19.1046 3 20 3.89543 20 5V19C20 20.1046 19.1046 21 18 21H6C4.89543 21 4 20.1046 4 19V5C4 3.89543 4.89543 3 6 3Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 10H16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 13H16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 7H8" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 17H16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 16.7553L8.66378 17.3517L10 16.1517" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-document-contract-edit-pen" viewBox="0 576 24 24"/>
+<svg y="576" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.99875 21.0038H4.99708C3.89205 21.0038 2.99625 20.1079 2.99625 19.0029V4.99709C2.99625 3.89206 3.89205 2.99625 4.99708 2.99625H17.0021C18.1071 2.99625 19.0029 3.89206 19.0029 4.99709V7.99834" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 21.0038L14.6251 20.6796C14.8098 20.6568 14.9816 20.573 15.1133 20.4415L21.4739 14.0809C22.1785 13.3794 22.1811 12.2396 21.4799 11.5348L21.4739 11.5298V11.5298C20.7724 10.8253 19.6327 10.8226 18.9279 11.5238V11.5298L12.6253 17.8324C12.497 17.9598 12.4141 18.1256 12.3892 18.3046L12 21.0038Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.99834 17.0021V17.0021C7.16956 17.0021 6.49771 16.3302 6.49771 15.5015V15.5015C6.49771 14.6727 7.16956 14.0008 7.99834 14.0008V14.0008C8.82711 14.0008 9.49896 14.6727 9.49896 15.5015V15.5015C9.49896 16.3302 8.82711 17.0021 7.99834 17.0021Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.49771 6.99792H14.501" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.49771 10.4994H10.4994" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-documet-chart-list" viewBox="0 600 24 24"/>
+<svg y="600" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="12" y="17.2522" width="3.00125" height="3.75156" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="15.0013" y="13.0004" width="3.00125" height="8.00333" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.0033 9.99917V4.99709C20.0033 3.89206 19.1075 2.99625 18.0025 2.99625H4.99708C3.89205 2.99625 2.99625 3.89206 2.99625 4.99709V17.0021C2.99625 18.1071 3.89205 19.0029 4.99708 19.0029H8.99875" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.24886 10.9996H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.24886 7.12297H16.0017" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.12255 11.1246C6.19162 11.1246 6.24761 11.0686 6.24761 10.9996C6.24761 10.9305 6.19162 10.8745 6.12255 10.8745C6.05349 10.8745 5.9975 10.9305 5.9975 10.9996C5.9975 11.0686 6.05349 11.1246 6.12255 11.1246" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.12255 7.24803C6.19162 7.24803 6.24761 7.19204 6.24761 7.12297C6.24761 7.05391 6.19162 6.99792 6.12255 6.99792C6.05349 6.99792 5.9975 7.05391 5.9975 7.12297C5.9975 7.19204 6.05349 7.24803 6.12255 7.24803" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="18.0025" y="15.2514" width="3.00125" height="5.7524" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-employee-checkmark" viewBox="0 624 24 24"/>
+<svg y="624" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="18" cy="17" r="4" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.25 16.2673L17.6887 17.8277L16.75 16.8918" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 17C7 15.6193 8.11929 14.5 9.5 14.5H11" stroke="black" stroke-width="1.4824" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="12" cy="9.5" r="2.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 21H8C5.23858 21 3 18.7614 3 16V8C3 5.23858 5.23858 3 8 3H16C18.7614 3 21 5.23858 21 8V11" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-globe-cash" viewBox="0 648 24 24"/>
+<svg y="648" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3.51401 9H20.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 21C9.79086 21 8 16.9706 8 12C8 7.02944 9.79086 3 12 3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 15H3.51404" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.9413 11C20.4327 6.44561 16.5827 3.0009 12 3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.9657 11C15.7438 6.50275 14.058 3 12 3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 20.9395C12.668 20.9781 12.3342 20.9983 12 21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.5 14V14.8079" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.5 16.4236C16.6168 15.431 17.505 14.7135 18.5 14.8079" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.5 22V21.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.5 19.5764C20.3832 20.569 19.495 21.2865 18.5 21.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.4491 16.0711C20.1482 15.267 19.3569 14.7542 18.5 14.8079" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.5509 19.9289C16.8519 20.733 17.6431 21.2459 18.5 21.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.5 16.4236V16.4236C16.5 17.1076 16.9828 17.6966 17.6536 17.8307L19.3464 18.1693C20.0172 18.3034 20.5 18.8924 20.5 19.5764V19.5764" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-hashtag-trends" viewBox="0 672 24 24"/>
+<svg y="672" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.39999 10.087H10.378L10.706 8.119" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.275 10.087H14.259L14.587 8.119" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14.259 10.087L13.622 13.913H9.741L10.378 10.087H14.259Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.72499 13.913H9.74099L9.41299 15.881" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.6 13.913H13.622L13.294 15.881" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.53 5.82L19.72 4.62" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.47 18.18L4.28 19.38" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.79 5.5L4.59 4.3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.21 18.5L19.41 19.7" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 12H22.69" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1.31 12H3" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-interaction-teamwork-group" viewBox="0 696 24 24"/>
+<svg y="696" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.225 6.452V6.452C9.225 4.92 10.467 3.677 12 3.677V3.677C13.532 3.677 14.775 4.919 14.775 6.452V6.452C14.775 7.984 13.533 9.227 12 9.227V9.227C10.467 9.225 9.225 7.983 9.225 6.452Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 17.548V17.548C2.5 16.016 3.742 14.773 5.275 14.773V14.773C6.807 14.773 8.05 16.015 8.05 17.548V17.548C8.049 19.08 6.808 20.323 5.275 20.323V20.323C3.742 20.323 2.5 19.081 2.5 17.548Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.951 17.548V17.548C15.951 16.016 17.193 14.773 18.726 14.773V14.773C20.258 14.773 21.501 16.015 21.501 17.548V17.548C21.501 19.08 20.259 20.323 18.726 20.323V20.323C17.192 20.323 15.951 19.081 15.951 17.548H15.951Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.49 11.92L6.48 15.06" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.5 8.78L15.51 11.92" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.95 17.55H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-mobile-cash-send" viewBox="0 720 24 24"/>
+<svg y="720" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 18H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 14V18.5C16 19.8807 14.8807 21 13.5 21H6.5C5.11929 21 4 19.8807 4 18.5V5.5C4 4.11929 5.11929 3 6.5 3H8" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99997 7H12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 10H14" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19 3V3.80786" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 5.42357C17.1168 4.431 18.005 3.71346 19 3.80785" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19 11V10.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 8.57642C20.8832 9.56899 19.995 10.2865 19 10.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.9491 5.07109C20.6482 4.26698 19.8569 3.75415 19 3.80787" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.0509 8.92892C17.3519 9.73303 18.1431 10.2459 19 10.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 5.42358V5.42358C17 6.10762 17.4828 6.69656 18.1536 6.83071L19.8464 7.16929C20.5172 7.30345 21 7.89239 21 8.57642V8.57642" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 3.96712H14" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-research" viewBox="0 744 24 24"/>
+<svg y="744" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.121 14.879C20.418 16.176 20.279 18.367 18.703 19.472C17.7 20.175 16.3 20.175 15.297 19.472C13.721 18.366 13.581 16.176 14.879 14.879C16.05 13.707 17.95 13.707 19.121 14.879" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.121 19.121L21 21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8 10H5C3.895 10 3 9.105 3 8V5C3 3.895 3.895 3 5 3H8C9.105 3 10 3.895 10 5V8C10 9.105 9.105 10 8 10Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19 10H16C14.895 10 14 9.105 14 8V5C14 3.895 14.895 3 16 3H19C20.105 3 21 3.895 21 5V8C21 9.105 20.105 10 19 10Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8 21H5C3.895 21 3 20.105 3 19V16C3 14.895 3.895 14 5 14H8C9.105 14 10 14.895 10 16V19C10 20.105 9.105 21 8 21Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-research-target-selection" viewBox="0 768 24 24"/>
+<svg y="768" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.402 18.763C3.939 17.48 2.892 15.735 2.5 13.75" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.222 20.515C13.313 20.825 12.341 21 11.327 21C10.313 21 9.341 20.825 8.431 20.515" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.222 3.485C13.313 3.175 12.341 3 11.327 3C10.313 3 9.341 3.175 8.431 3.485" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.252 18.763C18.715 17.48 19.762 15.735 20.154 13.75" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.5 10.25C2.891 8.265 3.938 6.521 5.402 5.237" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.044 10.25H20.513C21.271 10.25 21.746 9.429 21.366 8.772L19.131 4.902C18.752 4.245 17.804 4.245 17.424 4.902L15.189 8.772C14.812 9.429 15.286 10.25 16.044 10.25V10.25Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-shield-cash-protection" viewBox="0 792 24 24"/>
+<svg y="792" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 8V8.80786" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 10.4236C10.1168 9.431 11.005 8.71346 12 8.80785" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 16V15.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 13.5764C13.8832 14.569 12.995 15.2865 12 15.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.9491 10.0711C13.6482 9.26698 12.8569 8.75415 12 8.80787" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.0509 13.9289C10.3519 14.733 11.1431 15.2459 12 15.1921" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 10.4236V10.4236C10 11.1076 10.4828 11.6966 11.1536 11.8307L12.8464 12.1693C13.5172 12.3034 14 12.8924 14 13.5764V13.5764" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20 13.0208V6.56938C19.9927 6.05853 19.6058 5.63323 19.0979 5.5777C16.976 5.41645 14.9416 4.66412 13.2254 3.40593C12.4981 2.86469 11.5019 2.86469 10.7746 3.40593C9.05839 4.66412 7.02404 5.41646 4.90212 5.5777C4.39424 5.63322 4.00735 6.05852 4 6.56938V13.0208C4 16.7918 8.65012 19.6027 10.8636 20.7274C11.579 21.0915 12.4254 21.0908 13.1401 20.7255C15.3552 19.5996 20 16.7956 20 13.0208Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<view id="pack-business-products-thumbs-up-documet-contract" viewBox="0 816 24 24"/>
+<svg y="816" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.99751 9.99917V4.99709C5.99751 3.89206 6.89331 2.99625 7.99834 2.99625H19.0029C20.108 2.99625 21.0038 3.89206 21.0038 4.99709V19.0029C21.0038 20.1079 20.108 21.0038 19.0029 21.0038H15.0013" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99918 6.99792H17.0021" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 10.9996H17.0021" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.0021 15.0012H15.0013" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4.93806 20.9787H3.55549C3.40717 20.9787 3.26493 20.9198 3.16005 20.815C3.05517 20.7101 2.99625 20.5678 2.99625 20.4195V20.4195V16.0357C2.99625 15.8874 3.05517 15.7451 3.16005 15.6403C3.26493 15.5354 3.40717 15.4765 3.55549 15.4765H4.93806C5.08904 15.4788 5.23289 15.5411 5.33796 15.6495C5.44303 15.758 5.5007 15.9037 5.4983 16.0547V20.4565C5.48221 20.7529 5.23479 20.9835 4.93806 20.9787V20.9787Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.49729 16.6619L7.34606 13.6437C7.6619 13.13 8.28002 12.8879 8.86071 13.0505C9.4414 13.2131 9.84394 13.741 9.8471 14.344V15.9446H11.3577C11.8117 15.9449 12.2354 16.1725 12.4862 16.5509C12.7094 16.8864 12.7741 17.303 12.6633 17.6904L11.931 20.2534C11.807 20.6855 11.4121 20.9833 10.9626 20.9837H7.38008C7.08791 20.9837 6.80491 20.8818 6.57974 20.6956L5.49729 19.7952" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

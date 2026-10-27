@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+	<defs>
+		<linearGradient id="tn-bg" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#e3ece9"/>
+			<stop offset="1" stop-color="#c7d9d3"/>
+		</linearGradient>
+	</defs>
+	<rect width="800" height="600" fill="url(#tn-bg)"/>
+	<circle cx="400" cy="300" r="215" fill="#ffffff" opacity="0.35"/>
+	<path d="M302 250 C296 330 300 380 318 410 H482 C500 380 504 330 498 250 Z" fill="#3b2a24"/>
+	<path d="M180 600 C188 478 284 430 400 430 C516 430 612 478 620 600 Z" fill="#24324a"/>
+	<path d="M352 432 L400 500 L448 432 Z" fill="#e9eef3"/>
+	<rect x="460" y="500" width="54" height="34" rx="6" fill="#d8b25b"/>
+	<rect x="366" y="350" width="68" height="96" rx="24" fill="#b97f5e"/>
+	<ellipse cx="318" cy="286" rx="14" ry="22" fill="#c58c6b"/>
+	<ellipse cx="482" cy="286" rx="14" ry="22" fill="#c58c6b"/>
+	<ellipse cx="400" cy="282" rx="82" ry="98" fill="#c58c6b"/>
+	<path d="M314 290 C306 196 352 168 404 168 C466 168 502 210 488 300 C470 246 440 222 400 222 C366 222 334 240 314 290 Z" fill="#3b2a24"/>
+</svg>

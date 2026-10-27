@@ -1,0 +1,90 @@
+/* ARN Counter — the same styles as the ARN Smart Vendix counter (frontend-conversion.css there). */
+
+.arnsmesu-counter {
+	--arnsmesu-counter-columns: 4;
+	--arnsmesu-counter-gap: 24px;
+	display: grid;
+	grid-template-columns: repeat(var(--arnsmesu-counter-columns), minmax(0, 1fr));
+	gap: var(--arnsmesu-counter-gap);
+	width: 100%;
+}
+
+.arnsmesu-counter__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 0;
+	text-align: center;
+	transition-property: background-color, border-color, box-shadow, color, transform;
+	transition-timing-function: ease;
+	transition-duration: 0.3s;
+}
+
+.arnsmesu-counter__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+}
+
+.arnsmesu-counter__icon svg {
+	display: block;
+	fill: currentColor;
+}
+
+.arnsmesu-counter__number {
+	display: flex;
+	align-items: baseline;
+	justify-content: inherit;
+	flex-wrap: wrap;
+	line-height: 1;
+	font-size: 52px;
+	font-weight: 700;
+}
+
+.arnsmesu-counter__prefix,
+.arnsmesu-counter__suffix {
+	font-size: 0.6em;
+}
+
+.arnsmesu-counter__title {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.arnsmesu-counter__description {
+	font-size: 14px;
+	line-height: 1.6;
+	opacity: 0.78;
+}
+
+.arnsmesu-counter__icon,
+.arnsmesu-counter__icon svg,
+.arnsmesu-counter__number,
+.arnsmesu-counter__title,
+.arnsmesu-counter__description {
+	transition-property: color, fill;
+	transition-duration: inherit;
+	transition-timing-function: inherit;
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-counter {
+		--arnsmesu-counter-gap: 16px;
+	}
+
+	.arnsmesu-counter__number {
+		font-size: 36px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.arnsmesu-counter__value {
+		transition: none;
+	}
+
+	.arnsmesu-counter__item {
+		transition: none;
+	}
+}
