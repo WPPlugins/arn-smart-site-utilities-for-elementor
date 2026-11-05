@@ -77,7 +77,7 @@ final class ARNSMESU_Sitemap {
 	public static function query_args( $args, $post_type ) {
 		if ( ! self::controls_sitemap() || ! in_array( $post_type, self::selected_post_types(), true ) ) { return $args; }
 		$s = ARNSMESU_Admin::get_settings();
-		$excluded = self::excluded_ids( isset( $s['sitemap_excluded_ids'] ) ? $s['sitemap_excluded_ids'] : '' );
+		$excluded = self::with_translations( self::excluded_ids( isset( $s['sitemap_excluded_ids'] ) ? $s['sitemap_excluded_ids'] : '' ), $post_type );
 		// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Explicit administrator-selected sitemap exclusions must be removed before the core sitemap query executes.
 		if ( $excluded ) { $args['post__not_in'] = array_values( array_unique( array_merge( isset( $args['post__not_in'] ) ? (array) $args['post__not_in'] : array(), $excluded ) ) ); }
 		if ( ! empty( $s['sitemap_exclude_noindex'] ) ) {
@@ -108,6 +108,32 @@ final class ARNSMESU_Sitemap {
 	public static function excluded_ids( $value ) {
 		$ids = array_map( 'absint', preg_split( '/[\s,]+/', (string) $value, -1, PREG_SPLIT_NO_EMPTY ) );
 		return array_values( array_filter( array_unique( $ids ) ) );
+	}
+
+	/**
+	 * Excluded IDs with their translations in every language of a multilingual
+	 * site (WPML, Polylang; VDX-D-03): an excluded page is left out of the sitemap
+	 * of each language. Unchanged on a single-language site.
+	 *
+	 * @param int[]  $ids       Excluded IDs.
+	 * @param string $post_type Post type of the sitemap page.
+	 * @return int[]
+	 */
+	private static function with_translations( array $ids, $post_type ) {
+		$languages = class_exists( 'ARNSMESU_Multilingual' ) ? ARNSMESU_Multilingual::languages() : array();
+		if ( ! $languages ) {
+			return $ids;
+		}
+		$all = $ids;
+		foreach ( $ids as $id ) {
+			if ( get_post_type( $id ) !== $post_type ) {
+				continue;
+			}
+			foreach ( $languages as $language ) {
+				$all[] = ARNSMESU_Multilingual::object_id( $id, $post_type, $language );
+			}
+		}
+		return array_values( array_unique( $all ) );
 	}
 
 	private static function has_public_content( $post_type ) {

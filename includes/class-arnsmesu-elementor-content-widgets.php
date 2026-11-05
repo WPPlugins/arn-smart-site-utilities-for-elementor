@@ -500,6 +500,10 @@ final class ARNSMESU_Elementor_Content_Grid extends ARNSMESU_Elementor_Content_B
 		$tag      = $this->item_title_tag( $s, 'card_title_tag' );
 		$topic    = 'yes' === ( isset( $s['show_topic'] ) ? $s['show_topic'] : '' );
 		$category = 'post' === $type ? sanitize_title( (string) $s['category'] ) : '';
+		// A translated page keeps its original's settings: the category of the slug in the visitor's language (VDX-D-03).
+		if ( '' !== $category && class_exists( 'ARNSMESU_Multilingual_Ids' ) ) {
+			$category = ARNSMESU_Multilingual_Ids::term_slug( $category, 'category' );
+		}
 		// Editors also see drafts and scheduled content in the Elementor editor and in previews, visitors never.
 		$preview = ( $this->is_editor() || is_preview() ) && current_user_can( 'edit_posts' );
 

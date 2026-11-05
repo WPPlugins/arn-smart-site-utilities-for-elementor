@@ -11,6 +11,19 @@
  * The most specific matching rule wins (weights below); an exclude rule that
  * matches takes the layout out of the page. On a tie the layout edited last wins.
  *
+ * A header or footer chosen on a single page (PAGE_META, VDX-F-054) comes
+ * before the rules there: a published layout of that type, or "none" for no
+ * layout. Any other value leaves the page to the rules.
+ *
+ * Multilingual sites (WPML, Polylang; VDX-D-03, user decision 2026-11-05): rules
+ * are written with the originals in the default language. post: and term:
+ * compare the queried page or term together with its original, so a rule written
+ * with the original matches its translations and a rule written with a
+ * translation keeps matching it; a translated page without a choice of its own
+ * takes the choice of its original. The layout printed is the translation of the
+ * chosen one in the visitor's language (ARNSMESU_HF::translation()). Without a
+ * multilingual plugin every rule answers as before.
+ *
  * @package ARN_Smart_Elementor_Site_Utilities
  */
 
@@ -32,6 +45,15 @@ final class ARNSMESU_HF_Rules {
 		'archive'  => 40,
 		'entire'   => 10,
 	);
+
+	/** Post meta of the layout chosen on a page, per type: a layout ID or PAGE_NONE. */
+	const PAGE_META = array(
+		'header' => '_arnsmesu_hf_header',
+		'footer' => '_arnsmesu_hf_footer',
+	);
+
+	/** Page choice: no layout of the type on this page. */
+	const PAGE_NONE = 'none';
 
 	/** @var array<string,array|null> Chosen layout per type for this request. */
 	private static $chosen = array();
@@ -83,10 +105,10 @@ final class ARNSMESU_HF_Rules {
 				$match = is_post_type_archive( $arg ) || ( 'post' === $arg && ( is_category() || is_tag() || is_date() || is_author() ) );
 				break;
 			case 'post':
-				$match = is_singular() && (int) get_queried_object_id() === (int) $arg;
+				$match = is_singular() && in_array( (int) $arg, self::queried_ids(), true );
 				break;
 			case 'term':
-				$match = ( is_category() || is_tag() || is_tax() ) && (int) get_queried_object_id() === (int) $arg;
+				$match = ( is_category() || is_tag() || is_tax() ) && in_array( (int) $arg, self::queried_ids(), true );
 				break;
 			case 'woo':
 				$checks = array(
@@ -104,15 +126,35 @@ final class ARNSMESU_HF_Rules {
 
 	/**
 	 * The published layout of a type for this request:
-	 * array( 'id' => post ID, 'rule' => winning rule ) or null.
+	 * array( 'id' => post ID, 'rule' => winning rule ) or null. On a multilingual
+	 * site the ID is that of the layout printed: the translation of the chosen
+	 * original in the visitor's language when there is one.
 	 */
 	public static function choose( $type ) {
 		if ( array_key_exists( $type, self::$chosen ) ) {
 			return self::$chosen[ $type ];
 		}
-		$best = null;
 		// Published layouts with a model only; read from the autoloaded index, not from the posts.
-		foreach ( ARNSMESU_HF::index( $type ) as $layout ) {
+		$index  = ARNSMESU_HF::index( $type );
+		$page   = self::page_choice( $type, $index );
+		$chosen = false !== $page ? $page : self::best( $index );
+		if ( $chosen ) {
+			$chosen['id'] = ARNSMESU_HF::translation( $chosen['id'] );
+		}
+		self::$chosen[ $type ] = $chosen;
+		return self::$chosen[ $type ];
+	}
+
+	/**
+	 * The layout of the display rules for this request:
+	 * array( 'id' => post ID, 'rule' => winning rule, 'weight' => its weight ) or null.
+	 *
+	 * @param array $index Published layouts of a type, newest edit first.
+	 * @return array|null
+	 */
+	private static function best( array $index ) {
+		$best = null;
+		foreach ( $index as $layout ) {
 			$rules = self::sanitize( isset( $layout['rules'] ) ? $layout['rules'] : array() );
 			foreach ( $rules['exclude'] as $rule ) {
 				if ( self::weight( $rule ) > 0 ) {
@@ -137,8 +179,114 @@ final class ARNSMESU_HF_Rules {
 				);
 			}
 		}
-		self::$chosen[ $type ] = $best;
 		return $best;
+	}
+
+	/**
+	 * The layout the display rules choose for a single post on its own page,
+	 * without a choice saved on the post: the edit screens name it ("By display
+	 * rules (now: …)"). The main query stands for that page while the rules are
+	 * weighed and is put back after.
+	 *
+	 * @param WP_Post $post Post.
+	 * @param string  $type header or footer.
+	 * @return array|null array( 'id' => layout ID, 'rule' => …, 'weight' => … ) or null.
+	 */
+	public static function rules_choice_for( WP_Post $post, $type ) {
+		global $wp_query, $wp_the_query;
+		$saved = array( $wp_query, $wp_the_query );
+		$query = 'page' === $post->post_type ? array( 'page_id' => $post->ID ) : array(
+			'p'         => $post->ID,
+			'post_type' => $post->post_type,
+		);
+
+		$wp_query     = new WP_Query( $query + array( 'post_status' => 'any' ) ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Put back below.
+		$wp_the_query = $wp_query; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Put back below.
+		$best         = self::best( ARNSMESU_HF::index( $type ) );
+		list( $wp_query, $wp_the_query ) = $saved; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- The request's own queries.
+		return $best;
+	}
+
+	/**
+	 * The layout chosen on the single page of this request (PAGE_META):
+	 * array( 'id' => layout ID, 'rule' => 'post:<page ID>' ), null for "none",
+	 * or false when the page leaves it to the display rules. The rule names the
+	 * page, as a layout set for one page does (names_page()).
+	 *
+	 * @param string $type  header or footer.
+	 * @param array  $index Published layouts of the type (ARNSMESU_HF::index()).
+	 * @return array|null|false
+	 */
+	private static function page_choice( $type, array $index ) {
+		if ( ! isset( self::PAGE_META[ $type ] ) || ! is_singular() ) {
+			return false;
+		}
+		$page_id = (int) get_queried_object_id();
+		$value   = self::page_value( $page_id, $type );
+		if ( self::PAGE_NONE === $value ) {
+			return null;
+		}
+		if ( ! ctype_digit( $value ) ) {
+			return false;
+		}
+		// The index holds the originals: a page that chose a translation chose its original.
+		$layout_id = self::original( (int) $value, ARNSMESU_HF::POST_TYPE );
+		foreach ( $index as $layout ) {
+			if ( (int) $layout['id'] === $layout_id ) {
+				return array(
+					'id'   => $layout_id,
+					'rule' => 'post:' . $page_id,
+				);
+			}
+		}
+		// A layout that is unpublished, deleted or of the other type.
+		return false;
+	}
+
+	/**
+	 * The choice of a type saved on a page (PAGE_META). On a multilingual site a
+	 * translation without a choice of its own has the choice of its original.
+	 *
+	 * @param int    $page_id Page ID.
+	 * @param string $type    header or footer.
+	 * @return string
+	 */
+	private static function page_value( $page_id, $type ) {
+		$value = (string) get_post_meta( $page_id, self::PAGE_META[ $type ], true );
+		if ( '' !== $value ) {
+			return $value;
+		}
+		$original = self::original( $page_id, (string) get_post_type( $page_id ) );
+		return $original !== $page_id ? (string) get_post_meta( $original, self::PAGE_META[ $type ], true ) : $value;
+	}
+
+	/**
+	 * The original of a post or term in the default language; the ID itself
+	 * without a multilingual plugin or a translation in that language.
+	 *
+	 * @param int    $id   Post or term ID.
+	 * @param string $type Post type or taxonomy.
+	 * @return int
+	 */
+	private static function original( $id, $type ) {
+		return class_exists( 'ARNSMESU_Multilingual' ) ? ARNSMESU_Multilingual::original_id( $id, $type ) : (int) $id;
+	}
+
+	/**
+	 * The queried post or term of the request with its original.
+	 *
+	 * @return int[]
+	 */
+	private static function queried_ids() {
+		$object = get_queried_object();
+		$id     = (int) get_queried_object_id();
+		if ( $object instanceof WP_Post ) {
+			return array_values( array_unique( array( $id, self::original( $id, $object->post_type ) ) ) );
+		}
+		if ( $object instanceof WP_Term ) {
+			return array_values( array_unique( array( $id, self::original( $id, $object->taxonomy ) ) ) );
+		}
+		return array( $id );
 	}
 
 	/**

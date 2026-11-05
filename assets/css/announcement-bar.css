@@ -1,0 +1,152 @@
+/*
+ * ARN Announcement Bar (VDX-F-052, Pro VDX-P-198): the bar, its colour
+ * presets, the close button, "Sticky at top" and the phone layout.
+ */
+
+.arnsmesu-announcement {
+	--arnsmesu-announcement-bg: #111827;
+	--arnsmesu-announcement-color: #fff;
+	--arnsmesu-announcement-z: 9990;
+	position: relative;
+	background: var(--arnsmesu-announcement-bg);
+	color: var(--arnsmesu-announcement-color);
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.arnsmesu-announcement--accent {
+	--arnsmesu-announcement-bg: var(--vendix-color-primary, var(--vt-accent, #d71920));
+}
+
+.arnsmesu-announcement--soft {
+	--arnsmesu-announcement-bg: #fff4e5;
+	--arnsmesu-announcement-color: #7c2d12;
+}
+
+.arnsmesu-announcement[hidden] {
+	display: none;
+}
+
+/* A bar that may stay closed waits for the runtime, so it does not flash. */
+@media (scripting: enabled) {
+	.arnsmesu-announcement[data-close-key]:not(.is-ready) {
+		visibility: hidden;
+	}
+}
+
+.arnsmesu-announcement__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 10px 16px;
+	padding: 10px 48px;
+}
+
+.arnsmesu-announcement__icon {
+	display: inline-flex;
+	font-size: 1.1em;
+}
+
+.arnsmesu-announcement__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.arnsmesu-announcement__text a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.arnsmesu-announcement__text strong,
+.arnsmesu-announcement__text b {
+	font-weight: 800;
+}
+
+.arnsmesu-announcement .arnsmesu-announcement__button {
+	padding: 5px 12px;
+	border-radius: 6px;
+	background: #fff;
+	color: #111827;
+	font-size: 13px;
+	font-weight: 700;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.arnsmesu-announcement--soft .arnsmesu-announcement__button {
+	background: #7c2d12;
+	color: #fff;
+}
+
+/* The root class keeps theme button styles off the close button. */
+.arnsmesu-announcement .arnsmesu-announcement__close {
+	position: absolute;
+	top: 50%;
+	inset-inline-end: 12px;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	transform: translateY(-50%);
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.arnsmesu-announcement .arnsmesu-announcement__close:hover,
+.arnsmesu-announcement .arnsmesu-announcement__close:focus-visible {
+	background: rgba(255, 255, 255, .16);
+}
+
+/* Sticky at top: pinned under the admin bar; the runtime keeps room for it at the top of the page. */
+.arnsmesu-announcement--sticky {
+	position: fixed;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	right: 0;
+	left: 0;
+	z-index: var(--arnsmesu-announcement-z);
+}
+
+html.arnsmesu-announcement-room body {
+	padding-block-start: var(--arnsmesu-announcement-room);
+}
+
+/* In the editor the bar stays in the flow. */
+.elementor-editor-active .arnsmesu-announcement--sticky {
+	position: relative;
+	top: auto;
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-announcement__inner {
+		justify-content: flex-start;
+		padding-block: 10px;
+		padding-inline: 14px 44px;
+		font-size: 13px;
+	}
+
+	/* The whole bar is the button's link; the close button stays above it. */
+	.arnsmesu-announcement .arnsmesu-announcement__button {
+		position: absolute;
+		inset: 0;
+		padding: 0;
+		border-radius: 0;
+		background: transparent;
+		color: transparent;
+		font-size: 0;
+	}
+
+	.arnsmesu-announcement .arnsmesu-announcement__button:focus-visible {
+		outline: 2px solid var(--arnsmesu-announcement-color);
+		outline-offset: -4px;
+	}
+
+	.arnsmesu-announcement .arnsmesu-announcement__close {
+		z-index: 1;
+	}
+}

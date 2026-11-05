@@ -37,7 +37,8 @@ final class ARNSMESU_Pro_Handover {
 	/**
 	 * Parts that can be taken over:
 	 * - widgets: the Elementor widgets of this plugin are not registered;
-	 * - news: nor are the news widgets (Vendix names it while its newspaper module runs);
+	 * - news: nor are the news widgets, and the reads and the corrections of posts do
+	 *   not start (Vendix names it while its newspaper module runs);
 	 * - seo: SEO metadata, Schema, the sitemap and the page analysis stay off;
 	 * - header_footer: Vendix answers, page by page and location by location, whether
 	 *   its Header & Footer Builder draws there (draws_location()); where it does, the
@@ -48,14 +49,21 @@ final class ARNSMESU_Pro_Handover {
 	 *   company data are not registered;
 	 * - features: Quick Menu, Admin Notes, Draft Preview Links, Disable Comments and
 	 *   the Site Banner with its [arnsmesu_banner] shortcode do not start;
-	 * - woocommerce: Store Type and Product Identifiers do not start;
+	 * - woocommerce: Store Type, Product Identifiers, Order Limits, Quantity Discounts,
+	 *   Pricing Zones, Customer Order Changes, Shipping on the Product Page, Product
+	 *   Interest and Product Questions do not start;
 	 * - media: Media Intelligence does not start (its screen, AJAX, and the automatic
 	 *   alt text with its cron hook arnsmesu_media_auto_alt); the Media Library tab
-	 *   of the AI Media page says that Vendix runs it.
-	 * Vendix names its parts on init priority 0, so the last four are asked on init
+	 *   of the AI Media page says that Vendix runs it;
+	 * - forms: the forms module does not start (the ARN Form widget, its REST route,
+	 *   ARN Utilities → Forms, the cleanup event and the personal data tools); Vendix
+	 *   draws the widget and keeps the entries in the same table;
+	 * - push: the push notifications do not start (subscribers, messages, the service
+	 *   worker and the jobs); Vendix keeps them in the same tables.
+	 * Vendix names its parts on init priority 0, so the last six are asked on init
 	 * priority 1 (ARNSMESU_Plugin::init_conditional_modules()) and later.
 	 */
-	const AREAS = array( 'widgets', 'news', 'seo', 'header_footer', 'design', 'company', 'features', 'woocommerce', 'media' );
+	const AREAS = array( 'widgets', 'news', 'seo', 'header_footer', 'design', 'company', 'features', 'woocommerce', 'media', 'forms', 'push' );
 
 	/** Option: the parts taken over when an administrator last opened wp-admin. */
 	const SEEN = 'arnsmesu_handover_seen';

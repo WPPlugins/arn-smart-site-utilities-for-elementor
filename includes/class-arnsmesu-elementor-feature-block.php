@@ -51,6 +51,13 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 			'type' => \Elementor\Controls_Manager::TEXTAREA,
 			'rows' => 4,
 		) );
+		$repeater->add_control( 'meta_line', array(
+			'label' => __( 'Meta line', 'arn-smart-site-utilities-for-elementor' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'label_block' => true,
+			'placeholder' => __( 'v3.0 · from $49/year', 'arn-smart-site-utilities-for-elementor' ),
+			'description' => __( 'Short line under the description, e.g. a version or a price. It has its own style (Style › Meta line).', 'arn-smart-site-utilities-for-elementor' ),
+		) );
 		$repeater->add_control( 'link', array(
 			'label' => __( 'Link', 'arn-smart-site-utilities-for-elementor' ),
 			'type' => \Elementor\Controls_Manager::URL,
@@ -67,6 +74,30 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 			'label' => __( 'Button icon', 'arn-smart-site-utilities-for-elementor' ),
 			'type' => \Elementor\Controls_Manager::ICONS,
 			'default' => array( 'value' => 'fas fa-arrow-right', 'library' => 'fa-solid' ),
+		) );
+		/*
+		 * The accent of one feature (VDX-F-055): its button (the fill of a filled
+		 * button, the text of a text button), icon, ring, Centered Cards badge and
+		 * title line. The rules weigh more than the widget's colors and as much as
+		 * its hover colors, which come later in the page CSS and so win on hover;
+		 * a filled accent button without a hover color darkens a little. The
+		 * feature gets its repeater class only with an accent (render()), so saved
+		 * widgets keep their markup.
+		 */
+		$repeater->add_control( 'accent_color', array(
+			'label' => __( 'Accent color', 'arn-smart-site-utilities-for-elementor' ),
+			'type' => \Elementor\Controls_Manager::COLOR,
+			'description' => __( 'Empty: the colors of the widget.', 'arn-smart-site-utilities-for-elementor' ),
+			'render_type' => 'template',
+			'selectors' => array(
+				'{{WRAPPER}} :where(.arnsmesu-feature-block--button-filled) {{CURRENT_ITEM}} .arnsmesu-feature-block__button' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
+				'{{WRAPPER}} :where(.arnsmesu-feature-block--button-filled) {{CURRENT_ITEM}} .arnsmesu-feature-block__button:where(:hover)' => 'background-color: color-mix(in srgb, {{VALUE}} 85%, #000); border-color: color-mix(in srgb, {{VALUE}} 85%, #000);',
+				'{{WRAPPER}} :where(.arnsmesu-feature-block:not(.arnsmesu-feature-block--button-filled)) {{CURRENT_ITEM}} .arnsmesu-feature-block__button' => 'color: {{VALUE}};',
+				'{{WRAPPER}} {{CURRENT_ITEM}} .arnsmesu-feature-block__media' => 'color: {{VALUE}}; --arnsmesu-feature-ring-color: {{VALUE}};',
+				'{{WRAPPER}} {{CURRENT_ITEM}} .arnsmesu-feature-block__media svg' => 'fill: {{VALUE}};',
+				'{{WRAPPER}} .arnsmesu-feature-block--cards {{CURRENT_ITEM}} .arnsmesu-feature-block__number' => 'background-color: {{VALUE}};',
+				'{{WRAPPER}} {{CURRENT_ITEM}} .arnsmesu-feature-block__title-line' => 'background-image: repeating-linear-gradient(90deg, {{VALUE}} 0 16px, transparent 16px 28px);',
+			),
 		) );
 
 		$this->add_control( 'items', array(
@@ -143,6 +174,13 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 			'type' => \Elementor\Controls_Manager::SWITCHER,
 			'return_value' => 'yes', 'default' => 'yes',
 			'condition' => array( 'layout!' => 'image-with-icon' ),
+		) );
+		// Centered Cards draw a check badge instead of the number (VDX-F-055); this switch turns it off.
+		$this->add_control( 'show_number_cards_note', array(
+			'type' => \Elementor\Controls_Manager::RAW_HTML,
+			'raw' => esc_html__( 'Centered Cards show a check badge for items with a number.', 'arn-smart-site-utilities-for-elementor' ),
+			'content_classes' => 'elementor-descriptor',
+			'condition' => array( 'layout' => 'cards' ),
 		) );
 		$this->add_control( 'show_line', array(
 			'label' => __( 'Show decorative title line', 'arn-smart-site-utilities-for-elementor' ),
@@ -659,6 +697,23 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 		) );
 		$this->end_controls_section();
 
+		// The meta line of a feature (VDX-F-055): a price or a version under the description.
+		$this->start_controls_section( 'meta_style', array( 'label'=>__( 'Meta line', 'arn-smart-site-utilities-for-elementor' ), 'tab'=>\Elementor\Controls_Manager::TAB_STYLE ) );
+		$this->add_control( 'meta_color', array(
+			'label'=>__( 'Color', 'arn-smart-site-utilities-for-elementor' ),
+			'type'=>\Elementor\Controls_Manager::COLOR,
+			'selectors'=>array( '{{WRAPPER}} .arnsmesu-feature-block__meta'=>'color: {{VALUE}};' ),
+		) );
+		$this->add_group_control( \Elementor\Group_Control_Typography::get_type(), array( 'name'=>'meta_typography', 'selector'=>'{{WRAPPER}} .arnsmesu-feature-block__meta' ) );
+		$this->add_responsive_control( 'meta_top_spacing', array(
+			'label'=>__( 'Top spacing', 'arn-smart-site-utilities-for-elementor' ),
+			'type'=>\Elementor\Controls_Manager::SLIDER,
+			'size_units'=>array( 'px' ),
+			'range'=>array( 'px'=>array( 'min'=>0, 'max'=>80 ) ),
+			'selectors'=>array( '{{WRAPPER}} .arnsmesu-feature-block__meta'=>'margin-top: {{SIZE}}{{UNIT}};' ),
+		) );
+		$this->end_controls_section();
+
 		$this->start_controls_section( 'button_style', array(
 			'label'=>__( 'Button', 'arn-smart-site-utilities-for-elementor' ),
 			'tab'=>\Elementor\Controls_Manager::TAB_STYLE,
@@ -743,6 +798,8 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 			'label'=>__( 'Background', 'arn-smart-site-utilities-for-elementor' ),
 			'type'=>\Elementor\Controls_Manager::COLOR,
 			'selectors'=>array( '{{WRAPPER}} .arnsmesu-feature-block__button'=>'background-color: {{VALUE}};' ),
+			// A filled button takes a feature's accent as its fill, a text button as its text (VDX-F-055).
+			'render_type'=>'template',
 		) );
 		$this->end_controls_tab();
 		$this->start_controls_tab( 'button_hover_tab', array( 'label'=>__( 'Hover', 'arn-smart-site-utilities-for-elementor' ) ) );
@@ -847,6 +904,9 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 		if ( ! empty( $item['description'] ) ) {
 			echo '<div class="arnsmesu-feature-block__description">' . wp_kses_post( nl2br( esc_html( $item['description'] ) ) ) . '</div>';
 		}
+		if ( '' !== trim( (string) ( $item['meta_line'] ?? '' ) ) ) {
+			echo '<div class="arnsmesu-feature-block__meta">' . esc_html( $item['meta_line'] ) . '</div>';
+		}
 		$show_button = 'yes' === ( $settings['show_button'] ?? '' ) && 'yes' !== ( $settings['whole_card_link'] ?? '' );
 		if ( $show_button && ! empty( $item['link']['url'] ) ) {
 			$label = ! empty( $item['button_label'] ) ? $item['button_label'] : __( 'Learn More', 'arn-smart-site-utilities-for-elementor' );
@@ -887,6 +947,32 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 		return $style . ' --arnsmesu-feature-columns: 1;';
 	}
 
+	/**
+	 * Whether a color setting is set, as a color or as a global color of the kit.
+	 *
+	 * @param array  $settings Widget settings or the settings of one feature.
+	 * @param string $key      Color control.
+	 * @return bool
+	 */
+	private function has_color( array $settings, $key ) {
+		return ! empty( $settings[ $key ] ) || ! empty( $settings['__globals__'][ $key ] );
+	}
+
+	/**
+	 * Whether a feature of the list has its own accent color (VDX-F-055).
+	 *
+	 * @param array $items Features.
+	 * @return bool
+	 */
+	private function has_accent( array $items ) {
+		foreach ( $items as $item ) {
+			if ( is_array( $item ) && $this->has_color( $item, 'accent_color' ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	protected function render() {
 		$s = $this->get_settings_for_display();
 		if ( empty( $s['items'] ) ) { return; }
@@ -899,6 +985,10 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 		);
 		if ( 'yes' === $s['hover_lift'] ) { $classes[] = 'arnsmesu-feature-block--hover-lift'; }
 		if ( ! isset( $s['equal_height'] ) || 'yes' === $s['equal_height'] ) { $classes[] = 'arnsmesu-feature-block--equal-height'; }
+		// With a feature accent, a filled button takes it as its fill and a text button as its text (accent_color).
+		if ( $this->has_accent( $s['items'] ) && $this->has_color( $s, 'button_background_color' ) ) {
+			$classes[] = 'arnsmesu-feature-block--button-filled';
+		}
 		if ( in_array( $s['layout'], array( 'compact-process', 'timeline-process' ), true ) ) {
 			$classes[] = 'arnsmesu-feature-block--process-size-' . sanitize_html_class( $s['process_card_size'] );
 			$classes[] = 'arnsmesu-feature-block--connector-' . sanitize_html_class( $s['process_connector'] );
@@ -919,6 +1009,8 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 		foreach ( $s['items'] as $index => $item ) {
 			$linked = 'yes' === $s['whole_card_link'] && ! empty( $item['link']['url'] );
 			$item_classes = array( 'arnsmesu-feature-block__item' );
+			// Only a feature with an accent needs its repeater class ({{CURRENT_ITEM}} of accent_color).
+			if ( $this->has_color( $item, 'accent_color' ) && ! empty( $item['_id'] ) ) { $item_classes[] = 'elementor-repeater-item-' . sanitize_html_class( $item['_id'] ); }
 			if ( $index === $item_count - 1 ) { $item_classes[] = 'is-last'; }
 			$item_style = $numbered ? ' style="--arnsmesu-feature-index: ' . ( (int) $index + 1 ) . ';"' : '';
 

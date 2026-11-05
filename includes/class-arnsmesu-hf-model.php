@@ -43,8 +43,27 @@ final class ARNSMESU_HF_Model {
 	}
 
 	/**
+	 * The menu fields of an element that prints a WordPress menu (VDX-D-03): where the menu
+	 * comes from, the chosen menu and the theme menu location. With a location WPML and
+	 * Polylang give the menu of the visitor's language (Polylang does not translate menus, it
+	 * gives each location a menu per language). Layouts saved before keep "A menu".
+	 *
+	 * @param string $label    Label of the menu choice.
+	 * @param string $location The location chosen first (ARNSMESU_HF::LOCATION_*).
+	 * @return array Fields menu_source, menu and menu_location.
+	 */
+	private static function menu_fields( $label, $location ) {
+		return array(
+			'menu_source'   => array( 'select', __( 'Menu source', 'arn-smart-site-utilities-for-elementor' ), 'menu', array( 'menu' => __( 'A menu', 'arn-smart-site-utilities-for-elementor' ), 'location' => __( 'Theme menu location', 'arn-smart-site-utilities-for-elementor' ) ) ),
+			'menu'          => array( 'menu', $label, 0, array(), array( 'menu_source' => 'menu' ) ),
+			'menu_location' => array( 'location', __( 'Location', 'arn-smart-site-utilities-for-elementor' ), $location, array(), array( 'menu_source' => 'location' ) ),
+		);
+	}
+
+	/**
 	 * Element types: label, where they can be used and their fields.
-	 * Field: array( type, label, default, extra ) — extra holds min/max or options.
+	 * Field: array( type, label, default, extra, shown with ) — extra holds min/max or
+	 * options; shown with (optional) the values other fields need for it to show.
 	 */
 	public static function element_types() {
 		$company_fields = array(
@@ -67,8 +86,7 @@ final class ARNSMESU_HF_Model {
 			),
 			'menu'      => array(
 				'label'  => __( 'Menu', 'arn-smart-site-utilities-for-elementor' ),
-				'fields' => array(
-					'menu'         => array( 'menu', __( 'Menu', 'arn-smart-site-utilities-for-elementor' ), 0 ),
+				'fields' => self::menu_fields( __( 'Menu', 'arn-smart-site-utilities-for-elementor' ), ARNSMESU_HF::LOCATION_HEADER ) + array(
 					'size'         => array( 'number', __( 'Font size (px)', 'arn-smart-site-utilities-for-elementor' ), 15, array( 10, 32 ) ),
 					'weight'       => array( 'select', __( 'Weight', 'arn-smart-site-utilities-for-elementor' ), '500', self::weights() ),
 					'uppercase'    => array( 'toggle', __( 'Uppercase', 'arn-smart-site-utilities-for-elementor' ), 0 ),
@@ -135,9 +153,21 @@ final class ARNSMESU_HF_Model {
 			'language'  => array(
 				'label'  => __( 'Language switch', 'arn-smart-site-utilities-for-elementor' ),
 				'fields' => array(
-					'items' => array( 'textarea', __( 'Languages, one per line: label|link (WPML or Polylang languages are used when active)', 'arn-smart-site-utilities-for-elementor' ), "EN|/\nAR|/ar/" ),
-					'style' => array( 'select', __( 'Style', 'arn-smart-site-utilities-for-elementor' ), 'pill', array( 'pill' => __( 'Pill', 'arn-smart-site-utilities-for-elementor' ), 'text' => __( 'Text links', 'arn-smart-site-utilities-for-elementor' ) ) ),
-					'color' => array( 'color', __( 'Active color', 'arn-smart-site-utilities-for-elementor' ), 'var(--vendix-color-primary)' ),
+					'items'  => array( 'textarea', __( 'Languages, one per line: label|link (WPML or Polylang languages are used when active)', 'arn-smart-site-utilities-for-elementor' ), "EN|/\nAR|/ar/" ),
+					// The names and flags come from WPML or Polylang (VDX-D-03); on phones the names give way to the codes.
+					'labels' => array(
+						'select',
+						__( 'Labels', 'arn-smart-site-utilities-for-elementor' ),
+						'codes',
+						array(
+							'codes'       => __( 'Language codes (EN)', 'arn-smart-site-utilities-for-elementor' ),
+							'names'       => __( 'Native names (English)', 'arn-smart-site-utilities-for-elementor' ),
+							'flags-names' => __( 'Flags and native names', 'arn-smart-site-utilities-for-elementor' ),
+							'flags'       => __( 'Flags only', 'arn-smart-site-utilities-for-elementor' ),
+						),
+					),
+					'style'  => array( 'select', __( 'Style', 'arn-smart-site-utilities-for-elementor' ), 'pill', array( 'pill' => __( 'Pill', 'arn-smart-site-utilities-for-elementor' ), 'text' => __( 'Text links', 'arn-smart-site-utilities-for-elementor' ) ) ),
+					'color'  => array( 'color', __( 'Active color', 'arn-smart-site-utilities-for-elementor' ), 'var(--vendix-color-primary)' ),
 				),
 			),
 			'location'  => array(
@@ -175,8 +205,7 @@ final class ARNSMESU_HF_Model {
 			),
 			'hamburger' => array(
 				'label'  => __( 'Menu button', 'arn-smart-site-utilities-for-elementor' ),
-				'fields' => array(
-					'menu'  => array( 'menu', __( 'Menu in the side panel', 'arn-smart-site-utilities-for-elementor' ), 0 ),
+				'fields' => self::menu_fields( __( 'Menu in the side panel', 'arn-smart-site-utilities-for-elementor' ), ARNSMESU_HF::LOCATION_HEADER ) + array(
 					'label' => array( 'text', __( 'Label next to the icon', 'arn-smart-site-utilities-for-elementor' ), '' ),
 					'side'  => array( 'select', __( 'Panel side', 'arn-smart-site-utilities-for-elementor' ), 'right', array( 'left' => __( 'Left', 'arn-smart-site-utilities-for-elementor' ), 'right' => __( 'Right', 'arn-smart-site-utilities-for-elementor' ) ) ),
 					'color' => array( 'color', __( 'Color', 'arn-smart-site-utilities-for-elementor' ), '' ),
@@ -186,7 +215,7 @@ final class ARNSMESU_HF_Model {
 				'label'  => __( 'Link list', 'arn-smart-site-utilities-for-elementor' ),
 				'fields' => array(
 					'title'       => array( 'text', __( 'Heading', 'arn-smart-site-utilities-for-elementor' ), __( 'Company', 'arn-smart-site-utilities-for-elementor' ) ),
-					'menu'        => array( 'menu', __( 'Menu (or the links below)', 'arn-smart-site-utilities-for-elementor' ), 0 ),
+				) + self::menu_fields( __( 'Menu (or the links below)', 'arn-smart-site-utilities-for-elementor' ), ARNSMESU_HF::LOCATION_FOOTER ) + array(
 					'items'       => array( 'textarea', __( 'Links, one per line: label|link', 'arn-smart-site-utilities-for-elementor' ), "About|/about/\nContact|/contact/" ),
 					'title_size'  => array( 'number', __( 'Heading size (px)', 'arn-smart-site-utilities-for-elementor' ), 16, array( 10, 48 ) ),
 					'title_color' => array( 'color', __( 'Heading color', 'arn-smart-site-utilities-for-elementor' ), '' ),
@@ -309,6 +338,26 @@ final class ARNSMESU_HF_Model {
 			$out[ $key ] = $field[2];
 		}
 		return $out;
+	}
+
+	/** @var array<string,array<string,string>>|null Kinds of the element fields, built once per request by field_types(). */
+	private static $field_types = null;
+
+	/**
+	 * The kind of every element field (text, textarea, url, menu…) by element type,
+	 * for printing a layout in the visitor's language on a multilingual site
+	 * (ARNSMESU_HF::in_language(), VDX-D-03). Built once per request.
+	 *
+	 * @return array<string,array<string,string>> Element type => field => kind.
+	 */
+	public static function field_types() {
+		if ( null === self::$field_types ) {
+			self::$field_types = array();
+			foreach ( self::element_types() as $type => $definition ) {
+				self::$field_types[ $type ] = wp_list_pluck( $definition['fields'], 0 );
+			}
+		}
+		return self::$field_types;
 	}
 
 	/** A new element with its defaults; in a header, wide elements start hidden on phones. */
@@ -477,6 +526,10 @@ final class ARNSMESU_HF_Model {
 			case 'media':
 			case 'menu':
 				return absint( $value );
+			case 'location':
+				// A theme menu location key; kept while the theme or the plugin that registers it is off, so a saved choice survives.
+				$value = is_scalar( $value ) ? (string) $value : '';
+				return preg_match( '/^[A-Za-z0-9_-]{1,100}$/', $value ) ? $value : $default;
 			case 'textarea':
 				return sanitize_textarea_field( (string) $value );
 			default:

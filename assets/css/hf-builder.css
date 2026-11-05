@@ -330,6 +330,22 @@
 	max-width: none;
 }
 
+/* A field shown only while another field has a given value (the menu or the theme menu location of "Menu source"). */
+.arnsmesu-hfb-form > [hidden] {
+	display: none;
+}
+
+/* Notes under a field: help text, and the menu of a theme menu location per language (VDX-D-03). */
+.arnsmesu-hfb-field .description {
+	margin: 0;
+}
+
+.arnsmesu-hfb-location-menus ul {
+	margin: 4px 0 0;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
 .arnsmesu-hfb-color {
 	display: flex;
 	gap: 6px;

@@ -270,7 +270,11 @@
 
 	/* Fields ------------------------------------------------------------- */
 
-	/** One form control for a schema field; onChange gets the new value. */
+	/**
+	 * One form control for a schema field; onChange gets the new value. A field's sixth
+	 * part is a note (ARNSMESU_HF_Admin::multilingual_fields()): help text under the
+	 * control, and whether the control is off.
+	 */
 	function field( key, def, value, onChange ) {
 		var type = def[ 0 ];
 		var extra = def[ 3 ] || {};
@@ -306,6 +310,8 @@
 			control.addEventListener( 'change', function () {
 				onChange( type === 'menu' ? Number( control.value ) : control.value );
 			} );
+		} else if ( type === 'location' ) {
+			control = locationControl( value, onChange );
 		} else if ( type === 'textarea' ) {
 			control = el( 'textarea' );
 			control.rows = 4;
@@ -338,7 +344,85 @@
 		}
 		control.id = id;
 		wrap.appendChild( control );
+		var note = def[ 5 ];
+		if ( note ) {
+			control.disabled = !! note.disabled;
+			wrap.appendChild( el( 'p', 'description', note.help ) );
+		}
+		if ( type === 'location' && cfg.locationMenus ) {
+			wrap.appendChild( locationMenus( control ) );
+		}
 		return wrap;
+	}
+
+	/**
+	 * A theme menu location, in groups: the theme's and the plugin's own
+	 * (cfg.locations). A saved location that is not in the list (the location of
+	 * another theme) stays listed.
+	 */
+	function locationControl( value, onChange ) {
+		var control = el( 'select' );
+		var found = false;
+		cfg.locations.forEach( function ( group ) {
+			var parent = el( 'optgroup' );
+			parent.label = group[ 0 ];
+			group[ 1 ].forEach( function ( pair ) {
+				var option = el( 'option', '', pair[ 1 ] );
+				option.value = pair[ 0 ];
+				option.selected = String( value ) === pair[ 0 ];
+				found = found || option.selected;
+				parent.appendChild( option );
+			} );
+			control.appendChild( parent );
+		} );
+		if ( ! found && value ) {
+			var kept = el( 'option', '', String( value ) );
+			kept.value = String( value );
+			kept.selected = true;
+			control.appendChild( kept );
+		}
+		control.addEventListener( 'change', function () {
+			onChange( control.value );
+		} );
+		return control;
+	}
+
+	/**
+	 * Under the theme menu location while WPML or Polylang runs: the menu that the
+	 * plugin gives the chosen location in each language (cfg.locationMenus); a
+	 * language without one ('') shows the default language's menu, and none shows
+	 * while the location has no menu in the default language either (false).
+	 */
+	function locationMenus( select ) {
+		var box = el( 'div', 'description arnsmesu-hfb-location-menus' );
+
+		function draw() {
+			box.textContent = t.locationNow;
+			var list = el( 'ul' );
+			( cfg.locationMenus[ select.value ] || [] ).forEach( function ( entry ) {
+				var item = el( 'li' );
+				// Names in their own language and direction, so an Arabic line keeps "language: menu".
+				var language = el( 'span', '', entry[ 0 ] );
+				language.lang = entry[ 1 ];
+				language.dir = 'auto';
+				item.appendChild( language );
+				item.appendChild( document.createTextNode( ': ' ) );
+				if ( entry[ 2 ] ) {
+					var menu = el( 'span', '', entry[ 2 ] );
+					menu.lang = entry[ 1 ];
+					menu.dir = 'auto';
+					item.appendChild( menu );
+				} else {
+					item.appendChild( document.createTextNode( entry[ 2 ] === '' ? t.locationNoMenu : t.locationEmpty ) );
+				}
+				list.appendChild( item );
+			} );
+			box.appendChild( list );
+		}
+
+		select.addEventListener( 'change', draw );
+		draw();
+		return box;
 	}
 
 	/** Design color tokens, or a custom color (picker + text). */
@@ -418,15 +502,36 @@
 		return box;
 	}
 
-	/** Form of a settings object; every change updates the object and the preview. */
+	/**
+	 * Form of a settings object; every change updates the object and the preview.
+	 * A field with a condition (its fifth part, field => value) shows only while
+	 * the other fields have those values: the menu with "A menu", the theme menu
+	 * location with "Theme menu location".
+	 */
 	function form( fields, settings ) {
 		var box = el( 'div', 'arnsmesu-hfb-form' );
+		var conditional = [];
+
+		function refresh() {
+			conditional.forEach( function ( item ) {
+				item.wrap.hidden = Object.keys( item.condition ).some( function ( name ) {
+					return String( settings[ name ] ) !== String( item.condition[ name ] );
+				} );
+			} );
+		}
+
 		Object.keys( fields ).forEach( function ( key ) {
-			box.appendChild( field( key, fields[ key ], settings[ key ], function ( value ) {
+			var wrap = field( key, fields[ key ], settings[ key ], function ( value ) {
 				settings[ key ] = value;
+				refresh();
 				changed( true );
-			} ) );
+			} );
+			if ( fields[ key ][ 4 ] ) {
+				conditional.push( { wrap: wrap, condition: fields[ key ][ 4 ] } );
+			}
+			box.appendChild( wrap );
 		} );
+		refresh();
 		return box;
 	}
 

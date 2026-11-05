@@ -483,6 +483,22 @@ $arnsmesu_can_run = 'apply' === $step && ! empty( $data['steps'] );
 							</div>
 						<?php endforeach; ?>
 					</div>
+					<?php if ( $data['translate'] ) : ?>
+						<?php // WPML or Polylang: what the setup made in the default language and where it is translated. ?>
+						<div class="arnsmesu-setup__callout arnsmesu-setup__translate">
+							<p><strong><?php echo esc_html( $data['translate']['title'] ); ?></strong> <?php echo esc_html( $data['translate']['text'] ); ?></p>
+							<ul>
+								<?php foreach ( $data['translate']['lines'] as $arnsmesu_line ) : ?>
+									<li>
+										<?php echo esc_html( $arnsmesu_line[0] ); ?>
+										<?php if ( '' !== $arnsmesu_line[2] ) : ?>
+											<a href="<?php echo esc_url( $arnsmesu_line[2] ); ?>"><?php echo esc_html( $arnsmesu_line[1] ); ?></a>
+										<?php endif; ?>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+					<?php endif; ?>
 					<?php if ( $data['notes'] ) : ?>
 						<h3 class="arnsmesu-setup__group-title"><?php esc_html_e( 'Needs your attention', 'arn-smart-site-utilities-for-elementor' ); ?></h3>
 						<div class="arnsmesu-setup__rows arnsmesu-setup__rows--notes">

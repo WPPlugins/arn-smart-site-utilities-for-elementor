@@ -3,7 +3,7 @@
  * Plugin Name: ARN Smart Site Utilities for Elementor
  * Plugin URI: https://arnsmart.com/vendix/
  * Description: Essential Elementor site utilities, centralized company data, SEO visibility tools and AI-assisted media workflows.
- * Version: 2.0.0
+ * Version: 3.0.0
  * Author: ARN Smart
  * Author URI: https://arnsmart.com/
  * Text Domain: arn-smart-site-utilities-for-elementor
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ARNSMESU_VERSION', '2.0.0' );
+define( 'ARNSMESU_VERSION', '3.0.0' );
 define( 'ARNSMESU_FILE', __FILE__ );
 define( 'ARNSMESU_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ARNSMESU_URL', plugin_dir_url( __FILE__ ) );
@@ -59,11 +59,21 @@ final class ARNSMESU_Plugin {
 			'class-arnsmesu-elementor-dynamic-tags.php',
 			'class-arnsmesu-icon-library.php',
 			'class-arnsmesu-text-support.php',
+			// Multilingual sites (VDX-D-03): the WPML and Polylang helper.
+			'class-arnsmesu-multilingual.php',
+			'class-arnsmesu-multilingual-ids.php',
 			'trait-arnsmesu-elementor-section-heading.php',
 			'class-arnsmesu-comments.php',
 			'class-arnsmesu-quick-menu.php',
 			'class-arnsmesu-store-type.php',
 			'class-arnsmesu-product-identifiers.php',
+			'class-arnsmesu-woo-order-limits.php',
+			'class-arnsmesu-woo-discount-rules.php',
+			'class-arnsmesu-woo-zones.php',
+			'class-arnsmesu-woo-order-edit.php',
+			'class-arnsmesu-woo-product-shipping.php',
+			'class-arnsmesu-woo-questions.php',
+			'class-arnsmesu-shop-interest.php',
 			'class-arnsmesu-tool-ui.php',
 			'class-arnsmesu-admin-notes.php',
 			'class-arnsmesu-preview-links.php',
@@ -73,6 +83,10 @@ final class ARNSMESU_Plugin {
 			'class-arnsmesu-hf-rules.php',
 			'class-arnsmesu-hf-render.php',
 			'class-arnsmesu-hf-front.php',
+			// Forms: the ARN Form widget, its entries and e-mail; the other files of the module load with its hooks (ARNSMESU_Forms::autoload()).
+			'class-arnsmesu-forms.php',
+			// Push Notifications: settings and boot; the other files of the module load where they are used (ARNSMESU_Push::load()).
+			'class-arnsmesu-push.php',
 		);
 		// Search & Replace, the Header & Footer screens, the setup wizard and the move of the old AI settings only answer wp-admin requests (screens, admin-ajax, admin-post).
 		if ( is_admin() ) {
@@ -169,6 +183,8 @@ final class ARNSMESU_Plugin {
 	 * @return void
 	 */
 	public static function init_conditional_modules() {
+		// Multilingual sites (VDX-D-03): WPML and Polylang; hooks nothing on a single-language site.
+		ARNSMESU_Multilingual::init();
 		$settings = ARNSMESU_Admin::get_settings();
 		// While ARN Smart Vendix prints the SEO output from this plugin's fields, this plugin prints none.
 		if ( ARNSMESU_Admin::visibility_engine_enabled() && ! ARNSMESU_Pro_Handover::handles( 'seo' ) ) {
@@ -200,6 +216,10 @@ final class ARNSMESU_Plugin {
 		if ( is_admin() ) {
 			ARNSMESU_Search_Replace::init();
 		}
+		// The forms have no switch either; while ARN Smart Vendix runs them ("forms"), init() starts nothing.
+		ARNSMESU_Forms::init();
+		// Push Notifications (VDX-F-056): off by default; while ARN Smart Vendix runs them ("push"), init() starts nothing.
+		ARNSMESU_Push::init();
 		if ( ! empty( $settings['media_intelligence_enabled'] ) && ! ARNSMESU_Pro_Handover::handles( 'media' ) ) {
 			ARNSMESU_Media_Intelligence::init();
 		}
@@ -214,6 +234,33 @@ final class ARNSMESU_Plugin {
 					break;
 				}
 			}
+			// Order Limits and Quantity Discounts check their switch, WooCommerce and the handover themselves.
+			ARNSMESU_Woo_Order_Limits::init();
+			ARNSMESU_Woo_Discount_Rules::init();
+			// Pricing Zones (VDX-D-04) checks its switch, WooCommerce and the handover itself.
+			ARNSMESU_Woo_Zones::init();
+			$order_edit = isset( $settings['woo_order_edit'] ) ? (array) $settings['woo_order_edit'] : array();
+			if ( ! empty( $order_edit['_active'] ) && class_exists( 'WooCommerce', false ) ) {
+				ARNSMESU_Woo_Order_Edit::init();
+			}
+			$product_shipping = isset( $settings['woo_product_shipping'] ) ? (array) $settings['woo_product_shipping'] : array();
+			if ( ! empty( $product_shipping['_active'] ) && class_exists( 'WooCommerce', false ) ) {
+				ARNSMESU_Woo_Product_Shipping::init();
+			}
+			if ( ARNSMESU_Shop_Interest::enabled() ) {
+				ARNSMESU_Shop_Interest::init();
+			}
+			// Product Questions (VDX-F-043) checks its "_active", WooCommerce and the handover itself.
+			ARNSMESU_Woo_Questions::init();
+			// WooCommerce's notices keep the <bdi> of each amount, so right-to-left pages keep the symbol on its side
+			// in the notices of the store tools too (user decision 2026-11-05).
+			if ( class_exists( 'WooCommerce', false ) ) {
+				add_filter( 'woocommerce_kses_notice_allowed_tags', array( 'ARNSMESU_Text_Support', 'notice_allowed_tags' ) );
+			}
+		}
+		// News: the reads and the corrections of posts while the News Widgets switch is on and ARN Smart Vendix does not run its newspaper module.
+		if ( ARNSMESU_News::enabled() && ! ARNSMESU_Pro_Handover::handles( 'news' ) ) {
+			ARNSMESU_News::init();
 		}
 	}
 
@@ -248,6 +295,9 @@ final class ARNSMESU_Plugin {
 		'class-arnsmesu-elementor-logo-carousel.php',
 		'class-arnsmesu-elementor-hero.php',
 		'class-arnsmesu-elementor-corporate-widgets.php',
+		'class-arnsmesu-elementor-rating-badge.php',
+		'class-arnsmesu-elementor-announcement-bar.php',
+		'class-arnsmesu-elementor-release-notes.php',
 	);
 
 	/**
@@ -257,6 +307,7 @@ final class ARNSMESU_Plugin {
 	 */
 	const ELEMENTOR_WIDGETS = array(
 		'ARNSMESU_Elementor_Advanced_Heading',
+		'ARNSMESU_Elementor_Announcement_Bar',
 		'ARNSMESU_Elementor_Breadcrumbs',
 		'ARNSMESU_Elementor_Business_Hours',
 		'ARNSMESU_Elementor_Button',
@@ -277,6 +328,8 @@ final class ARNSMESU_Plugin {
 		'ARNSMESU_Elementor_Header_Tools',
 		'ARNSMESU_Elementor_Pricing_Table',
 		'ARNSMESU_Elementor_Process_Timeline',
+		'ARNSMESU_Elementor_Rating_Badge',
+		'ARNSMESU_Elementor_Release_Notes',
 		'ARNSMESU_Elementor_Responsive_Image',
 		'ARNSMESU_Elementor_Site_Logo',
 		'ARNSMESU_Elementor_Smart_Text_Editor',
@@ -289,6 +342,8 @@ final class ARNSMESU_Plugin {
 	 * Smart Vendix does not draw them itself (ARNSMESU_Pro_Handover). The news
 	 * widgets need their switch (ARNSMESU_News); Vendix draws them only while its
 	 * newspaper module runs ("news"), so they can stay here when it takes the others.
+	 * The ARN Form widget comes with the forms module (ARNSMESU_Forms), which Vendix
+	 * takes over on its own ("forms"); its file loads through the module's autoload.
 	 *
 	 * @param \Elementor\Widgets_Manager $widgets_manager Widgets manager.
 	 * @return void
@@ -297,9 +352,10 @@ final class ARNSMESU_Plugin {
 		if ( ! did_action( 'elementor/loaded' ) ) {
 			return;
 		}
-		$base = ! ARNSMESU_Pro_Handover::handles( 'widgets' );
-		$news = ARNSMESU_News::enabled() && ! ARNSMESU_Pro_Handover::handles( 'news' );
-		if ( ! $base && ! $news ) {
+		$base  = ! ARNSMESU_Pro_Handover::handles( 'widgets' );
+		$news  = ARNSMESU_News::enabled() && ! ARNSMESU_Pro_Handover::handles( 'news' );
+		$forms = ! ARNSMESU_Pro_Handover::handles( 'forms' );
+		if ( ! $base && ! $news && ! $forms ) {
 			return;
 		}
 
@@ -310,8 +366,14 @@ final class ARNSMESU_Plugin {
 		foreach ( $files as $file ) {
 			require_once ARNSMESU_PATH . 'includes/' . $file;
 		}
+		// The ARN Form widget's class loads through the module's autoload, registered only while the module runs.
+		$forms = $forms && class_exists( 'ARNSMESU_Forms_Widget' );
 
-		$classes = array_merge( $base ? self::ELEMENTOR_WIDGETS : array(), $news ? ARNSMESU_News::WIDGETS : array() );
+		$classes = array_merge(
+			$base ? self::ELEMENTOR_WIDGETS : array(),
+			$news ? ARNSMESU_News::WIDGETS : array(),
+			$forms ? array( 'ARNSMESU_Forms_Widget' ) : array()
+		);
 		foreach ( $classes as $class ) {
 			$widgets_manager->register( new $class() );
 		}
@@ -321,7 +383,7 @@ final class ARNSMESU_Plugin {
 	 * Number of Elementor widgets register_elementor_widgets() registers in this
 	 * request, without loading Elementor or a widget class (the dashboard). 0
 	 * without Elementor; with ARN Smart Vendix drawing them, the same widgets.
-	 * The news widgets count while their switch is on.
+	 * The news widgets count while their switch is on; the ARN Form widget always.
 	 *
 	 * @return int
 	 */
@@ -330,7 +392,7 @@ final class ARNSMESU_Plugin {
 			return 0;
 		}
 
-		return count( self::ELEMENTOR_WIDGETS ) + ( ARNSMESU_News::enabled() ? count( ARNSMESU_News::WIDGETS ) : 0 );
+		return count( self::ELEMENTOR_WIDGETS ) + 1 + ( ARNSMESU_News::enabled() ? count( ARNSMESU_News::WIDGETS ) : 0 );
 	}
 }
 

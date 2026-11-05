@@ -385,23 +385,75 @@ final class ARNSMESU_HF_Render {
 	}
 
 	/**
+	 * The theme menu location an element takes its menu from (VDX-D-03), '' when it
+	 * takes a chosen menu. Layouts saved before have neither field: a chosen menu.
+	 *
+	 * @param array $s Element settings.
+	 * @return string
+	 */
+	private static function chosen_location( array $s ) {
+		return isset( $s['menu_source'], $s['menu_location'] ) && 'location' === $s['menu_source'] ? (string) $s['menu_location'] : '';
+	}
+
+	/**
+	 * The menu that WPML or Polylang (or WordPress, on a single-language site) gives a theme
+	 * menu location on this request, 0 for none: both plugins filter the locations to the
+	 * menus of the request's language.
+	 *
+	 * @param string $location Theme menu location.
+	 * @return int
+	 */
+	private static function language_menu( $location ) {
+		$locations = get_nav_menu_locations();
+		$menu      = isset( $locations[ $location ] ) ? (int) $locations[ $location ] : 0;
+		return $menu > 0 && wp_get_nav_menu_object( $menu ) ? $menu : 0;
+	}
+
+	/**
+	 * Where the menu of an element comes from, as wp_nav_menu() arguments: the chosen menu
+	 * (menu_id()), or with "Theme menu location" the location itself, so WPML and Polylang give
+	 * the menu of the visitor's language (VDX-D-03). A language without a menu in the location
+	 * shows the menu saved for it, the default language's, so the header never goes empty.
+	 * Empty when there is no menu.
+	 *
+	 * @param array $s Element settings: menu, and menu_source and menu_location when saved with them.
+	 * @return array
+	 */
+	private static function menu_source( array $s ) {
+		$location = self::chosen_location( $s );
+		if ( '' === $location ) {
+			$menu = self::menu_id( $s['menu'] );
+			return $menu ? array( 'menu' => $menu ) : array();
+		}
+		if ( self::language_menu( $location ) ) {
+			return array( 'theme_location' => $location );
+		}
+		$saved = ARNSMESU_HF::saved_location_menu( $location );
+		return $saved ? array(
+			'menu'           => $saved,
+			'theme_location' => $location,
+		) : array();
+	}
+
+	/**
 	 * A WordPress menu. In the bar ($panel false) the top-level items with a
 	 * sub-menu say so (popup_attributes()); the side panel keeps plain nested
 	 * lists, which fold open there (arnsmesu-hf.js). $list_id is fixed per
 	 * element: without it WordPress counts the menu's earlier copies in the
 	 * request (menu-main, menu-main-2).
+	 *
+	 * @param array $s Element settings (menu_source()).
 	 */
-	private static function nav( $menu, $class, $list_id, $panel = false ) {
-		$menu = self::menu_id( $menu );
-		if ( ! $menu ) {
+	private static function nav( array $s, $class, $list_id, $panel = false ) {
+		$source = self::menu_source( $s );
+		if ( ! $source ) {
 			return '';
 		}
 		if ( ! $panel ) {
 			add_filter( 'nav_menu_link_attributes', array( __CLASS__, 'popup_attributes' ), 10, 4 );
 		}
 		$html = (string) wp_nav_menu(
-			array(
-				'menu'        => $menu,
+			$source + array(
 				'menu_id'     => $list_id,
 				'container'   => false,
 				'menu_class'  => $class,
@@ -434,12 +486,12 @@ final class ARNSMESU_HF_Render {
 		return $atts;
 	}
 
-	/** Side panel opened by a menu button: the menu, with sub-menus that fold open. */
-	private static function panel( $id, $menu, $side ) {
+	/** Side panel opened by a menu button: the menu of the element settings $s, with sub-menus that fold open. */
+	private static function panel( $id, array $s, $side ) {
 		return '<div class="arnsmesu-hf-panel is-' . esc_attr( $side ) . '" id="arnsmesu-hf-panel-' . esc_attr( $id ) . '" hidden>'
 			. '<div class="arnsmesu-hf-panel__box" role="dialog" aria-modal="true" aria-label="' . esc_attr__( 'Menu', 'arn-smart-site-utilities-for-elementor' ) . '">'
 			. '<button type="button" class="arnsmesu-hf-panel__close" data-arnsmesu-hf-close aria-label="' . esc_attr__( 'Close menu', 'arn-smart-site-utilities-for-elementor' ) . '">' . self::icon( 'close' ) . '</button>'
-			. '<nav class="arnsmesu-hf-panel__nav">' . self::nav( $menu, 'arnsmesu-hf-panel__list', 'arnsmesu-hf-panel-menu-' . $id, true ) . '</nav>'
+			. '<nav class="arnsmesu-hf-panel__nav">' . self::nav( $s, 'arnsmesu-hf-panel__list', 'arnsmesu-hf-panel-menu-' . $id, true ) . '</nav>'
 			. '</div></div>';
 	}
 
@@ -449,9 +501,13 @@ final class ARNSMESU_HF_Render {
 	}
 
 	private static function element_menu( array $s, $id ) {
-		$list = self::nav( $s['menu'], 'arnsmesu-hf-menu__list', 'arnsmesu-hf-menu-' . $id );
+		$list = self::nav( $s, 'arnsmesu-hf-menu__list', 'arnsmesu-hf-menu-' . $id );
 		if ( '' === $list ) {
-			return current_user_can( 'edit_theme_options' ) ? '<span class="arnsmesu-hf-empty">' . esc_html__( 'Create a menu in Appearance → Menus.', 'arn-smart-site-utilities-for-elementor' ) . '</span>' : '';
+			if ( ! current_user_can( 'edit_theme_options' ) ) {
+				return '';
+			}
+			$missing = '' !== self::chosen_location( $s ) ? __( 'Give this location a menu in Appearance → Menus → Manage Locations.', 'arn-smart-site-utilities-for-elementor' ) : __( 'Create a menu in Appearance → Menus.', 'arn-smart-site-utilities-for-elementor' );
+			return '<span class="arnsmesu-hf-empty">' . esc_html( $missing ) . '</span>';
 		}
 		self::rule(
 			$id,
@@ -469,13 +525,13 @@ final class ARNSMESU_HF_Render {
 		$collapse = ! empty( $s['collapse'] );
 		return '<nav class="arnsmesu-hf-menu' . ( $collapse ? ' is-collapsing' : '' ) . '" aria-label="' . esc_attr__( 'Main menu', 'arn-smart-site-utilities-for-elementor' ) . '">'
 			. $list
-			. ( $collapse ? self::toggle_button( $id, 'arnsmesu-hf-menu__toggle' ) . self::panel( $id, $s['menu'], is_rtl() ? 'left' : 'right' ) : '' )
+			. ( $collapse ? self::toggle_button( $id, 'arnsmesu-hf-menu__toggle' ) . self::panel( $id, $s, is_rtl() ? 'left' : 'right' ) : '' )
 			. '</nav>';
 	}
 
 	private static function element_hamburger( array $s, $id ) {
 		self::rule( $id, '', array( 'color' => $s['color'] ) );
-		return self::toggle_button( $id, 'arnsmesu-hf-burger', $s['label'] ) . self::panel( $id, $s['menu'], $s['side'] );
+		return self::toggle_button( $id, 'arnsmesu-hf-burger', $s['label'] ) . self::panel( $id, $s, $s['side'] );
 	}
 
 	private static function search_form( array $s, $class ) {
@@ -570,19 +626,39 @@ final class ARNSMESU_HF_Render {
 		return '<div class="arnsmesu-hf-social is-' . esc_attr( $s['style'] ) . '">' . $items . '</div>';
 	}
 
-	/** Languages from WPML or Polylang when active, otherwise the element's own list. */
+	/**
+	 * Languages from WPML or Polylang when active, otherwise the element's own list. Each:
+	 * code (as printed: the plugin's code in capitals, or the listed label), url, active,
+	 * name (the native name; the label in the element's own list), flag (the plugin's flag
+	 * image, '' in the element's own list) and lang (the language code for the lang
+	 * attribute, '' when unknown).
+	 *
+	 * @return array[]
+	 */
 	private static function languages( array $s ) {
 		$out = array();
 		if ( function_exists( 'pll_the_languages' ) ) {
 			foreach ( (array) pll_the_languages( array( 'raw' => 1 ) ) as $language ) {
-				$out[] = array( strtoupper( (string) $language['slug'] ), (string) $language['url'], ! empty( $language['current_lang'] ) );
+				$out[] = self::plugin_language(
+					(string) $language['slug'],
+					(string) $language['url'],
+					! empty( $language['current_lang'] ),
+					isset( $language['name'] ) ? (string) $language['name'] : '',
+					isset( $language['flag'] ) ? (string) $language['flag'] : ''
+				);
 			}
 			return $out;
 		}
 		if ( has_filter( 'wpml_active_languages' ) ) {
 			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter.
 			foreach ( (array) apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) ) as $language ) {
-				$out[] = array( strtoupper( (string) $language['language_code'] ), (string) $language['url'], ! empty( $language['active'] ) );
+				$out[] = self::plugin_language(
+					(string) $language['language_code'],
+					(string) $language['url'],
+					! empty( $language['active'] ),
+					isset( $language['native_name'] ) ? (string) $language['native_name'] : '',
+					isset( $language['country_flag_url'] ) ? (string) $language['country_flag_url'] : ''
+				);
 			}
 			return $out;
 		}
@@ -594,30 +670,116 @@ final class ARNSMESU_HF_Render {
 				continue;
 			}
 			$url   = isset( $parts[1] ) && '' !== $parts[1] ? $parts[1] : '/';
-			$out[] = array( $parts[0], $url, false );
+			$out[] = array(
+				'code'   => $parts[0],
+				'url'    => $url,
+				'active' => false,
+				'name'   => $parts[0],
+				'flag'   => '',
+				'lang'   => '',
+			);
 			// The longest language path the current page starts with is the active one.
 			$lang_path = (string) wp_parse_url( $url, PHP_URL_PATH );
 			if ( '' !== $lang_path && 0 === strpos( (string) $path, $lang_path ) && strlen( $lang_path ) > $best ) {
 				$best = strlen( $lang_path );
 				foreach ( $out as $index => $item ) {
-					$out[ $index ][2] = false;
+					$out[ $index ]['active'] = false;
 				}
-				$out[ count( $out ) - 1 ][2] = true;
+				$out[ count( $out ) - 1 ]['active'] = true;
 			}
 		}
 		return $out;
 	}
 
+	/**
+	 * A language of WPML or Polylang for the switch (languages()).
+	 *
+	 * @param string $code   The plugin's language code (en, pt-br).
+	 * @param string $url    Address of the page in that language.
+	 * @param bool   $active Whether it is the language of the page.
+	 * @param string $name   Native name, '' when the plugin gives none.
+	 * @param string $flag   Address of the plugin's flag image, '' when none.
+	 * @return array
+	 */
+	private static function plugin_language( $code, $url, $active, $name, $flag ) {
+		return array(
+			'code'   => strtoupper( $code ),
+			'url'    => $url,
+			'active' => $active,
+			'name'   => '' !== $name ? $name : strtoupper( $code ),
+			'flag'   => $flag,
+			'lang'   => preg_match( '/^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i', $code ) ? strtolower( $code ) : '',
+		);
+	}
+
+	/**
+	 * The address of a flag of WPML or Polylang for an image: the plugin's own flag file on the
+	 * site (http, https or a path) or an image inside a data: address (Polylang's built-in
+	 * flags); '' for any other scheme. Escaped for an attribute.
+	 *
+	 * @param string $url Flag address from the plugin.
+	 * @return string
+	 */
+	private static function flag_url( $url ) {
+		$url = trim( (string) $url );
+		if ( 0 === stripos( $url, 'data:' ) ) {
+			return 0 === stripos( $url, 'data:image/' ) ? esc_url( $url, array( 'data' ) ) : '';
+		}
+		return esc_url( $url, array( 'http', 'https' ) );
+	}
+
+	/**
+	 * The language switch; "Labels" other than codes are drawn by language_link() (VDX-D-03).
+	 * Layouts saved before "Labels" print codes.
+	 */
 	private static function element_language( array $s, $id ) {
-		$items = '';
+		$labels = isset( $s['labels'] ) ? $s['labels'] : 'codes';
+		$items  = '';
 		foreach ( self::languages( $s ) as $language ) {
-			$items .= '<a href="' . esc_url( $language[1] ) . '"' . ( $language[2] ? ' class="is-active" aria-current="true"' : '' ) . '>' . esc_html( $language[0] ) . '</a>';
+			if ( 'codes' === $labels ) {
+				$items .= '<a href="' . esc_url( $language['url'] ) . '"' . ( $language['active'] ? ' class="is-active" aria-current="true"' : '' ) . '>' . esc_html( $language['code'] ) . '</a>';
+			} else {
+				$items .= self::language_link( $language, $labels );
+			}
 		}
 		if ( '' === $items ) {
 			return '';
 		}
 		self::rule( $id, '.is-active', array( 'background' => 'pill' === $s['style'] ? $s['color'] : '', 'color' => 'pill' === $s['style'] ? '#ffffff' : $s['color'] ) );
-		return '<div class="arnsmesu-hf-lang is-' . esc_attr( $s['style'] ) . '">' . $items . '</div>';
+		$classes = 'arnsmesu-hf-lang is-' . $s['style'] . ( 'codes' === $labels ? '' : ' is-' . $labels );
+		return '<div class="' . esc_attr( $classes ) . '">' . $items . '</div>';
+	}
+
+	/**
+	 * A language of the switch with a label other than its code: its native name, its flag and
+	 * name, or its flag only (named with the native name, which also shows on hover). The code
+	 * follows a name for phones, where arnsmesu-hf.css shows it instead of the name; flags stay.
+	 * A language without a usable flag has no image, and with "Flags only" shows its code.
+	 *
+	 * @param array  $language A language of languages().
+	 * @param string $labels   names, flags-names or flags.
+	 * @return string
+	 */
+	private static function language_link( array $language, $labels ) {
+		$flag = 'names' === $labels ? '' : self::flag_url( $language['flag'] );
+		if ( 'flags' === $labels ) {
+			$inner = '' !== $flag ? '<img class="arnsmesu-hf-lang__flag" src="' . $flag . '" width="18" height="12" alt="' . esc_attr( $language['name'] ) . '">' : esc_html( $language['code'] );
+		} else {
+			$inner = ( '' !== $flag ? '<img class="arnsmesu-hf-lang__flag" src="' . $flag . '" width="18" height="12" alt="">' : '' )
+				. '<span class="arnsmesu-hf-lang__name" dir="auto">' . esc_html( $language['name'] ) . '</span>'
+				. '<span class="arnsmesu-hf-lang__code">' . esc_html( $language['code'] ) . '</span>';
+		}
+		$attributes = ' class="arnsmesu-hf-lang__item' . ( $language['active'] ? ' is-active' : '' ) . '"';
+		if ( $language['active'] ) {
+			$attributes .= ' aria-current="true"';
+		}
+		if ( '' !== $language['lang'] ) {
+			$attributes .= ' lang="' . esc_attr( $language['lang'] ) . '" hreflang="' . esc_attr( $language['lang'] ) . '"';
+		}
+		if ( 'flags' === $labels ) {
+			$attributes .= ' title="' . esc_attr( $language['name'] ) . '"';
+		}
+		return '<a href="' . esc_url( $language['url'] ) . '"' . $attributes . '>' . $inner . '</a>';
 	}
 
 	private static function element_location( array $s, $id ) {
@@ -663,10 +825,20 @@ final class ARNSMESU_HF_Render {
 		return self::icon_link( $s['url'], 'heart', __( 'Wishlist', 'arn-smart-site-utilities-for-elementor' ), $s['style'] );
 	}
 
-	/** Links of a menu (top level) or of the element's own list. */
+	/**
+	 * Links of a menu (top level) or of the element's own list. A theme menu
+	 * location gives the menu of the visitor's language, else the default
+	 * language's (menu_source()).
+	 */
 	private static function link_items( array $s ) {
-		$items = array();
-		$menu  = (int) $s['menu'];
+		$items    = array();
+		$location = self::chosen_location( $s );
+		if ( '' !== $location ) {
+			$menu = self::language_menu( $location );
+			$menu = $menu ? $menu : ARNSMESU_HF::saved_location_menu( $location );
+		} else {
+			$menu = (int) $s['menu'];
+		}
 		if ( $menu && wp_get_nav_menu_object( $menu ) ) {
 			foreach ( (array) wp_get_nav_menu_items( $menu ) as $item ) {
 				if ( empty( $item->menu_item_parent ) ) {

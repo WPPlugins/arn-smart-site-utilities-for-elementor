@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	ARN Smart Site Utilities for Elementor: translation settings for WPML and Polylang.
+	Generated from the plugin source by tests/wpml-config-wordpress.php (write option)
+	in the development source; do not edit by hand.
+-->
+<wpml-config>
+	<custom-types>
+		<custom-type translate="0">arnsmesu_layout</custom-type>
+		<custom-type translate="0">arnsmesu_note</custom-type>
+	</custom-types>
+	<custom-fields>
+		<custom-field action="translate">_arnsmesu_meta_title</custom-field>
+		<custom-field action="translate">_arnsmesu_meta_description</custom-field>
+		<custom-field action="translate">_arnsmesu_social_title</custom-field>
+		<custom-field action="translate">_arnsmesu_social_description</custom-field>
+		<custom-field action="translate">_arnsmesu_focus_keyphrase</custom-field>
+		<custom-field action="translate">_arnsmesu_secondary_phrases</custom-field>
+		<custom-field action="translate">_arnsmesu_schema_name</custom-field>
+		<custom-field action="translate">_arnsmesu_service_type</custom-field>
+		<custom-field action="translate">_arnsmesu_area_served</custom-field>
+		<custom-field action="copy">_arnsmesu_seo_mode</custom-field>
+		<custom-field action="copy">_arnsmesu_schema_mode</custom-field>
+		<custom-field action="copy">_arnsmesu_search_intent</custom-field>
+		<custom-field action="copy">_arnsmesu_robots</custom-field>
+		<custom-field action="copy">_arnsmesu_schema_type</custom-field>
+		<custom-field action="copy">_arnsmesu_social_image</custom-field>
+		<custom-field action="ignore">_arnsmesu_canonical</custom-field>
+		<custom-field action="ignore">_arnsmesu_readiness_hash</custom-field>
+		<custom-field action="ignore">_arnsmesu_readiness_result</custom-field>
+		<custom-field action="ignore">_arnsmesu_readiness_score</custom-field>
+		<custom-field action="translate">_arnvx_push_title</custom-field>
+		<custom-field action="translate">_arnvx_push_text</custom-field>
+		<custom-field action="copy">_arnvx_push_send</custom-field>
+		<custom-field action="copy">_arnvx_push_breaking</custom-field>
+		<custom-field action="ignore">_arnvx_push_message</custom-field>
+		<custom-field action="ignore">_arnvx_push_note</custom-field>
+		<custom-field action="translate">_arnvx_news_notes</custom-field>
+		<custom-field action="copy-once">_arnvx_news_note_time</custom-field>
+		<custom-field action="ignore">_arnsmesu_preview_links</custom-field>
+		<custom-field action="copy">_arnsmesu_hf_header</custom-field>
+		<custom-field action="copy">_arnsmesu_hf_footer</custom-field>
+		<custom-field action="ignore">_arnsmesu_setup</custom-field>
+		<custom-field action="ignore">_arnsmesu_setup_page</custom-field>
+		<custom-field action="copy">_arnsmesu_gtin</custom-field>
+		<custom-field action="copy">_arnsmesu_mpn</custom-field>
+		<custom-field action="copy">_arnsmesu_gtip</custom-field>
+		<custom-field action="copy">_arnsmesu_manufacturer</custom-field>
+		<custom-field action="copy">_arnsmesu_supplier</custom-field>
+		<custom-field action="copy">_arnsmesu_cost</custom-field>
+		<custom-field action="copy">_arnsmesu_shipping_cost</custom-field>
+		<custom-field action="copy">_arnsmesu_other_costs</custom-field>
+		<custom-field action="copy">_arnvx_discount_tiers</custom-field>
+		<custom-field action="copy">_arnvx_order_limits_min_qty</custom-field>
+		<custom-field action="copy">_arnvx_order_limits_max_qty</custom-field>
+		<custom-field action="copy">_arnvx_order_limits_step</custom-field>
+		<custom-field action="copy">_arnvx_order_limits_min_amount</custom-field>
+		<custom-field action="copy">_arnvx_order_limits_max_amount</custom-field>
+	</custom-fields>
+	<custom-term-fields>
+		<custom-term-field action="copy">_arnvx_order_limits_min_qty</custom-term-field>
+		<custom-term-field action="copy">_arnvx_order_limits_max_qty</custom-term-field>
+		<custom-term-field action="copy">_arnvx_order_limits_step</custom-term-field>
+		<custom-term-field action="copy">_arnvx_order_limits_min_amount</custom-term-field>
+		<custom-term-field action="copy">_arnvx_order_limits_max_amount</custom-term-field>
+	</custom-term-fields>
+	<admin-texts>
+		<key name="arnsmesu_settings">
+			<key name="global_site_name"/>
+			<key name="global_site_url"/>
+			<key name="global_company_name"/>
+			<key name="global_company_short_name"/>
+			<key name="global_company_legal_name"/>
+			<key name="global_company_address"/>
+			<key name="global_company_hours"/>
+			<key name="global_company_map_url"/>
+			<key name="global_company_logo"/>
+			<key name="global_social_facebook"/>
+			<key name="global_social_instagram"/>
+			<key name="global_social_linkedin"/>
+			<key name="global_social_x"/>
+			<key name="global_social_youtube"/>
+			<key name="global_social_tiktok"/>
+			<key name="default_meta_title"/>
+			<key name="default_meta_description"/>
+			<key name="organization_name"/>
+			<key name="organization_legal_name"/>
+			<key name="organization_address"/>
+			<key name="organization_city"/>
+			<key name="organization_region"/>
+			<key name="organization_languages"/>
+			<key name="organization_area_served"/>
+			<key name="organization_contact_type"/>
+			<key name="organization_contact_url"/>
+			<key name="push">
+				<key name="box_title"/>
+				<key name="box_text"/>
+				<key name="box_allow"/>
+				<key name="box_later"/>
+			</key>
+			<key name="site_banner">
+				<key name="alt"/>
+				<key name="link"/>
+			</key>
+			<key name="product_identifiers">
+				<key name="*">
+					<key name="label"/>
+				</key>
+			</key>
+			<key name="woo_discount_rules">
+				<key name="tier_title"/>
+			</key>
+			<key name="woo_currency">
+				<key name="zones">
+					<key name="list">
+						<key name="*">
+							<key name="name"/>
+						</key>
+					</key>
+				</key>
+			</key>
+		</key>
+		<key name="woocommerce_arnsmesu_new_question_settings">
+			<key name="subject"/>
+			<key name="heading"/>
+			<key name="additional_content"/>
+		</key>
+		<key name="woocommerce_arnsmesu_order_address_changed_settings">
+			<key name="subject"/>
+			<key name="heading"/>
+			<key name="additional_content"/>
+		</key>
+		<key name="woocommerce_arnsmesu_question_answered_settings">
+			<key name="subject"/>
+			<key name="heading"/>
+			<key name="additional_content"/>
+		</key>
+	</admin-texts>
+	<elementor-widgets>
+		<widget name="arnsmesu-advanced-heading">
+			<conditions>
+				<condition key="widgetType">arnsmesu-advanced-heading</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Advanced Heading: Upper Heading" editor_type="AREA">eyebrow</field>
+				<field type="ARN Advanced Heading: Before Highlight" editor_type="AREA">before</field>
+				<field type="ARN Advanced Heading: Highlighted Text" editor_type="LINE">highlight</field>
+				<field type="ARN Advanced Heading: After Highlight" editor_type="LINE">after</field>
+				<field type="ARN Advanced Heading: Lower Heading" editor_type="AREA">description</field>
+				<field type="ARN Advanced Heading: Button Text" editor_type="LINE">button_text</field>
+				<field type="ARN Advanced Heading: Link" editor_type="LINK">button_link>url</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-announcement-bar">
+			<conditions>
+				<condition key="widgetType">arnsmesu-announcement-bar</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Announcement Bar: Text" editor_type="AREA">message</field>
+				<field type="ARN Announcement Bar: Button Label" editor_type="LINE">button_label</field>
+				<field type="ARN Announcement Bar: Button Link" editor_type="LINK">button_link>url</field>
+				<field type="ARN Announcement Bar: Label for Screen Readers" editor_type="LINE">region_label</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-breadcrumbs">
+			<conditions>
+				<condition key="widgetType">arnsmesu-breadcrumbs</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Breadcrumbs: Home Label" editor_type="LINE">home_text</field>
+				<field type="ARN Breadcrumbs: Separator" editor_type="LINE">separator</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-business-hours">
+			<conditions>
+				<condition key="widgetType">arnsmesu-business-hours</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Business Hours: Upper Title" editor_type="AREA">upper_title</field>
+				<field type="ARN Business Hours: Title" editor_type="AREA">title</field>
+				<field type="ARN Business Hours: Subtitle" editor_type="AREA">subtitle</field>
+				<field type="ARN Business Hours: Description" editor_type="AREA">description</field>
+				<field type="ARN Business Hours: Closed Label" editor_type="LINE">closed_label</field>
+				<field type="ARN Business Hours: 24 Hours Label" editor_type="LINE">open_24_label</field>
+				<field type="ARN Business Hours: Optional Button Text" editor_type="LINE">button_text</field>
+				<field type="ARN Business Hours: Button Link" editor_type="LINK">button_link>url</field>
+			</fields>
+			<fields-in-item items_of="days">
+				<field type="ARN Business Hours: days: Visible Day Name" editor_type="LINE">day</field>
+				<field type="ARN Business Hours: days: Hours" editor_type="LINE">hours</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-button">
+			<conditions>
+				<condition key="widgetType">arnsmesu-button</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Button: Text" editor_type="LINE">text</field>
+				<field type="ARN Button: Link" editor_type="LINK">link>url</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-company-information">
+			<conditions>
+				<condition key="widgetType">arnsmesu-company-information</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Company Information: Label Separator" editor_type="LINE">label_separator</field>
+			</fields>
+			<fields-in-item items_of="items">
+				<field type="ARN Company Information: Information Rows: Custom Label" editor_type="LINE">custom_label</field>
+				<field type="ARN Company Information: Information Rows: Fallback Value" editor_type="LINE">fallback</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-contact-cards">
+			<conditions>
+				<condition key="widgetType">arnsmesu-contact-cards</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Contact Cards: Upper Title" editor_type="AREA">section_eyebrow</field>
+				<field type="ARN Contact Cards: Section Title" editor_type="AREA">section_title</field>
+				<field type="ARN Contact Cards: Subtitle" editor_type="AREA">section_subtitle</field>
+				<field type="ARN Contact Cards: Description" editor_type="AREA">section_description</field>
+			</fields>
+			<fields-in-item items_of="cards">
+				<field type="ARN Contact Cards: cards: Name / Branch" editor_type="LINE">title</field>
+				<field type="ARN Contact Cards: cards: Department / Role" editor_type="LINE">subtitle</field>
+				<field type="ARN Contact Cards: cards: Description" editor_type="AREA">description</field>
+				<field type="ARN Contact Cards: cards: Phone" editor_type="LINE">phone</field>
+				<field type="ARN Contact Cards: cards: Email" editor_type="LINE">email</field>
+				<field type="ARN Contact Cards: cards: Address" editor_type="AREA">address</field>
+				<field type="ARN Contact Cards: cards: Working Hours" editor_type="LINE">hours</field>
+				<field type="ARN Contact Cards: cards: Directions Button Text" editor_type="LINE">button_text</field>
+				<field type="ARN Contact Cards: cards: Map / Directions Link" editor_type="LINK" key_of="map">url</field>
+				<field type="ARN Contact Cards: cards: Button Text" editor_type="LINE">cta_text</field>
+				<field type="ARN Contact Cards: cards: Button Link" editor_type="LINK" key_of="cta_link">url</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-content-grid">
+			<conditions>
+				<condition key="widgetType">arnsmesu-content-grid</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Post / Content Grid: Upper Title" editor_type="AREA">section_eyebrow</field>
+				<field type="ARN Post / Content Grid: Section Title" editor_type="AREA">section_title</field>
+				<field type="ARN Post / Content Grid: Subtitle" editor_type="AREA">section_subtitle</field>
+				<field type="ARN Post / Content Grid: Description" editor_type="AREA">section_description</field>
+				<field type="ARN Post / Content Grid: Read More Label" editor_type="LINE">read_more</field>
+				<field type="ARN Post / Content Grid: Message" editor_type="AREA">empty_message</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-counter">
+			<conditions>
+				<condition key="widgetType">arnsmesu-counter</condition>
+			</conditions>
+			<fields-in-item items_of="items">
+				<field type="ARN Counter: Counters: Main Value" editor_type="LINE">manual_value</field>
+				<field type="ARN Counter: Counters: Prefix" editor_type="LINE">prefix</field>
+				<field type="ARN Counter: Counters: Suffix" editor_type="LINE">suffix</field>
+				<field type="ARN Counter: Counters: Upper Label (Optional)" editor_type="AREA">title</field>
+				<field type="ARN Counter: Counters: Description" editor_type="AREA">description</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-cta-container">
+			<conditions>
+				<condition key="widgetType">arnsmesu-cta-container</condition>
+			</conditions>
+			<fields>
+				<field type="ARN CTA: Badge" editor_type="LINE">badge</field>
+				<field type="ARN CTA: Title" editor_type="AREA">title</field>
+				<field type="ARN CTA: Description" editor_type="AREA">description</field>
+				<field type="ARN CTA: Primary button text" editor_type="LINE">button_text</field>
+				<field type="ARN CTA: Primary button link" editor_type="LINK">button_link>url</field>
+				<field type="ARN CTA: Second button text" editor_type="LINE">second_button_text</field>
+				<field type="ARN CTA: Second button link" editor_type="LINK">second_button_link>url</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-faq">
+			<conditions>
+				<condition key="widgetType">arnsmesu-faq</condition>
+			</conditions>
+			<fields>
+				<field type="ARN FAQ: Upper Title" editor_type="LINE">section_eyebrow</field>
+				<field type="ARN FAQ: Title" editor_type="AREA">section_title</field>
+				<field type="ARN FAQ: Subtitle" editor_type="AREA">section_subtitle</field>
+				<field type="ARN FAQ: Description" editor_type="VISUAL">section_description</field>
+				<field type="ARN FAQ: Open all text" editor_type="LINE">open_all_text</field>
+				<field type="ARN FAQ: Close all text" editor_type="LINE">close_all_text</field>
+			</fields>
+			<fields-in-item items_of="items">
+				<field type="ARN FAQ: Items: Question" editor_type="LINE">question</field>
+				<field type="ARN FAQ: Items: Answer" editor_type="VISUAL">answer</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-feature-block">
+			<conditions>
+				<condition key="widgetType">arnsmesu-feature-block</condition>
+			</conditions>
+			<fields-in-item items_of="items">
+				<field type="ARN Feature Block: Features: Number / Label" editor_type="LINE">number</field>
+				<field type="ARN Feature Block: Features: Title" editor_type="AREA">title</field>
+				<field type="ARN Feature Block: Features: Description" editor_type="AREA">description</field>
+				<field type="ARN Feature Block: Features: Meta line" editor_type="LINE">meta_line</field>
+				<field type="ARN Feature Block: Features: Link" editor_type="LINK" key_of="link">url</field>
+				<field type="ARN Feature Block: Features: Button label" editor_type="LINE">button_label</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-form">
+			<conditions>
+				<condition key="widgetType">arnsmesu-form</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Form: Form name" editor_type="LINE">form_name</field>
+				<field type="ARN Form: Heading" editor_type="LINE">heading</field>
+				<field type="ARN Form: Text" editor_type="AREA">description</field>
+				<field type="ARN Form: Button text" editor_type="LINE">submit_text</field>
+				<field type="ARN Form: Success heading" editor_type="LINE">success_heading</field>
+				<field type="ARN Form: Thank-you text" editor_type="AREA">success_message</field>
+				<field type="ARN Form: Open this address instead" editor_type="LINK">redirect_url>url</field>
+				<field type="ARN Form: Subject" editor_type="LINE">email_subject</field>
+				<field type="ARN Form: Message" editor_type="AREA">email_body</field>
+			</fields>
+			<fields-in-item items_of="fields">
+				<field type="ARN Form: Form fields: Label" editor_type="LINE">field_label</field>
+				<field type="ARN Form: Form fields: Options" editor_type="AREA">field_options</field>
+				<field type="ARN Form: Form fields: Placeholder" editor_type="LINE">placeholder</field>
+				<field type="ARN Form: Form fields: Text or parameter name" editor_type="LINE">default_value</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-get-in-touch">
+			<conditions>
+				<condition key="widgetType">arnsmesu-get-in-touch</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Get in Touch: Upper Title" editor_type="AREA">upper_title</field>
+				<field type="ARN Get in Touch: Title" editor_type="AREA">title</field>
+				<field type="ARN Get in Touch: Subtitle" editor_type="AREA">subtitle</field>
+				<field type="ARN Get in Touch: Description" editor_type="AREA">description</field>
+				<field type="ARN Get in Touch: Addresses Section Title" editor_type="LINE">addresses_section_title</field>
+				<field type="ARN Get in Touch: Phone Numbers Section Title" editor_type="LINE">phones_section_title</field>
+				<field type="ARN Get in Touch: Email Addresses Section Title" editor_type="LINE">emails_section_title</field>
+				<field type="ARN Get in Touch: Social Media Section Title" editor_type="LINE">socials_section_title</field>
+			</fields>
+			<fields-in-item items_of="addresses">
+				<field type="ARN Get in Touch: Addresses: Label" editor_type="LINE">label</field>
+				<field type="ARN Get in Touch: Addresses: Visible Text" editor_type="AREA">text</field>
+				<field type="ARN Get in Touch: Addresses: Link" editor_type="LINK" key_of="link">url</field>
+			</fields-in-item>
+			<fields-in-item items_of="phones">
+				<field type="ARN Get in Touch: Phone Numbers: Label" editor_type="LINE">label</field>
+				<field type="ARN Get in Touch: Phone Numbers: Visible Text" editor_type="LINE">text</field>
+				<field type="ARN Get in Touch: Phone Numbers: Link" editor_type="LINK" key_of="link">url</field>
+			</fields-in-item>
+			<fields-in-item items_of="emails">
+				<field type="ARN Get in Touch: Email Addresses: Label" editor_type="LINE">label</field>
+				<field type="ARN Get in Touch: Email Addresses: Visible Text" editor_type="LINE">text</field>
+				<field type="ARN Get in Touch: Email Addresses: Link" editor_type="LINK" key_of="link">url</field>
+			</fields-in-item>
+			<fields-in-item items_of="socials">
+				<field type="ARN Get in Touch: Social Media: Label" editor_type="LINE">label</field>
+				<field type="ARN Get in Touch: Social Media: Visible Text" editor_type="LINE">text</field>
+				<field type="ARN Get in Touch: Social Media: Link" editor_type="LINK" key_of="link">url</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-header-search">
+			<conditions>
+				<condition key="widgetType">arnsmesu-header-search</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Header Search: Placeholder" editor_type="LINE">placeholder</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-header-tools">
+			<conditions>
+				<condition key="widgetType">arnsmesu-header-tools</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Header Tools: Wishlist URL" editor_type="LINK">wishlist_url>url</field>
+				<field type="ARN Header Tools: Compare URL" editor_type="LINK">compare_url>url</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-hero-slider">
+			<conditions>
+				<condition key="widgetType">arnsmesu-hero-slider</condition>
+			</conditions>
+			<fields-in-item items_of="slides">
+				<field type="ARN Hero Slider: Hero slides: Title" editor_type="AREA">title</field>
+				<field type="ARN Hero Slider: Hero slides: Subtitle" editor_type="AREA">subtitle</field>
+				<field type="ARN Hero Slider: Hero slides: Description" editor_type="AREA">description</field>
+				<field type="ARN Hero Slider: Hero slides: Text" editor_type="LINE">button_text</field>
+				<field type="ARN Hero Slider: Hero slides: Link" editor_type="LINK" key_of="button_link">url</field>
+				<field type="ARN Hero Slider: Hero slides: Text" editor_type="LINE">button_2_text</field>
+				<field type="ARN Hero Slider: Hero slides: Link" editor_type="LINK" key_of="button_2_link">url</field>
+				<field type="ARN Hero Slider: Hero slides: Text" editor_type="LINE">button_3_text</field>
+				<field type="ARN Hero Slider: Hero slides: Link" editor_type="LINK" key_of="button_3_link">url</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-icon-heading">
+			<conditions>
+				<condition key="widgetType">arnsmesu-icon-heading</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Icon Heading: Title" editor_type="AREA">title</field>
+				<field type="ARN Icon Heading: Link" editor_type="LINK">link>url</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-list-block">
+			<conditions>
+				<condition key="widgetType">arnsmesu-list-block</condition>
+			</conditions>
+			<fields>
+				<field type="ARN List Block: Bulk list" editor_type="AREA">bulk_items</field>
+				<field type="ARN List Block: Default marker text" editor_type="LINE">default_marker_text</field>
+			</fields>
+			<fields-in-item items_of="items">
+				<field type="ARN List Block: List items: Custom marker" editor_type="LINE">marker_text</field>
+				<field type="ARN List Block: List items: Title" editor_type="AREA">title</field>
+				<field type="ARN List Block: List items: Description" editor_type="AREA">description</field>
+				<field type="ARN List Block: List items: Link" editor_type="LINK" key_of="link">url</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-logo-carousel">
+			<conditions>
+				<condition key="widgetType">arnsmesu-logo-carousel</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Logo Carousel: Upper Title" editor_type="LINE">section_eyebrow</field>
+				<field type="ARN Logo Carousel: Title" editor_type="AREA">section_title</field>
+				<field type="ARN Logo Carousel: Subtitle" editor_type="AREA">section_subtitle</field>
+				<field type="ARN Logo Carousel: Description" editor_type="VISUAL">section_description</field>
+			</fields>
+			<fields-in-item items_of="logos">
+				<field type="ARN Logo Carousel: Logo items: Name / Alt text" editor_type="LINE">name</field>
+				<field type="ARN Logo Carousel: Logo items: Link" editor_type="LINK" key_of="link">url</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-navigation-menu">
+			<conditions>
+				<condition key="widgetType">arnsmesu-navigation-menu</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Navigation Menu: Toggle Label" editor_type="LINE">toggle_label</field>
+				<field type="ARN Navigation Menu: Accessible Name" editor_type="LINE">nav_label</field>
+			</fields>
+			<fields-in-item items_of="items">
+				<field type="ARN Navigation Menu: Links: Label" editor_type="LINE">label</field>
+				<field type="ARN Navigation Menu: Links: Link" editor_type="LINK" key_of="link">url</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-news-blocks">
+			<conditions>
+				<condition key="widgetType">arnsmesu-news-blocks</condition>
+			</conditions>
+			<fields>
+				<field type="ARN News Blocks: Title" editor_type="LINE">header_title</field>
+				<field type="ARN News Blocks: Subtitle" editor_type="LINE">header_subtitle</field>
+				<field type="ARN News Blocks: Link Text" editor_type="LINE">header_more_text</field>
+				<field type="ARN News Blocks: Link" editor_type="LINK">header_more_url>url</field>
+				<field type="ARN News Blocks: Button Text" editor_type="LINE">more_text</field>
+				<field type="ARN News Blocks: Link" editor_type="LINK">more_url>url</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-news-header">
+			<conditions>
+				<condition key="widgetType">arnsmesu-news-header</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Section Header: Title" editor_type="LINE">title</field>
+				<field type="ARN Section Header: Subtitle" editor_type="LINE">subtitle</field>
+				<field type="ARN Section Header: Title Link" editor_type="LINK">link>url</field>
+				<field type="ARN Section Header: &quot;More&quot; Text" editor_type="LINE">more_text</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-news-ticker">
+			<conditions>
+				<condition key="widgetType">arnsmesu-news-ticker</condition>
+			</conditions>
+			<fields>
+				<field type="ARN News Ticker: Label" editor_type="LINE">label</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-pricing-table">
+			<conditions>
+				<condition key="widgetType">arnsmesu-pricing-table</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Pricing Table: Upper Title" editor_type="AREA">section_eyebrow</field>
+				<field type="ARN Pricing Table: Section Title" editor_type="AREA">section_title</field>
+				<field type="ARN Pricing Table: Subtitle" editor_type="AREA">section_subtitle</field>
+				<field type="ARN Pricing Table: Description" editor_type="AREA">section_description</field>
+				<field type="ARN Pricing Table: Currency" editor_type="LINE">currency</field>
+			</fields>
+			<fields-in-item items_of="plans">
+				<field type="ARN Pricing Table: plans: Plan Name" editor_type="LINE">name</field>
+				<field type="ARN Pricing Table: plans: Subtitle" editor_type="LINE">subtitle</field>
+				<field type="ARN Pricing Table: plans: Description" editor_type="AREA">description</field>
+				<field type="ARN Pricing Table: plans: Monthly Price" editor_type="LINE">monthly</field>
+				<field type="ARN Pricing Table: plans: Period Text" editor_type="LINE">period</field>
+				<field type="ARN Pricing Table: plans: Features (one per line)" editor_type="AREA">features</field>
+				<field type="ARN Pricing Table: plans: Button Text" editor_type="LINE">button</field>
+				<field type="ARN Pricing Table: plans: Badge" editor_type="LINE">badge</field>
+				<field type="ARN Pricing Table: plans: Button Link" editor_type="LINK" key_of="link">url</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-process-timeline">
+			<conditions>
+				<condition key="widgetType">arnsmesu-process-timeline</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Process / Timeline: Upper Title" editor_type="AREA">section_eyebrow</field>
+				<field type="ARN Process / Timeline: Section Title" editor_type="AREA">section_title</field>
+				<field type="ARN Process / Timeline: Subtitle" editor_type="AREA">section_subtitle</field>
+				<field type="ARN Process / Timeline: Description" editor_type="AREA">section_description</field>
+			</fields>
+			<fields-in-item items_of="steps">
+				<field type="ARN Process / Timeline: steps: Title" editor_type="AREA">title</field>
+				<field type="ARN Process / Timeline: steps: Subtitle" editor_type="AREA">subtitle</field>
+				<field type="ARN Process / Timeline: steps: Number / Date" editor_type="LINE">label</field>
+				<field type="ARN Process / Timeline: steps: Description" editor_type="AREA">description</field>
+				<field type="ARN Process / Timeline: steps: Button Text" editor_type="LINE">button_text</field>
+				<field type="ARN Process / Timeline: steps: Button Link" editor_type="LINK" key_of="button_link">url</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-rating-badge">
+			<conditions>
+				<condition key="widgetType">arnsmesu-rating-badge</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Rating Badge: Review Text" editor_type="LINE">review_text</field>
+				<field type="ARN Rating Badge: Link" editor_type="LINK">link>url</field>
+				<field type="ARN Rating Badge: Item Name" editor_type="LINE">schema_name</field>
+			</fields>
+			<fields-in-item items_of="platforms">
+				<field type="ARN Rating Badge: platforms: Name" editor_type="LINE">name</field>
+				<field type="ARN Rating Badge: platforms: Link" editor_type="LINK" key_of="link">url</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-release-notes">
+			<conditions>
+				<condition key="widgetType">arnsmesu-release-notes</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Release Notes: New" editor_type="LINE">label_new</field>
+				<field type="ARN Release Notes: Improved" editor_type="LINE">label_improved</field>
+				<field type="ARN Release Notes: Fixed" editor_type="LINE">label_fixed</field>
+				<field type="ARN Release Notes: Removed" editor_type="LINE">label_removed</field>
+				<field type="ARN Release Notes: Security" editor_type="LINE">label_security</field>
+				<field type="ARN Release Notes: &quot;All&quot; Filter" editor_type="LINE">label_all</field>
+				<field type="ARN Release Notes: Latest" editor_type="LINE">label_latest</field>
+			</fields>
+			<fields-in-item items_of="releases">
+				<field type="ARN Release Notes: releases: Version" editor_type="LINE">version</field>
+				<field type="ARN Release Notes: releases: Title" editor_type="LINE">title</field>
+				<field type="ARN Release Notes: releases: Changes — One Per Line" editor_type="AREA">changes</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-responsive-image">
+			<conditions>
+				<condition key="widgetType">arnsmesu-responsive-image</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Responsive Image: Alt text" editor_type="LINE">alt_text</field>
+				<field type="ARN Responsive Image: Link" editor_type="LINK">link>url</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-site-logo">
+			<conditions>
+				<condition key="widgetType">arnsmesu-site-logo</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Site Logo: Alt Text Override" editor_type="LINE">alt</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-smart-text-editor">
+			<conditions>
+				<condition key="widgetType">arnsmesu-smart-text-editor</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Smart Text Editor: Text" editor_type="VISUAL">content</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-team-members">
+			<conditions>
+				<condition key="widgetType">arnsmesu-team-members</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Team Members: Upper Title" editor_type="AREA">section_eyebrow</field>
+				<field type="ARN Team Members: Section Title" editor_type="AREA">section_title</field>
+				<field type="ARN Team Members: Subtitle" editor_type="AREA">section_subtitle</field>
+				<field type="ARN Team Members: Description" editor_type="AREA">section_description</field>
+			</fields>
+			<fields-in-item items_of="members">
+				<field type="ARN Team Members: members: Name" editor_type="LINE">name</field>
+				<field type="ARN Team Members: members: Role" editor_type="LINE">role</field>
+				<field type="ARN Team Members: members: Short Subtitle" editor_type="LINE">subtitle</field>
+				<field type="ARN Team Members: members: Biography" editor_type="AREA">bio</field>
+				<field type="ARN Team Members: members: Email" editor_type="LINE">email</field>
+				<field type="ARN Team Members: members: LinkedIn" editor_type="LINK" key_of="linkedin">url</field>
+				<field type="ARN Team Members: members: Profile Link" editor_type="LINK" key_of="profile_link">url</field>
+			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-testimonials">
+			<conditions>
+				<condition key="widgetType">arnsmesu-testimonials</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Testimonials: Upper Title" editor_type="LINE">section_eyebrow</field>
+				<field type="ARN Testimonials: Title" editor_type="AREA">section_title</field>
+				<field type="ARN Testimonials: Subtitle" editor_type="AREA">section_subtitle</field>
+				<field type="ARN Testimonials: Description" editor_type="VISUAL">section_description</field>
+			</fields>
+			<fields-in-item items_of="items">
+				<field type="ARN Testimonials: Items: Testimonial" editor_type="AREA">quote</field>
+				<field type="ARN Testimonials: Items: Name" editor_type="LINE">name</field>
+				<field type="ARN Testimonials: Items: Role / Company" editor_type="LINE">role</field>
+				<field type="ARN Testimonials: Items: Source Link" editor_type="LINK" key_of="link">url</field>
+			</fields-in-item>
+		</widget>
+	</elementor-widgets>
+</wpml-config>

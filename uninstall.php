@@ -112,7 +112,41 @@ function arnsmesu_uninstall_site_data() {
 		}
 		// The setup wizard's mark on the menu it made (the menu stays).
 		delete_metadata( 'term', 0, '_arnsmesu_setup', '', true );
+
+		// Reads of posts (VDX-F-040), corrections and updates (VDX-F-045) and product interest (VDX-F-041):
+		// their tables and notes, unless ARN Smart Vendix is installed (it keeps the same data).
+		require_once __DIR__ . '/includes/class-arnsmesu-news.php';
+		require_once __DIR__ . '/includes/class-arnsmesu-news-reads.php';
+		require_once __DIR__ . '/includes/class-arnsmesu-news-notes.php';
+		require_once __DIR__ . '/includes/class-arnsmesu-shop-interest.php';
+		ARNSMESU_News_Reads::uninstall();
+		ARNSMESU_News_Notes::uninstall();
+		ARNSMESU_Shop_Interest::uninstall();
 	}
+
+	// Order limits (VDX-F-039): with the full cleanup, the limits of products and categories.
+	require_once __DIR__ . '/includes/class-arnsmesu-woo-order-limits.php';
+	ARNSMESU_Woo_Order_Limits::uninstall( $delete_all_data );
+
+	// Quantity discounts (VDX-F-038): with the full cleanup, the quantity tiers of products.
+	require_once __DIR__ . '/includes/class-arnsmesu-woo-discount-rules.php';
+	ARNSMESU_Woo_Discount_Rules::uninstall( $delete_all_data );
+
+	// Forms: the cleanup event always goes; with full cleanup the schema options and the entries table go too,
+	// unless ARN Smart Vendix still keeps the same table.
+	require_once __DIR__ . '/includes/class-arnsmesu-forms.php';
+	require_once __DIR__ . '/includes/class-arnsmesu-forms-schema.php';
+	ARNSMESU_Forms_Schema::uninstall( $delete_all_data );
+
+	// Push Notifications (VDX-F-056): the jobs always; with the full cleanup the schema options, and the shared tables,
+	// the keys and the post meta unless ARN Smart Vendix still keeps them (arnvx_push_db).
+	require_once __DIR__ . '/includes/class-arnsmesu-push.php';
+	require_once __DIR__ . '/includes/class-arnsmesu-push-schema.php';
+	ARNSMESU_Push_Schema::uninstall( $delete_all_data );
+
+	// Product questions (VDX-F-043): the form's limits always; with the full cleanup the questions table, unless ARN Smart Vendix (same table) is installed.
+	require_once __DIR__ . '/includes/class-arnsmesu-woo-questions.php';
+	ARNSMESU_Woo_Questions::uninstall( $delete_all_data );
 
 	delete_option( 'arnsmesu_delete_data_on_uninstall' );
 
@@ -125,6 +159,9 @@ function arnsmesu_uninstall_site_data() {
 			wp_unschedule_event( (int) $timestamp, 'arnsmesu_media_auto_alt', (array) ( $event['args'] ?? array() ) );
 		}
 	}
+	// The cleanup events of the read and product interest counts; their tables follow the full cleanup above.
+	wp_clear_scheduled_hook( 'arnsmesu_read_stats_cleanup' );
+	wp_clear_scheduled_hook( 'arnsmesu_shop_stats_cleanup' );
 
 	return $delete_all_data;
 }

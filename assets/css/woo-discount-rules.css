@@ -1,0 +1,118 @@
+/**
+ * ARN Smart Site Utilities, Quantity Discounts (VDX-F-038): the quantity tiers
+ * of product pages and the line note and the "You save" row of the cart and
+ * checkout. Colours from the Vendix palette variables; logical sides only, so
+ * right-to-left pages turn by themselves.
+ */
+
+.arnsmesu-tiers {
+	margin: 12px 0;
+	padding: 12px 14px;
+	border: 1px solid var(--vendix-color-border, #d9dde5);
+	border-radius: 8px;
+	background: var(--vendix-color-bg-light, #f7f8fa);
+}
+
+.arnsmesu-tiers__title {
+	margin: 0 0 8px;
+	color: var(--vendix-color-heading, #111827);
+	font-weight: 600;
+}
+
+.arnsmesu-tiers__table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.arnsmesu-tiers__table th {
+	padding: 4px 6px;
+	border: 0;
+	background: transparent;
+	color: var(--vendix-color-muted, #6b7280);
+	font-weight: 500;
+	text-align: start;
+}
+
+.arnsmesu-tiers__table td {
+	padding: 6px;
+	border: 0;
+	border-block-start: 1px solid var(--vendix-color-border, #d9dde5);
+	background: transparent;
+}
+
+.arnsmesu-tiers__table tr.is-current td {
+	background: color-mix(in srgb, var(--vendix-color-primary, #d71920) 10%, transparent);
+	color: var(--vendix-color-heading, #111827);
+	font-weight: 600;
+}
+
+.arnsmesu-tiers__save {
+	color: var(--vendix-color-success, #16a34a);
+	font-weight: 600;
+}
+
+.arnsmesu-tiers__none {
+	color: var(--vendix-color-muted, #6b7280);
+}
+
+.arnsmesu-tiers__nudge {
+	margin: 8px 0 0;
+	font-size: 13px;
+}
+
+.arnsmesu-tier-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 12px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-tier-chips li {
+	margin: 0;
+	padding: 6px 10px;
+	border: 1px solid var(--vendix-color-border, #d9dde5);
+	border-radius: 999px;
+	font-size: 13px;
+}
+
+.arnsmesu-tier-chips li.is-current {
+	border-color: var(--vendix-color-primary, #d71920);
+	color: var(--vendix-color-heading, #111827);
+	font-weight: 600;
+}
+
+/* The discounted price of a cart line (old price struck, new price after it): not underlined like a link. */
+.woocommerce-cart-form .product-price ins {
+	text-decoration: none;
+}
+
+/*
+ * The note under cart lines, in the green of "You save": in classic carts the
+ * label and the value of WooCommerce's line data whose value is the note, in
+ * the Cart and Checkout blocks the row of the note. Other plugins' line data
+ * keeps the theme's style.
+ */
+dl.variation dt:has(+ dd .arnsmesu-dr-note),
+dl.variation dd:has(.arnsmesu-dr-note),
+.wc-block-components-product-details__arnsmesu-dr-note {
+	color: var(--vendix-color-success, #16a34a);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.arnsmesu-dr-saved th,
+.arnsmesu-dr-saved td,
+.arnsmesu-dr-saved .wc-block-components-totals-item__label,
+.arnsmesu-dr-saved .wc-block-components-totals-item__value {
+	color: var(--vendix-color-success, #16a34a);
+}
+
+/* The Checkout block insets its total rows, while its order meta slot gives the row no inset. */
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-order-meta .arnsmesu-dr-saved {
+	padding-inline: 16px;
+}

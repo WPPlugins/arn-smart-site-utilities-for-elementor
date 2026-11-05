@@ -469,9 +469,10 @@ final class ARNSMESU_Setup_Wizard {
 				$data['admin_email'] = ARNSMESU_Setup_Wizard_Apply::admin_email_kept( $state );
 				break;
 			case 'done':
-				$data['results'] = self::done_rows( $numbers );
-				$data['notes']   = self::result_notes( $state );
-				$data['next']    = self::next_cards( $type );
+				$data['results']   = self::done_rows( $numbers );
+				$data['translate'] = self::translate_note( $numbers );
+				$data['notes']     = self::result_notes( $state );
+				$data['next']      = self::next_cards( $type );
 				break;
 		}
 
@@ -757,6 +758,122 @@ final class ARNSMESU_Setup_Wizard {
 		}
 
 		return $rows;
+	}
+
+	/**
+	 * The note of the done screen on a site with WPML or Polylang (VDX-D-03, mock-up
+	 * decision A): the setup made its pages, the Main menu and the header and footer
+	 * in the default language; a line for each says where the plugin translates it,
+	 * with a link to that screen when the user can open it. Null without a plugin,
+	 * with one language, or when the setup made none of them.
+	 *
+	 * @param array $numbers undo_numbers().
+	 * @return array|null title, text and lines (each [text, link label, address; '' without a link]).
+	 */
+	private static function translate_note( array $numbers ) {
+		if ( ! class_exists( 'ARNSMESU_Multilingual' ) ) {
+			return null;
+		}
+		$plugin    = ARNSMESU_Multilingual::plugin();
+		$languages = ARNSMESU_Multilingual::languages();
+		$pages     = ! empty( $numbers['pages'] );
+		$menu      = $pages && ! empty( $numbers['menus'] );
+		$hf        = ! empty( $numbers['hf'] );
+		if ( '' === $plugin || count( $languages ) < 2 || ( ! $pages && ! $hf ) ) {
+			return null;
+		}
+		$wpml    = 'wpml' === $plugin;
+		$name    = self::default_language_name( $plugin );
+		$context = ARNSMESU_Multilingual::CONTEXT;
+
+		// Whole sentences for each set of what was made: pages (p), the Main menu (m), the header and footer (h).
+		$made = array(
+			/* translators: %s: name of the default language. */
+			'pmh' => __( 'The pages, the Main menu and the header and footer were made in %s, the default language.', 'arn-smart-site-utilities-for-elementor' ),
+			/* translators: %s: name of the default language. */
+			'pm'  => __( 'The pages and the Main menu were made in %s, the default language.', 'arn-smart-site-utilities-for-elementor' ),
+			/* translators: %s: name of the default language. */
+			'ph'  => __( 'The pages and the header and footer were made in %s, the default language.', 'arn-smart-site-utilities-for-elementor' ),
+			/* translators: %s: name of the default language. */
+			'p'   => __( 'The pages were made in %s, the default language.', 'arn-smart-site-utilities-for-elementor' ),
+			/* translators: %s: name of the default language. */
+			'h'   => __( 'The header and footer were made in %s, the default language.', 'arn-smart-site-utilities-for-elementor' ),
+		);
+		$key  = ( $pages ? 'p' : '' ) . ( $menu ? 'm' : '' ) . ( $hf ? 'h' : '' );
+		$text = sprintf( $made[ $key ], $name );
+		/* translators: %s: name of the default language. */
+		$text .= ' ' . sprintf( __( 'Visitors of the other languages see them in %s until you translate them.', 'arn-smart-site-utilities-for-elementor' ), $name );
+
+		$lines = array();
+		if ( $pages ) {
+			$lines[] = $wpml
+				? self::translate_line( __( 'Translate the pages: in Translation Management, or with the + in a language column of the page list.', 'arn-smart-site-utilities-for-elementor' ), __( 'WPML → Translation Management', 'arn-smart-site-utilities-for-elementor' ), 'admin.php?page=tm/menu/main.php', 'wpml_manage_translation_management' )
+				: self::translate_line( __( 'Translate the pages: in the page list, the + in a language column.', 'arn-smart-site-utilities-for-elementor' ), __( 'Pages', 'arn-smart-site-utilities-for-elementor' ), 'edit.php?post_type=page', 'edit_pages' );
+		}
+		if ( $menu ) {
+			$lines[] = $wpml
+				? self::translate_line( __( 'Translate the Main menu: sync it to the other languages.', 'arn-smart-site-utilities-for-elementor' ), __( 'WPML → WP Menus Sync', 'arn-smart-site-utilities-for-elementor' ), 'admin.php?page=sitepress-multilingual-cms/menu/menu-sync/menus-sync.php', 'wpml_manage_wp_menus_sync' )
+				: self::translate_line( __( 'Give the Header menu location a menu in each language.', 'arn-smart-site-utilities-for-elementor' ), __( 'Menus → Manage Locations', 'arn-smart-site-utilities-for-elementor' ), 'nav-menus.php?action=locations', 'edit_theme_options' );
+		}
+		if ( $hf && $wpml ) {
+			// The screen comes with WPML String Translation only.
+			$lines[] = self::translate_line(
+				/* translators: %s: string domain of the texts ("Vendix"). */
+				sprintf( __( 'Translate the texts of the header and footer (domain "%s").', 'arn-smart-site-utilities-for-elementor' ), $context ),
+				__( 'WPML → String Translation', 'arn-smart-site-utilities-for-elementor' ),
+				defined( 'WPML_ST_VERSION' ) ? 'admin.php?page=wpml-string-translation/menu/string-translation.php&context=' . rawurlencode( $context ) : '',
+				'wpml_manage_string_translation'
+			);
+		} elseif ( $hf ) {
+			$lines[] = self::translate_line(
+				/* translators: %s: string group of the texts ("Vendix"). */
+				sprintf( __( 'Translate the texts of the header and footer (group "%s").', 'arn-smart-site-utilities-for-elementor' ), $context ),
+				__( 'Languages → Translations', 'arn-smart-site-utilities-for-elementor' ),
+				'admin.php?page=mlang_strings&group=' . rawurlencode( $context ),
+				'manage_options'
+			);
+		}
+
+		return array(
+			/* translators: 1: number of languages, 2: name of the multilingual plugin (WPML, Polylang). */
+			'title' => sprintf( _n( 'Your site has %1$d language (%2$s).', 'Your site has %1$d languages (%2$s).', count( $languages ), 'arn-smart-site-utilities-for-elementor' ), count( $languages ), $wpml ? 'WPML' : 'Polylang' ),
+			'text'  => $text,
+			'lines' => $lines,
+		);
+	}
+
+	/**
+	 * A line of the translation note: its link only when the screen exists and the user can open it.
+	 *
+	 * @param string $text       What to do.
+	 * @param string $label      Name of the screen.
+	 * @param string $page       Address of the screen under wp-admin; '' when it does not exist.
+	 * @param string $capability Capability of the screen.
+	 * @return string[] [text, link label, address; '' without a link].
+	 */
+	private static function translate_line( $text, $label, $page, $capability ) {
+		return array( $text, $label, '' !== $page && current_user_can( $capability ) ? admin_url( $page ) : '' );
+	}
+
+	/**
+	 * The name of the site's default language as the plugin shows it (Polylang: the name
+	 * of the language; WPML: in the administrator's language), its code without one.
+	 *
+	 * @param string $plugin wpml or polylang.
+	 * @return string
+	 */
+	private static function default_language_name( $plugin ) {
+		$code = ARNSMESU_Multilingual::default_language();
+		$name = '';
+		if ( 'polylang' === $plugin && function_exists( 'pll_default_language' ) ) {
+			$name = (string) pll_default_language( 'name' );
+		} elseif ( 'wpml' === $plugin ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter.
+			$list = (array) apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) );
+			$info = isset( $list[ $code ] ) ? (array) $list[ $code ] : array();
+			$name = ! empty( $info['translated_name'] ) ? (string) $info['translated_name'] : ( isset( $info['native_name'] ) ? (string) $info['native_name'] : '' );
+		}
+		return '' !== $name ? $name : strtoupper( $code );
 	}
 
 	/**

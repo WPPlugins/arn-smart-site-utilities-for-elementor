@@ -449,6 +449,16 @@ final class ARNSMESU_Elementor_Hero extends ARNSMESU_Elementor_Widget_Base {
 			)
 		);
 
+		// H1 by default, as before the setting existed, so saved heroes keep their markup.
+		$this->add_item_title_tag_control(
+			'first_title_tag',
+			__( 'First Slide Title HTML Tag', 'arn-smart-site-utilities-for-elementor' ),
+			'h1',
+			array(
+				'description' => __( 'One H1 per page: pick H2 when the page has its own H1. The other slides always use H2.', 'arn-smart-site-utilities-for-elementor' ),
+			)
+		);
+
 		$this->end_controls_section();
 
 		$this->start_controls_section(
@@ -1698,8 +1708,8 @@ final class ARNSMESU_Elementor_Hero extends ARNSMESU_Elementor_Widget_Base {
 								<div class="arnsmesu-hero__inner">
 								<?php
 								if ( ! empty( $slide['title'] ) ) :
-									// The first slide carries the page heading.
-									$heading_tag = 0 === $index ? 'h1' : 'h2';
+									// The first slide carries the page heading unless the page has its own H1.
+									$heading_tag = 0 === $index ? $this->item_title_tag( $s, 'first_title_tag', 'h1' ) : 'h2';
 									printf(
 										'<%1$s class="arnsmesu-hero__title arnsmesu-hero__animate arnsmesu-hero__animate--1">%2$s</%1$s>',
 										esc_attr( $heading_tag ),

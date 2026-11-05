@@ -1,0 +1,45 @@
+/*
+ * Pricing zones in wp-admin (VDX-D-04): the zones table of the Pricing Zones
+ * panel (ARN Utilities → WooCommerce).
+ */
+
+.arnsmesu-zones__scroll {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.arnsmesu-zones__table th,
+.arnsmesu-zones__table td {
+	vertical-align: middle;
+}
+
+.arnsmesu-zones__name {
+	width: 100%;
+	min-width: 140px;
+}
+
+.arnsmesu-zones__countries {
+	width: 100%;
+	min-width: 240px;
+}
+
+.arnsmesu-zones__table .select2-container {
+	min-width: 240px;
+}
+
+.arnsmesu-zones__percent {
+	white-space: nowrap;
+}
+
+/* The rounding: as wide as its longest choice ("Ends in .99"); on a narrow screen the table scrolls. */
+.arnsmesu-zones__choice {
+	min-width: max-content;
+}
+
+.arnsmesu-zones [data-arnsmesu-zones-add] {
+	margin-top: 10px;
+}
+
+.arnsmesu-zones [data-arnsmesu-zones-add][hidden] {
+	display: none;
+}

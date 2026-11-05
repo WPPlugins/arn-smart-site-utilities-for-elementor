@@ -458,6 +458,11 @@ final class ARNSMESU_Elementor_Navigation_Menu extends ARNSMESU_Elementor_Widget
 			}
 		} else {
 			$menu_id = absint( $s['menu'] ?? 0 );
+			// A translated page keeps its original's menu: the menu of the visitor's language (VDX-D-03).
+			if ( $menu_id && class_exists( 'ARNSMESU_Multilingual_Ids' ) ) {
+				$menu_ids = ARNSMESU_Multilingual_Ids::ids( array( $menu_id ), 'nav_menu' );
+				$menu_id  = $menu_ids[0];
+			}
 			if ( ! $menu_id ) {
 				$available_menus = wp_get_nav_menus();
 				$menu_id         = ! empty( $available_menus[0]->term_id ) ? absint( $available_menus[0]->term_id ) : 0;

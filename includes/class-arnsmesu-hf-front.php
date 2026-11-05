@@ -149,7 +149,8 @@ final class ARNSMESU_HF_Front {
 			$shown       = null !== $plain_model ? $plain_model : $model;
 			self::$active[ $type ] = array(
 				'id'    => (string) $chosen['id'],
-				'model' => $shown,
+				// The layout in the visitor's language on a multilingual site (VDX-D-03).
+				'model' => ARNSMESU_HF::in_language( $chosen['id'], $shown ),
 				'css'   => ARNSMESU_HF::css( $chosen['id'] ),
 				'rule'  => $chosen['rule'],
 				'post'  => $chosen['id'],

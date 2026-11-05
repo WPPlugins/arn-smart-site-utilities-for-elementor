@@ -1,0 +1,111 @@
+/*
+ * ARN Utilities → Forms (VDX-F-050): status pills, the count on the Entries
+ * tab, the two boxes of an entry.
+ */
+
+.arnsmesu-forms-muted {
+	color: #646970;
+}
+
+.arnsmesu-forms-count {
+	display: inline-block;
+	min-width: 18px;
+	margin-inline-start: 4px;
+	padding: 0 6px;
+	border-radius: 9px;
+	background: #d63638;
+	color: #fff;
+	font-size: 11px;
+	line-height: 18px;
+	text-align: center;
+}
+
+.arnsmesu-forms-pill {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	color: #3c434a;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.arnsmesu-forms-pill--new {
+	background: #e5f0fa;
+	color: #135e96;
+}
+
+.arnsmesu-forms-pill--spam {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+/* The language of an entry on a multilingual site (VDX-D-03) */
+.arnsmesu-forms-lang {
+	display: inline-flex;
+	gap: 5px;
+	align-items: center;
+	padding: 0 7px;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	background: #fff;
+	font-size: 12px;
+	line-height: 20px;
+	white-space: nowrap;
+}
+
+.arnsmesu-forms-flag {
+	flex: none;
+	width: 18px;
+	height: 12px;
+	border-radius: 1px;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+	object-fit: cover;
+}
+
+.arnsmesu-forms-entry {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+	gap: 20px;
+	align-items: start;
+}
+
+.arnsmesu-forms-box-title {
+	margin: 0;
+	padding: 10px 12px;
+	border-bottom: 1px solid #f0f0f1;
+	font-size: 14px;
+}
+
+.arnsmesu-forms-kv {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.arnsmesu-forms-kv th,
+.arnsmesu-forms-kv td {
+	padding: 10px 12px;
+	border-bottom: 1px solid #f0f0f1;
+	text-align: start;
+	vertical-align: top;
+}
+
+.arnsmesu-forms-kv th {
+	width: 30%;
+	color: #50575e;
+	font-weight: 600;
+}
+
+.arnsmesu-forms-entry-meta p {
+	margin: 0 0 8px;
+}
+
+.arnsmesu-forms-entry-actions .button {
+	margin-block-end: 4px;
+}
+
+@media (max-width: 782px) {
+	.arnsmesu-forms-entry {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

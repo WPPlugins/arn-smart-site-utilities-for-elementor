@@ -34,5 +34,6 @@ ARNSMESU_Admin_Notes::render_panel();
 ARNSMESU_Preview_Links::render_panel();
 ARNSMESU_Site_Banner::render_panel();
 ARNSMESU_News::render_panel();
+ARNSMESU_Push::render_panel();
 ARNSMESU_Search_Replace::render_panel();
 } )();

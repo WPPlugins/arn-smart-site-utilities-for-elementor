@@ -1,0 +1,141 @@
+/**
+ * Shipping on the product page (VDX-F-044): the box under "Add to cart".
+ * Logical properties, so the box follows right-to-left pages.
+ */
+
+.arnsmesu-ship {
+	margin-block: 12px;
+	border: 1px solid var(--vendix-color-border, #dcdcde);
+	border-radius: 8px;
+}
+
+.arnsmesu-ship[hidden],
+.arnsmesu-ship__form[hidden] {
+	display: none;
+}
+
+.arnsmesu-ship__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding-block: 10px;
+	padding-inline: 14px;
+}
+
+.arnsmesu-ship__title {
+	color: var(--vendix-color-heading, inherit);
+}
+
+.arnsmesu-ship__toggle {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--vendix-color-primary, currentColor);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	text-align: start;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.arnsmesu-ship__toggle:hover,
+.arnsmesu-ship__toggle:focus {
+	background: none;
+	color: var(--vendix-color-primary, currentColor);
+	text-decoration: none;
+}
+
+.arnsmesu-ship__body {
+	padding-inline: 14px;
+}
+
+.arnsmesu-ship__form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-block-end: 12px;
+}
+
+.arnsmesu-ship__result {
+	padding-block-end: 12px;
+}
+
+.arnsmesu-ship__result:empty {
+	display: none;
+}
+
+.arnsmesu-ship__form .form-row {
+	width: auto;
+	margin: 0;
+	padding: 0;
+}
+
+.arnsmesu-ship__form label {
+	display: block;
+	font-size: 13px;
+}
+
+.arnsmesu-ship__form select,
+.arnsmesu-ship__form input.input-text {
+	width: 100%;
+	min-height: 44px;
+	box-sizing: border-box;
+}
+
+.arnsmesu-ship__full,
+.arnsmesu-ship__actions {
+	grid-column: 1 / -1;
+}
+
+.arnsmesu-ship__actions {
+	margin: 0;
+}
+
+.arnsmesu-ship__rates {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-ship__rates li {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 2px 12px;
+	padding-block: 8px;
+	border-block-start: 1px solid var(--vendix-color-border, #dcdcde);
+	font-size: 14px;
+}
+
+.arnsmesu-ship__rates li:first-child {
+	border-block-start: 0;
+}
+
+.arnsmesu-ship__rate-name,
+.arnsmesu-ship__rate-cost {
+	color: var(--vendix-color-heading, inherit);
+	font-weight: 600;
+}
+
+.arnsmesu-ship__free,
+.arnsmesu-ship__note {
+	margin-block: 8px 0;
+	color: var(--vendix-color-muted, #646970);
+	font-size: 13px;
+}
+
+.arnsmesu-ship__error {
+	margin: 0;
+	color: var(--vendix-color-danger, #b32d2e);
+	font-size: 14px;
+}
+
+@media (max-width: 480px) {
+	.arnsmesu-ship__form {
+		grid-template-columns: 1fr;
+	}
+}

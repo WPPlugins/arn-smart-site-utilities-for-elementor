@@ -6,6 +6,9 @@
  *   editor  assets/js/hf-builder.js: structure tree, settings forms drawn from
  *           ARNSMESU_HF_Model schemas, display rules, live preview of the real
  *           site in a frame (the unsaved model is kept per user for a short time)
+ *   pages   the "Header & Footer" box of the edit screens and the same choice in
+ *           Elementor's page settings: the header and footer of one page before
+ *           the display rules (VDX-F-054; ARNSMESU_HF_Rules::PAGE_META)
  *
  * @package ARN_Smart_Elementor_Site_Utilities
  */
@@ -19,12 +22,23 @@ final class ARNSMESU_HF_Admin {
 	const NONCE = 'arnsmesu_hf';
 	const CAP   = 'edit_theme_options';
 
+	/** Nonce action of the box on the edit screens (with the post ID) and the fields of its form. */
+	const PAGE_NONCE = 'arnsmesu_hf_page_choice';
+	const PAGE_FIELD = 'arnsmesu_hf_page';
+
+	/** Elementor page setting of a type: this prefix and header or footer. */
+	const PAGE_SETTING = 'arnsmesu_hf_';
+
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 20 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'admin_post_arnsmesu_hf_action', array( __CLASS__, 'list_action' ) );
 		add_action( 'wp_ajax_arnsmesu_hf_save', array( __CLASS__, 'ajax_save' ) );
 		add_action( 'wp_ajax_arnsmesu_hf_preview', array( __CLASS__, 'ajax_preview' ) );
+		add_action( 'add_meta_boxes', array( __CLASS__, 'page_box_add' ) );
+		add_action( 'save_post', array( __CLASS__, 'page_box_save' ) );
+		add_action( 'elementor/documents/register_controls', array( __CLASS__, 'elementor_controls' ) );
+		add_action( 'elementor/document/after_save', array( __CLASS__, 'elementor_save' ), 10, 2 );
 	}
 
 	public static function menu() {
@@ -104,9 +118,12 @@ final class ARNSMESU_HF_Admin {
 				'fields' => $type['fields'],
 			);
 		}
+		$languages = self::plugin_languages();
+		$types     = self::multilingual_fields( $types, $languages );
+		$locations = self::location_choices();
 		// The pages, posts and terms the rules name, a query each, before their names (ruleNames).
 		ARNSMESU_Condition_Picker::prime( array( $editing['rules'] ) );
-		return array(
+		$data = array(
 			'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
 			'nonce'      => wp_create_nonce( self::NONCE ),
 			'listUrl'    => ARNSMESU_HF::list_url(),
@@ -127,6 +144,7 @@ final class ARNSMESU_HF_Admin {
 			),
 			'mobileHidden' => ARNSMESU_HF_Model::MOBILE_HIDDEN,
 			'menus'      => $menus,
+			'locations'  => $locations,
 			'ruleChoices' => ARNSMESU_HF_Rules::choices(),
 			// Names of the pages and terms the rules name (post:<ID>, term:<ID>): rule => label, context, missing.
 			'ruleNames'  => (object) ARNSMESU_Condition_Picker::names( $editing['rules'] ),
@@ -185,6 +203,162 @@ final class ARNSMESU_HF_Admin {
 				'previewPage'  => __( 'Preview page', 'arn-smart-site-utilities-for-elementor' ),
 			),
 		);
+		if ( $languages ) {
+			// The menu of each location in each language, under the "Location" field.
+			$data['locationMenus']          = self::location_menus( $locations, $languages );
+			$data['i18n']['locationNow']    = sprintf(
+				/* translators: %s: WPML or Polylang. */
+				__( '%s gives this location a menu in each language (Appearance → Menus → Manage Locations). Now:', 'arn-smart-site-utilities-for-elementor' ),
+				self::plugin_name()
+			);
+			$data['i18n']['locationNoMenu'] = sprintf(
+				/* translators: %s: native name of the default language of the site, for example English. */
+				__( 'no menu yet (the %s one shows)', 'arn-smart-site-utilities-for-elementor' ),
+				reset( $languages )
+			);
+			$data['i18n']['locationEmpty']  = __( 'no menu yet', 'arn-smart-site-utilities-for-elementor' );
+		}
+		return $data;
+	}
+
+	/* Multilingual sites (VDX-D-03) -------------------------------------- */
+
+	/** WPML or Polylang, as the notes of the builder name it. */
+	private static function plugin_name() {
+		return 'polylang' === ARNSMESU_Multilingual::plugin() ? 'Polylang' : 'WPML';
+	}
+
+	/**
+	 * The languages of WPML or Polylang: code => native name, the default language first;
+	 * empty without a multilingual plugin.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function plugin_languages() {
+		if ( ! class_exists( 'ARNSMESU_Multilingual' ) || ! ARNSMESU_Multilingual::active() ) {
+			return array();
+		}
+		$names = array();
+		if ( 'polylang' === ARNSMESU_Multilingual::plugin() ) {
+			$slugs = function_exists( 'pll_languages_list' ) ? (array) pll_languages_list( array( 'fields' => 'slug' ) ) : array();
+			$found = function_exists( 'pll_languages_list' ) ? (array) pll_languages_list( array( 'fields' => 'name' ) ) : array();
+			if ( count( $slugs ) === count( $found ) ) {
+				$names = array_combine( array_map( array( 'ARNSMESU_Multilingual', 'normalize' ), $slugs ), $found );
+			}
+		} else {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter.
+			foreach ( (array) apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) ) as $code => $language ) {
+				$names[ ARNSMESU_Multilingual::normalize( $code ) ] = isset( $language['native_name'] ) ? (string) $language['native_name'] : '';
+			}
+		}
+		$languages = array();
+		foreach ( ARNSMESU_Multilingual::languages() as $code ) {
+			$languages[ $code ] = ! empty( $names[ $code ] ) ? $names[ $code ] : strtoupper( $code );
+		}
+		return $languages;
+	}
+
+	/**
+	 * The fields that follow the multilingual plugin (mock-up parts 5 and 6). With WPML or
+	 * Polylang: "Labels" of the language switch says that names shorten on phones, the switch's
+	 * own list is off and names the plugin's languages, and a new Menu element starts with the
+	 * theme menu location (layouts keep the model's default, "A menu"). Without one: no "Labels"
+	 * (the own list has no names or flags), and "Menu source" shows only to an element that uses
+	 * a location already, so it can be switched back. A field's sixth part is a note for the
+	 * builder: help text, and whether the field is off.
+	 *
+	 * @param array $types     Element types for the builder.
+	 * @param array $languages plugin_languages().
+	 * @return array
+	 */
+	private static function multilingual_fields( array $types, array $languages ) {
+		if ( ! $languages ) {
+			unset( $types['language']['fields']['labels'] );
+			foreach ( $types as $type => $definition ) {
+				if ( isset( $definition['fields']['menu_source'] ) ) {
+					$types[ $type ]['fields']['menu_source'][4] = array( 'menu_source' => 'location' );
+				}
+			}
+			return $types;
+		}
+		$types['language']['fields']['labels'] += array( 4 => null );
+		$types['language']['fields']['labels'][5] = array( 'help' => __( 'On phones, names are shortened to codes so the header keeps one line.', 'arn-smart-site-utilities-for-elementor' ) );
+		$types['language']['fields']['items']    += array(
+			3 => array(),
+			4 => null,
+		);
+		$types['language']['fields']['items'][5]  = array(
+			'help'     => sprintf(
+				/* translators: 1: WPML or Polylang, 2: native names of the languages of the site, for example "English, العربية". */
+				__( '%1$s is active: its languages are used (%2$s).', 'arn-smart-site-utilities-for-elementor' ),
+				self::plugin_name(),
+				implode( ', ', $languages )
+			),
+			'disabled' => true,
+		);
+		$types['menu']['fields']['menu_source'][2] = 'location';
+		return $types;
+	}
+
+	/**
+	 * The theme menu locations for the "Location" field, as groups array( label, pairs of
+	 * array( value, label ) ): the active theme's, then the plugin's own (registered while WPML
+	 * or Polylang runs). Polylang's copies of a location for each language on its menu screen
+	 * (location___ar) are left out.
+	 *
+	 * @return array
+	 */
+	private static function location_choices() {
+		$own_keys = ARNSMESU_HF::menu_locations();
+		$theme    = array();
+		$own      = array();
+		foreach ( get_registered_nav_menus() as $location => $label ) {
+			if ( false !== strpos( $location, '___' ) ) {
+				continue;
+			}
+			if ( isset( $own_keys[ $location ] ) ) {
+				$own[] = array( (string) $location, $label );
+			} else {
+				$theme[] = array( (string) $location, $label );
+			}
+		}
+		$groups = array();
+		if ( $theme ) {
+			/* translators: %s: name of the active theme. */
+			$groups[] = array( sprintf( __( 'Theme (%s)', 'arn-smart-site-utilities-for-elementor' ), wp_get_theme()->get( 'Name' ) ), $theme );
+		}
+		if ( $own ) {
+			$groups[] = array( __( 'ARN Utilities Header & Footer', 'arn-smart-site-utilities-for-elementor' ), $own );
+		}
+		return $groups;
+	}
+
+	/**
+	 * The menu of each location in each language, for the note under the "Location" field:
+	 * location => array( array( language name, code, menu ), … ). The menu is its name; '' for a
+	 * language without a menu of its own in the location, where the default language's shows;
+	 * false while the location has no menu in the default language either.
+	 *
+	 * @param array $locations location_choices().
+	 * @param array $languages plugin_languages().
+	 * @return array
+	 */
+	private static function location_menus( array $locations, array $languages ) {
+		$default = ARNSMESU_Multilingual::default_language();
+		$out     = array();
+		foreach ( $locations as $group ) {
+			foreach ( $group[1] as $pair ) {
+				$saved = ARNSMESU_HF::saved_location_menu( $pair[0] );
+				$rows  = array();
+				foreach ( $languages as $code => $name ) {
+					$menu   = $saved ? ARNSMESU_Multilingual::object_id( $saved, 'nav_menu', $code ) : 0;
+					$object = $menu && ( $code === $default || $menu !== $saved ) ? wp_get_nav_menu_object( $menu ) : false;
+					$rows[] = array( $name, $code, $object ? $object->name : ( $saved ? '' : false ) );
+				}
+				$out[ $pair[0] ] = $rows;
+			}
+		}
+		return $out;
 	}
 
 	/* Screens ------------------------------------------------------------ */
@@ -320,6 +494,258 @@ final class ARNSMESU_HF_Admin {
 		}
 		wp_safe_redirect( ARNSMESU_HF::list_url() );
 		exit;
+	}
+
+	/* The choice on a page (VDX-F-054) ----------------------------------- */
+
+	/** Post types with the box: public ones with an edit screen, without media and Elementor templates. */
+	public static function page_types() {
+		$types = get_post_types(
+			array(
+				'public'  => true,
+				'show_ui' => true,
+			)
+		);
+		unset( $types['attachment'], $types['elementor_library'] );
+		return array_values( $types );
+	}
+
+	/**
+	 * The choices of a type for a post, as value => label: the display rules
+	 * (with the layout they choose for the post now), none, then the published
+	 * layouts of the type by title.
+	 *
+	 * @param string  $type header or footer.
+	 * @param WP_Post $post Post being edited.
+	 * @return array<string,string>
+	 */
+	public static function page_choices( $type, WP_Post $post ) {
+		$now    = ARNSMESU_HF_Rules::rules_choice_for( $post, $type );
+		$choice = array(
+			/* translators: %s: name of the header or footer the display rules show on this page, or "none". */
+			''                          => sprintf( __( 'By display rules (now: %s)', 'arn-smart-site-utilities-for-elementor' ), $now ? self::layout_title( $now['id'] ) : __( 'none', 'arn-smart-site-utilities-for-elementor' ) ),
+			ARNSMESU_HF_Rules::PAGE_NONE => 'footer' === $type ? __( 'None (the theme\'s own footer)', 'arn-smart-site-utilities-for-elementor' ) : __( 'None (the theme\'s own header)', 'arn-smart-site-utilities-for-elementor' ),
+		);
+		$ids    = array_map(
+			static function ( $layout ) {
+				return (int) $layout['id'];
+			},
+			ARNSMESU_HF::index( $type )
+		);
+		if ( ! $ids ) {
+			return $choice;
+		}
+		$layouts = get_posts(
+			array(
+				'post_type'      => ARNSMESU_HF::POST_TYPE,
+				'post_status'    => 'publish',
+				'post__in'       => $ids,
+				'orderby'        => 'title',
+				'order'          => 'ASC',
+				'posts_per_page' => count( $ids ),
+				'no_found_rows'  => true,
+			)
+		);
+		foreach ( $layouts as $layout ) {
+			$choice[ (string) $layout->ID ] = self::layout_title( $layout->ID );
+		}
+		return $choice;
+	}
+
+	/** Title of a layout for the lists; "#ID" without one. */
+	private static function layout_title( $layout_id ) {
+		$title = get_the_title( $layout_id );
+		return '' !== $title ? $title : '#' . (int) $layout_id;
+	}
+
+	/**
+	 * The value kept for a choice: '' (the display rules decide; the meta goes),
+	 * ARNSMESU_HF_Rules::PAGE_NONE, or the ID of a published layout of the type.
+	 *
+	 * @param string $type header or footer.
+	 * @param mixed  $raw  Value sent by the box or by Elementor.
+	 * @return string
+	 */
+	public static function page_choice_value( $type, $raw ) {
+		$raw = is_scalar( $raw ) ? trim( (string) $raw ) : '';
+		if ( ARNSMESU_HF_Rules::PAGE_NONE === $raw ) {
+			return $raw;
+		}
+		if ( '' === $raw || ! ctype_digit( $raw ) ) {
+			return '';
+		}
+		foreach ( ARNSMESU_HF::index( $type ) as $layout ) {
+			if ( (int) $layout['id'] === (int) $raw ) {
+				return (string) (int) $raw;
+			}
+		}
+		return '';
+	}
+
+	/** Write one choice; "by display rules" and a value that is not a choice remove the meta. */
+	private static function save_page_choice( $post_id, $type, $raw ) {
+		$value = self::page_choice_value( $type, $raw );
+		$key   = ARNSMESU_HF_Rules::PAGE_META[ $type ];
+		if ( '' === $value ) {
+			delete_post_meta( $post_id, $key );
+		} else {
+			update_post_meta( $post_id, $key, $value );
+		}
+	}
+
+	/**
+	 * Whether the Page Layout box of the Vendix theme hides the header or the
+	 * footer of the post: the theme keeps hiding it, whatever is chosen here.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return array<string,bool> header and footer.
+	 */
+	private static function theme_hides( $post_id ) {
+		$options = function_exists( 'vendix_theme_page_options_of' ) ? (array) vendix_theme_page_options_of( $post_id ) : array();
+		return array(
+			'header' => 'hide' === ( $options['header'] ?? '' ),
+			'footer' => 'hide' === ( $options['footer'] ?? '' ),
+		);
+	}
+
+	/** The theme's note of a hidden part, for the box and the Elementor panel. */
+	private static function theme_hides_note( $type ) {
+		return 'footer' === $type ? __( 'The theme\'s Page Layout hides the footer on this page.', 'arn-smart-site-utilities-for-elementor' ) : __( 'The theme\'s Page Layout hides the header on this page.', 'arn-smart-site-utilities-for-elementor' );
+	}
+
+	public static function page_box_add() {
+		foreach ( self::page_types() as $post_type ) {
+			add_meta_box( 'arnsmesu-hf-page', __( 'Header & Footer', 'arn-smart-site-utilities-for-elementor' ), array( __CLASS__, 'page_box' ), $post_type, 'side', 'default' );
+		}
+	}
+
+	/** The box: a list per type, the saved choice selected. */
+	public static function page_box( WP_Post $post ) {
+		wp_nonce_field( self::PAGE_NONCE . '-' . $post->ID, self::PAGE_FIELD . '_nonce' );
+		$hides = self::theme_hides( $post->ID );
+		$names = array(
+			'header' => __( 'Header', 'arn-smart-site-utilities-for-elementor' ),
+			'footer' => __( 'Footer', 'arn-smart-site-utilities-for-elementor' ),
+		);
+		foreach ( ARNSMESU_HF_Rules::PAGE_META as $type => $key ) {
+			$current = (string) get_post_meta( $post->ID, $key, true );
+			$id      = 'arnsmesu-hf-page-' . $type;
+			echo '<p class="post-attributes-label-wrapper"><label class="post-attributes-label" for="' . esc_attr( $id ) . '">' . esc_html( $names[ $type ] ) . '</label></p>';
+			echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( self::PAGE_FIELD . '[' . $type . ']' ) . '" class="widefat">';
+			foreach ( self::page_choices( $type, $post ) as $value => $label ) {
+				echo '<option value="' . esc_attr( $value ) . '"' . selected( $current, (string) $value, false ) . '>' . esc_html( $label ) . '</option>';
+			}
+			echo '</select>';
+			if ( $hides[ $type ] ) {
+				echo '<div class="notice notice-warning inline"><p>' . esc_html( self::theme_hides_note( $type ) ) . '</p></div>';
+			}
+		}
+		echo '<p class="description">' . esc_html__( 'The choice on this page comes before the display rules of the layouts.', 'arn-smart-site-utilities-for-elementor' ) . '</p>';
+	}
+
+	/** save_post: the box of the edit screen. */
+	public static function page_box_save( $post_id ) {
+		$nonce = isset( $_POST[ self::PAGE_FIELD . '_nonce' ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::PAGE_FIELD . '_nonce' ] ) ) : '';
+		if ( '' === $nonce || ! wp_verify_nonce( $nonce, self::PAGE_NONCE . '-' . $post_id ) ) {
+			return;
+		}
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		// Each value is checked against the choices in page_choice_value().
+		$posted = isset( $_POST[ self::PAGE_FIELD ] ) && is_array( $_POST[ self::PAGE_FIELD ] ) ? wp_unslash( $_POST[ self::PAGE_FIELD ] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		foreach ( array_keys( ARNSMESU_HF_Rules::PAGE_META ) as $type ) {
+			self::save_page_choice( $post_id, $type, isset( $posted[ $type ] ) ? $posted[ $type ] : '' );
+		}
+	}
+
+	/**
+	 * The same choice in Elementor's page settings. The default of each list is
+	 * the saved meta, and elementor_save() keeps no copy in the page settings,
+	 * so the box of the edit screen and the panel always show the same value.
+	 *
+	 * @param \Elementor\Core\Base\Document $document Document whose controls are registered.
+	 */
+	public static function elementor_controls( $document ) {
+		if ( ! $document instanceof \Elementor\Core\Base\Document ) {
+			return;
+		}
+		$post = get_post( $document->get_main_id() );
+		if ( ! $post instanceof WP_Post || ! in_array( $post->post_type, self::page_types(), true ) ) {
+			return;
+		}
+		$hides = self::theme_hides( $post->ID );
+		$document->start_controls_section(
+			'arnsmesu_hf_page_section',
+			array(
+				'label' => __( 'Header & Footer', 'arn-smart-site-utilities-for-elementor' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_SETTINGS,
+			)
+		);
+		foreach ( ARNSMESU_HF_Rules::PAGE_META as $type => $key ) {
+			$document->add_control(
+				self::PAGE_SETTING . $type,
+				array(
+					'label'   => 'footer' === $type ? __( 'Footer', 'arn-smart-site-utilities-for-elementor' ) : __( 'Header', 'arn-smart-site-utilities-for-elementor' ),
+					'type'    => \Elementor\Controls_Manager::SELECT,
+					'options' => self::page_choices( $type, $post ),
+					'default' => self::page_choice_value( $type, get_post_meta( $post->ID, $key, true ) ),
+				)
+			);
+			if ( $hides[ $type ] ) {
+				$document->add_control(
+					self::PAGE_SETTING . $type . '_theme_note',
+					array(
+						'type'            => \Elementor\Controls_Manager::RAW_HTML,
+						'raw'             => esc_html( self::theme_hides_note( $type ) ),
+						'content_classes' => 'elementor-panel-alert elementor-panel-alert-warning',
+					)
+				);
+			}
+		}
+		$document->add_control(
+			'arnsmesu_hf_page_note',
+			array(
+				'type'            => \Elementor\Controls_Manager::RAW_HTML,
+				'raw'             => esc_html__( 'The same choice as the Header & Footer box of the edit screen. It comes before the display rules of the layouts.', 'arn-smart-site-utilities-for-elementor' ),
+				'content_classes' => 'elementor-descriptor',
+			)
+		);
+		$document->end_controls_section();
+	}
+
+	/**
+	 * elementor/document/after_save: the choice of the page settings goes to the
+	 * post meta and leaves the page settings (see elementor_controls()).
+	 *
+	 * @param \Elementor\Core\Base\Document $document Saved document.
+	 * @param array                         $data     Saved data.
+	 */
+	public static function elementor_save( $document, $data ) {
+		if ( ! $document instanceof \Elementor\Core\Base\Document || empty( $data['settings'] ) || ! is_array( $data['settings'] ) ) {
+			return;
+		}
+		if ( method_exists( $document, 'is_autosave' ) && $document->is_autosave() ) {
+			return;
+		}
+		$post_id = (int) $document->get_main_id();
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		$found = false;
+		foreach ( array_keys( ARNSMESU_HF_Rules::PAGE_META ) as $type ) {
+			if ( array_key_exists( self::PAGE_SETTING . $type, $data['settings'] ) ) {
+				self::save_page_choice( $post_id, $type, $data['settings'][ self::PAGE_SETTING . $type ] );
+				$found = true;
+			}
+		}
+		$settings = get_post_meta( $post_id, '_elementor_page_settings', true );
+		if ( $found && is_array( $settings ) ) {
+			foreach ( array_keys( ARNSMESU_HF_Rules::PAGE_META ) as $type ) {
+				unset( $settings[ self::PAGE_SETTING . $type ] );
+			}
+			update_post_meta( $post_id, '_elementor_page_settings', $settings );
+		}
 	}
 
 	/* AJAX --------------------------------------------------------------- */

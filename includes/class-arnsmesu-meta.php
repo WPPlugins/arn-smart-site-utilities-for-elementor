@@ -284,6 +284,10 @@ final class ARNSMESU_Meta {
 		$is_article = is_singular( 'post' ) || in_array( $schema_type, array( 'Article', 'BlogPosting' ), true );
 		self::meta_tag( 'property', 'og:type', $is_article ? 'article' : 'website' );
 		self::meta_tag( 'property', 'og:title', $social_title ); self::meta_tag( 'property', 'og:description', $social_description ); self::meta_tag( 'property', 'og:url', $canonical ); self::meta_tag( 'property', 'og:site_name', get_bloginfo( 'name' ) ); self::meta_tag( 'property', 'og:locale', str_replace( '-', '_', get_bloginfo( 'language' ) ) );
+		// The languages this page is translated into (WPML, Polylang). Their hreflang links are the multilingual plugin's.
+		foreach ( self::alternate_locales( $post_id ) as $alternate ) {
+			self::meta_tag( 'property', 'og:locale:alternate', $alternate );
+		}
 		if ( $image ) {
 			self::meta_tag( 'property', 'og:image', $image );
 			$image_id = attachment_url_to_postid( $image ); $meta = $image_id ? wp_get_attachment_metadata( $image_id ) : array();
@@ -311,6 +315,50 @@ final class ARNSMESU_Meta {
 		$allowed = $allowed && self::is_enabled( $module, $post_id );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Dynamic hook retains the plugin's established `arnsmesu_` prefix.
 		return (bool) apply_filters( 'arnsmesu_should_output_' . $module, $allowed, $post_id );
+	}
+
+	/**
+	 * The Open Graph locales of the other languages a post has a published
+	 * translation in (VDX-D-03); empty on a single-language site.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return string[]
+	 */
+	private static function alternate_locales( $post_id ) {
+		if ( ! class_exists( 'ARNSMESU_Multilingual' ) ) {
+			return array();
+		}
+		$own     = ARNSMESU_Multilingual::post_language( $post_id );
+		$own     = '' !== $own ? $own : ARNSMESU_Multilingual::current_language();
+		$type    = (string) get_post_type( $post_id );
+		$locales = array();
+		foreach ( ARNSMESU_Multilingual::languages() as $language ) {
+			if ( $language === $own ) {
+				continue;
+			}
+			$translation = ARNSMESU_Multilingual::object_id( $post_id, $type, $language );
+			if ( $translation !== (int) $post_id && 'publish' === get_post_status( $translation ) ) {
+				$locales[] = self::og_locale( $language );
+			}
+		}
+		return array_values( array_unique( $locales ) );
+	}
+
+	/**
+	 * The locale of a language code for Open Graph: the WordPress locale the
+	 * multilingual plugin gives the language (ARNSMESU_Multilingual::locale()),
+	 * else the code in locale form (pt-br → pt_BR).
+	 *
+	 * @param string $language Language code.
+	 * @return string
+	 */
+	private static function og_locale( $language ) {
+		$locale = ARNSMESU_Multilingual::locale( $language );
+		if ( '' !== $locale ) {
+			return $locale;
+		}
+		$parts = explode( '-', $language );
+		return isset( $parts[1] ) ? $parts[0] . '_' . strtoupper( $parts[1] ) : $language;
 	}
 
 	/** Canonical URL shared by SEO, social metadata and JSON-LD. */

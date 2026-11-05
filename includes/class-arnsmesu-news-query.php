@@ -18,12 +18,17 @@ final class ARNSMESU_News_Query {
 	/** Featured image IDs of fetched items, loaded together by prime_images(). */
 	private static $images = array();
 
-	/** Only the query keys of a settings array, cleaned. */
+	/** Only the query keys of a settings array, cleaned; the categories in the visitor's language. */
 	public static function clean( array $s ) {
 		$categories = isset( $s['query_categories'] ) ? (array) $s['query_categories'] : array();
+		$categories = array_values( array_filter( array_map( 'absint', $categories ) ) );
 		$offset     = isset( $s['query_offset'] ) ? $s['query_offset'] : 0;
+		// A translated page keeps its original's settings (VDX-D-03).
+		if ( class_exists( 'ARNSMESU_Multilingual_Ids' ) ) {
+			$categories = ARNSMESU_Multilingual_Ids::ids( $categories, 'category' );
+		}
 		return array(
-			'query_categories' => array_values( array_filter( array_map( 'absint', $categories ) ) ),
+			'query_categories' => $categories,
 			'query_offset'     => min( 50, absint( $offset ) ),
 			'query_image_only' => isset( $s['query_image_only'] ) && 'yes' === $s['query_image_only'] ? 'yes' : '',
 		);

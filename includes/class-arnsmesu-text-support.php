@@ -96,6 +96,42 @@ final class ARNSMESU_Text_Support {
 		return '<bdi dir="' . esc_attr( $direction ) . '">' . esc_html( $value ) . '</bdi>';
 	}
 
+	/**
+	 * The tags for printing WooCommerce's price HTML, or HTML with such prices in
+	 * it, with wp_kses(): post HTML and the <bdi> WooCommerce puts around each
+	 * amount, which wp_kses_post() leaves out. The currency symbol is an isolate
+	 * of its own (dir="auto"); without the <bdi> around the amount a right-to-left
+	 * page puts a symbol of the left side after the number ("25.40$").
+	 *
+	 * @return array[]
+	 */
+	public static function price_allowed_html() {
+		return array_merge(
+			wp_kses_allowed_html( 'post' ),
+			array(
+				'bdi' => array(),
+			)
+		);
+	}
+
+	/**
+	 * woocommerce_kses_notice_allowed_tags: the <bdi> of each amount stays in
+	 * WooCommerce's notices (wc_kses_notice() leaves it out otherwise), as
+	 * price_allowed_html() keeps it for the prices this plugin prints.
+	 *
+	 * @param array $tags Allowed tags of a notice.
+	 * @return array
+	 */
+	public static function notice_allowed_tags( $tags ) {
+		$tags = is_array( $tags ) ? $tags : array();
+
+		if ( ! isset( $tags['bdi'] ) ) {
+			$tags['bdi'] = array();
+		}
+
+		return $tags;
+	}
+
 	/** Allow only our LTR/RTL span, with plain text inside. All other markup is escaped. */
 	public static function controlled_inline_html( $value ) {
 		$value = (string) $value;

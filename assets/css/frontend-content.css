@@ -293,6 +293,13 @@
 	line-height: 1.65;
 	transition: color var(--arnsmesu-feature-transition) ease;
 }
+/* A price or a version under the description (VDX-F-055). */
+.arnsmesu-feature-block__meta {
+	margin-top: 12px;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.4;
+}
 .arnsmesu-feature-block__number  {
 	font-size: 22px;
 	font-weight: 700;
@@ -643,6 +650,20 @@
 }
 .arnsmesu-feature-block--equal-height.arnsmesu-feature-block--image-with-icon .arnsmesu-feature-block__body {
 	align-items: stretch;
+}
+/*
+ * Equal height across widgets (VDX-F-048): a page that gives every card its
+ * own colors puts one-feature Feature Blocks side by side, in one row
+ * container or each in its own column. The card fills the height of its
+ * widget, and a widget that is the only element of its column fills the
+ * column, so the buttons share the bottom line as they do inside one widget.
+ * Widgets with more features keep their own height. Where the container gives
+ * no height, the percentages resolve to auto.
+ */
+.elementor-widget-arnsmesu-feature-block:only-child:has(.arnsmesu-feature-block--equal-height > .arnsmesu-feature-block__item:only-child),
+.elementor-widget-arnsmesu-feature-block:has(.arnsmesu-feature-block--equal-height > .arnsmesu-feature-block__item:only-child) > .elementor-widget-container,
+.arnsmesu-feature-block--equal-height:has(> .arnsmesu-feature-block__item:only-child) {
+	height: 100%;
 }
 .arnsmesu-feature-block__button  {
 	display: inline-flex;

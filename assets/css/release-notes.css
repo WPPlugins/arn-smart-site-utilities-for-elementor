@@ -1,0 +1,248 @@
+/*
+ * ARN Release Notes (VDX-F-053, Pro VDX-P-199): Timeline, Cards and Compact layouts, the tag
+ * filter, the tags and the collapsed releases. Collapsed releases close only
+ * where scripts run; without JavaScript every release stays open.
+ */
+
+.arnsmesu-release-notes {
+	--arnsmesu-release-line: var(--vendix-color-border, #d9dde5);
+	color: var(--vendix-color-text, #374151);
+}
+
+.arnsmesu-release-notes__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 20px;
+}
+
+/* The root class keeps theme button styles off the filter and the toggles. */
+.arnsmesu-release-notes .arnsmesu-release-notes__filters button {
+	padding: 4px 12px;
+	border: 1px solid var(--arnsmesu-release-line);
+	border-radius: 999px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.arnsmesu-release-notes .arnsmesu-release-notes__filters button.is-active {
+	border-color: var(--vendix-color-heading, #111827);
+	background: var(--vendix-color-heading, #111827);
+	color: #fff;
+}
+
+.arnsmesu-release-notes__release {
+	display: grid;
+	grid-template-columns: 180px minmax(0, 1fr);
+	gap: 8px 24px;
+	padding: 20px 0;
+	border-top: 1px solid var(--arnsmesu-release-line);
+	scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 0px) + 16px);
+}
+
+.arnsmesu-release-notes__release[hidden] {
+	display: none;
+}
+
+.arnsmesu-release-notes__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	align-content: start;
+	gap: 4px 8px;
+}
+
+.arnsmesu-release-notes__heading {
+	margin: 0;
+	font-size: inherit;
+}
+
+.arnsmesu-release-notes .arnsmesu-release-notes__toggle {
+	display: grid;
+	justify-items: start;
+	gap: 2px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.arnsmesu-release-notes__version {
+	color: var(--vendix-color-heading, #111827);
+	font-size: 20px;
+	font-weight: 800;
+	line-height: 1.2;
+}
+
+.arnsmesu-release-notes__date,
+.arnsmesu-release-notes__count {
+	color: var(--vendix-color-muted, #6b7280);
+	font-size: 13px;
+}
+
+.arnsmesu-release-notes__count::after {
+	content: " ▾";
+}
+
+.arnsmesu-release-notes__toggle[aria-expanded="true"] .arnsmesu-release-notes__count {
+	display: none;
+}
+
+.arnsmesu-release-notes__anchor {
+	color: #9ca3af;
+	font-size: 14px;
+	text-decoration: none;
+}
+
+.arnsmesu-release-notes__latest {
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--vendix-color-primary, var(--vt-accent, #d71920));
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.arnsmesu-release-notes__title {
+	margin: 0 0 8px;
+	color: var(--vendix-color-heading, #111827);
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.arnsmesu-release-notes__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-release-notes__change {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr);
+	align-items: baseline;
+	gap: 10px;
+	padding: 4px 0;
+}
+
+.arnsmesu-release-notes__change:not([data-tag]) .arnsmesu-release-notes__text {
+	grid-column: 2;
+}
+
+.arnsmesu-release-notes__change[hidden] {
+	display: none;
+}
+
+.arnsmesu-release-notes__tag {
+	justify-self: start;
+	padding: 1px 8px;
+	border-radius: 4px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .03em;
+	text-transform: uppercase;
+}
+
+.arnsmesu-release-notes__tag--new {
+	background: #ecfdf5;
+	color: #047857;
+}
+
+.arnsmesu-release-notes__tag--improved {
+	background: #eff6ff;
+	color: #1d4ed8;
+}
+
+.arnsmesu-release-notes__tag--fixed {
+	background: #fffbeb;
+	color: #b45309;
+}
+
+.arnsmesu-release-notes__tag--removed {
+	background: #f3f4f6;
+	color: #4b5563;
+}
+
+.arnsmesu-release-notes__tag--security {
+	background: #fef2f2;
+	color: #b91c1c;
+}
+
+@media (scripting: enabled) {
+	.arnsmesu-release-notes__release.is-collapsed .arnsmesu-release-notes__body {
+		display: none;
+	}
+}
+
+/* Cards: each release a card, version and date above the changes. */
+.arnsmesu-release-notes--cards .arnsmesu-release-notes__release {
+	display: block;
+	margin-bottom: 14px;
+	padding: 18px 20px;
+	border: 1px solid var(--arnsmesu-release-line);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.arnsmesu-release-notes--cards .arnsmesu-release-notes__meta {
+	margin-bottom: 10px;
+}
+
+.arnsmesu-release-notes--cards .arnsmesu-release-notes__release.is-collapsed .arnsmesu-release-notes__meta {
+	margin-bottom: 0;
+}
+
+.arnsmesu-release-notes--cards .arnsmesu-release-notes__toggle {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+}
+
+/* Compact: one line per release until it opens. */
+.arnsmesu-release-notes--compact .arnsmesu-release-notes__release {
+	display: block;
+	padding: 14px 0;
+}
+
+.arnsmesu-release-notes--compact .arnsmesu-release-notes__toggle {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+}
+
+.arnsmesu-release-notes--compact .arnsmesu-release-notes__version {
+	font-size: 16px;
+}
+
+.arnsmesu-release-notes--compact .arnsmesu-release-notes__body {
+	padding-top: 10px;
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-release-notes__release {
+		display: block;
+	}
+
+	.arnsmesu-release-notes__meta {
+		margin-bottom: 10px;
+	}
+
+	.arnsmesu-release-notes__toggle {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 12px;
+	}
+
+	.arnsmesu-release-notes__filters {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+	}
+}

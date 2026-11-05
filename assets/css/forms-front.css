@@ -1,0 +1,297 @@
+/*
+ * ARN Form (Forms, VDX-F-050): labels above the fields, widths full, half and
+ * one third (one column on phones), the error line under its field, check box
+ * options as buttons, the heading beside the form. Colors come from the Design
+ * System tokens (--vendix-color-*). Loaded only on a page with the widget.
+ */
+
+.arnsmesu-form-wrap {
+	--arnsmesu-form-gap: 16px;
+	--arnsmesu-form-border: var(--vendix-color-border, #d6dae1);
+	--arnsmesu-form-text: var(--vendix-color-text, #1f2933);
+	--arnsmesu-form-muted: var(--vendix-color-muted, #5f6b7a);
+	--arnsmesu-form-accent: var(--vendix-color-primary, var(--vt-accent, #d71920));
+	--arnsmesu-form-danger: var(--vendix-color-danger, #c62828);
+	--arnsmesu-form-success: var(--vendix-color-success, #1b7f4b);
+	color: var(--arnsmesu-form-text);
+}
+
+.arnsmesu-form__intro {
+	margin-block-end: var(--arnsmesu-form-gap);
+}
+
+.arnsmesu-form__heading {
+	margin: 0 0 6px;
+	color: var(--vendix-color-heading, inherit);
+}
+
+.arnsmesu-form__description {
+	margin: 0;
+	color: var(--arnsmesu-form-muted);
+}
+
+.arnsmesu-form__fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--arnsmesu-form-gap);
+}
+
+.arnsmesu-form__field {
+	flex: 1 1 100%;
+	min-width: 0;
+}
+
+.arnsmesu-form__field--w50 {
+	flex-basis: calc(50% - var(--arnsmesu-form-gap) / 2);
+}
+
+.arnsmesu-form__field--w33 {
+	flex-basis: calc(33.333% - var(--arnsmesu-form-gap) * 2 / 3);
+}
+
+.arnsmesu-form__label {
+	display: block;
+	margin: 0 0 6px;
+	padding: 0;
+	font-weight: 600;
+	font-size: 0.95em;
+}
+
+.arnsmesu-form__req {
+	color: var(--arnsmesu-form-accent);
+}
+
+.arnsmesu-form__input {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--arnsmesu-form-border);
+	border-radius: var(--arnsmesu-form-radius, 6px);
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	line-height: 1.4;
+}
+
+/* One height for every one-line control and the button, whatever the theme's line height. */
+input.arnsmesu-form__input,
+select.arnsmesu-form__input {
+	height: 46px;
+	padding-block: 0;
+}
+
+textarea.arnsmesu-form__input {
+	min-height: 120px;
+	resize: vertical;
+}
+
+/* Addresses and numbers read left to right also on right-to-left pages. */
+.arnsmesu-form__input[type="email"],
+.arnsmesu-form__input[type="tel"],
+.arnsmesu-form__input[type="url"] {
+	direction: ltr;
+}
+
+[dir="rtl"] .arnsmesu-form__input[type="email"],
+[dir="rtl"] .arnsmesu-form__input[type="tel"],
+[dir="rtl"] .arnsmesu-form__input[type="url"] {
+	text-align: right;
+}
+
+.arnsmesu-form__input:focus,
+.arnsmesu-form__choice input:focus-visible + span,
+.arnsmesu-form__check input:focus-visible {
+	outline: 2px solid var(--arnsmesu-form-accent);
+	outline-offset: 1px;
+}
+
+.arnsmesu-form__choices {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.arnsmesu-form__choice {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-block-end: 6px;
+}
+
+.arnsmesu-form__choices--chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.arnsmesu-form__choices--chips .arnsmesu-form__label {
+	flex-basis: 100%;
+}
+
+.arnsmesu-form__choices--chips .arnsmesu-form__choice {
+	position: relative;
+	margin: 0;
+}
+
+.arnsmesu-form__choices--chips .arnsmesu-form__choice input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.arnsmesu-form__choices--chips .arnsmesu-form__choice span {
+	display: inline-block;
+	padding: 8px 14px;
+	border: 1px solid var(--arnsmesu-form-border);
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+.arnsmesu-form__choices--chips .arnsmesu-form__choice input:checked + span {
+	border-color: var(--arnsmesu-form-accent);
+	background: color-mix(in srgb, var(--arnsmesu-form-accent) 10%, #fff);
+	color: var(--arnsmesu-form-accent);
+}
+
+.arnsmesu-form__check {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.arnsmesu-form__check input {
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+	margin: 0.15em 0 0;
+}
+
+.arnsmesu-form__check .privacy-policy-link {
+	color: var(--arnsmesu-form-accent);
+}
+
+.arnsmesu-form__field.is-error .arnsmesu-form__input,
+.arnsmesu-form__field.is-error .arnsmesu-form__choices--chips span {
+	border-color: var(--arnsmesu-form-danger);
+}
+
+/* The focused wrong field (the script focuses the first one) stays red. */
+.arnsmesu-form__field.is-error .arnsmesu-form__input:focus {
+	outline-color: var(--arnsmesu-form-danger);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--arnsmesu-form-danger) 15%, transparent);
+}
+
+.arnsmesu-form__field.is-error .arnsmesu-form__check input {
+	outline: 2px solid var(--arnsmesu-form-danger);
+	outline-offset: 1px;
+}
+
+.arnsmesu-form__error {
+	margin: 6px 0 0;
+	color: var(--arnsmesu-form-danger);
+	font-size: 0.875rem;
+}
+
+.arnsmesu-form__hp {
+	position: absolute;
+	inset-inline-start: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.arnsmesu-form__actions {
+	flex-basis: 100%;
+}
+
+.arnsmesu-form__submit {
+	min-height: 46px;
+	padding: 10px 22px;
+	line-height: 1.4;
+	border: 0;
+	border-radius: var(--arnsmesu-form-radius, 6px);
+	background: var(--arnsmesu-form-button, var(--arnsmesu-form-accent));
+	color: var(--arnsmesu-form-button-text, #fff);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.arnsmesu-form.is-sending .arnsmesu-form__submit {
+	opacity: 0.7;
+	cursor: progress;
+}
+
+.arnsmesu-form__status {
+	margin: 12px 0 0;
+	color: var(--arnsmesu-form-danger);
+}
+
+.arnsmesu-form__success {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px 18px;
+	border: 1px solid var(--arnsmesu-form-success);
+	border-radius: var(--arnsmesu-form-radius, 6px);
+	background: color-mix(in srgb, var(--arnsmesu-form-success) 8%, #fff);
+}
+
+/* The script focuses the box so screen readers read it; a ring only for keyboard users. */
+.arnsmesu-form__success:focus {
+	outline: none;
+}
+
+.arnsmesu-form__success:focus-visible {
+	outline: 2px solid var(--arnsmesu-form-success);
+	outline-offset: 2px;
+}
+
+.arnsmesu-form__success p {
+	margin: 0;
+}
+
+.arnsmesu-form__success-title {
+	font-weight: 700;
+}
+
+.arnsmesu-form__success-title + p {
+	margin-block-start: 2px;
+}
+
+.arnsmesu-form__success-icon {
+	color: var(--arnsmesu-form-success);
+	font-size: 1.4em;
+	line-height: 1;
+}
+
+/* The heading beside the form. */
+.arnsmesu-form-wrap--inline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--arnsmesu-form-gap) 32px;
+}
+
+.arnsmesu-form-wrap--inline .arnsmesu-form__intro {
+	flex: 1 1 240px;
+	margin: 0;
+}
+
+.arnsmesu-form-wrap--inline .arnsmesu-form {
+	flex: 2 1 320px;
+}
+
+@media (max-width: 600px) {
+	.arnsmesu-form__field--w50,
+	.arnsmesu-form__field--w33 {
+		flex-basis: 100%;
+	}
+
+	.arnsmesu-form__submit {
+		width: 100%;
+	}
+}

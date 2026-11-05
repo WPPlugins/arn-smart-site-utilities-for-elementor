@@ -1,0 +1,27 @@
+/*
+ * Products → Questions (class-arnsmesu-woo-questions-list.php): the answer
+ * field and its buttons in each row.
+ */
+.arnsmesu-questions-admin .column-question {
+	width: 32%;
+}
+
+.arnsmesu-questions-admin .column-product {
+	width: 18%;
+}
+
+.arnsmesu-questions-admin__asker {
+	margin: 0.4em 0 0;
+	color: #646970;
+}
+
+.arnsmesu-questions-admin__form textarea {
+	min-height: 4.5em;
+}
+
+.arnsmesu-questions-admin__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 6px 0 0;
+}

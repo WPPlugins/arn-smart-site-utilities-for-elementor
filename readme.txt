@@ -4,141 +4,147 @@ Tags: elementor addons, elementor widgets, seo, schema, woocommerce
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-29 Elementor widgets, company data, a design system, 3,800 icons, SEO, a header and footer builder, WooCommerce tools and review-first AI media.
+33 Elementor widgets, company data, a design system, 3,800 icons, SEO, a header and footer builder, WooCommerce tools and review-first AI media.
 
 == Description ==
 
 **ARN Smart Site Utilities for Elementor** is the free website foundation of the Vendix ecosystem. It combines essential Elementor widgets with centralized business information and practical tools for search visibility, structured data, icons and media management.
 
-Instead of installing a separate plugin for every small website requirement, Site Utilities provides one focused workspace for the features most Elementor websites need every day.
+One focused workspace replaces a separate plugin for every small need.
 
 = ✨ Everything included in Free =
 
-* **Guided Setup** for a business, news or store site, with one-click undo.
-* **29 Elementor widgets**, including three news widgets for news and magazine pages.
-* **Global Company Information**, reused anywhere through **shortcodes and Elementor Dynamic Tags**.
-* **Design System** with brand colors and body and heading fonts for ARN widgets and layouts, or the whole site; Google fonts are downloaded once and served from the site itself.
-* **ARN Smart Icon Manager** with 3,800 unique, font-free icons.
-* **SEO & Visibility Engine** with metadata, a social sharing preview, Schema, XML sitemaps and content readiness analysis.
-* **Header & Footer Builder** with display rules and live preview; it works with the Vendix theme.
-* **AI Media Intelligence** with review-first suggestions, through **Settings → ARN Free AI**, the shared AI connection of ARN Free plugins (provider, your own API key stored encrypted, model, prices, usage and monthly limits).
-* **Smart Features:** Search & Replace, Admin Notes, Draft Preview Links, Disable Comments, Site Banner and Quick Menu.
-* **WooCommerce Tools:** Store Type and Product Identifiers & Cost with tax-aware profit-margin tracking.
-* **Responsive, RTL/LTR and accessibility-aware output**, with modular loading so optional systems and large icon packs load only when required.
-* **No license key and no private updater.** Free updates use the normal WordPress repository workflow.
+* **Guided Setup** with one-click undo.
+* **33 Elementor widgets**, with news widgets and the ARN Form.
+* **Company Information** with shortcodes and Dynamic Tags.
+* **Design System**: brand colors and body and heading fonts for ARN widgets or the whole site; Google fonts are downloaded once and served from the site.
+* **ARN Smart Icon Manager** with 3,800 font-free icons.
+* **SEO & Visibility Engine**, **Header & Footer Builder** and review-first **AI Media Intelligence**.
+* **Smart Features** and **WooCommerce Tools**.
+* **Responsive, RTL/LTR and accessibility-aware output**; optional systems load only when required.
+* **No license key and no private updater**: updates come through the WordPress repository.
 
 = 🧭 Guided Setup =
 
-**ARN Utilities → Setup** opens once after the first activation and sets up a site in about five minutes. The Vendix theme's welcome page leads to it too.
+**ARN Utilities → Setup** opens once after the first activation (the Vendix theme's welcome page leads to it too) and sets up a site in about five minutes.
 
-* Pick Business, News & Magazine or Online Store; the setup turns on the features that kind of site needs. Advanced levels and a fully custom setup are part of Vendix Pro.
-* Choose one of six color palettes and four font pairs (or keep your current colors), fill in your company details once, and optionally add sample pages, a Main menu and a simple header and footer. For an online store, WooCommerce is installed and activated only when you click.
-* **Undo setup** brings your earlier settings back and moves the pages and layouts the setup made to the Trash. Your posts, products, orders, existing pages and menus are never touched.
+* Pick Business, News & Magazine or Online Store to turn on the features that kind of site needs.
+* Choose one of six palettes and four font pairs (or keep your colors), enter company details once, and optionally add sample pages, a Main menu and a simple header and footer. WooCommerce is installed and activated only when you click.
+* **Undo setup** restores your earlier settings and moves the pages and layouts it made to the Trash; posts, products, orders, existing pages and menus are never touched.
 
-= 🧩 29 Elementor widgets =
+= 🧩 33 Elementor widgets =
 
-All widgets appear inside the **ARN Smart Site Utilities** category in Elementor. New widgets come with a short sample story and drawings, so a page looks finished before you change the text.
+Widgets sit in the **ARN Smart Site Utilities** Elementor category and start with sample text and drawings, so a page looks finished before you edit it.
 
 * **Headings and text:** Advanced Heading, Icon Heading, List Block, Smart Text Editor.
 * **Hero and calls to action:** Hero Slider, Button, CTA, Counter, Feature Block, Process / Timeline, Pricing Table.
-* **People and trust:** Testimonials, Team Members, Logo Carousel.
-* **Company and contact:** Company Information, Contact Cards, Get in Touch, Business Hours.
-* **Site parts:** Navigation Menu, Header Search, Header Tools, Site Logo, Breadcrumbs.
-* **Content and media:** Post / Content Grid, FAQ, Responsive Image.
+* **People and trust:** Testimonials, Team Members, Logo Carousel, Rating Badge.
+* **Company and contact:** Company Information, Contact Cards, Get in Touch, Business Hours, ARN Form.
+* **Site parts:** Navigation Menu, Header Search, Header Tools, Site Logo, Breadcrumbs, Announcement Bar.
+* **Content and media:** Post / Content Grid, FAQ, Responsive Image, Release Notes.
 * **News widgets** (Smart Features → News Widgets, off by default): Section Header, News Blocks, News Ticker.
 
-The four site widgets — Navigation Menu, Header Search, Header Tools and Site Logo — work in any theme or Elementor layout and do not need the plugin's own Header & Footer Builder. What each widget does is listed in the FAQ.
+Site Utilities runs on other themes too; it is developed and tested with the Vendix theme, where it fits best. The FAQ describes each widget.
 
 = 🧱 Header & Footer Builder =
 
 Build site headers and footers under **ARN Utilities → Header & Footer** without a page builder template.
 
 * Rows and columns with logo, menu, mobile menu, search, button, text, contact, social, language, account, cart, wishlist, copyright, image, HTML, spacer and divider elements.
-* Display rules for the whole site, the front page, search results, the 404 page, single content or archives, with exclusions; sticky and transparent headers, a mobile panel and live preview.
-* Works with classic and block themes (also on Elementor Full Width pages), with blank page templates such as Elementor Canvas, and with the Vendix theme's own header and footer places.
-* Keyboard and screen reader friendly: the mobile panel and the search layer keep the focus inside while open, and Escape closes an open sub-menu.
+* Display rules (whole site, front page, search, 404, single content or archives) with exclusions; sticky and transparent headers (kept below a sticky ARN Announcement Bar), a mobile panel and live preview.
+* A page, post or product can pick its own header and footer (by the rules, none or a published layout) on its edit screen or in Elementor's page settings.
+* Works with classic and block themes, Elementor Full Width and Canvas templates, and the Vendix theme's header and footer places.
+* Keyboard and screen reader friendly: the mobile panel and search layer keep the focus inside, and Escape closes a sub-menu.
 
 = 🏢 Company Information, shortcodes and Dynamic Tags =
 
-Enter website, company, contact, legal and social data once under **ARN Utilities → Company Data** and reuse it everywhere: in Site Utilities widgets, through shortcodes in any WordPress or Elementor content, and through Elementor Dynamic Tags in native Elementor widgets.
+Enter website, company, contact, legal and social data once under **ARN Utilities → Company Data** and reuse it in Site Utilities widgets, in any content through shortcodes, and in native Elementor widgets through Dynamic Tags.
 
-Official information is often repeated in privacy policies, terms of use, distance-sales agreements, refund policies, contact pages and footers. With shortcodes, an address, phone number or legal detail is updated in one field instead of on dozens of pages:
+Policies, agreements, contact pages and footers repeat the same details; with shortcodes, an address, phone number or legal detail is updated in one field instead of on dozens of pages:
 
 `[arnsmesu_company_legal_name], registered under [arnsmesu_company_trade_registry], operates from [arnsmesu_company_address]. Contact: [arnsmesu_company_phone].`
 
-The full list of fields, shortcodes and Dynamic Tags is in the FAQ.
+The FAQ lists every field, shortcode and Dynamic Tag.
 
 = 🎨 ARN Smart Icon Manager =
 
-* 3,800 unique, font-free SVG-mask icons in exactly two sets, **Default Icons** (1,181) and **Interface Essentials** (2,994), that inherit the Elementor color and scale cleanly at any size.
-* Category and icon search, a personal **My Icons** selection, and whole categories when required; large icon styles load by pack instead of the complete library on every page.
+* 3,800 unique, font-free SVG-mask icons in two sets, **Default Icons** (1,181) and **Interface Essentials** (2,994), that take the Elementor color and scale cleanly at any size.
+* Category and icon search, a personal **My Icons** selection and whole categories; large styles load by pack, not the whole library on every page.
 * Disabling a category never breaks icons already saved in Elementor content. Elementor's own and Font Awesome libraries remain available.
 
 = 📈 SEO & Visibility Engine =
 
-The Visibility Engine is disabled until an administrator enables it. It can work as a complete visibility layer, or keep only its analyzer when another supported SEO plugin controls public metadata.
+Off until an administrator enables it, the Visibility Engine works as a complete visibility layer, or only as an analyzer when another supported SEO plugin controls public metadata.
 
 * SEO title, meta description, canonical URL, robots, Open Graph and X cards, with a live social sharing preview.
-* Analysis of the content that is actually rendered (Elementor, Gutenberg, Classic Editor and shortcodes): headings, images and alt text, links, length and a page language check, with a readiness score and recommendations.
+* Analysis of the rendered content (Elementor, Gutenberg, Classic Editor, shortcodes) with a page language check, a readiness score and recommendations.
 * Connected JSON-LD Schema and a controlled XML sitemap.
 
-These tools improve content structure and machine understanding; they do not promise rankings or AI citations. The details are in the FAQ.
+These tools improve content structure and machine understanding; they do not promise rankings or AI citations.
 
 = 🤖 AI Media Intelligence =
 
-AI Media is optional and disabled by default. It follows a preview-first workflow so an administrator remains in control.
+AI Media is optional, disabled by default and preview-first, so an administrator stays in control.
 
-* Filename, title, slug and alt-text suggestions, previewed before anything is applied, for one item or in batches.
+* Filename, title, slug and alt-text suggestions, previewed before applying, one by one or in batches.
 * Filename changes keep WordPress metadata and content references in sync; every change is recorded and can be restored.
 * Optional alt text for newly uploaded images.
 
-AI requests go through **Settings → ARN Free AI**, the AI connection shared by ARN Free plugins: **WordPress AI** (the provider connected under Settings → Connectors on WordPress 7.0+, no API key stored), or **your own API key** for OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Kimi (Moonshot AI), xAI Grok, Mistral or an OpenAI-compatible HTTPS endpoint, with the model you choose. Keys are stored encrypted and are never shown again.
+AI runs through **Settings → ARN Free AI**, shared by ARN Free plugins: **WordPress AI** (Settings → Connectors on WordPress 7.0+, no API key stored), or **your own API key** for OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Kimi (Moonshot AI), xAI Grok, Mistral or an OpenAI-compatible HTTPS endpoint, with the model you choose, prices, usage and monthly limits. Keys are stored encrypted and never shown again.
 
-When ARN Smart WebPix (Pro) is active and manages media AI on the site, AI Media leaves media suggestions and automatic alt text to WebPix and shows a link to it instead.
+If ARN Smart WebPix (Pro) manages media AI, AI Media leaves suggestions and automatic alt text to it and links to it.
 
 = 🧰 Smart Features =
 
-Site-wide utilities, each turned on or off under **ARN Utilities → Smart Features**:
+Each is switched on or off under **ARN Utilities → Smart Features**:
 
 * **Admin Notes** on the dashboard, personal or shared.
 * **Draft Preview Links** that expire after 1 hour, 24 hours or 7 days and can be revoked.
 * **Search & Replace** for the database with preview, undo of the last 5 runs, old domain scan and cache purge.
 * **Disable Comments** site-wide, without ever deleting existing comments.
 * **Site Banner**, **News Widgets** and the **Quick Menu** of admin shortcuts to filtered lists.
+* **Push Notifications** for new posts with a subscribe box, sent from your own site (Web Push, no third-party service).
 
 = 🛒 WooCommerce Tools =
 
-Available when WooCommerce is active; both tools are optional and disabled by default.
+With WooCommerce active; each tool is off by default.
 
-* **Store Type** declares the store Physical, Virtual, Digital or Mixed, and the product editor adjusts to match. Existing products are never changed automatically.
-* **Product Identifiers & Cost** adds MPN, Barcode/GTIN, GTIP, Manufacturer, Supplier, Cost, Shipping Cost and Other Costs, with live, tax-aware profit-margin tracking. Cost fields are never shown to customers.
+* **Store Type**: Physical, Virtual, Digital or Mixed; the product editor adjusts, existing products are never changed automatically.
+* **Product Identifiers & Cost**: MPN, Barcode/GTIN, GTIP, Manufacturer, Supplier and three cost fields, with live, tax-aware profit margins; costs are never shown to customers.
+* **Quantity Discounts**: tiers such as "5 or more: 10% off", applied in the classic and block cart.
+* **Order Limits**: minimum and maximum quantities and amounts per product, category or cart.
+* **Customer Order Changes**: before shipping, logged-in customers change the delivery address or cancel from My Account, within your rules.
+* **Product Questions**: customers ask on the product page; answers show in a "Questions" tab and e-mail the asker.
+* **Shipping on the Product Page**: shipping methods and costs for the customer's address, under "Add to cart".
+* **Product Interest**: 30-day views and adds to cart per product, without cookies or personal data.
+* **Pricing Zones**: prices per group of countries by a percentage with rounding; the zone comes from the visitor's choice ([arnsmesu_zone_selector]), their address or WooCommerce geolocation, and payment stays in the store currency.
 
 = ⚙️ Settings and data lifecycle =
 
-* Optional modules remain inactive until enabled, and deactivation never deletes settings, authored content or company information.
-* Data is removed only when the administrator enables the uninstall option and then deletes the plugin; Vendix Pro data and Elementor templates are not removed. Multisite-aware.
+* Optional modules stay inactive until enabled; deactivation never deletes settings, content or company information.
+* Data is removed only with the uninstall option on and the plugin deleted; Vendix Pro data and Elementor templates stay. Multisite-aware.
 
 = ⭐ Upgrade to ARN Smart Vendix Pro =
 
-[ARN Smart Vendix](https://arnsmart.com/vendix/) is the professional Elementor framework for larger production websites. It includes the complete Free foundation and adds:
+[ARN Smart Vendix](https://arnsmart.com/vendix/), the professional Elementor framework for larger websites, includes all of Free and adds:
 
-* A much larger widget collection: more hero designs, sliders, carousels, tabs, tickers, countdowns, pricing and comparison tables, modals, hotspots and before/after images, and more layouts and options for the Free widgets.
-* The full newspaper set, the full Design System with the Elementor Kit, and advanced and custom levels in the guided setup.
+* More widgets (hero designs, sliders, carousels, tabs, tickers, countdowns, pricing and comparison tables, modals, hotspots, before/after images) and more layouts for the Free widgets.
+* The full newspaper set, the full Design System with the Elementor Kit, and advanced and custom setup levels.
 * Form Guard, per content-type Disable Comments, a Store Type scan-and-convert tool and other site tools.
+* Dynamic Content (your own content types and fields) with listings, showcase cards and a demo gallery; quote and newsletter forms; push for breaking news, topics, store updates and campaigns, also via OneSignal or Firebase.
+* Store modules such as discount rules, quotes, delivery slots, returns and exchanges and a profit report.
 * AEO / GEO / AIO analysis, E-E-A-T evidence checks and the Site Report.
-* ARN Smart license management, private Pro updates and priority support.
+* License management, private Pro updates and priority support.
 
-Site Utilities remains independently installable and usable without an ARN Smart Vendix Pro license.
-
-Learn more: [Explore ARN Smart Vendix](https://arnsmart.com/vendix/)
+Site Utilities stays independently installable and usable without a Vendix Pro license.
 
 = 🔗 Other ARN Smart Products =
 
-ARN Smart develops focused WordPress products that can be used independently or together:
+Focused ARN Smart products, usable alone or together:
 
 * **ARN Smart Image Optimizer / [ARN Smart WebPix](https://arnsmart.com/webpix/)** — local image optimization in Free; advanced discovery, coverage, queues, delivery, and diagnostics in Pro.
 * **ARN Smart Content Toolkit / [ARN Smart Clonex](https://arnsmart.com/clonex/)** — controlled draft preparation in Free; structured duplication, datasets, bulk production, and builder-aware workflows in Pro.
@@ -183,11 +189,15 @@ No. AI Media is disabled by default, and it is designed around review-first sugg
 
 = What is removed when I delete the plugin? =
 
-By default your settings and content are kept. With "Delete all Site Utilities data when the plugin is permanently uninstalled" on (ARN Utilities → Settings), Site Utilities settings, logs, analysis metadata, Header & Footer layouts and admin notes are removed; on Multisite each site follows its own choice. The shared ARN Free AI settings, saved API keys and usage history of those sites are removed too, but only when no other installed ARN Free plugin (active or not) still uses them.
+By default your settings and content are kept. With "Delete all Site Utilities data when the plugin is permanently uninstalled" on (ARN Utilities → Settings), Site Utilities settings, logs, analysis metadata, Header & Footer layouts and admin notes are removed, and so are form entries, push subscribers and keys, product questions, quantity tiers, order limits, read and product interest counts and correction notes, except the data that an installed ARN Smart Vendix uses too; on Multisite each site follows its own choice. The shared ARN Free AI settings, saved API keys and usage history of those sites are removed too, but only when no other installed ARN Free plugin (active or not) still uses them.
 
 = Is my product cost or margin data ever shown to customers? =
 
 No. Cost, Shipping Cost and Other Costs are internal-only by design — there is no setting that puts them on the frontend or in structured data, unlike the other Product Identifiers fields.
+
+= Do push notifications work on iPhone and iPad? =
+
+Yes, on iOS and iPadOS 16.4 or later, once the visitor has added the site to the Home Screen and opens it from there; the subscribe box shows these steps to iPhone and iPad visitors. For this the plugin adds a small web app manifest ("Add a web app manifest for iPhone and iPad", on by default), unless a PWA plugin already prints one.
 
 = Does Product Identifiers create a duplicate barcode field? =
 
@@ -221,9 +231,13 @@ Not when your WooCommerce version already has a native Global Unique ID field (W
 24. **ARN Smart Text Editor** — Adds rich text with an **Add Shortcode** selector so centralized company and legal values can be inserted directly into long-form content.
 25. **ARN Team Members** — Team cards with photo, role, short text and email, LinkedIn and profile links, in the Classic Cards or Compact List layout.
 26. **ARN Testimonials** — Customer quotes in a grid with name, role, photo, company logo, star rating and source link.
-27. **ARN Section Header** (news widget) — The title bar of a news section in four styles, with a subtitle and a "More" link.
-28. **ARN News Blocks** (news widget) — The latest posts, or the posts of chosen categories, in three newspaper layouts (lead beside a list, lead on top with a grid below, a grid of equal items), with an optional header and a link at the end.
-29. **ARN News Ticker** (news widget) — A breaking news band with a label and the latest headlines scrolling in a loop, with a pause button; with reduced motion it shows one headline at a time with arrows.
+27. **ARN Announcement Bar** — A bar with text, an icon and a button, in the page or sticky at the top, with its own colors; a closed bar stays closed in the visitor's browser for the days you choose and comes back when its message changes.
+28. **ARN Form** — A contact form with your own fields, a notification e-mail, a thank-you message or another address after sending, and built-in spam checks (a hidden field, a minimum time, a rate limit and repeated messages). Entries are kept under ARN Utilities → Forms, with whether the notification was sent.
+29. **ARN Rating Badge** — A score and a review count in the Inline, Card, Pill or Platforms layout (WordPress.org, G2, Trustpilot, Google, Capterra or your own platform; you upload the logos), with stars filled to the score, numbers in the site's format and optional AggregateRating structured data.
+30. **ARN Release Notes** — Versions with number, date, title and labeled items (New, Improved, Fixed, Removed, Security) in the Timeline, Cards or Compact layout, with the newest versions open, a label filter and a link to each version.
+31. **ARN Section Header** (news widget) — The title bar of a news section in four styles, with a subtitle and a "More" link.
+32. **ARN News Blocks** (news widget) — The latest posts, or the posts of chosen categories, in three newspaper layouts (lead beside a list, lead on top with a grid below, a grid of equal items), with an optional header and a link at the end.
+33. **ARN News Ticker** (news widget) — A breaking news band with a label and the latest headlines scrolling in a loop, with a pause button; with reduced motion it shows one headline at a time with arrows.
 
 = Which company fields, shortcodes and Dynamic Tags are available? =
 
@@ -293,7 +307,9 @@ Until AI is set up under Settings → ARN Free AI, suggestions come from the fil
 
 **Site Banner:** one image banner with alt text and a link (new tab, sponsored or nofollow), placed anywhere with the `[arnsmesu_banner]` shortcode.
 
-**News Widgets:** one switch adds ARN Section Header, ARN News Blocks and ARN News Ticker to Elementor. While it is off, no news widget is offered and no news style sheet loads.
+**News Widgets:** one switch adds ARN Section Header, ARN News Blocks and ARN News Ticker to Elementor. While it is on, the reads of posts are counted too (reads and how many read to the end, in a "Reads (30 days)" column of the posts list; no cookies or personal data; it can be turned off), and editors add time-stamped "Correction" or "Update" notes to a post in its "Corrections and updates" box: the notes show after the post, the newest one becomes the post's dateModified, and `[arnsmesu_corrections]` lists the latest notes of all posts. While it is off, no news widget is offered and no news style sheet loads.
+
+**Push Notifications:** visitors who agree get a browser notification when you publish a post. Your site sends them itself with Web Push: no account or notification service to sign up for. A subscribe box asks in two steps (the browser's own question comes only after the visitor clicks), with timing and page rules; the post screen has "Send to subscribers when published" with an optional title and text, and the notification goes out one minute after publishing. A test to your own browser, "Subscribe this browser" and the last 10 notifications are in the settings.
 
 **Quick Menu:** custom admin menu shortcuts to filtered product or post lists, with no code and no limit on the number of links. Filter by post type, post status, taxonomy/term, stock status, product type or a custom query string; group links under one custom parent menu with its own icon and position, or give a link its own top-level menu; set the required capability per link and whether it opens in a new tab. Links are rebuilt from the site's own address plus allowlisted query parameters every time they render, so nothing breaks if the site moves.
 
@@ -328,11 +344,9 @@ Until AI is set up under Settings → ARN Free AI, suggestions come from the fil
 
 == External services ==
 
-**AI Media (ARN Free AI).** This plugin does not contact any ARN server. AI features are off until a site administrator sets them up under Settings > ARN Free AI.
+**AI Media (ARN Free AI).** The plugin contacts no ARN server. AI stays off until an administrator chooses a provider and enters their own API key (stored encrypted in the database) under Settings > ARN Free AI; requests then go to that provider only.
 
-When an administrator chooses a provider and enters their own API key, the plugin sends the text (and, for media features, the selected image) needed for the requested task to that provider only, at the moment the task runs. The API key is stored encrypted in the WordPress database. No data is sent to any other provider.
-
-Requests are sent only while Media Intelligence is enabled: when an administrator clicks AI Preview or Generate Selected Previews, or when automatic alt text (off by default) runs for a newly uploaded image. Sent data: the image (a copy of at most 4 MB, preferably a smaller size made by WordPress; SVG files are not sent) and its context: site name and tagline, file name, file type, title, slug, current alt text, caption, a short description, the parent post title, the titles and short excerpts of up to three posts that use the file, and the site language. The "Test connection" (a fixed test prompt, no site content) and "Load models" (the provider's model list) buttons under Settings > ARN Free AI also contact the chosen provider when an administrator clicks them. Nothing is sent while AI is not set up, or while ARN Smart WebPix (Pro) manages media AI on the site.
+Requests are sent only while Media Intelligence is enabled: when an administrator clicks AI Preview or Generate Selected Previews, or when automatic alt text (off by default) runs for a new upload. Sent data: the image (a copy of at most 4 MB, preferably a smaller WordPress size; SVG files are not sent) and its context: site name and tagline, file name and type, title, slug, current alt text, caption, a short description, the parent post title, the titles and short excerpts of up to three posts that use the file, and the site language. "Test connection" (a fixed test prompt, no site content) and "Load models" (the provider's model list) also contact the chosen provider when clicked. Nothing is sent while AI is not set up or while ARN Smart WebPix (Pro) manages media AI.
 
 - OpenAI: https://openai.com/policies/terms-of-use , https://openai.com/policies/privacy-policy
 - Anthropic (Claude): https://www.anthropic.com/legal/commercial-terms , https://www.anthropic.com/legal/privacy
@@ -341,88 +355,67 @@ Requests are sent only while Media Intelligence is enabled: when an administrato
 - Moonshot AI (Kimi): https://platform.kimi.ai/docs/agreement/userprivacy
 - xAI (Grok): https://x.ai/legal/terms-of-service , https://x.ai/legal/privacy-policy
 - Mistral AI: https://legal.mistral.ai/terms , https://legal.mistral.ai/terms/privacy-policy
-- OpenAI-compatible endpoint: requests go to the address the administrator enters; that service's own terms apply.
+- OpenAI-compatible endpoint: the address the administrator enters, under that service's own terms.
 
-If WordPress AI is chosen instead, requests go through the provider connected in WordPress (Settings > Connectors) under that provider's terms.
+With WordPress AI, requests go through the provider connected in WordPress (Settings > Connectors) under that provider's terms.
 
-The bundled ARN Free AI module keeps its settings in the arn_free_ai_settings option and daily AI usage totals (no prompts, answers or keys) in the {prefix}arn_free_ai_usage database table.
+ARN Free AI keeps its settings in the arn_free_ai_settings option and daily usage totals (no prompts, answers or keys) in the {prefix}arn_free_ai_usage table.
 
-**Design System Google fonts.** Only when an administrator chooses a Google font as the body or heading font under ARN Utilities > Design System and saves: the site's server downloads that font once, the stylesheet from fonts.googleapis.com and the WOFF2 font files it lists from fonts.gstatic.com (Latin, Latin Extended and Arabic, the weights the Design System uses). The request carries the font family and weights only; no visitor or site data is sent. The files are stored in wp-content/uploads/arnsmesu-fonts and served from the site itself, so visitors' browsers never connect to Google. The font list comes from Elementor.
+**Design System Google fonts.** Only when an administrator picks a Google font for body or headings under ARN Utilities > Design System and saves, the server downloads it once: the stylesheet from fonts.googleapis.com and its WOFF2 files from fonts.gstatic.com (Latin, Latin Extended and Arabic, the Design System's weights). Only the font family and weights are sent, no visitor or site data. The files are served from wp-content/uploads/arnsmesu-fonts, so visitors' browsers never connect to Google. The font list comes from Elementor.
 
 - Google Fonts: https://developers.google.com/fonts/terms , https://policies.google.com/privacy
 
-**Search & Replace.** Only when an administrator uses these tools:
+**Search & Replace.** Only when an administrator uses it: "Find old addresses" sends one HTTP HEAD request for a sample file to each of at most 5 earlier site addresses found in the database, to see whether they still answer (no site data is sent); after a run or an undo, the plugin requests the site's own home page once to detect a server or CDN page cache.
 
-* "Find old addresses" sends an HTTP HEAD request to at most 5 earlier site addresses found in the database, using one sample file address on each, to see whether the old address still answers. No site data is sent.
-* After a run or an undo, the plugin requests the site's own home page once to detect a server or CDN page cache.
-
-**Guided Setup.** Only when an administrator clicks "Install & activate" on the setup's Plugins step of an online store: WordPress's own plugin installer asks WordPress.org for WooCommerce's download address and downloads it from there, as it does under Plugins → Add New. No other setup step uses an external service.
+**Guided Setup.** Only when an administrator clicks "Install & activate" on the Plugins step of an online-store setup: WordPress's own plugin installer downloads WooCommerce from WordPress.org, as under Plugins → Add Plugin. No other setup step uses an external service.
 
 - WordPress.org: https://wordpress.org/about/privacy/
 
-The Header & Footer Builder, Admin Notes, Draft Preview Links and Social Sharing Preview do not use external services.
+**Web push notifications.** With Push Notifications on (Smart Features), your site itself sends each notification, encrypted, to the push service of the subscribed visitor's browser, with no account or third-party notification service. The browser, not this plugin, picks the service:
+
+- Google Firebase Cloud Messaging (Chrome, Edge, Opera, Samsung Internet, Brave): https://fcm.googleapis.com — Terms: https://firebase.google.com/terms — Privacy: https://policies.google.com/privacy
+- Mozilla Push Service (Firefox): https://updates.push.services.mozilla.com — Terms: https://www.mozilla.org/about/legal/terms/services/ — Privacy: https://www.mozilla.org/privacy/firefox/
+- Apple Push Notification service (Safari, iPhone and iPad): https://web.push.apple.com — Privacy: https://www.apple.com/legal/privacy/
+- Microsoft Windows Push Notification Services (older Edge): https://*.notify.windows.com — Privacy: https://privacy.microsoft.com/privacystatement
+
+Requests are sent only when a notification goes out (a post published with "Send to subscribers when published" ticked, or a test), to the address the visitor's browser gave when subscribing. Each carries the notification (title, text, link, image address) encrypted for that browser only, a time to live, and a signed header with your site's public key and your site address or contact e-mail. The plugin sends no visitor IP address or other visitor personal data. Nothing is sent while the feature is off.
+
+The Header & Footer Builder, Admin Notes, Draft Preview Links, Social Sharing Preview, ARN Form and news reads and corrections use no external service.
 
 == Upgrade Notice ==
 
-= 2.0.0 =
+= 3.0.0 =
 
-Adds a guided setup, 14 widgets, the Design System and a Header & Footer Builder. AI settings move to Settings → ARN Free AI by themselves. If you use a page cache or CDN, clear it after updating: Elementor regenerates its CSS, and cached pages may look unstyled or show empty icons.
+A major release: ARN Form, Push Notifications, new widgets, WooCommerce and news tools; Push and the new WooCommerce tools stay off until you turn them on. If you use a page cache or CDN, clear it after updating: Elementor regenerates its CSS, and cached pages may look unstyled for a while.
 
 == Changelog ==
 
-= 2.0.0 =
+= 3.0.0 =
 
-* Added: Guided setup under ARN Utilities → Setup for a business, news or store site. It opens once after the first activation, turns on the features that kind of site needs, applies one of six color palettes and four font choices (or keeps your current colors), fills in your company details and can add sample pages, a Main menu and a simple header and footer.
-* Added: For an online store the guided setup installs and activates WooCommerce only when you click. Your settings are saved first: Undo setup brings them back and moves the pages and layouts the setup made to the Trash, and your posts, products, orders and existing pages are never touched.
-* Added: 11 Elementor widgets in the ARN Smart Site Utilities category. New widgets start with sample text and drawings, and their styles and scripts load only on pages that use them. Eight of them build page sections: Hero Slider (full-width slides with desktop and mobile images and up to three buttons), CTA, Counter (animated numbers that start when they come into view), Testimonials, Logo Carousel (an endless logo strip or a static grid), Team Members, Pricing Table and Contact Cards (branch cards with phone, email, address, hours and a directions link).
-* Added: The other three new widgets: Process / Timeline (horizontal steps or a vertical timeline with a connecting line), Post / Content Grid (the latest posts, pages or other content as cards or a list) and Breadcrumbs (the automatic page trail, with BreadcrumbList structured data that follows it; on store pages it shows WooCommerce's own trail of the shop, product categories and products).
-* Added: 3 news widgets for news and magazine pages: Section Header (the title bar of a news section in four styles, with a "More" link), News Blocks (the latest posts, or the posts of chosen categories, in three newspaper layouts) and News Ticker (a breaking news band with a pause button; with reduced motion it shows one headline at a time). Turn them on under ARN Utilities → Smart Features → News Widgets; they are off by default, and while they are off no news style sheet loads.
-* Added: Design System under ARN Utilities → Design System: eleven brand colors (primary, secondary, accent, heading, text, link, link hover, muted, border, light and dark backgrounds) and one body and one heading font, applied to ARN widgets and Header & Footer layouts or to the entire site. A Google font you choose is downloaded once and served from your own site, so visitors never connect to Google. The Vendix theme uses these colors in its block editor palette.
-* Added: Header & Footer Builder under ARN Utilities → Header & Footer, without a page builder template: rows and columns with logo, menu, mobile menu, search, button, text, contact, social, language, account, cart (its item count stays up to date on cached pages too), wishlist, copyright, image, HTML, spacer and divider elements, sticky and transparent headers, a mobile side panel, live preview and drafts.
-* Added: Header & Footer layouts work with classic themes, with block themes such as Twenty Twenty-Five (also on pages with the Elementor Full Width template), with blank templates such as Elementor Canvas and with the Vendix theme, where they take the theme's own header and footer places. The mobile panel and the search layer keep the keyboard focus inside while open, Escape closes an open sub-menu, and menu items with a sub-menu announce it to screen readers.
-* Added: Header & Footer display rules for the whole site, the front page, search results, the 404 page, single content or archives, with exclusions. Single pages, posts, categories and tags are picked from two search fields that find them as you type.
-* Added: Smart Features under ARN Utilities → Smart Features, each turned on by itself: Admin Notes on the dashboard (colors, personal or shared, mark as done); Draft Preview Links, which show a draft to people without an account through a secret link that ends after 1 hour, 24 hours or 7 days or when you revoke it; and Search & Replace for the database with a preview of the rows it changes, undo of the last 5 runs, a scan for old site addresses and a page cache purge (administrators only).
-* Added: More Smart Features: Disable Comments, which stops new comments site-wide without deleting existing ones; Quick Menu, admin menu shortcuts to filtered post and product lists with no limit on the number of links; and Site Banner, one image banner with a link, placed with the `[arnsmesu_banner]` shortcode.
-* Added: WooCommerce tools under ARN Utilities → WooCommerce, both off by default. Store Type sets the store to Physical, Virtual, Digital or Mixed and adjusts the product editor: Physical removes the Virtual and Downloadable boxes and keeps them off on every save, Virtual and Digital tick them for new products only, and the product types on offer can be limited.
-* Added: Product Identifiers & Cost, the second WooCommerce tool, adds eight product fields (MPN, Barcode/GTIN, GTIP, Manufacturer, Supplier, Cost, Shipping Cost and Other Costs), each configured on its own. GTIN uses WooCommerce's own Global Unique ID field, the cost fields are never shown to customers, and the product list shows a tax-aware profit margin.
-* Added: Settings → ARN Free AI, the AI connection shared by ARN Free plugins. Choose WordPress AI (the provider connected under Settings → Connectors on WordPress 7.0 and later) or your own API key for OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Kimi (Moonshot AI), xAI Grok, Mistral or an OpenAI-compatible HTTPS endpoint, with the model you pick.
-* Added: On Settings → ARN Free AI, keys are stored encrypted and never shown again, and each provider has Load models, Test connection and Remove saved key. The screen shows token use and cost by month, feature and provider, with optional prices and a monthly limit that pauses AI requests.
-* Added: In the SEO & Visibility Engine, a live social sharing preview card in the SEO box of each page, a page language check in the page analysis (site language, Polylang or WPML) so phrases are matched in the right writing system, and SoftwareApplication as a selectable Schema type for product and plugin pages.
-* Added: ARN Navigation Menu has Header and Inner menu types, 10 item styles, your own list of custom links with active page highlighting, and border and line colors and thickness for the normal, hover and active states. Existing menu settings keep working.
-* Added: A "Title HTML Tag" setting (H1–H6, DIV, P or SPAN) for the item titles of ARN Feature Block and ARN List Block, so titles can be real headings in the page outline. The default stays DIV, so existing pages do not change.
-* Added: While ARN Smart Vendix runs a part of this plugin (Company Data, Design System, Smart Features, the WooCommerce tools or AI Media), that part's screen says so at the top and links to the matching Vendix screen. The settings stay editable and apply again once Vendix is turned off; meanwhile the Design System card of the dashboard says "Managed by Vendix".
-* Changed: Your AI settings and API keys move to Settings → ARN Free AI by themselves the first time an administrator opens a wp-admin page, and the old plain-text keys are removed from this plugin's settings. If no AI provider was chosen before the update, "Automatically prepare missing alt text" is turned off once, so new uploads do not start going to an AI provider on their own.
-* Changed: AI Media is one page with General, Media Library and AI Connection tabs; the AI Connection tab shows whether AI is set up and this month's AI use of the plugin. A busy AI answer (HTTP 429, 500, 502, 503 or 504) is retried twice after a short wait before a plain-language message replaces the provider's raw error.
-* Changed: AI Media asks the AI for alt text of one short sentence of at most 125 characters that says what the image shows. Alt text longer than 150 characters gets a warning, and when the image could not be sent to the AI (the provider or model cannot read images), the alt text is marked as a guess from the file name and context; neither is ever saved automatically.
-* Changed: When ARN Smart WebPix (Pro) is active and manages media AI on the site, AI Media leaves media suggestions and automatic alt text to WebPix and links to it. Renaming a media file also renames the WebP and AVIF copies WebPix made (and updates WebPix's file index) and the ones LiteSpeed Cache keeps next to the image, so the copies keep being served without a new conversion, and undoing the rename moves them back.
-* Changed: The company email under ARN Utilities → Company Data is empty by default instead of the WordPress admin email, so the admin address is not published by accident. While it is empty, `[arnsmesu_site_mail]`, ARN Company Information, Header & Footer and the structured data show no email address; an email you saved before stays as it is. ARN Company Information now labels it "Company Email" instead of "Site Email".
-* Changed: The icon library ships as one file per category, so the plugin has about 290 files instead of about 3,800 and installs and updates unpack faster. Icons on pages carry their own drawing and need no extra request, and the Elementor editor no longer preloads the icon stylesheets: Elementor loads them when the icon picker opens. Icons look the same.
-* Changed: ARN icons take their shape only from the small shared icon stylesheet, no longer also from the icon pack stylesheets. Pages that a page cache plugin or a CDN kept from an older version can show empty spaces instead of icons until that cache is cleared; pages cached after the update are not affected.
-* Changed: With the SEO & Visibility Engine on, search results and 404 pages always get noindex, whatever the default robots setting says, so they are never indexed.
-* Changed: The dashboard shows the real number of widgets and the Design System status in place of the WordPress Updates card.
-* Changed: With ARN Smart Vendix (Pro) 2.0.0 active, pages built with this plugin keep working and nothing runs twice: Vendix draws this plugin's widgets with the same look and runs the SEO output (one set of tags per page), the design colors and fonts, the company shortcodes and Dynamic Tags, Store Type, Product Identifiers and AI Media. Where Vendix draws its own header or footer, this plugin does not print a second one.
-* Changed: Quick Menu, Admin Notes, Draft Preview Links, Disable Comments and the Site Banner move to ARN Smart Vendix only when its license includes Banners. Otherwise this plugin keeps running them while it is active, and Vendix runs them once this plugin is deactivated.
-* Fixed: Saving a page in Elementor no longer shows "Server Error". The page analysis that runs after a save printed Elementor's page CSS into the save reply; the page was saved, but the editor could not read the reply.
-* Fixed: The page analysis reads the same rendered content a visitor sees, also when a page is saved from wp-admin, instead of falling back to the raw post content. A skipped heading level no longer zeroes the heading score; a page with real subheadings gets partial credit.
-* Fixed: Automatic meta descriptions no longer start with breadcrumb text such as "Home / Site Name" on builder pages, and words in them are no longer glued together.
-* Fixed: With the SEO & Visibility Engine on, pages follow "Discourage search engines" under Settings → Reading again, and the plugin's robots values join the one robots tag of WordPress instead of printing a second tag.
-* Fixed: The BreadcrumbList structured data is left out on pages that show no breadcrumb trail, and ARN FAQ prints a single FAQPage schema per page. When the "Open all" and "Close all" texts of ARN FAQ are left empty, it shows the translated defaults.
-* Fixed: ARN Feature Block: with "Equal height cards" on, the button sits at the bottom of every card in all layouts, so buttons line up across a row even when the descriptions differ in length. A row with fewer features than columns shares the full width, a one-column layout stays one column on tablets and phones, the numbers of the numbered layouts count correctly, and a button without its own alignment follows the content alignment.
-* Fixed: ARN Button and ARN Advanced Heading use the site and theme accent colors when their color fields are left empty.
-* Fixed: ARN Get in Touch shows brand icons for social links in the icons layout, and ARN Header Tools never prints an empty wishlist or compare link.
-* Fixed: ARN Advanced Heading and ARN Navigation Menu show a short notice in the Elementor editor instead of an empty area when something is missing (a button without text, a site without a WordPress menu, or Custom Links without a link); visitors see nothing.
-* Fixed: The mobile menu toggle of ARN Navigation Menu and the icon-only social links of ARN Get in Touch have a touch target of at least 44 px.
-* Fixed: The "Dropdown Background" color of ARN Navigation Menu applies to sub-menus and to the mobile panel.
-* Fixed: The menu list of ARN Navigation Menu and of Header & Footer layouts keeps the same HTML ID on every page view, also when a page shows the same menu twice, so custom CSS or scripts that use the ID keep working.
-* Fixed: A Header & Footer sub-menu near the end of the menu row opens towards the inside instead of leaving the window, so the page no longer scrolls sideways and the whole sub-menu stays in view, also on right-to-left sites.
-* Fixed: On right-to-left sites, phone and WhatsApp numbers read left to right in widgets, Dynamic Tags and Header & Footer; Start/End alignment icons follow the reading direction, and the button icon motion, the Feature Block arrow, the List Block alignment and the Navigation Menu sub-menu indent follow the site direction.
-* Fixed: Saving the settings no longer stops with an error when a field that holds one value (a web address, an email address, a color or a font) is sent as a list; such a value is saved as empty.
-* Fixed: After you save the settings of an ARN Utilities screen, it opens again on the tab you were on, says "Settings saved." and shows the warnings of the save, such as a founding date in the wrong form or a Google font that could not be downloaded.
-* Fixed: Undoing a media rename (Restore original in AI Media) no longer fails on Windows servers, and backslashes in media titles and alt text are kept: the original state, the new alt text and the change history are saved with their backslashes.
-* Removed: The AEO / GEO / AIO settings tab and the page-level "E-E-A-T & Evidence" and "AEO / GEO / AIO" tabs; they are part of ARN Smart Vendix (Pro). Free keeps SEO, Schema, sitemaps, social previews and the page readiness score, now built from Search Relevance, Technical Discoverability and Content Experience. Values saved in those fields are kept but no longer used.
-* Removed: The `[arnsmesu_answer_summary]` and `[arnsmesu_sources]` shortcodes, which showed a page's short answer and its source links, now print nothing, so pages that still use them lose that text and list; they keep working in ARN Smart Vendix (Pro).
-* Removed: The `wp-config.php` constants `ARNSMESU_<PROVIDER>_API_KEY` and the filters `arnsmesu_ai_provider_supports_image` and `arnsmesu_allow_insecure_ai_endpoint`. Use the `ARN_FREE_AI_<PROVIDER>_KEY` constants, the image confirmation on the Settings → ARN Free AI screen and the `arn_free_ai_allow_insecure_endpoint` filter; the settings screen warns while an old constant is still defined.
-* Security: AI Media suggestions and media renames are limited to administrators, nonce checks and input sanitizing are stricter, and the admin scripts build their HTML with DOM methods.
-* Security: The guided setup never fills in, shows or publishes the site administrator's email address as the company email. If Company Data still holds it from the old default and the setup's email field is left empty, the setup removes it so it is not published; Undo setup brings it back.
+* Added: ARN Form widget: a contact form with your own fields, a notification e-mail (the sender's address as Reply-To), a two-line thank-you message or another address after sending, and built-in spam checks (a hidden field, a minimum time, a rate limit, repeated messages). Entries are kept on the site in ARN Utilities → Forms (Entries, Settings), each with whether its notification was sent and to whom, for 365 days by default, and the WordPress personal data tools cover them.
+* Added: Push Notifications (ARN Utilities → Smart Features → Push Notifications, off by default): a subscribe box with a two-step permission request, timing and page rules, and a browser notification for each new post with "Send to subscribers when published" ticked, sent one minute after publishing from your own site with Web Push; no account or third-party notification service is needed. A test to your own browser, "Subscribe this browser", the last 10 notifications, and a web app manifest for iPhone and iPad (iOS 16.4 or later, once the site is on the Home Screen).
+* Added: ARN Rating Badge widget: a score and a review count in the Inline, Card, Pill or Platforms layout (WordPress.org, G2, Trustpilot, Google, Capterra or your own; you upload the logos), stars filled to the score, numbers in the site's format, and optional AggregateRating structured data (off by default).
+* Added: ARN Announcement Bar widget: text, icon and button, "In page" or "Sticky at top", colors of its own, and a close button remembered in the visitor's browser for the days you choose; the bar comes back when its message changes.
+* Added: ARN Release Notes widget: versions with number, date, title and labeled items (New, Improved, Fixed, Removed, Security; readme words such as Added and Changed are recognized), typed in the widget, in the Timeline, Cards or Compact layout, with the newest versions open, a label filter and a link to each version.
+* Added: Feature Block: "Accent color" per item (filled and text buttons, icon and ring, the Centered Cards badge and the title line) and a "Meta line" under the description for a price or a version.
+* Added: Header & Footer: the edit screen of a page, post or product, and Elementor's page settings, choose its header and footer (by the display rules, none, or a published layout) and show which layout the rules choose now.
+* Added: Quantity Discounts (off by default): quantity tiers on each product ("5 or more: 10% off") as a table or a short note on the product page, applied in the classic and block cart and checkout, with a note on the cart line and a "You save" line.
+* Added: Order Limits (off by default): minimum and maximum quantity and "Sold in multiples of" per product (variations together), quantity and amount limits per category and for the whole cart, checked in the classic and block cart and checkout with clear notices.
+* Added: Customer Order Changes (off by default): before an order ships, logged-in customers change its delivery address (when the same shipping method and cost still apply) or cancel it from My Account, within the time and order statuses you set. The refund of a paid order is left to the store or made through WooCommerce where the payment method supports it; the store gets an e-mail, and the customer a "Delivery address changed" e-mail.
+* Added: Product Questions (off by default): a "Questions (N)" tab where customers ask about a product; you answer in Products → Questions, and the asker gets an e-mail with the first answer. The store gets an e-mail for each new question. Spam protection and the WordPress personal data tools.
+* Added: Shipping on the Product Page (off by default): under "Add to cart" customers enter their country, state and postcode and see the product's shipping methods and costs and the free shipping threshold. Works with page caches.
+* Added: Product Interest (off by default): views and adds to cart of each product in an "Interest (30 days)" column of the products list, counted without cookies or personal data.
+* Added: Pricing Zones (off by default): prices per group of countries in the store currency, with a percentage and its rounding per zone. The zone comes from the visitor's choice ([arnsmesu_zone_selector]), then the address they entered, then WooCommerce's own geolocation; the plugin keeps no IP database and asks no outside service. Pages served from a cache get the zone's prices in one request after they load, Quantity Discounts start from the zone's price, and orders keep their zone. Customers still pay in the store currency; while a multi-currency plugin shows another currency, the zones are not applied.
+* Added: News Widgets count the reads of posts: reads and how many read to the end, in a "Reads (30 days)" column of the posts list, without cookies or personal data; it can be turned off.
+* Added: Corrections and updates (with News Widgets on): time-stamped "Correction" or "Update" notes added on the post screen and shown after the post; the newest note sets the post's dateModified, and [arnsmesu_corrections] lists the latest notes.
+* Added: ARN Hero Slider: "First Slide Title HTML Tag" sets the heading tag of the first slide's title (H1 by default, as before), so a page that has its own H1 keeps a single H1. The other slides still use H2.
+* Changed: The bundled ARN Free AI module is updated to 1.0.2, which clears the WordPress.org Plugin Check naming warnings in its code. Its names, settings, saved key and usage records do not change.
+* Changed: Product Identifiers & Cost: while WooCommerce's own Cost of goods is on, the Cost field uses it (no second Cost field), and a Cost saved before is read while WooCommerce's field is empty.
+* Changed: Feature Block: a note under "Show number / label" says that Centered Cards show a check badge for items with a number. Output and defaults are the same.
+* Changed: Header & Footer: a sticky or transparent header stays below a sticky ARN Announcement Bar, also on phones while the admin bar shows.
+* Changed: Moving to ARN Smart Vendix keeps the header and footer chosen on pages, the pages built with ARN Form and their entries, and the push subscribers and keys; a closed announcement bar stays closed.
+* Fixed: Feature Block: with equal heights on, the button of a card that is a Feature Block of its own (side by side, or each in its own column) now sits at the bottom of the card.
+* Fixed: On right-to-left pages, the prices the plugin prints itself keep the currency symbol on its side of the amount ("$25.40" no longer shows as "25.40$"), also in WooCommerce's notices, which now keep the <bdi> of each amount.
+* Fixed: Kimi models that always think (kimi-k2.7-code, kimi-k2-thinking, kimi-k3) no longer receive the "thinking disabled" setting they reject.
 
 Earlier versions: [changelog.txt](https://plugins.svn.wordpress.org/arn-smart-site-utilities-for-elementor/trunk/changelog.txt)

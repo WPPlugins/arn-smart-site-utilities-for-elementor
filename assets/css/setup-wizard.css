@@ -650,6 +650,29 @@
 	margin-block-start: 14px;
 }
 
+/* Done screen on a site with WPML or Polylang: what to translate, under the result rows. */
+.arnsmesu-setup__translate {
+	margin-block-start: 18px;
+}
+
+.arnsmesu-setup__translate p {
+	margin: 0 0 6px;
+}
+
+.arnsmesu-setup__translate ul {
+	margin: 0;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
+.arnsmesu-setup__translate li {
+	margin: 0;
+}
+
+.arnsmesu-setup__translate li + li {
+	margin-block-start: 4px;
+}
+
 .arnsmesu-setup__summary {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));

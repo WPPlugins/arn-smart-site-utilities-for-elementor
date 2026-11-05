@@ -91,6 +91,7 @@ trait ARNSMESU_Admin_Sanitize {
 			$output['preview_links']    = ARNSMESU_Preview_Links::sanitize_settings( isset( $input['preview_links'] ) ? $input['preview_links'] : array() );
 			$output['site_banner']      = ARNSMESU_Site_Banner::sanitize_settings( isset( $input['site_banner'] ) ? $input['site_banner'] : array() );
 			$output['newspaper']        = ARNSMESU_News::sanitize_settings( isset( $input['newspaper'] ) ? $input['newspaper'] : array() );
+			$output['push']             = ARNSMESU_Push::sanitize_settings( isset( $input['push'] ) ? $input['push'] : array() );
 		}
 		if ( ! $scope || 'design' === $scope ) {
 			$output = array_merge( $output, ARNSMESU_Design_System::sanitize_settings( $input ) );
@@ -100,6 +101,16 @@ trait ARNSMESU_Admin_Sanitize {
 			$output['store_type_allowed_product_types'] = array_values( array_intersect( array_map( 'sanitize_key', isset( $input['store_type_allowed_product_types'] ) ? (array) $input['store_type_allowed_product_types'] : array() ), array( 'simple', 'variable', 'grouped', 'external' ) ) );
 			if ( ! $output['store_type_allowed_product_types'] ) { $output['store_type_allowed_product_types'] = array( 'simple' ); }
 			$output['product_identifiers'] = ARNSMESU_Product_Identifiers::sanitize_settings( isset( $input['product_identifiers'] ) ? $input['product_identifiers'] : array() );
+			$output['woo_order_limits']     = ARNSMESU_Woo_Order_Limits::sanitize_settings( isset( $input['woo_order_limits'] ) ? $input['woo_order_limits'] : array() );
+			$output['woo_discount_rules']   = ARNSMESU_Woo_Discount_Rules::sanitize_settings( isset( $input['woo_discount_rules'] ) ? $input['woo_discount_rules'] : array() );
+			$output['woo_currency']         = ARNSMESU_Woo_Zones::sanitize_settings( isset( $input['woo_currency'] ) ? $input['woo_currency'] : array() );
+			$output['woo_order_edit']       = ARNSMESU_Woo_Order_Edit::sanitize_settings( isset( $input['woo_order_edit'] ) ? $input['woo_order_edit'] : array() );
+			$output['woo_product_shipping'] = ARNSMESU_Woo_Product_Shipping::sanitize_settings( isset( $input['woo_product_shipping'] ) ? $input['woo_product_shipping'] : array() );
+			$output['woo_analytics']        = ARNSMESU_Shop_Interest::sanitize_settings( isset( $input['woo_analytics'] ) ? $input['woo_analytics'] : array() );
+			$output['woo_questions']        = ARNSMESU_Woo_Questions::sanitize_settings( isset( $input['woo_questions'] ) ? $input['woo_questions'] : array() );
+		}
+		if ( ! $scope || 'forms' === $scope ) {
+			$output['forms'] = ARNSMESU_Forms::sanitize_settings( isset( $input['forms'] ) ? $input['forms'] : array() );
 		}
 
 		$scope_keys = self::settings_scope_keys( $scope );
@@ -200,13 +211,15 @@ trait ARNSMESU_Admin_Sanitize {
 			'smart_features' => array(
 				'comments_disable_enabled',
 				'comments_hide_admin_menu', 'comments_remove_dashboard_widgets', 'quick_menu_items',
-				'admin_notes', 'preview_links', 'site_banner', 'newspaper',
+				'admin_notes', 'preview_links', 'site_banner', 'newspaper', 'push',
 			),
 			'woocommerce' => array(
 				'store_type_enabled', 'store_type_mode', 'store_type_allowed_product_types', 'store_type_prevent_variation_meta_bloat',
-				'product_identifiers',
+				'product_identifiers', 'woo_order_limits', 'woo_discount_rules', 'woo_order_edit', 'woo_product_shipping', 'woo_analytics',
+				'woo_questions', 'woo_currency',
 			),
 			'media' => array( 'media_intelligence_enabled', 'media_auto_alt_enabled' ),
+			'forms' => array( 'forms' ),
 			'visibility' => array(
 				'visibility_engine_enabled', 'seo_enabled', 'schema_enabled', 'website_schema_enabled',
 				'breadcrumb_schema_enabled', 'social_meta_enabled', 'analysis_enabled', 'sitemap_enabled',

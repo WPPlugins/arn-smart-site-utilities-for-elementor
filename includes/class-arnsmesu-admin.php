@@ -290,7 +290,43 @@ final class ARNSMESU_Admin {
 				'default' => array(),
 				'module'  => 'ARNSMESU_Product_Identifiers',
 			),
-			'default_meta_title'                      => array( 'type' => 'text', 'default' => '' ),
+			'woo_order_limits'                        => array(
+				'type'    => 'custom',
+				'default' => array(),
+				'module'  => 'ARNSMESU_Woo_Order_Limits',
+			),
+			'woo_discount_rules'                      => array(
+				'type'    => 'custom',
+				'default' => array(),
+				'module'  => 'ARNSMESU_Woo_Discount_Rules',
+			),
+			// Pricing Zones (VDX-D-04): only "zones" of the Multi-Currency key of ARN Smart Vendix.
+			'woo_currency'                            => array(
+				'type'    => 'custom',
+				'default' => array(),
+				'module'  => 'ARNSMESU_Woo_Zones',
+			),
+			'woo_order_edit'                          => array(
+				'type'    => 'custom',
+				'default' => array(),
+				'module'  => 'ARNSMESU_Woo_Order_Edit',
+			),
+			'woo_product_shipping'                    => array(
+				'type'    => 'custom',
+				'default' => array(),
+				'module'  => 'ARNSMESU_Woo_Product_Shipping',
+			),
+			'woo_analytics'                           => array(
+				'type'    => 'custom',
+				'default' => array(),
+				'module'  => 'ARNSMESU_Shop_Interest',
+			),
+			'woo_questions'                           => array(
+				'type'    => 'custom',
+				'default' => array(),
+				'module'  => 'ARNSMESU_Woo_Questions',
+			),
+			'default_meta_title'                    => array( 'type' => 'text', 'default' => '' ),
 			'default_meta_description'                => array( 'type' => 'textarea', 'default' => '' ),
 			'default_robots'                          => array( 'type' => 'text', 'default' => 'index,follow' ),
 			'social_meta_enabled'                     => array( 'type' => 'checkbox', 'default' => 1 ),
@@ -340,6 +376,18 @@ final class ARNSMESU_Admin {
 			'sitemap_max_urls'                        => array( 'type' => 'text', 'default' => 1000 ),
 			'enabled_icon_categories'                 => array( 'type' => 'custom', 'default' => array() ),
 			'my_icons'                                => array( 'type' => 'custom', 'default' => array() ),
+			// ARN Utilities → Forms → Settings (scope "forms").
+			'forms'                                   => array(
+				'type'    => 'custom',
+				'default' => array(),
+				'module'  => 'ARNSMESU_Forms',
+			),
+			// ARN Utilities → Smart Features → Push Notifications (scope "smart_features").
+			'push'                                    => array(
+				'type'    => 'custom',
+				'default' => array(),
+				'module'  => 'ARNSMESU_Push',
+			),
 		);
 	}
 

@@ -140,9 +140,14 @@
 
 /* Sticky, transparent ------------------------------------------------- */
 
+/*
+ * A sticky or transparent header starts below the admin bar and below a sticky
+ * ARN Announcement Bar, whose runtime puts its height on <html>
+ * (--arnsmesu-announcement-room, VDX-F-052); without one the room is 0.
+ */
 .arnsmesu-hf--sticky {
 	position: sticky;
-	top: var(--wp-admin--admin-bar--height, 0px);
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--arnsmesu-announcement-room, 0px));
 	transition: transform .25s ease, background-color .25s ease, color .25s ease, box-shadow .25s ease;
 }
 
@@ -156,13 +161,13 @@
 
 /* Links to a spot on the page (#reviews) land below a sticky header: arnsmesu-hf.js publishes its height, 0 while a smart header is hidden. */
 html:has(.arnsmesu-hf--sticky) {
-	scroll-padding-block-start: calc(var(--wp-admin--admin-bar--height, 0px) + var(--arnsmesu-hf-sticky-height, 0px));
+	scroll-padding-block-start: calc(var(--wp-admin--admin-bar--height, 0px) + var(--arnsmesu-announcement-room, 0px) + var(--arnsmesu-hf-sticky-height, 0px));
 }
 
 .arnsmesu-hf--transparent {
 	position: absolute;
 	inset-inline: 0;
-	top: var(--wp-admin--admin-bar--height, 0px);
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--arnsmesu-announcement-room, 0px));
 }
 
 .arnsmesu-hf--transparent.arnsmesu-hf--sticky {
@@ -173,18 +178,20 @@ html:has(.arnsmesu-hf--sticky) {
  * Up to 600px the admin bar scrolls away with the page: a sticky header in the flow sticks at the
  * top of the window. A transparent one scrolls with the page and the admin bar until it sticks
  * (is-stuck, arnsmesu-hf.js, only once the bar has gone), then it is fixed at the top of the window.
+ * A sticky ARN Announcement Bar stays fixed below the place of the admin bar, so with one the
+ * header keeps the rules above and stays below the bar.
  */
 @media (max-width: 600px) {
-	.arnsmesu-hf--sticky:not(.arnsmesu-hf--transparent),
-	.arnsmesu-hf--transparent.arnsmesu-hf--sticky.is-stuck {
+	html:not(.arnsmesu-announcement-room) .arnsmesu-hf--sticky:not(.arnsmesu-hf--transparent),
+	html:not(.arnsmesu-announcement-room) .arnsmesu-hf--transparent.arnsmesu-hf--sticky.is-stuck {
 		top: 0;
 	}
 
-	.admin-bar .arnsmesu-hf--transparent.arnsmesu-hf--sticky:not(.is-stuck) {
+	html:not(.arnsmesu-announcement-room) .admin-bar .arnsmesu-hf--transparent.arnsmesu-hf--sticky:not(.is-stuck) {
 		position: absolute;
 	}
 
-	html:has(.arnsmesu-hf--sticky) {
+	html:not(.arnsmesu-announcement-room):has(.arnsmesu-hf--sticky) {
 		scroll-padding-block-start: var(--arnsmesu-hf-sticky-height, 0px);
 	}
 }
@@ -601,6 +608,31 @@ body.arnsmesu-hf-locked {
 	padding: 3px 10px;
 }
 
+/*
+ * "Labels" other than codes (VDX-D-03): a flag, the native name and the code that takes the
+ * name's place on phones (Devices below). Right-to-left pages reverse the order of the
+ * languages and of the flag and the name by themselves; a flag is never mirrored.
+ */
+.arnsmesu-hf-lang__item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+.arnsmesu-hf-lang__flag {
+	flex: none;
+	width: 18px;
+	height: 12px;
+	border-radius: 1px;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, .15);
+	object-fit: cover;
+}
+
+.arnsmesu-hf-lang__code {
+	display: none;
+}
+
 .arnsmesu-hf-social {
 	display: flex;
 	flex-wrap: wrap;
@@ -717,6 +749,15 @@ body.arnsmesu-hf-locked {
 	.arnsmesu-hf--footer .arnsmesu-hf__inner {
 		flex-direction: column;
 		align-items: stretch;
+	}
+
+	/* The language switch keeps one line: its names give way to the codes, flags stay. */
+	.arnsmesu-hf-lang__name {
+		display: none;
+	}
+
+	.arnsmesu-hf-lang__code {
+		display: inline;
 	}
 }
 

@@ -11,6 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  * GTIN reuses WooCommerce's own native "Global Unique ID" field when the installed
  * WooCommerce version has one (8.0+), instead of creating a second, competing field.
  *
+ * Cost does the same with WooCommerce's own "Cost of goods" field while WooCommerce's
+ * Cost of Goods Sold feature is on (WooCommerce → Settings → Advanced → Features;
+ * WC_Product::get_cogs_value()): WooCommerce shows and saves the field, also on
+ * variations, and puts the cost on each order line itself. A Cost saved
+ * before stays where it is and is used while WooCommerce's field of that product is
+ * empty, so no cost is lost or overwritten; it goes only when the cost is cleared in
+ * WooCommerce's field. Shipping Cost and Other Costs stay fields of this plugin.
+ *
  * Structured data output is skipped automatically when a dedicated SEO plugin
  * (Yoast, RankMath, SEOPress, AIOSEO, The SEO Framework) is active, to avoid two
  * conflicting Product schema blocks on the same page — matching how the Sitemap
@@ -80,7 +88,7 @@ final class ARNSMESU_Product_Identifiers {
 				'default_label'     => __( 'Cost', 'arn-smart-site-utilities-for-elementor' ),
 				'storage_key'       => '_arnsmesu_cost',
 				'schema_property'   => null, // Financial data — never appropriate for public Product schema.
-				'uses_native'       => false,
+				'uses_native'       => self::wc_cogs_enabled(),
 				'input_type'        => 'price',
 				'supports_frontend' => false, // Never shown publicly, by design — not just off by default.
 			),
@@ -101,6 +109,13 @@ final class ARNSMESU_Product_Identifiers {
 				'supports_frontend' => false, // Never shown publicly, by design — not just off by default.
 			),
 		);
+	}
+
+	/** Whether WooCommerce's own Cost of Goods Sold feature is on (WooCommerce 9.5+, Settings → Advanced → Features). */
+	public static function wc_cogs_enabled() {
+		return method_exists( 'WC_Product', 'get_cogs_value' )
+			&& class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' )
+			&& \Automattic\WooCommerce\Utilities\FeaturesUtil::feature_is_enabled( 'cost_of_goods_sold' );
 	}
 
 	public static function default_settings() {
@@ -175,6 +190,43 @@ final class ARNSMESU_Product_Identifiers {
 		add_filter( 'woocommerce_structured_data_product', array( __CLASS__, 'add_structured_data' ), 10, 2 );
 
 		add_action( 'admin_notices', array( __CLASS__, 'required_field_notice' ) );
+
+		$active = self::active_fields();
+		if ( isset( $active['cost'] ) ) {
+			// Only called while WooCommerce's Cost of Goods Sold feature is on.
+			add_filter( 'woocommerce_load_product_cogs_value', array( __CLASS__, 'earlier_cost' ), 10, 2 );
+			add_action( 'woocommerce_before_product_object_save', array( __CLASS__, 'clear_earlier_cost' ) );
+		}
+	}
+
+	/**
+	 * woocommerce_load_product_cogs_value: while a product's WooCommerce cost is
+	 * empty, the Cost of this plugin saved before WooCommerce's field was used.
+	 *
+	 * @param float|null $value   WooCommerce's saved cost.
+	 * @param WC_Product $product Product or variation.
+	 * @return float|null
+	 */
+	public static function earlier_cost( $value, $product ) {
+		if ( null !== $value || ! $product instanceof WC_Product || ! $product->get_id() ) {
+			return $value;
+		}
+		$earlier = get_post_meta( $product->get_id(), self::field_definitions()['cost']['storage_key'], true );
+		return is_numeric( $earlier ) ? (float) $earlier : $value;
+	}
+
+	/**
+	 * woocommerce_before_product_object_save: the cost was cleared in
+	 * WooCommerce's field, so the earlier Cost of this plugin goes too (it would come
+	 * back as the cost otherwise).
+	 *
+	 * @param WC_Product $product Product or variation being saved.
+	 */
+	public static function clear_earlier_cost( $product ) {
+		if ( ! self::wc_cogs_enabled() || ! array_key_exists( 'cogs_value', $product->get_changes() ) || null !== $product->get_cogs_value() ) {
+			return;
+		}
+		$product->delete_meta_data( self::field_definitions()['cost']['storage_key'] );
 	}
 
 	/** Current value for a field on a product, using the native getter when applicable. */
@@ -182,12 +234,20 @@ final class ARNSMESU_Product_Identifiers {
 		if ( $def['uses_native'] && 'gtin' === $key && method_exists( $product, 'get_global_unique_id' ) ) {
 			return $product->get_global_unique_id();
 		}
+		if ( $def['uses_native'] && 'cost' === $key ) {
+			$cost = $product->get_cogs_value();
+			return null === $cost ? '' : wc_format_decimal( $cost );
+		}
 		return $product->get_meta( $def['storage_key'], true );
 	}
 
 	private static function set_value( $product, $key, $def, $value ) {
 		if ( $def['uses_native'] && 'gtin' === $key && method_exists( $product, 'set_global_unique_id' ) ) {
 			$product->set_global_unique_id( $value );
+			return;
+		}
+		if ( $def['uses_native'] && 'cost' === $key ) {
+			$product->set_cogs_value( '' === $value ? null : (float) $value );
 			return;
 		}
 		if ( '' === $value ) {
@@ -207,6 +267,11 @@ final class ARNSMESU_Product_Identifiers {
 		foreach ( $active as $key => $field ) {
 			// WooCommerce already renders its own native GTIN input on the Inventory tab — don't duplicate it here.
 			if ( $field['uses_native'] && 'gtin' === $key ) { continue; }
+			// Same for WooCommerce's own "Cost of goods" input on the General tab; the margin preview reads that one.
+			if ( $field['uses_native'] && 'cost' === $key ) {
+				$cost_field_ids[] = '_cogs_value';
+				continue;
+			}
 			$value = $product ? self::get_value( $product, $key, $field ) : '';
 			$args = array(
 				'id'          => 'arnsmesu_' . $key,
@@ -283,7 +348,7 @@ final class ARNSMESU_Product_Identifiers {
 
 	public static function save_main_fields( $product ) {
 		foreach ( self::active_fields() as $key => $field ) {
-			if ( $field['uses_native'] && 'gtin' === $key ) { continue; } // WooCommerce's own field already saved this.
+			if ( $field['uses_native'] && in_array( $key, array( 'gtin', 'cost' ), true ) ) { continue; } // WooCommerce's own field already saved this.
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Runs inside woocommerce_admin_process_product_object, which WooCommerce only fires after its own product-save nonce and capability check have already passed.
 			$posted = isset( $_POST[ 'arnsmesu_' . $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'arnsmesu_' . $key ] ) ) : '';
 			$raw = self::sanitize_field_value( $posted, $field );
@@ -296,6 +361,7 @@ final class ARNSMESU_Product_Identifiers {
 	public static function render_variation_fields( $loop, $variation_data, $variation ) {
 		foreach ( self::active_fields() as $key => $field ) {
 			if ( empty( $field['variation'] ) ) { continue; }
+			if ( $field['uses_native'] && 'cost' === $key ) { continue; } // WooCommerce renders its own cost input on each variation.
 			$storage_key = $field['uses_native'] ? '_global_unique_id' : $field['storage_key'];
 			$value = isset( $variation_data[ $storage_key ][0] ) ? $variation_data[ $storage_key ][0] : '';
 			$args = array(
@@ -315,6 +381,7 @@ final class ARNSMESU_Product_Identifiers {
 	public static function save_variation_fields( $variation_id, $i ) {
 		foreach ( self::active_fields() as $key => $field ) {
 			if ( empty( $field['variation'] ) ) { continue; }
+			if ( $field['uses_native'] && 'cost' === $key ) { continue; } // WooCommerce's own variation field already saved this.
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Runs inside woocommerce_save_product_variation, which WooCommerce only fires after its own product-save nonce and capability check have already passed.
 			if ( ! isset( $_POST[ "arnsmesu_variation_{$key}" ][ $i ] ) ) { continue; }
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Same WooCommerce-verified save flow as above.

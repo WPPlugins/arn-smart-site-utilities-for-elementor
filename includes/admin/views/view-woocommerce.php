@@ -54,7 +54,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 						<fieldset class="arnsmesu-qm-row">
 							<legend>
 								<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[enabled]" value="1" <?php checked( ! empty( $row['enabled'] ) ); ?>> <strong><?php echo esc_html( $def['default_label'] ); ?></strong></label>
-								<?php if ( $def['uses_native'] ) : ?><span class="description"><?php esc_html_e( '(uses WooCommerce\'s built-in Global Unique ID field — no duplicate field is created)', 'arn-smart-site-utilities-for-elementor' ); ?></span><?php endif; ?>
+								<?php if ( $def['uses_native'] ) : ?><span class="description"><?php echo esc_html( 'cost' === $field_key ? __( '(uses WooCommerce\'s built-in Cost of goods field — no duplicate field is created)', 'arn-smart-site-utilities-for-elementor' ) : __( '(uses WooCommerce\'s built-in Global Unique ID field — no duplicate field is created)', 'arn-smart-site-utilities-for-elementor' ) ); ?></span><?php endif; ?>
 								<?php if ( ! $def['supports_frontend'] ) : ?><span class="description"><?php esc_html_e( '(internal only — never shown publicly)', 'arn-smart-site-utilities-for-elementor' ); ?></span><?php endif; ?>
 							</legend>
 							<div class="arnsmesu-qm-grid">
@@ -83,4 +83,11 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 					?>
 				</section>
 <?php
+ARNSMESU_Woo_Order_Limits::render_panel();
+ARNSMESU_Woo_Discount_Rules::render_panel();
+ARNSMESU_Woo_Zones::render_panel();
+ARNSMESU_Woo_Order_Edit::render_panel();
+ARNSMESU_Woo_Product_Shipping::render_panel();
+ARNSMESU_Shop_Interest::render_panel();
+ARNSMESU_Woo_Questions::render_panel();
 } )();

@@ -1,0 +1,179 @@
+/*
+ * ARN Rating Badge (VDX-F-051, Pro VDX-P-197): Inline, Card, Pill and Platforms layouts.
+ * Stars are five characters with a coloured copy on top, cut to the score's
+ * share, so any score fills exactly; the cut starts at the reading side.
+ */
+
+.arnsmesu-rating-badge-wrap {
+	text-align: start;
+}
+
+.arnsmesu-rating-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px 12px;
+	flex-wrap: wrap;
+	color: var(--vendix-color-heading, #111827);
+	text-decoration: none;
+}
+
+a.arnsmesu-rating-badge:hover,
+a.arnsmesu-rating-badge:focus-visible {
+	color: var(--vendix-color-heading, #111827);
+}
+
+.arnsmesu-rating-badge__body {
+	display: contents;
+}
+
+.arnsmesu-rating-badge__stars {
+	position: relative;
+	display: inline-block;
+	color: #d1d5db;
+	font-size: 18px;
+	line-height: 1;
+	letter-spacing: 1px;
+	white-space: nowrap;
+}
+
+.arnsmesu-rating-badge__stars-fill {
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	overflow: hidden;
+	color: #f5a623;
+}
+
+.arnsmesu-rating-badge__score {
+	font-size: 22px;
+	font-weight: 800;
+	line-height: 1.2;
+}
+
+.arnsmesu-rating-badge__score small {
+	color: var(--vendix-color-muted, #6b7280);
+	font-size: .65em;
+	font-weight: 600;
+}
+
+.arnsmesu-rating-badge__text {
+	color: var(--vendix-color-muted, #6b7280);
+	font-size: 14px;
+}
+
+/* Card: the score above the stars and the text. */
+.arnsmesu-rating-badge--card {
+	display: inline-grid;
+	justify-items: center;
+	gap: 6px;
+	padding: 18px 26px;
+	border: 1px solid var(--vendix-color-border, #d9dde5);
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 8px 24px rgba(17, 24, 39, .06);
+	text-align: center;
+}
+
+.arnsmesu-rating-badge--card .arnsmesu-rating-badge__score {
+	font-size: 34px;
+	line-height: 1;
+}
+
+/* Pill: one short line on a soft background. */
+.arnsmesu-rating-badge--pill {
+	gap: 8px;
+	padding: 6px 14px;
+	border-radius: 999px;
+	background: var(--vendix-color-bg-light, #f7f8fa);
+	font-size: 14px;
+}
+
+.arnsmesu-rating-badge--pill .arnsmesu-rating-badge__score {
+	font-size: 15px;
+}
+
+.arnsmesu-rating-badge--pill .arnsmesu-rating-badge__stars {
+	font-size: 14px;
+}
+
+.arnsmesu-rating-badge--pill .arnsmesu-rating-badge__text::before {
+	content: "· ";
+}
+
+/* Platforms: one badge per review platform. */
+.arnsmesu-rating-badge__platforms {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-rating-badge__platform {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	gap: 2px 10px;
+	min-width: 200px;
+	padding: 12px 16px;
+	border: 1px solid var(--vendix-color-border, #d9dde5);
+	border-radius: 12px;
+	background: #fff;
+	color: var(--vendix-color-heading, #111827);
+	text-decoration: none;
+}
+
+.arnsmesu-rating-badge__logo {
+	grid-row: span 2;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	overflow: hidden;
+	border-radius: 10px;
+	background: var(--vendix-color-bg-light, #f7f8fa);
+	font-size: 12px;
+	font-weight: 800;
+}
+
+.arnsmesu-rating-badge__logo img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.arnsmesu-rating-badge__name {
+	color: var(--vendix-color-muted, #6b7280);
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+}
+
+.arnsmesu-rating-badge__line {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 6px;
+	font-weight: 800;
+}
+
+.arnsmesu-rating-badge__line .arnsmesu-rating-badge__stars {
+	font-size: 13px;
+}
+
+.arnsmesu-rating-badge__line .arnsmesu-rating-badge__text {
+	font-size: 13px;
+	font-weight: 500;
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-rating-badge__platforms {
+		display: grid;
+	}
+
+	.arnsmesu-rating-badge--inline .arnsmesu-rating-badge__text {
+		flex-basis: 100%;
+	}
+}

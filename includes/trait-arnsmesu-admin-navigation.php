@@ -51,10 +51,18 @@ trait ARNSMESU_Admin_Navigation {
 				array( 'value' => 'smart-features-preview-links', 'panel' => 'arnsmesu-panel-smart-features-preview-links', 'label' => __( 'Draft Preview Links', 'arn-smart-site-utilities-for-elementor' ) ),
 				array( 'value' => 'smart-features-site-banner', 'panel' => 'arnsmesu-panel-smart-features-site-banner', 'label' => __( 'Site Banner', 'arn-smart-site-utilities-for-elementor' ) ),
 				array( 'value' => 'smart-features-news', 'panel' => 'arnsmesu-panel-smart-features-news', 'label' => __( 'News Widgets', 'arn-smart-site-utilities-for-elementor' ) ),
+				array( 'value' => 'smart-features-push', 'panel' => 'arnsmesu-panel-smart-features-push', 'label' => __( 'Push Notifications', 'arn-smart-site-utilities-for-elementor' ) ),
 			),
 			'woocommerce' => array(
 				array( 'value' => 'woocommerce-store-type', 'panel' => 'arnsmesu-panel-woocommerce-store-type', 'label' => __( 'Store Type', 'arn-smart-site-utilities-for-elementor' ) ),
 				array( 'value' => 'woocommerce-product-identifiers', 'panel' => 'arnsmesu-panel-woocommerce-product-identifiers', 'label' => __( 'Product Identifiers & Cost', 'arn-smart-site-utilities-for-elementor' ) ),
+				array( 'value' => 'woocommerce-order-limits', 'panel' => 'arnsmesu-panel-woocommerce-order-limits', 'label' => __( 'Order Limits', 'arn-smart-site-utilities-for-elementor' ) ),
+				array( 'value' => 'woocommerce-discount-rules', 'panel' => 'arnsmesu-panel-woocommerce-discount-rules', 'label' => __( 'Quantity Discounts', 'arn-smart-site-utilities-for-elementor' ) ),
+				array( 'value' => 'woocommerce-pricing-zones', 'panel' => 'arnsmesu-panel-woocommerce-pricing-zones', 'label' => __( 'Pricing Zones', 'arn-smart-site-utilities-for-elementor' ) ),
+				array( 'value' => 'woocommerce-order-edit', 'panel' => 'arnsmesu-panel-woocommerce-order-edit', 'label' => __( 'Customer Order Changes', 'arn-smart-site-utilities-for-elementor' ) ),
+				array( 'value' => 'woocommerce-product-shipping', 'panel' => 'arnsmesu-panel-woocommerce-product-shipping', 'label' => __( 'Shipping on the Product Page', 'arn-smart-site-utilities-for-elementor' ) ),
+				array( 'value' => 'woocommerce-product-interest', 'panel' => 'arnsmesu-panel-woocommerce-product-interest', 'label' => __( 'Product Interest', 'arn-smart-site-utilities-for-elementor' ) ),
+				array( 'value' => 'woocommerce-questions', 'panel' => 'arnsmesu-panel-woocommerce-questions', 'label' => __( 'Product Questions', 'arn-smart-site-utilities-for-elementor' ) ),
 			),
 			'media' => array(
 				array( 'value' => 'media-general', 'panel' => 'arnsmesu-media-panel-general', 'label' => __( 'General', 'arn-smart-site-utilities-for-elementor' ) ),
