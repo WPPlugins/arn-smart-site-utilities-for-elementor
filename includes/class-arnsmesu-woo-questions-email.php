@@ -33,7 +33,7 @@ class ARNSMESU_Woo_Questions_Email extends WC_Email {
 		$this->id             = 'arnsmesu_question_answered';
 		$this->customer_email = true;
 		$this->title          = __( 'Question answered', 'arn-smart-site-utilities-for-elementor' );
-		$this->description    = __( 'Sent once to a customer who asked a question about a product, when the store publishes the first answer (Site Utilities → WooCommerce → Product Questions).', 'arn-smart-site-utilities-for-elementor' );
+		$this->description    = __( 'Sent once to a customer who asked a question about a product, when the store publishes the first answer (ARN Utilities → WooCommerce → Product Questions).', 'arn-smart-site-utilities-for-elementor' );
 		$this->placeholders   = array(
 			'{product_name}' => '',
 		);

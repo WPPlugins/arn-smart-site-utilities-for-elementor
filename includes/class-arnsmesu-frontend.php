@@ -56,6 +56,8 @@ final class ARNSMESU_Frontend {
 			'arnsmesu-carousel'   => 'frontend-carousel.css',
 			'arnsmesu-hero'       => 'frontend-hero.css',
 			'arnsmesu-corporate'  => 'frontend-corporate.css',
+			// Elementor's Element Cache keeps ARN Rating Badge: a cached widget enqueues only handles registered here.
+			'arnsmesu-rating-badge' => 'rating-badge.css',
 		);
 		foreach ( $style_modules as $handle => $filename ) {
 			wp_register_style( $handle, ARNSMESU_URL . 'assets/css/' . $filename, array( 'arnsmesu-frontend' ), ARNSMESU_VERSION );

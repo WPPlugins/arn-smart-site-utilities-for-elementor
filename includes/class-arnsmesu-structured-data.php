@@ -3,7 +3,26 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** Builds one connected JSON-LD graph instead of unrelated schema fragments. */
 final class ARNSMESU_Structured_Data {
-	public static function init() { add_action( 'wp_head', array( __CLASS__, 'output' ), 30 ); }
+	/** @var bool Whether this request printed a graph with the page's BreadcrumbList. */
+	private static $breadcrumb_printed = false;
+
+	public static function init() {
+		add_action( 'wp_head', array( __CLASS__, 'output' ), 30 );
+		add_filter( 'woocommerce_structured_data_type_for_page', array( __CLASS__, 'woocommerce_types' ) );
+	}
+
+	/**
+	 * woocommerce_structured_data_type_for_page: the types WooCommerce prints in the footer. While this
+	 * request's graph (wp_head) has the page's BreadcrumbList, WooCommerce's own is left out, so the page
+	 * has one breadcrumb schema; its Product and review data stay. WooCommerce collects its list where its
+	 * trail runs, in a block theme before wp_head, so the type is dropped where WooCommerce prints.
+	 *
+	 * @param array $types Lowercase types WooCommerce prints on this page.
+	 * @return array
+	 */
+	public static function woocommerce_types( $types ) {
+		return self::$breadcrumb_printed ? array_values( array_diff( (array) $types, array( 'breadcrumblist' ) ) ) : $types;
+	}
 
 	public static function output() {
 		$post_id = is_singular() ? get_queried_object_id() : 0;
@@ -41,6 +60,7 @@ final class ARNSMESU_Structured_Data {
 				$json = str_replace( '</', '<\/', $json );
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON is encoded by WordPress and script-closing sequences are neutralized above.
 				echo '<script type="application/ld+json">' . $json . '</script>' . "\n";
+				self::$breadcrumb_printed = self::$breadcrumb_printed || in_array( 'BreadcrumbList', array_column( $data['@graph'], '@type' ), true );
 		}
 	}
 

@@ -47,10 +47,12 @@ final class ARNSMESU_Elementor_Rating_Badge extends ARNSMESU_Elementor_Widget_Ba
 		return array( 'rating', 'reviews', 'stars', 'badge', 'trust', 'arn' );
 	}
 
+	/**
+	 * Registered in ARNSMESU_Frontend::register_assets(): Elementor's Element
+	 * Cache prints a cached badge without asking this method, so the handle has
+	 * to exist before the content is drawn.
+	 */
 	public function get_style_depends() {
-		if ( ! wp_style_is( 'arnsmesu-rating-badge', 'registered' ) ) {
-			wp_register_style( 'arnsmesu-rating-badge', ARNSMESU_URL . 'assets/css/rating-badge.css', array( 'arnsmesu-frontend' ), ARNSMESU_VERSION );
-		}
 		return array( 'arnsmesu-rating-badge' );
 	}
 

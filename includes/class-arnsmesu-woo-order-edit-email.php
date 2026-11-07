@@ -39,7 +39,7 @@ class ARNSMESU_Woo_Order_Edit_Email extends WC_Email {
 		$this->id             = 'arnsmesu_order_address_changed';
 		$this->customer_email = false;
 		$this->title          = __( 'Delivery address changed', 'arn-smart-site-utilities-for-elementor' );
-		$this->description    = __( 'Sent to the store when a customer changes the delivery address of an order in My Account (Site Utilities → WooCommerce → Customer Order Changes).', 'arn-smart-site-utilities-for-elementor' );
+		$this->description    = __( 'Sent to the store when a customer changes the delivery address of an order in My Account (ARN Utilities → WooCommerce → Customer Order Changes).', 'arn-smart-site-utilities-for-elementor' );
 		$this->placeholders   = array(
 			'{order_date}'              => '',
 			'{order_number}'            => '',

@@ -199,10 +199,26 @@ final class ARNSMESU_Forms_Notify {
 			if ( '' === $value ) {
 				continue;
 			}
-			$label   = '' !== $field['label'] ? $field['label'] : $field['name'];
-			$lines[] = 'textarea' === $field['type'] ? $label . ":\n" . $value : $label . ': ' . $value;
+			$label   = self::line_label( '' !== $field['label'] ? $field['label'] : $field['name'] );
+			$lines[] = 'textarea' === $field['type'] ? $label . "\n" . $value : $label . ' ' . $value;
 		}
 		return implode( "\n", $lines );
+	}
+
+	/**
+	 * A field label as the start of an e-mail line, "Name:". A label that ends with
+	 * a full stop or a colon (a consent sentence) gets one colon in their place; one
+	 * that ends with a question or exclamation mark is kept as it is.
+	 *
+	 * @param string $label Field label.
+	 * @return string
+	 */
+	private static function line_label( $label ) {
+		$label = rtrim( (string) $label );
+		if ( in_array( mb_substr( $label, -1 ), array( '?', '!', '؟' ), true ) ) {
+			return $label;
+		}
+		return rtrim( $label, " \t.:" ) . ':';
 	}
 
 	/**

@@ -36,7 +36,7 @@ class ARNSMESU_Woo_Questions_New_Email extends WC_Email {
 		$this->id             = 'arnsmesu_new_question';
 		$this->customer_email = false;
 		$this->title          = __( 'New product question', 'arn-smart-site-utilities-for-elementor' );
-		$this->description    = __( 'Sent to the store when a customer asks a question about a product (Site Utilities → WooCommerce → Product Questions). Questions that go to spam send nothing.', 'arn-smart-site-utilities-for-elementor' );
+		$this->description    = __( 'Sent to the store when a customer asks a question about a product (ARN Utilities → WooCommerce → Product Questions). Questions that go to spam send nothing.', 'arn-smart-site-utilities-for-elementor' );
 		$this->placeholders   = array(
 			'{product_name}' => '',
 		);

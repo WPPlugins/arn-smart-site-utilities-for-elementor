@@ -1107,9 +1107,9 @@
 
 }
 
-/* Site Utilities modular admin shell */
-body.toplevel_page_arn-smart-elementor-site-utilities #wpcontent,
-body[class*="arn-smart-elementor-site-utilities_page_arn-smart-elementor-site-utilities-"] #wpcontent {
+/* Site Utilities modular admin shell. A screen's body class starts with the translated menu name ("arn-utilities_page_…"), so only its slug part is matched. */
+body.toplevel_page_arn-smart-site-utilities-for-elementor #wpcontent,
+body[class*="_page_arn-smart-site-utilities-for-elementor-"] #wpcontent {
 	background: #f4f5f6;
 }
 
@@ -1119,7 +1119,9 @@ body[class*="arn-smart-elementor-site-utilities_page_arn-smart-elementor-site-ut
 	--arnsmesu-ink: #16202a;
 	--arnsmesu-line: #dfe3e7;
 	max-width: 1460px;
-	margin: 20px 20px 40px 0;
+	margin: 20px auto;
+	/* The auto margins replace WordPress's .wrap margin, so the gap at the end side is kept here. */
+	padding-inline-end: 20px;
 	color: var(--arnsmesu-ink);
 }
 
@@ -1211,11 +1213,12 @@ body[class*="arn-smart-elementor-site-utilities_page_arn-smart-elementor-site-ut
 
 .arnsmesu-product-header__meta .dashicons { color: #fff; }
 
+/* A column is never narrower than its item, so a narrow screen scrolls the menu instead of overlapping items. */
 .arnsmesu-product-nav {
 	display: grid;
-	grid-template-columns: repeat(8,minmax(118px,1fr));
+	grid-template-columns: repeat(9,minmax(max-content,1fr));
 	min-height: 68px;
-	padding: 0 14px;
+	padding: 0 12px;
 	border: 1px solid var(--arnsmesu-line);
 	border-top: 0;
 	border-radius: 0 0 12px 12px;
@@ -1230,7 +1233,6 @@ body[class*="arn-smart-elementor-site-utilities_page_arn-smart-elementor-site-ut
 	align-items: center;
 	justify-content: center;
 	gap: 9px;
-	min-width: 118px;
 	padding: 0 10px;
 	color: #1f2933;
 	text-decoration: none;
@@ -1420,13 +1422,12 @@ body[class*="arn-smart-elementor-site-utilities_page_arn-smart-elementor-site-ut
 .arnsmesu-system-grid dd { margin: 0; font-weight: 700; }
 
 @media (max-width: 1200px) {
-	.arnsmesu-product-nav { grid-template-columns: repeat(8,minmax(132px,1fr)); }
 	.arnsmesu-summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 	.arnsmesu-module-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 
 @media (max-width: 782px) {
-	.arnsmesu-admin--shell { margin: 10px 10px 30px 0; }
+	.arnsmesu-admin--shell { margin: 10px 0 30px; padding-inline-end: 10px; }
 	.arnsmesu-product-header { align-items: flex-start; flex-direction: column; padding: 22px; }
 	.arnsmesu-product-header__brand { align-items: flex-start; flex-direction: column; gap: 16px; }
 	.arnsmesu-product-header__brand img { width: 190px; height: 68px; padding: 0 0 14px; border: 0; border-bottom: 1px solid rgba(255,255,255,.5); }
