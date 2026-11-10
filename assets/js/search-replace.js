@@ -184,6 +184,9 @@
 		if ( data.failed ) {
 			result.appendChild( notice( format( t.writeFailed, data.failed ) ) );
 		}
+		if ( data.mode === 'apply' && data.conflicts ) {
+			result.appendChild( notice( format( t.writeConflict, data.conflicts ) ) );
+		}
 		if ( data.skipped && data.skipped.length ) {
 			result.appendChild( notice( format( t.skipped, data.skipped.join( ', ' ) ) ) );
 		}

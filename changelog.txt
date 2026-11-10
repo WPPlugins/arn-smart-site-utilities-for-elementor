@@ -1,5 +1,16 @@
 == Changelog ==
 
+= 3.0.1 =
+
+* Changed: The ARN Utilities screens have the menu bar and page width of ARN Smart Vendix: the nine sections fit in one row, the page sits in the middle of wide screens on the gray background, and on a narrow screen the menu scrolls sideways.
+* Fixed: ARN Rating Badge lost its styles from the second view of a page on, when Elementor's Element Cache kept the page (Elementor's default). The badge's stylesheet now loads on every view.
+* Fixed: In the notification e-mail of an ARN Form message, a label that ends with a full stop, such as the consent box, gets one colon ("…to answer my message: Yes"), and a label that ends with a question mark gets none.
+* Fixed: With the BreadcrumbList of the SEO & Visibility Engine on, a WooCommerce product page had two breadcrumb schemas, the plugin's and WooCommerce's own. WooCommerce's is now left out; its Product schema stays.
+* Fixed: The descriptions of three WooCommerce e-mails (Customer Order Changes and Product Questions) name the menu "ARN Utilities", as the menu reads.
+* Fixed: The 3.0.0 notes said Customer Order Changes also sends the customer a "Delivery address changed" e-mail; it goes to the store only, and the earlier notes now say so.
+
+Earlier versions: [changelog.txt](https://plugins.svn.wordpress.org/arn-smart-site-utilities-for-elementor/trunk/changelog.txt)
+
 = 3.0.0 =
 
 * Added: ARN Form widget: a contact form with your own fields, a notification e-mail (the sender's address as Reply-To), a two-line thank-you message or another address after sending, and built-in spam checks (a hidden field, a minimum time, a rate limit, repeated messages). Entries are kept on the site in ARN Utilities → Forms (Entries, Settings), each with whether its notification was sent and to whom, for 365 days by default, and the WordPress personal data tools cover them.

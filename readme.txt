@@ -4,7 +4,7 @@ Tags: elementor addons, elementor widgets, seo, schema, woocommerce
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -384,19 +384,13 @@ The Header & Footer Builder, Admin Notes, Draft Preview Links, Social Sharing Pr
 
 == Upgrade Notice ==
 
-= 3.0.1 =
+= 3.0.2 =
 
-ARN Rating Badge keeps its styles on pages Elementor's Element Cache keeps, the ARN Utilities screens get a one-row menu, and form e-mails no longer show a double colon. If you use a page cache or CDN, clear it after updating.
+The shared Settings > ARN Free AI screen sanitizes its form fields when they are read.
 
 == Changelog ==
 
-= 3.0.1 =
+= 3.0.2 =
+* Preserved concurrent edits during Search & Replace and Undo.
+* Updated the shared ARN Free AI module to 1.0.5.
 
-* Changed: The ARN Utilities screens have the menu bar and page width of ARN Smart Vendix: the nine sections fit in one row, the page sits in the middle of wide screens on the gray background, and on a narrow screen the menu scrolls sideways.
-* Fixed: ARN Rating Badge lost its styles from the second view of a page on, when Elementor's Element Cache kept the page (Elementor's default). The badge's stylesheet now loads on every view.
-* Fixed: In the notification e-mail of an ARN Form message, a label that ends with a full stop, such as the consent box, gets one colon ("…to answer my message: Yes"), and a label that ends with a question mark gets none.
-* Fixed: With the BreadcrumbList of the SEO & Visibility Engine on, a WooCommerce product page had two breadcrumb schemas, the plugin's and WooCommerce's own. WooCommerce's is now left out; its Product schema stays.
-* Fixed: The descriptions of three WooCommerce e-mails (Customer Order Changes and Product Questions) name the menu "ARN Utilities", as the menu reads.
-* Fixed: The 3.0.0 notes said Customer Order Changes also sends the customer a "Delivery address changed" e-mail; it goes to the store only, and the earlier notes now say so.
-
-Earlier versions: [changelog.txt](https://plugins.svn.wordpress.org/arn-smart-site-utilities-for-elementor/trunk/changelog.txt)

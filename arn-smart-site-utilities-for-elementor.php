@@ -3,7 +3,7 @@
  * Plugin Name: ARN Smart Site Utilities for Elementor
  * Plugin URI: https://arnsmart.com/vendix/
  * Description: Essential Elementor site utilities, centralized company data, SEO visibility tools and AI-assisted media workflows.
- * Version: 3.0.1
+ * Version: 3.0.2
  * Author: ARN Smart
  * Author URI: https://arnsmart.com/
  * Text Domain: arn-smart-site-utilities-for-elementor
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ARNSMESU_VERSION', '3.0.1' );
+define( 'ARNSMESU_VERSION', '3.0.2' );
 define( 'ARNSMESU_FILE', __FILE__ );
 define( 'ARNSMESU_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ARNSMESU_URL', plugin_dir_url( __FILE__ ) );

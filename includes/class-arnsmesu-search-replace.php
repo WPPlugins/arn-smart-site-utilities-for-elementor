@@ -225,6 +225,7 @@ final class ARNSMESU_Search_Replace {
 			'preview'     => array(),
 			'unsafe'      => 0,
 			'failed'      => 0,
+			'conflicts'   => 0,
 			'skipped'     => array(),
 		);
 
@@ -243,7 +244,6 @@ final class ARNSMESU_Search_Replace {
 			$job['run']       = $run_id;
 			$job['last_id']   = 0;
 			$job['restored']  = 0;
-			$job['conflicts'] = 0;
 		} else {
 			$job = array_merge( $job, self::read_request() );
 		}
@@ -441,10 +441,15 @@ final class ARNSMESU_Search_Replace {
 					continue;
 				}
 				$log_id = (int) $wpdb->insert_id;
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The replace itself; the old value is in the log, caches are flushed when the run ends.
-				if ( false === $wpdb->update( $table, array( $column => $new ), array( $info['key'] => $row[ $info['key'] ] ) ) ) {
+				$written = self::write_if_unchanged( $table, $info['key'], $row[ $info['key'] ], $column, $old, $new );
+				if ( 1 !== $written ) {
+					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Remove an unused row from the private undo log.
 					$wpdb->delete( self::log_table(), array( 'id' => $log_id ) );
-					++$job['failed'];
+					if ( false === $written ) {
+						++$job['failed'];
+					} else {
+						$job['conflicts'] = ( $job['conflicts'] ?? 0 ) + 1;
+					}
 					continue;
 				}
 			}
@@ -632,8 +637,7 @@ final class ARNSMESU_Search_Replace {
 					++$job['conflicts'];
 					continue;
 				}
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The undo itself; caches are flushed when the undo ends.
-				if ( false === $wpdb->update( $table, array( $column => $row['old_value'] ), array( $key => $row['pk_val'] ) ) ) {
+				if ( 1 !== self::write_if_unchanged( $table, $key, $row['pk_val'], $column, (string) $current, $row['old_value'] ) ) {
 					++$job['conflicts'];
 					continue;
 				}
@@ -644,6 +648,24 @@ final class ARNSMESU_Search_Replace {
 			}
 		}
 		return false;
+	}
+
+	/** Compare the bytes inside the UPDATE so a concurrent save cannot be overwritten. */
+	private static function write_if_unchanged( $table, $key, $id, $column, $before, $after ) {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bulk writes use validated table/column identifiers and clear caches when the job finishes.
+		return $wpdb->query(
+			$wpdb->prepare(
+				'UPDATE %i SET %i = %s WHERE %i = %s AND HEX(%i) = %s',
+				$table,
+				$column,
+				$after,
+				$key,
+				$id,
+				$column,
+				strtoupper( bin2hex( $before ) )
+			)
+		);
 	}
 
 	/* Finish ------------------------------------------------------------- */
@@ -664,6 +686,7 @@ final class ARNSMESU_Search_Replace {
 			'more'    => max( 0, $fields - count( $job['preview'] ) ),
 			'unsafe'  => (int) $job['unsafe'],
 			'failed'  => (int) $job['failed'],
+			'conflicts' => (int) ( $job['conflicts'] ?? 0 ),
 			'skipped' => array_values( array_unique( $job['skipped'] ) ),
 		);
 
@@ -683,7 +706,6 @@ final class ARNSMESU_Search_Replace {
 		if ( 'undo' === $job['mode'] ) {
 			self::update_run( $job['run'], array( 'status' => $job['conflicts'] > 0 ? 'partly' : 'undone' ) );
 			$result['restored']  = (int) $job['restored'];
-			$result['conflicts'] = (int) $job['conflicts'];
 			$result['after']     = $job['restored'] > 0 ? self::refresh_caches() : array();
 		}
 		if ( in_array( $job['mode'], array( 'apply', 'undo' ), true ) ) {
@@ -979,6 +1001,8 @@ final class ARNSMESU_Search_Replace {
 				'unsafe'       => __( '%d fields hold data that cannot be read safely (custom or damaged serialized data); they were left unchanged.', 'arn-smart-site-utilities-for-elementor' ),
 				/* translators: %d: fields that could not be written. */
 				'writeFailed'  => __( '%d fields could not be written.', 'arn-smart-site-utilities-for-elementor' ),
+				/* translators: %d: fields skipped because another edit changed them. */
+				'writeConflict' => __( '%d fields were left unchanged because another edit changed them.', 'arn-smart-site-utilities-for-elementor' ),
 				/* translators: %s: table names. */
 				'skipped'      => __( 'Tables without a single primary key were skipped: %s', 'arn-smart-site-utilities-for-elementor' ),
 				/* translators: 1: fields, 2: replacements. */
