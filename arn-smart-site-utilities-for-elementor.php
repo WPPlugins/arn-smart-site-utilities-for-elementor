@@ -3,10 +3,11 @@
  * Plugin Name: ARN Smart AI-Powered Site Utilities for Elementor
  * Plugin URI: https://arnsmart.com/vendix/
  * Description: Essential Elementor site utilities, centralized company data, SEO visibility tools and AI-assisted media workflows.
- * Version: 3.1.0
+ * Version: 3.1.1
  * Author: ARN Smart
  * Author URI: https://arnsmart.com/
  * Text Domain: arn-smart-site-utilities-for-elementor
+ * Domain Path: /languages
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Requires Plugins: elementor
@@ -18,12 +19,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ARNSMESU_VERSION', '3.1.0' );
+define( 'ARNSMESU_VERSION', '3.1.1' );
 define( 'ARNSMESU_FILE', __FILE__ );
 define( 'ARNSMESU_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ARNSMESU_URL', plugin_dir_url( __FILE__ ) );
 define( 'ARNSMESU_BASENAME', plugin_basename( __FILE__ ) );
 define( 'ARNSMESU_SLUG', 'arn-smart-site-utilities-for-elementor' );
+
+/**
+ * Loads the translations bundled in the languages folder. A language pack installed
+ * from WordPress.org takes precedence. Priority 0 runs before the plugin's own init work.
+ */
+function arnsmesu_load_textdomain() {
+	load_plugin_textdomain( 'arn-smart-site-utilities-for-elementor', false, dirname( ARNSMESU_BASENAME ) . '/languages' );
+}
+add_action( 'init', 'arnsmesu_load_textdomain', 0 );
 
 require_once ARNSMESU_PATH . 'includes/class-arnsmesu-admin.php';
 // ARN Free AI: the AI connection shared by ARN Free plugins (Settings → ARN Free AI); the highest bundled copy runs.

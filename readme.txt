@@ -4,7 +4,7 @@ Tags: elementor addons, elementor widgets, header footer builder, schema, ai
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -317,35 +317,13 @@ The Header & Footer Builder, Admin Notes, Draft Preview Links, Social Sharing Pr
 
 == Upgrade Notice ==
 
-= 3.1.0 =
+= 3.1.1 =
 
-ARN Header Search can show live results while the visitor types (off by default). Many fixes for media renaming, Search & Replace, structured data, forms, push notifications, pricing zones and the Header & Footer Builder. Tested with Elementor 4.4.1.
+Adds translations for German, Spanish, French, Italian, Japanese, Dutch, Polish, Brazilian Portuguese, Russian, Turkish and Arabic.
 
 == Changelog ==
 
-= 3.1.0 =
-* Added: "Live results" for ARN Header Search (off by default): products, posts and pages appear under the field while the visitor types, found with WordPress's own search. The results work with the keyboard and screen readers (arrow keys, Home and End, Enter, Escape), and Enter without a chosen result still opens the search results page. "Number of results" sets how many are listed.
-* Changed: With "Live results" off, ARN Header Search draws the same form as before and loads no script.
-* Changed: The plugin is now named ARN Smart AI-Powered Site Utilities for Elementor. Its folder, settings and shortcodes stay the same.
-* Changed: Tested with Elementor 4.4.1.
-* Changed: The shared ARN Free AI module is updated to 1.0.6: the error message after a busy provider gives the real number of tries, the screen updates right after "Remove saved key" and "Clear usage history", reasoning models get no temperature setting, and a key set in wp-config.php is never sent to a changed endpoint.
-* Fixed: Renaming a media file updates every stored reference more reliably, names any reference it could not update (also after Undo), and refreshes the Elementor styles of the pages that use the file, so a background image no longer points to the old address. File names in non-Latin scripts stay readable.
-* Fixed: Search & Replace ignores letter case in every language (including Turkish İ and ı), skips tables whose primary key has two columns instead of changing them, and lets only one run write at a time.
-* Fixed: Text with percent signs (such as "50%"), backslashes and non-Latin letters is kept as typed in ARN Form, product questions and answers, push notifications, the SEO box, live search, correction notes, Site Banner and Quick Menu.
-* Fixed: ARN Form and Product Questions: the rate limit counts IPv6 visitors by network and holds when two messages arrive at the same moment; deleting form entries asks for its own confirmation; product questions are deleted permanently only from Spam or Trash.
-* Fixed: SEO & Visibility Engine: JSON-LD keeps special characters safe; the SEO box and JSON-LD work on the Posts page and the Shop page; paged posts and archive pages get their own canonical URL; the social sharing preview uses the page's real title and description; the XML sitemap leaves out the WooCommerce cart, checkout and account pages and lists shop products when no content type is chosen.
-* Fixed: When ARN Smart Contix manages a page's SEO, the description, social tags and JSON-LD come from Contix only.
-* Fixed: Header & Footer Builder: on classic themes only the theme's own header and footer are replaced and its page wrappers stay; nothing of the builder loads on Elementor Canvas pages; layouts can be assigned to the Posts and Shop pages; deleting a layout and Guided Setup Apply and Undo clear the page cache; the account icon of the Guided Setup store header is hidden on phones.
-* Fixed: Pricing Zones: the block cart and checkout address set the zone, quantity discount tiers and live search use the zone price, and [arnsmesu_zone_selector] prints nothing while zones are off.
-* Fixed: Product Identifiers appear on every product type and load once per row in the product list. Store Type and Product Identifiers stay out of the way without WooCommerce.
-* Fixed: Shipping on the Product Page keeps the city from the cart and sends a change made while an earlier request is running.
-* Fixed: Push Notifications: a subscription the browser's push service has dropped is renewed, a permission prompt left unanswered is not shown again before the "Not now" period ends, the page picker keeps chosen pages and knows the Posts and Shop pages, a network-active PWA plugin's manifest is respected, each site of a multisite network keeps its own push data, and the site's push keys are created only once.
-* Fixed: Draft Preview Links always open their own post, send no referrer, and links made before 3.1.0 keep working until they expire.
-* Fixed: With Polylang, live search uses the page language and its "All results" link; the number of results is announced correctly for every count.
-* Fixed: Widgets: Elementor "Custom Attributes" on links in seven widgets; Business Hours highlights today on sites in any language; Responsive Image prints width and height; a linked Site Banner without alt text has an accessible label; WhatsApp numbers with the 00 prefix work; Rating Badge structured data follows the Visibility Engine; the Header Tools cart count updates with the cart and hides at zero; Post / Content Grid follows WooCommerce catalog visibility; Quick Menu groups open their first allowed link.
-* Fixed: News correction notes: fixing a note from the same box updates it instead of adding a second one, and on password-protected posts the notes show only after the password.
-* Fixed: The answer e-mail of a product question is sent only for the first answer.
-* Fixed: Uninstalling with data removal on also removes temporary locks, preview and setup data and each site's setup reminder; deleting a site of a multisite network removes its tables.
-* Fixed: The admin screens lay out correctly in right-to-left languages, and the texts of the admin script can be translated.
+= 3.1.1 =
+* Added: Translations for German, Spanish, French, Italian, Japanese, Dutch, Polish, Brazilian Portuguese, Russian, Turkish and Arabic.
 
 Earlier versions: [changelog.txt](https://plugins.svn.wordpress.org/arn-smart-site-utilities-for-elementor/trunk/changelog.txt)
