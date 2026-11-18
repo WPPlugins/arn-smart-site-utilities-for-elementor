@@ -681,7 +681,7 @@ final class ARNSMESU_Elementor_CTA_Container extends ARNSMESU_Elementor_Widget_B
 		if ( $rel ) {
 			$attributes .= ' rel="' . esc_attr( implode( ' ', $rel ) ) . '"';
 		}
-		return $attributes;
+		return $attributes . $this->link_custom_attributes( $link );
 	}
 
 	/**

@@ -1,4 +1,15 @@
 document.addEventListener("DOMContentLoaded", function () {
+  // Translated texts of the screen (ARNSMESU_Admin_Assets, arnsmesuAdmin.text).
+  const text = (window.arnsmesuAdmin && window.arnsmesuAdmin.text) || {};
+  /** A translated text with its %s or %1$s, %2$s filled in. */
+  function format(template) {
+    const values = Array.prototype.slice.call(arguments, 1);
+    let next = 0;
+    return String(template || "").replace(/%(?:(\d+)\$)?s/g, function (match, position) {
+      const value = position ? values[Number(position) - 1] : values[next++];
+      return undefined === value ? "" : String(value);
+    });
+  }
   const requested = window.location.hash.replace("#", "");
   const shell = document.querySelector(".arnsmesu-admin[data-arnsmesu-view]");
   const view = shell ? shell.dataset.arnsmesuView : "";
@@ -153,8 +164,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const type = button.dataset.type || "image";
       if (!target || typeof wp === "undefined" || !wp.media) return;
       const frame = wp.media({
-        title: type === "video" ? "Choose Video" : "Choose Image",
-        button: { text: "Use this file" },
+        title: type === "video" ? text.chooseVideo : text.chooseImage,
+        button: { text: text.useFile },
         library: { type: type },
         multiple: false,
       });
@@ -330,7 +341,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!catalog || !activeCategory) return;
       const isDefault = activeCategory === defaultCategory;
       const category = isDefault ? {
-        label: "Default Icons",
+        label: text.defaultIcons,
         count: (catalog.default_icons || []).length,
         icons: (catalog.default_icons || []).map(function (id) {
           const labels = catalog.default_icon_labels || {};
@@ -339,15 +350,15 @@ document.addEventListener("DOMContentLoaded", function () {
       } : catalog.categories[activeCategory];
       if (!category) return;
       if (!Array.isArray(category.icons)) {
-        grid.textContent = "Loading icon pack…";
+        grid.textContent = text.loadingPack;
         ensureCategory(activeCategory).then(renderGrid).catch(function () {
-          grid.textContent = "The icon pack could not be loaded.";
+          grid.textContent = text.packFailed;
         });
         return;
       }
       const needle = search.value.trim().toLowerCase();
       manager.querySelector("[data-arnsmesu-browser-title]").textContent = category.label;
-      manager.querySelector("[data-arnsmesu-browser-help]").textContent = category.count.toLocaleString() + (isDefault ? " icons — included by default." : " icons — select only what this website needs.");
+      manager.querySelector("[data-arnsmesu-browser-help]").textContent = format(isDefault ? text.defaultHelp : text.categoryHelp, category.count.toLocaleString());
       const filteredIcons = category.icons.filter(function (icon) { return !needle || icon.label.toLowerCase().includes(needle) || icon.id.includes(needle); });
       availableIconCount = filteredIcons.length;
       filteredIcons.slice(0, visibleLimit).forEach(function (icon) {
@@ -388,7 +399,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       const shown = Math.min(visibleLimit, filteredIcons.length);
       pagination.hidden = shown >= filteredIcons.length;
-      pageStatus.textContent = filteredIcons.length ? "Showing " + shown.toLocaleString() + " of " + filteredIcons.length.toLocaleString() + " icons — scroll to load more" : "No matching icons";
+      pageStatus.textContent = filteredIcons.length ? format(text.showing, shown.toLocaleString(), filteredIcons.length.toLocaleString()) : text.noMatch;
       if (preserveScroll) grid.scrollTop = previousScrollTop;
     }
     /** Category row button: a bold name and an empty count line the caller fills. */
@@ -406,13 +417,13 @@ document.addEventListener("DOMContentLoaded", function () {
       categorySelect.innerHTML = "";
       const defaultOption = document.createElement("option");
       defaultOption.value = defaultCategory;
-      defaultOption.textContent = "Default Icons (" + (catalog.default_icons || []).length + ")";
+      defaultOption.textContent = format(text.defaultCount, (catalog.default_icons || []).length);
       categorySelect.appendChild(defaultOption);
       const saved = new Set((arnsmesuIconManager.enabledCategories || []).map(String));
       const defaultRow = document.createElement("div");
       defaultRow.className = "arnsmesu-icon-category is-default";
-      defaultRow.appendChild(categoryButton("Default Icons"));
-      defaultRow.querySelector("small").textContent = (catalog.default_icons || []).length.toLocaleString() + " icons";
+      defaultRow.appendChild(categoryButton(text.defaultIcons));
+      defaultRow.querySelector("small").textContent = format(text.iconCount, (catalog.default_icons || []).length.toLocaleString());
       defaultRow.querySelector("button").addEventListener("click", function (event) {
         event.preventDefault();
         keepViewport(function () {
@@ -439,7 +450,7 @@ document.addEventListener("DOMContentLoaded", function () {
         toggle.appendChild(toggleInput);
         toggle.appendChild(document.createElement("span"));
         row.appendChild(toggle);
-        row.querySelector("small").textContent = category.count.toLocaleString() + " icons";
+        row.querySelector("small").textContent = format(text.iconCount, category.count.toLocaleString());
         row.querySelector("button").addEventListener("click", function (event) {
           event.preventDefault();
           keepViewport(function () {
@@ -502,7 +513,7 @@ document.addEventListener("DOMContentLoaded", function () {
         updateCounts();
       })
       .catch(function () {
-        categoriesRoot.textContent = "The icon catalog could not be loaded.";
+        categoriesRoot.textContent = text.catalogFailed;
       });
   }
 });

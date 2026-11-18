@@ -67,12 +67,24 @@
 		(scope || document).querySelectorAll("[data-arnsmesu-navigation-menu]").forEach(init);
 	}
 
-	document.addEventListener("DOMContentLoaded", function () {
-		boot(document);
-	});
-	if (window.elementorFrontend && window.elementorFrontend.hooks) {
+	/* Menus drawn later: the Elementor editor's preview and content added after the page loads. */
+	function watchElementor() {
 		window.elementorFrontend.hooks.addAction("frontend/element_ready/arnsmesu-navigation-menu.default", function (scope) {
 			boot(scope[0] || scope);
 		});
+	}
+
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", function () {
+			boot(document);
+		});
+	} else {
+		boot(document);
+	}
+	// Elementor sets up its hooks in init(), after this script runs, and announces it with elementor/frontend/init.
+	if (window.elementorFrontend && window.elementorFrontend.hooks) {
+		watchElementor();
+	} else {
+		window.addEventListener("elementor/frontend/init", watchElementor, { once: true });
 	}
 })();

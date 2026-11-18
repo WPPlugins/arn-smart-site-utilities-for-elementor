@@ -78,8 +78,20 @@ final class ARNSMESU_Push_Triggers {
 				},
 				! empty( $s['new_posts_default'] ) ? '1' : '0',
 			),
-			ARNSMESU_Push::META_TITLE => array( 'sanitize_text_field', '' ),
-			ARNSMESU_Push::META_TEXT  => array( 'sanitize_text_field', '' ),
+			// Every write of the meta runs these (the box and the block editor's REST requests):
+			// ARNSMESU_Admin::clean_text() keeps "%50" and, in the text, the line breaks.
+			ARNSMESU_Push::META_TITLE => array(
+				static function ( $value ) {
+					return ARNSMESU_Admin::clean_text( $value );
+				},
+				'',
+			),
+			ARNSMESU_Push::META_TEXT  => array(
+				static function ( $value ) {
+					return ARNSMESU_Admin::clean_text( $value, true );
+				},
+				'',
+			),
 		);
 		foreach ( $fields as $key => $field ) {
 			register_post_meta(
@@ -413,7 +425,10 @@ final class ARNSMESU_Push_Triggers {
 			return;
 		}
 		update_post_meta( $post_id, ARNSMESU_Push::META_SEND, empty( $_POST['arnsmesu_push_send'] ) ? '0' : '1' );
-		update_post_meta( $post_id, ARNSMESU_Push::META_TITLE, isset( $_POST['arnsmesu_push_title'] ) ? self::cut( sanitize_text_field( wp_unslash( $_POST['arnsmesu_push_title'] ) ), self::TITLE_LENGTH ) : '' );
-		update_post_meta( $post_id, ARNSMESU_Push::META_TEXT, isset( $_POST['arnsmesu_push_text'] ) ? self::cut( sanitize_textarea_field( wp_unslash( $_POST['arnsmesu_push_text'] ) ), self::TEXT_LENGTH ) : '' );
+		// ARNSMESU_Admin::clean_text() is sanitize_text_field() that keeps "%50"; wp_slash() because update_post_meta() unslashes.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by ARNSMESU_Admin::clean_text().
+		update_post_meta( $post_id, ARNSMESU_Push::META_TITLE, isset( $_POST['arnsmesu_push_title'] ) ? wp_slash( self::cut( ARNSMESU_Admin::clean_text( wp_unslash( $_POST['arnsmesu_push_title'] ) ), self::TITLE_LENGTH ) ) : '' );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by ARNSMESU_Admin::clean_text().
+		update_post_meta( $post_id, ARNSMESU_Push::META_TEXT, isset( $_POST['arnsmesu_push_text'] ) ? wp_slash( self::cut( ARNSMESU_Admin::clean_text( wp_unslash( $_POST['arnsmesu_push_text'] ), true ), self::TEXT_LENGTH ) ) : '' );
 	}
 }

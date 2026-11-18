@@ -43,7 +43,12 @@ final class ARNSMESU_Sitemap {
 	public static function selected_post_types() {
 		$s = ARNSMESU_Admin::get_settings();
 		$selected = isset( $s['sitemap_post_types'] ) && is_array( $s['sitemap_post_types'] ) ? array_map( 'sanitize_key', $s['sitemap_post_types'] ) : array( 'post', 'page' );
-		return array_values( array_intersect( $selected, array_keys( self::eligible_post_types() ) ) );
+		// Until the types are chosen, a store's products stay in its sitemap (the setup wizard sets the same for a store).
+		$saved = get_option( ARNSMESU_Admin::OPTION_KEY );
+		if ( ! ( is_array( $saved ) && array_key_exists( 'sitemap_post_types', $saved ) ) && post_type_exists( 'product' ) ) {
+			$selected[] = 'product';
+		}
+		return array_values( array_unique( array_intersect( $selected, array_keys( self::eligible_post_types() ) ) ) );
 	}
 
 	public static function post_types( $post_types ) {
@@ -77,13 +82,24 @@ final class ARNSMESU_Sitemap {
 	public static function query_args( $args, $post_type ) {
 		if ( ! self::controls_sitemap() || ! in_array( $post_type, self::selected_post_types(), true ) ) { return $args; }
 		$s = ARNSMESU_Admin::get_settings();
-		$excluded = self::with_translations( self::excluded_ids( isset( $s['sitemap_excluded_ids'] ) ? $s['sitemap_excluded_ids'] : '' ), $post_type );
+		$excluded = self::excluded_ids( isset( $s['sitemap_excluded_ids'] ) ? $s['sitemap_excluded_ids'] : '' );
+		// WooCommerce prints noindex on the cart, checkout and account pages itself (wc_page_no_robots).
+		if ( ! empty( $s['sitemap_exclude_noindex'] ) && 'page' === $post_type && function_exists( 'wc_get_page_id' ) && has_filter( 'wp_robots', 'wc_page_no_robots' ) ) {
+			$excluded = array_merge( $excluded, array_filter( array( (int) wc_get_page_id( 'cart' ), (int) wc_get_page_id( 'checkout' ), (int) wc_get_page_id( 'myaccount' ) ), static function ( $id ) { return $id > 0; } ) );
+		}
+		$excluded = self::with_translations( $excluded, $post_type );
 		// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Explicit administrator-selected sitemap exclusions must be removed before the core sitemap query executes.
 		if ( $excluded ) { $args['post__not_in'] = array_values( array_unique( array_merge( isset( $args['post__not_in'] ) ? (array) $args['post__not_in'] : array(), $excluded ) ) ); }
 		if ( ! empty( $s['sitemap_exclude_noindex'] ) ) {
 			$robots_query = false !== strpos( (string) $s['default_robots'], 'noindex' )
 				? array( 'relation' => 'AND', array( 'key' => '_arnsmesu_robots', 'compare' => 'EXISTS' ), array( 'key' => '_arnsmesu_robots', 'value' => 'noindex', 'compare' => 'NOT LIKE' ) )
 				: array( 'relation' => 'OR', array( 'key' => '_arnsmesu_robots', 'compare' => 'NOT EXISTS' ), array( 'key' => '_arnsmesu_robots', 'value' => 'noindex', 'compare' => 'NOT LIKE' ) );
+			// The robots value counts only where this plugin prints it (ARNSMESU_Meta::is_enabled()):
+			// a page whose SEO output is off keeps the robots of WordPress, so it stays in the sitemap.
+			$seo_off = ! empty( $s['seo_enabled'] )
+				? array( 'key' => '_arnsmesu_seo_mode', 'value' => 'disabled' )
+				: array( 'relation' => 'OR', array( 'key' => '_arnsmesu_seo_mode', 'compare' => 'NOT EXISTS' ), array( 'key' => '_arnsmesu_seo_mode', 'value' => 'enabled', 'compare' => '!=' ) );
+			$robots_query = array( 'relation' => 'OR', $seo_off, $robots_query );
 			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Sitemap output must honor the plugin's explicit per-content noindex setting.
 			$args['meta_query'] = ! empty( $args['meta_query'] )
 				? array( 'relation' => 'AND', $args['meta_query'], $robots_query )

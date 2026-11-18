@@ -236,10 +236,16 @@ final class ARNSMESU_Woo_Product_Shipping_Rates {
 			WC()->session->set_customer_session_cookie( true );
 		}
 
+		// The box has no city field: a city entered in the cart stays while the country and the state stay.
+		$same_area = static function ( $country, $state ) use ( $address ) {
+			return $country === $address['country'] && $state === $address['state'];
+		};
 		if ( ! $customer->get_billing_first_name() ) {
-			$customer->set_billing_location( $address['country'], $address['state'], $address['postcode'], '' );
+			$city = $same_area( $customer->get_billing_country(), $customer->get_billing_state() ) ? $customer->get_billing_city() : '';
+			$customer->set_billing_location( $address['country'], $address['state'], $address['postcode'], $city );
 		}
-		$customer->set_shipping_location( $address['country'], $address['state'], $address['postcode'], '' );
+		$city = $same_area( $customer->get_shipping_country(), $customer->get_shipping_state() ) ? $customer->get_shipping_city() : '';
+		$customer->set_shipping_location( $address['country'], $address['state'], $address['postcode'], $city );
 		$customer->set_calculated_shipping( true );
 		$customer->save();
 

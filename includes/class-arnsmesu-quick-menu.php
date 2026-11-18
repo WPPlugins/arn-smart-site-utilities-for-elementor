@@ -13,16 +13,27 @@ final class ARNSMESU_Quick_Menu {
 		add_action( 'admin_footer', array( __CLASS__, 'print_new_tab_script' ) );
 	}
 
-	/** Group active items by their (optional) parent label and register the admin menus. */
+	/**
+	 * Group active items by their (optional) parent label and register the admin menus.
+	 * A group lists only the links the user may open. Its top item is the first of them
+	 * (that link's address and capability), so it opens that list instead of an empty
+	 * page and WordPress adds no second copy of it to the submenu; a user who may open
+	 * none of the links does not see the group.
+	 */
 	public static function register_menus() {
-		$groups = self::grouped_items();
-		foreach ( $groups as $group_key => $group ) {
-			$parent_slug = 'arnsmesu-qm-' . $group_key;
-			add_menu_page( $group['label'], $group['label'], 'read', $parent_slug, '__return_null', $group['icon'], $group['position'] );
+		foreach ( self::grouped_items() as $group ) {
+			$links = array();
 			foreach ( $group['items'] as $item ) {
 				$url = self::build_url( $item );
-				if ( ! $url ) { continue; }
-				add_submenu_page( $parent_slug, $item['label'], $item['label'], $item['capability'], $url );
+				if ( $url && current_user_can( $item['capability'] ) ) {
+					$links[] = array( $item, $url );
+				}
+			}
+			if ( ! $links ) { continue; }
+			$parent_slug = $links[0][1];
+			add_menu_page( $group['label'], $group['label'], $links[0][0]['capability'], $parent_slug, '', $group['icon'], $group['position'] );
+			foreach ( $links as $link ) {
+				add_submenu_page( $parent_slug, $link[0]['label'], $link[0]['label'], $link[0]['capability'], $link[1] );
 			}
 		}
 	}

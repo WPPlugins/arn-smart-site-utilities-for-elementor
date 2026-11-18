@@ -34,8 +34,23 @@ final class ARNSMESU_Replace_Engine {
 	/** @var array<int,array{0:string,1:string,2:string}> search, replace, kind */
 	private $pairs = array();
 
+	/**
+	 * Letters of the Turkish i in a search that ignores case: dotted i pairs with İ, dotless ı
+	 * with I, and I and i stay one pair as in other languages. Inside (?-i:…) a class keeps
+	 * exactly these letters.
+	 */
+	const ANY_CASE_I = array(
+		'i' => '(?-i:[iIİ])',
+		'I' => '(?-i:[Iiı])',
+		'İ' => '(?-i:[İi])',
+		'ı' => '(?-i:[ıI])',
+	);
+
 	/** @var bool */
 	private $case_insensitive = false;
+
+	/** @var array<int,string|null> Pattern of each pair while case is ignored (pattern()); null for a search that is not UTF-8. */
+	private $patterns = array();
 
 	/** @var int Occurrences replaced in the last value. */
 	public $count = 0;
@@ -151,10 +166,10 @@ final class ARNSMESU_Replace_Engine {
 	}
 
 	private function strings( $text ) {
-		foreach ( $this->pairs as $pair ) {
+		foreach ( $this->pairs as $index => $pair ) {
 			$hits = 0;
 			if ( $this->case_insensitive ) {
-				$text = str_ireplace( $pair[0], $pair[1], $text, $hits );
+				$text = $this->replace_any_case( $index, $text, $hits );
 			} else {
 				$text = str_replace( $pair[0], $pair[1], $text, $hits );
 			}
@@ -167,13 +182,84 @@ final class ARNSMESU_Replace_Engine {
 	}
 
 	private function contains( $text ) {
-		foreach ( $this->pairs as $pair ) {
-			$found = $this->case_insensitive ? stripos( $text, $pair[0] ) : strpos( $text, $pair[0] );
-			if ( false !== $found ) {
+		foreach ( array_keys( $this->pairs ) as $index ) {
+			if ( null !== $this->find( $index, $text ) ) {
 				return true;
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * The pattern of a pair's search while case is ignored: every letter in any case, also
+	 * outside ASCII (Ç, Ş, Ä, Cyrillic, Greek) and the Turkish i (ANY_CASE_I), as the database's
+	 * own comparison finds the rows. Null for a search that is not UTF-8.
+	 *
+	 * @param int $index Pair.
+	 * @return string|null
+	 */
+	private function pattern( $index ) {
+		if ( ! array_key_exists( $index, $this->patterns ) ) {
+			$search                   = $this->pairs[ $index ][0];
+			$this->patterns[ $index ] = 1 === preg_match( '//u', $search ) ? '/' . strtr( preg_quote( $search, '/' ), self::ANY_CASE_I ) . '/iu' : null;
+		}
+		return $this->patterns[ $index ];
+	}
+
+	/**
+	 * A pair replaced in any case. A value that is not UTF-8 (the pattern cannot read it) is
+	 * compared with str_ireplace(), which folds A-Z only.
+	 *
+	 * @param int    $index Pair.
+	 * @param string $text  Text.
+	 * @param int    $hits  Occurrences replaced.
+	 * @return string
+	 */
+	private function replace_any_case( $index, $text, &$hits ) {
+		$pattern = $this->pattern( $index );
+		$replace = $this->pairs[ $index ][1];
+		if ( null !== $pattern ) {
+			$result = preg_replace_callback(
+				$pattern,
+				static function () use ( $replace ) {
+					return $replace;
+				},
+				$text,
+				-1,
+				$hits
+			);
+			if ( null !== $result ) {
+				return $result;
+			}
+		}
+		$hits = 0;
+		return str_ireplace( $this->pairs[ $index ][0], $replace, $text, $hits );
+	}
+
+	/**
+	 * Where a pair's search is first found in a text: array( byte offset, byte length of the
+	 * text found ), null when it is not there. Ignoring case, the text found can be longer or
+	 * shorter than the search (İ and i).
+	 *
+	 * @param int    $index Pair.
+	 * @param string $text  Text.
+	 * @return array|null
+	 */
+	private function find( $index, $text ) {
+		$search = $this->pairs[ $index ][0];
+		if ( ! $this->case_insensitive ) {
+			$at = strpos( $text, $search );
+			return false === $at ? null : array( $at, strlen( $search ) );
+		}
+		$pattern = $this->pattern( $index );
+		if ( null !== $pattern ) {
+			$found = preg_match( $pattern, $text, $match, PREG_OFFSET_CAPTURE );
+			if ( false !== $found ) {
+				return $found ? array( $match[0][1], strlen( $match[0][0] ) ) : null;
+			}
+		}
+		$at = stripos( $text, $search );
+		return false === $at ? null : array( $at, strlen( $search ) );
 	}
 
 	/** WPBakery keeps raw HTML and JS blocks as base64 of the URL-encoded code. */
@@ -412,21 +498,21 @@ final class ARNSMESU_Replace_Engine {
 	 */
 	public function change_excerpt( $old, $new, $context = 60 ) {
 		$first = null;
-		foreach ( $this->pairs as $pair ) {
-			$at = $this->case_insensitive ? stripos( $old, $pair[0] ) : strpos( $old, $pair[0] );
-			if ( false !== $at && ( null === $first || $at < $first[0] ) ) {
-				$first = array( $at, $pair );
+		foreach ( $this->pairs as $index => $pair ) {
+			$found = $this->find( $index, $old );
+			if ( null !== $found && ( null === $first || $found[0] < $first[0] ) ) {
+				$first = array( $found[0], $found[1], $pair );
 			}
 		}
 		if ( null === $first ) {
 			return self::excerpt( $old, $new, $context );
 		}
-		list( $at, $pair ) = $first;
-		$end  = $at + strlen( $pair[0] );
+		list( $at, $length, $pair ) = $first;
+		$end  = $at + $length;
 		$from = max( 0, $at - $context );
 		return array(
 			'before' => ( $from > 0 ? '…' : '' ) . self::cut( $old, $from, $at - $from ),
-			'old'    => substr( $old, $at, strlen( $pair[0] ) ),
+			'old'    => substr( $old, $at, $length ),
 			'new'    => $pair[1],
 			'after'  => self::cut( $old, $end, $context ) . ( $end + $context < strlen( $old ) ? '…' : '' ),
 		);

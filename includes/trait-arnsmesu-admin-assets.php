@@ -42,6 +42,32 @@ trait ARNSMESU_Admin_Assets {
 			}
 			if ( in_array( $page_slug, $interactive_pages, true ) ) {
 				wp_enqueue_script( 'arnsmesu-admin', ARNSMESU_URL . 'assets/js/admin.js', array(), ARNSMESU_VERSION, true );
+				wp_localize_script(
+					'arnsmesu-admin',
+					'arnsmesuAdmin',
+					array(
+						'text' => array(
+							'chooseImage'  => __( 'Choose Image', 'arn-smart-site-utilities-for-elementor' ),
+							'chooseVideo'  => __( 'Choose Video', 'arn-smart-site-utilities-for-elementor' ),
+							'useFile'      => __( 'Use this file', 'arn-smart-site-utilities-for-elementor' ),
+							'defaultIcons' => __( 'Default Icons', 'arn-smart-site-utilities-for-elementor' ),
+							/* translators: %s: number of the default icons. */
+							'defaultCount' => __( 'Default Icons (%s)', 'arn-smart-site-utilities-for-elementor' ),
+							/* translators: %s: number of icons. */
+							'iconCount'    => __( '%s icons', 'arn-smart-site-utilities-for-elementor' ),
+							/* translators: %s: number of icons. */
+							'defaultHelp'  => __( '%s icons — included by default.', 'arn-smart-site-utilities-for-elementor' ),
+							/* translators: %s: number of icons. */
+							'categoryHelp' => __( '%s icons — select only what this website needs.', 'arn-smart-site-utilities-for-elementor' ),
+							/* translators: 1: number of icons shown, 2: number of matching icons. */
+							'showing'      => __( 'Showing %1$s of %2$s icons — scroll to load more', 'arn-smart-site-utilities-for-elementor' ),
+							'noMatch'      => __( 'No matching icons', 'arn-smart-site-utilities-for-elementor' ),
+							'loadingPack'  => __( 'Loading icon pack…', 'arn-smart-site-utilities-for-elementor' ),
+							'packFailed'   => __( 'The icon pack could not be loaded.', 'arn-smart-site-utilities-for-elementor' ),
+							'catalogFailed' => __( 'The icon catalog could not be loaded.', 'arn-smart-site-utilities-for-elementor' ),
+						),
+					)
+				);
 			}
 			if ( 'arn-smart-site-utilities-for-elementor-smart-features' === $page_slug && ARNSMESU_Search_Replace::user_allowed() ) {
 				wp_enqueue_style( 'arnsmesu-tools', ARNSMESU_URL . 'assets/css/tools.css', array(), ARNSMESU_VERSION );
@@ -77,6 +103,7 @@ trait ARNSMESU_Admin_Assets {
 				'i18n'    => array(
 					'analyzing' => __( 'Analyzing…', 'arn-smart-site-utilities-for-elementor' ),
 					'failed'    => __( 'Analysis could not be completed.', 'arn-smart-site-utilities-for-elementor' ),
+					'stale'     => __( 'Save or update the page to refresh the complete server-side score.', 'arn-smart-site-utilities-for-elementor' ),
 				),
 			) );
 		}

@@ -64,8 +64,9 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 					<div class="arnsmesu-field">
 						<label><strong><?php esc_html_e( 'Content types included', 'arn-smart-site-utilities-for-elementor' ); ?></strong></label>
 						<div class="arnsmesu-check-grid">
+						<?php $sitemap_types = ARNSMESU_Sitemap::selected_post_types(); // The types the sitemap lists now, a store's products included until the types are chosen. ?>
 						<?php foreach ( ARNSMESU_Sitemap::eligible_post_types() as $type => $object ) : ?>
-							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[sitemap_post_types][]" value="<?php echo esc_attr( $type ); ?>" <?php checked( in_array( $type, (array) $s['sitemap_post_types'], true ) ); ?>> <span><?php echo esc_html( $object->labels->name ); ?> <code><?php echo esc_html( $type ); ?></code></span></label>
+							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[sitemap_post_types][]" value="<?php echo esc_attr( $type ); ?>" <?php checked( in_array( $type, $sitemap_types, true ) ); ?>> <span><?php echo esc_html( $object->labels->name ); ?> <code><?php echo esc_html( $type ); ?></code></span></label>
 						<?php endforeach; ?>
 						</div>
 					</div>

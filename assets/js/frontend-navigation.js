@@ -116,7 +116,13 @@
 
 		function openFromHash() {
 			if (!deepLink || !window.location.hash) return;
-			const id = decodeURIComponent(window.location.hash.slice(1));
+			let id = "";
+			try {
+				id = decodeURIComponent(window.location.hash.slice(1));
+			} catch (error) {
+				// A malformed address such as "#%" opens nothing.
+				return;
+			}
 			const item = items.find(function (candidate) { return candidate.id === id; });
 			if (!item) return;
 			openItem(item, false);

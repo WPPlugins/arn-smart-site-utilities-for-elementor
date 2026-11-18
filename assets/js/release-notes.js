@@ -59,7 +59,13 @@
     });
 
     function openFromHash() {
-      const id = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : "";
+      let id = "";
+      try {
+        id = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : "";
+      } catch (error) {
+        // A malformed address such as "#%" opens nothing.
+        return;
+      }
       const release = id ? releases.find(function (item) { return item.id === id; }) : null;
       if (!release) return;
       if (release.hidden) filter("");

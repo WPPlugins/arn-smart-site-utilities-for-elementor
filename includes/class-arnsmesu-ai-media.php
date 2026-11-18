@@ -229,9 +229,18 @@ final class ARNSMESU_AI_Media {
 		$usage = array();
 		if ( $url ) {
 			$like = '%' . $wpdb->esc_like( $url ) . '%';
-			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_status NOT IN ('trash','auto-draft') AND post_content LIKE %s LIMIT 3", $like ) );
-			$builder_ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key='_elementor_data' AND meta_value LIKE %s LIMIT 3", $like ) );
-			$ids = array_slice( array_values( array_unique( array_merge( $ids, $builder_ids ) ) ), 0, 3 );
+			// Only published, public content goes to the AI provider: no private, password-protected,
+			// draft or trashed posts, revisions or internal types (notes, changesets).
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_password = '' AND post_content LIKE %s LIMIT 10", $like ) );
+			$builder_ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT m.post_id FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_elementor_data' AND p.post_status = 'publish' AND p.post_password = '' AND m.meta_value LIKE %s LIMIT 10", $like ) );
+			$ids = array_filter(
+				array_unique( array_map( 'absint', array_merge( $ids, $builder_ids ) ) ),
+				function ( $post_id ) {
+					$type = get_post_type( $post_id );
+					return $type && is_post_type_viewable( $type );
+				}
+			);
+			$ids = array_slice( array_values( $ids ), 0, 3 );
 			foreach ( $ids as $post_id ) { $usage[] = array( 'title' => get_the_title( $post_id ), 'excerpt' => wp_trim_words( wp_strip_all_tags( get_post_field( 'post_content', $post_id ) ), 45 ) ); }
 		}
 		$parent_title = $attachment->post_parent ? get_the_title( $attachment->post_parent ) : '';
@@ -262,7 +271,7 @@ final class ARNSMESU_AI_Media {
 	private static function sanitize_suggestion( $data, $attachment, $provider ) {
 		$is_image = 0 === strpos( (string) $attachment->post_mime_type, 'image/' );
 		$out = array(
-			'filename_base' => sanitize_title( $data['filename_base'] ?? $attachment->post_name ),
+			'filename_base' => ARNSMESU_Media_Transaction::filename_base( isset( $data['filename_base'] ) && is_scalar( $data['filename_base'] ) ? $data['filename_base'] : $attachment->post_name ),
 			'title' => sanitize_text_field( $data['title'] ?? $attachment->post_title ),
 			'alt_text' => $is_image ? sanitize_text_field( $data['alt_text'] ?? '' ) : '',
 			'language' => sanitize_key( $data['language'] ?? '' ),
@@ -282,7 +291,7 @@ final class ARNSMESU_AI_Media {
 	private static function deterministic( $attachment, $context ) {
 		$base = pathinfo( $context['filename'], PATHINFO_FILENAME );
 		if ( preg_match( '/^(img|dsc|image|photo|screenshot|scan)[-_ ]?\d*/i', $base ) || self::looks_like_uuid( $base ) ) { $base = $attachment->post_title ?: $context['parent_title']; }
-		$base = sanitize_title( $base ); if ( ! $base ) { $base = 'media-' . $attachment->ID; }
+		$base = ARNSMESU_Media_Transaction::filename_base( $base ); if ( ! $base ) { $base = 'media-' . $attachment->ID; }
 		return array( 'filename_base' => $base, 'title' => $attachment->post_title ?: ucwords( str_replace( '-', ' ', $base ) ), 'alt_text' => 0 === strpos( $attachment->post_mime_type, 'image/' ) ? (string) $context['alt'] : '', 'language' => sanitize_key( get_locale() ), 'confidence' => 0.4, 'warnings' => array( __( 'Deterministic suggestion: review before applying.', 'arn-smart-site-utilities-for-elementor' ) ), 'provider' => 'none' );
 	}
 

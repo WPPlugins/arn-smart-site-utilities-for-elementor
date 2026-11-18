@@ -27,7 +27,8 @@
 		return;
 	}
 
-	var STORE = "arnvx_push";
+	// One state per site (ARNSMESU_Push_Front::config()): the sites of a network in folders share one origin.
+	var STORE = cfg.store || "arnvx_push";
 	var DAY = 24 * 60 * 60 * 1000;
 	var WEEK = 7 * DAY;
 	var DONE_SECONDS = 3;
@@ -153,7 +154,9 @@
 				return send(route, body, false);
 			}
 			if (!response.ok) {
-				throw new Error("HTTP " + response.status);
+				var error = new Error("HTTP " + response.status);
+				error.status = response.status;
+				throw error;
 			}
 			return response;
 		});
@@ -224,6 +227,19 @@
 		});
 	}
 
+	/** The body of REST "subscriptions" for a browser subscription (its toJSON()). */
+	function subscriptionBody(json) {
+		return {
+			endpoint: json.endpoint,
+			keys: {
+				p256dh: json.keys.p256dh,
+				auth: json.keys.auth,
+			},
+			encoding: "aes128gcm",
+			lang: cfg.lang,
+		};
+	}
+
 	/**
 	 * "Allow": asks the browser inside the reader's click, then subscribes.
 	 * Resolves with true when subscribed, false when the reader said no.
@@ -235,15 +251,7 @@
 			}
 			return register().then(subscribeWith).then(function (subscription) {
 				var json = subscription.toJSON();
-				return send("/subscriptions", {
-					endpoint: json.endpoint,
-					keys: {
-						p256dh: json.keys.p256dh,
-						auth: json.keys.auth,
-					},
-					encoding: "aes128gcm",
-					lang: cfg.lang,
-				}).then(function () {
+				return send("/subscriptions", subscriptionBody(json)).then(function () {
 					write({
 						state: "subscribed",
 						until: 0,
@@ -279,7 +287,10 @@
 	/**
 	 * Once a week for a subscriber: the subscription as the browser has it now
 	 * goes to the site (a new endpoint with the old one; a lost subscription is
-	 * made again), a permission taken back removes it.
+	 * made again), a permission taken back removes it. A site that no longer
+	 * knows the subscription (sync answers 404: removed after failed sends, or
+	 * by the site) gets it again as a new one. A check that fails is tried again
+	 * a day later, not on every page.
 	 */
 	function weeklyCheck() {
 		var state = read();
@@ -304,14 +315,21 @@
 				body.old_endpoint = state.endpoint;
 				body.old_auth = state.auth;
 			}
-			return send("/subscriptions/sync", body).then(function () {
+			return send("/subscriptions/sync", body).catch(function (error) {
+				if (error && 404 === error.status) {
+					return send("/subscriptions", subscriptionBody(json));
+				}
+				throw error;
+			}).then(function () {
 				write({
 					synced: now(),
 					endpoint: json.endpoint,
 					auth: json.keys.auth,
 				});
 			});
-		}).catch(function () {});
+		}).catch(function () {
+			write({ synced: now() - WEEK + DAY });
+		});
 	}
 
 	/* The box ------------------------------------------------------------------ */
@@ -336,8 +354,10 @@
 		if (!box) {
 			return;
 		}
+		// No permission: "Block", or the browser's prompt closed unanswered or kept quiet (it stays "default").
+		// The box rests for the days of "Not now", as after "Not now", instead of coming back on every page.
 		if (false === result) {
-			closeBox();
+			dismiss(cfg.dismiss);
 			return;
 		}
 		var message = element("div", "arnsmesu-push__done" + (result ? "" : " is-failed"));

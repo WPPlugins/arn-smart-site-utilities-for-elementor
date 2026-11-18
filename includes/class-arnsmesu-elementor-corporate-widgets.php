@@ -242,7 +242,7 @@ abstract class ARNSMESU_Elementor_Corporate_Base extends ARNSMESU_Elementor_Widg
 		if ( $rels ) {
 			$attrs .= ' rel="' . esc_attr( implode( ' ', array_unique( $rels ) ) ) . '"';
 		}
-		return $attrs;
+		return $attrs . $this->link_custom_attributes( $link );
 	}
 }
 

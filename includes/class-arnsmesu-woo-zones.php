@@ -23,8 +23,9 @@
  * zones only the fields of Vendix it uses. Nothing starts while ARN Smart Vendix
  * runs the WooCommerce tools (ARNSMESU_Pro_Handover, "woocommerce").
  *
- * The prices change only on the store front (pages, wc-ajax and the Store API),
- * never in wp-admin, cron, WP-CLI, feeds or other REST answers. The front parts
+ * The prices change only on the store front (pages, wc-ajax, the Store API and
+ * the live search answer of ARN Header Search), never in wp-admin, cron,
+ * WP-CLI, feeds or other REST answers. The front parts
  * (selector, refresh of cached pages, the note, the order's zone) are in
  * class-arnsmesu-woo-zones-front.php, the panel in -admin.php; both load only
  * where they are used (load()). Quantity Discounts takes its base price from
@@ -310,6 +311,21 @@ final class ARNSMESU_Woo_Zones {
 		return $front;
 	}
 
+	/**
+	 * The live results of ARN Header Search (arnsmesu/v1/live-search) show
+	 * product prices as the store pages do: that answer counts as the store
+	 * front, and WooCommerce's customer of the visitor's session is loaded
+	 * (WooCommerce loads it for the Store API only), so an address they entered
+	 * names the zone as on the pages.
+	 */
+	public static function live_search_answer() {
+		self::$front = true;
+
+		if ( self::applies() && function_exists( 'wc_load_cart' ) && ! WC()->customer instanceof WC_Customer ) {
+			wc_load_cart();
+		}
+	}
+
 	/** A REST answer, the Store API included. */
 	private static function is_rest() {
 		if ( function_exists( 'wp_is_serving_rest_request' ) ) {
@@ -543,10 +559,31 @@ final class ARNSMESU_Woo_Zones {
 	 * @return string
 	 */
 	public static function base_price( WC_Product $product ) {
+		if ( array_key_exists( 'price', $product->get_changes() ) ) {
+			return (string) $product->get_price( 'edit' );
+		}
+
+		return self::saved_price( $product );
+	}
+
+	/**
+	 * The price of a product from its saved prices, in the visitor's zone of
+	 * this moment: the saved price outside a zone; in a zone the zone's price,
+	 * the lowest price of its variations in the zone for a variable product. A
+	 * price set on the object in this request is not taken (Quantity Discounts
+	 * asks again when the zone changes during the request, such as a new country
+	 * at checkout).
+	 *
+	 * @param WC_Product $product Product or variation.
+	 * @return string
+	 */
+	public static function saved_price( WC_Product $product ) {
 		$zone = self::current();
 
-		if ( ! $zone || array_key_exists( 'price', $product->get_changes() ) ) {
-			return (string) $product->get_price( 'edit' );
+		if ( ! $zone ) {
+			$data = $product->get_data();
+
+			return isset( $data['price'] ) ? (string) $data['price'] : '';
 		}
 
 		if ( $product->is_type( 'variable' ) ) {
@@ -716,10 +753,16 @@ final class ARNSMESU_Woo_Zones {
 	/**
 	 * Starts the store front parts while the zones are on with a zone, WooCommerce
 	 * is active and ARN Smart Vendix does not run the WooCommerce tools. They load
-	 * in wp-admin too: admin-ajax of a store page counts as the store front.
+	 * in wp-admin too: admin-ajax of a store page counts as the store front. With
+	 * the zones or WooCommerce off only the selector shortcode stays, empty.
 	 */
 	public static function init() {
-		if ( ! class_exists( 'WooCommerce', false ) || ARNSMESU_Pro_Handover::handles( 'woocommerce' ) || ! self::configured() ) {
+		if ( ARNSMESU_Pro_Handover::handles( 'woocommerce' ) ) {
+			return;
+		}
+		if ( ! class_exists( 'WooCommerce', false ) || ! self::configured() ) {
+			// A selector left on a page while WooCommerce or the zones are off prints nothing, not the shortcode as text.
+			add_shortcode( 'arnsmesu_zone_selector', '__return_empty_string' );
 			return;
 		}
 

@@ -55,6 +55,8 @@
 		var cartForm = document.querySelector( 'form.cart[data-product_id="' + productId + '"]' ) || document.querySelector( 'form.cart' );
 		var known = false;
 		var busy = false;
+		// null, or the request to send when the running one ends: true for a calculation, false for the costs.
+		var pending = null;
 		var timer = null;
 
 		box.hidden = false;
@@ -148,7 +150,9 @@
 		function request( calculate ) {
 			var body = new FormData();
 
+			// A change made while a request runs is asked for once that request ends (a calculation wins).
 			if ( busy ) {
+				pending = calculate || true === pending;
 				return;
 			}
 			// No option chosen while the address is known: nothing to ask for yet.
@@ -181,8 +185,15 @@
 			} ).catch( function () {
 				render( { kind: 'error', message: settings.failed } );
 			} ).then( function () {
+				var again = pending;
+
 				busy = false;
+				pending = null;
 				box.removeAttribute( 'aria-busy' );
+				// Costs follow a change only for a known address; a calculation is always sent.
+				if ( true === again || ( false === again && known ) ) {
+					request( again );
+				}
 			} );
 		}
 
@@ -208,22 +219,22 @@
 		} );
 
 		if ( cartForm ) {
-			// The option or the quantity changed while costs show: the costs follow.
+			// The option or the quantity changed while costs show: the costs follow. While the first
+			// request runs the address is not known yet, so the change waits for its answer.
+			var follow = function () {
+				if ( known || busy ) {
+					request( false );
+				}
+			};
 			if ( window.jQuery ) {
 				window.jQuery( cartForm ).on( 'found_variation reset_data', function () {
-					if ( known ) {
-						window.setTimeout( function () {
-							request( false );
-						}, 0 );
-					}
+					window.setTimeout( follow, 0 );
 				} );
 			}
 			cartForm.addEventListener( 'change', function ( event ) {
-				if ( known && event.target && 'quantity' === event.target.name ) {
+				if ( event.target && 'quantity' === event.target.name ) {
 					window.clearTimeout( timer );
-					timer = window.setTimeout( function () {
-						request( false );
-					}, 300 );
+					timer = window.setTimeout( follow, 300 );
 				}
 			} );
 		}

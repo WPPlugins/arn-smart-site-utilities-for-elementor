@@ -432,6 +432,13 @@ final class ARNSMESU_Elementor_Rating_Badge extends ARNSMESU_Elementor_Widget_Ba
 		if ( 'yes' !== ( $s['schema'] ?? '' ) ) {
 			return;
 		}
+		// As in ARN FAQ: with the Visibility Engine on, its Schema settings decide too (the global switch,
+		// the page's "Schema graph" choice, another SEO plugin, drafts and protected pages). Without it the
+		// switch above decides, except next to another SEO plugin, which keeps the page's structured data.
+		$allowed = ARNSMESU_Admin::visibility_engine_enabled() ? ARNSMESU_Meta::should_output( 'schema', get_queried_object_id() ) : ! ARNSMESU_Sitemap::external_seo_active();
+		if ( ! $allowed ) {
+			return;
+		}
 		$score = str_replace( ',', '.', trim( (string) ( $s['score'] ?? '' ) ) );
 		$scale = str_replace( ',', '.', trim( (string) ( $s['scale'] ?? '' ) ) );
 		$count = (int) ( $s['count'] ?? 0 );
@@ -442,7 +449,7 @@ final class ARNSMESU_Elementor_Rating_Badge extends ARNSMESU_Elementor_Widget_Ba
 		$data = array(
 			'@context'        => 'https://schema.org',
 			'@type'           => 'Product' === ( $s['schema_type'] ?? '' ) ? 'Product' : 'SoftwareApplication',
-			'name'            => '' !== $name ? $name : wp_strip_all_tags( get_the_title() ),
+			'name'            => '' !== $name ? $name : trim( html_entity_decode( wp_strip_all_tags( get_the_title() ), ENT_QUOTES, 'UTF-8' ) ),
 			'aggregateRating' => array(
 				'@type'       => 'AggregateRating',
 				'ratingValue' => (string) ( 0 + $score ),

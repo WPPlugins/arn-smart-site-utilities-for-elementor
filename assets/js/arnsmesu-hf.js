@@ -47,7 +47,7 @@
 		home = null;
 	}
 
-	function closeLayer() {
+	function closeLayer( keepScroll ) {
 		if ( ! opened ) {
 			return;
 		}
@@ -56,7 +56,8 @@
 		document.body.classList.remove( 'arnsmesu-hf-locked' );
 		if ( opener ) {
 			opener.setAttribute( 'aria-expanded', 'false' );
-			opener.focus();
+			// After a link on the same page the focus goes back without scrolling up to the menu button.
+			opener.focus( keepScroll ? { preventScroll: true } : undefined );
 		}
 		opened = null;
 		opener = null;
@@ -111,6 +112,11 @@
 		}
 		if ( opened && ( event.target.closest( '[data-arnsmesu-hf-close]' ) || event.target === opened ) ) {
 			closeLayer();
+			return;
+		}
+		// A link in the open panel (an anchor on a one-page site too) closes it, so the page unlocks and shows the target.
+		if ( opened && opened.contains( event.target ) && event.target.closest( 'a[href]' ) ) {
+			closeLayer( true );
 		}
 	} );
 

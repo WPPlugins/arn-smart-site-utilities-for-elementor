@@ -5,7 +5,8 @@
  *   action=arnsmesu_forms_entries  GET or POST  do = read | new | spam | delete, ids[] = entry IDs
  *
  * It needs the forms capability (ARNSMESU_Forms::CAP) and a nonce of NONCE
- * (_wpnonce), and goes back to the page it came from with
+ * (_wpnonce); deleting an entry needs the nonce of its own delete link
+ * (delete_nonce()). It goes back to the page it came from with
  * ?arnsmesu_forms_done=<count>. entry_url() is the address of one entry's change.
  *
  * @package ARN_Smart_Elementor_Site_Utilities
@@ -46,15 +47,17 @@ final class ARNSMESU_Forms_Actions {
 	 * @return array{done:int,error:string}
 	 */
 	public static function run_entries( array $request ) {
-		$refused = self::refused( $request );
+		// Compared as sent: "DELETE" is no action (sanitize_key() would make it "delete").
+		$do  = isset( $request['do'] ) && is_string( $request['do'] ) ? $request['do'] : '';
+		$ids = isset( $request['ids'] ) ? array_map( 'absint', (array) $request['ids'] ) : array();
+		// A deletion needs the nonce of that one entry's delete link; the nonce of a status link does not delete.
+		$refused = self::refused( $request, 'delete' === $do ? self::delete_nonce( 1 === count( $ids ) ? $ids[0] : 0 ) : self::NONCE );
 		if ( '' !== $refused ) {
 			return array(
 				'done'  => 0,
 				'error' => $refused,
 			);
 		}
-		$do  = isset( $request['do'] ) && is_string( $request['do'] ) ? sanitize_key( $request['do'] ) : '';
-		$ids = isset( $request['ids'] ) ? array_map( 'absint', (array) $request['ids'] ) : array();
 		if ( 'delete' === $do ) {
 			$done = ARNSMESU_Forms_Entries::delete( $ids );
 		} elseif ( in_array( $do, ARNSMESU_Forms_Entries::STATUSES, true ) ) {
@@ -88,22 +91,33 @@ final class ARNSMESU_Forms_Actions {
 				),
 				admin_url( 'admin-post.php' )
 			),
-			self::NONCE
+			'delete' === $do ? self::delete_nonce( $id ) : self::NONCE
 		);
+	}
+
+	/**
+	 * Nonce action of deleting one entry (its delete link).
+	 *
+	 * @param int $id Entry ID; 0 matches no link.
+	 * @return string
+	 */
+	public static function delete_nonce( $id ) {
+		return self::NONCE . '_delete_' . (int) $id;
 	}
 
 	/**
 	 * Why a request is refused: no capability or no valid nonce; '' when it may run.
 	 *
-	 * @param array $request Request fields.
+	 * @param array  $request Request fields.
+	 * @param string $action  Nonce action the request must carry.
 	 * @return string
 	 */
-	private static function refused( array $request ) {
+	private static function refused( array $request, $action = self::NONCE ) {
 		if ( ! current_user_can( ARNSMESU_Forms::CAP ) ) {
 			return __( 'You are not allowed to manage form entries.', 'arn-smart-site-utilities-for-elementor' );
 		}
 		$nonce = isset( $request['_wpnonce'] ) && is_string( $request['_wpnonce'] ) ? $request['_wpnonce'] : '';
-		if ( ! wp_verify_nonce( $nonce, self::NONCE ) ) {
+		if ( ! wp_verify_nonce( $nonce, $action ) ) {
 			return __( 'This page has expired. Reload it and try again.', 'arn-smart-site-utilities-for-elementor' );
 		}
 		return '';

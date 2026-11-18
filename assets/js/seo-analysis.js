@@ -98,7 +98,8 @@
     if (form && box) {
       form.addEventListener("input", function () {
         box.classList.add("is-stale");
-        box.setAttribute("data-refresh-note", "Save or update the page to refresh the complete server-side score.");
+        const i18n = window.arnsmesuVisibility && window.arnsmesuVisibility.i18n ? window.arnsmesuVisibility.i18n : {};
+        box.setAttribute("data-refresh-note", i18n.stale || "");
       }, { once: true });
     }
 

@@ -103,7 +103,7 @@ final class ARNSMESU_Design_System {
 		$output   = array(
 			'design_system_enabled' => empty( $input['design_system_enabled'] ) ? 0 : 1,
 			'design_apply_scope'    => isset( $input['design_apply_scope'] ) && in_array( $input['design_apply_scope'], array( 'vendix', 'site' ), true ) ? $input['design_apply_scope'] : 'vendix',
-			'design_font_fallback'  => isset( $input['design_font_fallback'] ) ? sanitize_text_field( wp_unslash( $input['design_font_fallback'] ) ) : $defaults['design_font_fallback'],
+			'design_font_fallback'  => isset( $input['design_font_fallback'] ) && is_string( $input['design_font_fallback'] ) ? sanitize_text_field( $input['design_font_fallback'] ) : $defaults['design_font_fallback'],
 			'design_body_weight'    => self::weight( $input['design_body_weight'] ?? $defaults['design_body_weight'] ),
 			'design_heading_weight' => self::weight( $input['design_heading_weight'] ?? $defaults['design_heading_weight'] ),
 		);

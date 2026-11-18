@@ -871,7 +871,7 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 			$attributes .= ' rel="' . esc_attr( implode( ' ', array_unique( $rel ) ) ) . '"';
 		}
 
-		return $attributes;
+		return $attributes . $this->link_custom_attributes( $link );
 	}
 
 	private function format_multiline_title( $title ) {

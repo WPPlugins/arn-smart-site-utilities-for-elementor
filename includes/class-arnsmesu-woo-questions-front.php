@@ -382,12 +382,12 @@ final class ARNSMESU_Woo_Questions_Front {
 			return self::answer( 'fast', 400 );
 		}
 
-		$question = trim( sanitize_textarea_field( wp_strip_all_tags( $field( 'question' ) ) ) );
+		$question = trim( ARNSMESU_Admin::clean_text( wp_strip_all_tags( $field( 'question' ) ), true ) );
 		$length   = mb_strlen( $question );
 		if ( $length < self::MIN_LENGTH || $length > self::MAX_LENGTH ) {
 			return self::answer( 'question', 400 );
 		}
-		$name = mb_substr( sanitize_text_field( $field( 'author_name' ) ), 0, self::MAX_NAME );
+		$name = mb_substr( ARNSMESU_Admin::clean_text( $field( 'author_name' ) ), 0, self::MAX_NAME );
 		if ( '' === $name ) {
 			return self::answer( 'name', 400 );
 		}
@@ -450,22 +450,29 @@ final class ARNSMESU_Woo_Questions_Front {
 	}
 
 	/**
-	 * Questions per network address: a few in a short time. The address is kept
-	 * only as a keyed hash in a transient that expires with the window.
+	 * Questions per network (an IPv6 address counts as its /64,
+	 * ARNSMESU_Forms::rate_network()): a few in a short time. The address is kept
+	 * only as a keyed hash in a transient that expires with the window; the count
+	 * is read and written under a short lock that a request waits for, so questions
+	 * sent at the same moment do not all pass and none fails for the lock alone.
 	 *
 	 * @return bool
 	 */
 	private static function rate_ok() {
 		$address = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$key     = 'arnsmesu_qa_rate_' . substr( hash_hmac( 'sha256', $address, wp_salt( 'nonce' ) ), 0, 32 );
-		$count   = (int) get_transient( $key );
-
-		if ( $count >= self::RATE_LIMIT ) {
+		$hash    = substr( hash_hmac( 'sha256', ARNSMESU_Forms::rate_network( $address ), wp_salt( 'nonce' ) ), 0, 32 );
+		$key     = 'arnsmesu_qa_rate_' . $hash;
+		$lock    = 'arnsmesu_qa_rate_lock_' . $hash;
+		if ( ! ARNSMESU_Admin::wait_row_lock( $lock, 30 ) ) {
 			return false;
 		}
-
-		set_transient( $key, $count + 1, self::RATE_WINDOW );
-		return true;
+		$count = (int) get_transient( $key );
+		$ok    = $count < self::RATE_LIMIT;
+		if ( $ok ) {
+			set_transient( $key, $count + 1, self::RATE_WINDOW );
+		}
+		ARNSMESU_Admin::release_row_lock( $lock );
+		return $ok;
 	}
 
 	/**

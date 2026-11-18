@@ -2,10 +2,13 @@
 /**
  * Header & Footer Builder: puts the chosen layouts on the page.
  *
- *   classic themes  get_header / get_footer print the builder markup; the theme's
- *                   header.php / footer.php then runs into a discarded buffer
- *                   (WordPress loads them with require_once, so they do not run
- *                   twice). wp_head / wp_footer still run exactly once.
+ *   classic themes  get_header / get_footer run the theme's header.php / footer.php
+ *                   into a buffer and print it with only the theme's site header
+ *                   or footer element replaced by the builder markup, so the page
+ *                   wrappers the theme opens in header.php and closes in
+ *                   footer.php stay (WordPress loads them with require_once, so
+ *                   they do not run twice). wp_head / wp_footer run once, from
+ *                   the theme's own files.
  *   block themes    the header / footer template part is replaced. Elementor Full
  *                   Width calls get_header() / get_footer(), which a block theme
  *                   does not have: that page is drawn with Elementor Canvas and
@@ -44,6 +47,9 @@ final class ARNSMESU_HF_Front {
 
 	/** @var string Type shown by the builder preview, '' outside the preview. */
 	private static $preview_type = '';
+
+	/** @var bool Whether block_full_width() draws this page with Elementor Canvas and puts the parts around it. */
+	private static $full_width = false;
 
 	public static function init() {
 		add_action( 'template_redirect', array( __CLASS__, 'prepare' ), 20 );
@@ -103,6 +109,37 @@ final class ARNSMESU_HF_Front {
 			return false;
 		}
 		return 'preview' === self::$active[ $type ]['id'] || ! ARNSMESU_Pro_Handover::draws_location( $type );
+	}
+
+	/**
+	 * Whether the layout of a type shows on this page once the template is known
+	 * (styles, script and the admin bar): shows(), and on Elementor Canvas only
+	 * with "Also on blank page templates". The builder preview loads its styles
+	 * on every page.
+	 *
+	 * @param string $type 'header' or 'footer'.
+	 * @return bool
+	 */
+	private static function drawn( $type ) {
+		if ( ! self::shows( $type ) ) {
+			return false;
+		}
+		return 'preview' === self::$active[ $type ]['id'] || ! self::blank_template() || ! empty( self::$active[ $type ]['model']['settings']['on_canvas'] );
+	}
+
+	/**
+	 * Whether this page is drawn with Elementor Canvas, which prints no theme header
+	 * or footer; not when block_full_width() put the parts around it.
+	 *
+	 * @return bool
+	 */
+	private static function blank_template() {
+		global $template;
+		if ( self::$full_width || ! did_action( 'elementor/loaded' ) || ! class_exists( '\\Elementor\\Modules\\PageTemplates\\Module' ) ) {
+			return false;
+		}
+		$module = \Elementor\Plugin::$instance->modules_manager->get_modules( 'page-templates' );
+		return $module && wp_normalize_path( (string) $template ) === wp_normalize_path( $module->get_template_path( \Elementor\Modules\PageTemplates\Module::TEMPLATE_CANVAS ) );
 	}
 
 	public static function prepare() {
@@ -180,10 +217,10 @@ final class ARNSMESU_HF_Front {
 			return;
 		}
 		if ( isset( self::$active['header'] ) ) {
-			add_action( 'get_header', array( __CLASS__, 'header' ), 99 );
+			add_action( 'get_header', array( __CLASS__, 'header' ), 99, 2 );
 		}
 		if ( isset( self::$active['footer'] ) ) {
-			add_action( 'get_footer', array( __CLASS__, 'footer' ), 99 );
+			add_action( 'get_footer', array( __CLASS__, 'footer' ), 99, 2 );
 		}
 	}
 
@@ -191,8 +228,8 @@ final class ARNSMESU_HF_Front {
 		$css   = '';
 		$shown = false;
 		foreach ( self::$active as $type => $layout ) {
-			// A part ARN Smart Vendix draws on this page brings none of this builder's styles.
-			if ( ! self::shows( $type ) ) {
+			// A part ARN Smart Vendix draws on this page, or a blank template leaves out, brings none of this builder's styles.
+			if ( ! self::drawn( $type ) ) {
 				continue;
 			}
 			$css  .= $layout['css'];
@@ -254,42 +291,87 @@ final class ARNSMESU_HF_Front {
 		return $templates;
 	}
 
-	public static function header( $name ) {
-		// ARN Smart Vendix prints the header of this page, and with it the document.
+	public static function header( $name, $args = array() ) {
+		// ARN Smart Vendix prints the header of this page.
 		if ( ! self::shows( 'header' ) ) {
 			return;
 		}
-		?><!doctype html>
-<html <?php language_attributes(); ?>>
-<head>
-<meta charset="<?php bloginfo( 'charset' ); ?>">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<?php wp_head(); ?>
-</head>
-<body <?php body_class( 'arnsmesu-hf-page' ); ?>>
-<?php
-		wp_body_open();
-		echo self::markup( 'header' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts in ARNSMESU_HF_Render.
-		// The theme's own header.php runs into a discarded buffer; its head and body hooks already ran above.
-		remove_all_actions( 'wp_head' );
-		remove_all_actions( 'wp_body_open' );
 		ob_start();
-		locate_template( self::theme_templates( 'header', $name ), true, true );
-		ob_end_clean();
+		locate_template( self::theme_templates( 'header', $name ), true, true, (array) $args );
+		echo self::swap_theme_part( (string) ob_get_clean(), 'header' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The theme's own output with the builder markup (escaped parts in ARNSMESU_HF_Render) in place of its site header.
 	}
 
-	public static function footer( $name ) {
-		// ARN Smart Vendix prints the footer of this page, and with it the end of the document.
+	public static function footer( $name, $args = array() ) {
+		// ARN Smart Vendix prints the footer of this page.
 		if ( ! self::shows( 'footer' ) ) {
 			return;
 		}
-		echo self::markup( 'footer' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts in ARNSMESU_HF_Render.
-		wp_footer();
-		echo "\n</body>\n</html>\n";
-		remove_all_actions( 'wp_footer' );
 		ob_start();
-		locate_template( self::theme_templates( 'footer', $name ), true, true );
-		ob_end_clean();
+		locate_template( self::theme_templates( 'footer', $name ), true, true, (array) $args );
+		echo self::swap_theme_part( (string) ob_get_clean(), 'footer' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The theme's own output with the builder markup (escaped parts in ARNSMESU_HF_Render) in place of its site footer.
+	}
+
+	/**
+	 * The output of the theme's header.php or footer.php with its site header or
+	 * footer element replaced by the builder layout. The element is the first one
+	 * with the site-header (site-footer) class, else the one with the usual id
+	 * (masthead, colophon …), else the first <header> (<footer>) of the body. A
+	 * theme without one gets the header right after the body tag and the footer
+	 * before the closing body tag.
+	 *
+	 * @param string $html Output of the theme's file.
+	 * @param string $type 'header' or 'footer'.
+	 * @return string
+	 */
+	private static function swap_theme_part( $html, $type ) {
+		$markup = self::markup( $type );
+		$start  = 0;
+		if ( 'header' === $type && preg_match( '/<body\b[^>]*>/i', $html, $body, PREG_OFFSET_CAPTURE ) ) {
+			$start = $body[0][1] + strlen( $body[0][0] );
+		}
+		$part = self::theme_part( $html, $type, $start );
+		if ( null !== $part ) {
+			return substr( $html, 0, $part[0] ) . $markup . substr( $html, $part[1] );
+		}
+		$at = 'header' === $type ? $start : strripos( $html, '</body>' );
+		if ( false === $at ) {
+			return $html . $markup;
+		}
+		return substr( $html, 0, $at ) . $markup . substr( $html, $at );
+	}
+
+	/**
+	 * Start and end offsets of the theme's site header or footer element in $html, or null.
+	 *
+	 * @param string $html   Output of the theme's file.
+	 * @param string $type   'header' or 'footer'.
+	 * @param int    $offset Where to start looking (after the body tag for a header).
+	 * @return int[]|null
+	 */
+	private static function theme_part( $html, $type, $offset ) {
+		$ids      = 'header' === $type ? 'masthead|site-header|header' : 'colophon|site-footer|footer';
+		$patterns = array(
+			'/<([a-z][a-z0-9]*)\b[^>]*\bclass\s*=\s*["\'][^"\']*(?<![\w-])site-' . $type . '(?![\w-])[^>]*>/i',
+			'/<([a-z][a-z0-9]*)\b[^>]*\bid\s*=\s*["\'](?:' . $ids . ')["\'][^>]*>/i',
+			'/<(' . $type . ')\b[^>]*>/i',
+		);
+		foreach ( $patterns as $pattern ) {
+			if ( ! preg_match( $pattern, $html, $open, PREG_OFFSET_CAPTURE, $offset ) ) {
+				continue;
+			}
+			// The matching closing tag: count the opening and closing tags of the same name.
+			$tag   = strtolower( $open[1][0] );
+			$depth = 0;
+			$at    = $open[0][1];
+			while ( preg_match( '#<(/?)' . $tag . '\b[^>]*>#i', $html, $match, PREG_OFFSET_CAPTURE, $at ) ) {
+				$at     = $match[0][1] + strlen( $match[0][0] );
+				$depth += '' === $match[1][0] ? 1 : -1;
+				if ( 0 === $depth ) {
+					return array( $open[0][1], $at );
+				}
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -354,6 +436,7 @@ final class ARNSMESU_HF_Front {
 		}
 		add_action( 'elementor/page_templates/canvas/before_content', array( __CLASS__, 'full_width_header' ) );
 		add_action( 'elementor/page_templates/canvas/after_content', array( __CLASS__, 'full_width_footer' ) );
+		self::$full_width = true;
 		return $module->get_template_path( \Elementor\Modules\PageTemplates\Module::TEMPLATE_CANVAS );
 	}
 
@@ -396,7 +479,7 @@ final class ARNSMESU_HF_Front {
 			return;
 		}
 		foreach ( self::$active as $type => $layout ) {
-			if ( ! $layout['post'] || ! self::shows( $type ) ) {
+			if ( ! $layout['post'] || ! self::drawn( $type ) ) {
 				continue;
 			}
 			if ( ! $bar->get_node( 'arnsmesu-hf' ) ) {
@@ -435,12 +518,22 @@ final class ARNSMESU_HF_Front {
 		}
 	}
 
-	/** Keep the cart count right after "add to cart" without a page reload. */
+	/**
+	 * Keep the cart counts right after "add to cart" without a page reload: the cart
+	 * item of the header layouts and the cart icon of the ARN Header Tools widget.
+	 */
 	public static function cart_fragment( $fragments ) {
 		if ( function_exists( 'WC' ) && WC()->cart ) {
 			$count = (int) WC()->cart->get_cart_contents_count();
 			$fragments['span.arnsmesu-hf-cart-count'] = '<span class="arnsmesu-hf-badge arnsmesu-hf-cart-count"' . ( $count ? '' : ' hidden' ) . '>' . $count . '</span>';
+			$fragments['span.arnsmesu-header-tool__count'] = self::header_tools_count();
 		}
 		return $fragments;
+	}
+
+	/** The cart count of the ARN Header Tools widget, hidden while the cart is empty. */
+	public static function header_tools_count() {
+		$count = function_exists( 'WC' ) && WC()->cart ? (int) WC()->cart->get_cart_contents_count() : 0;
+		return '<span class="arnsmesu-header-tool__count"' . ( $count ? '' : ' hidden' ) . '>' . $count . '</span>';
 	}
 }

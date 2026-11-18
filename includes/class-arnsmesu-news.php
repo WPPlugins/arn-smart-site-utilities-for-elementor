@@ -48,7 +48,8 @@ final class ARNSMESU_News {
 
 	public static function sanitize_settings( $raw ) {
 		$raw  = is_array( $raw ) ? $raw : array();
-		$days = isset( $raw['stats_days'] ) ? absint( $raw['stats_days'] ) : 365;
+		// An empty or unsent field keeps the saved period: absint( '' ) saved 30 days and the next cleanup deleted older counts.
+		$days = isset( $raw['stats_days'] ) && is_scalar( $raw['stats_days'] ) && '' !== trim( (string) $raw['stats_days'] ) ? absint( $raw['stats_days'] ) : (int) self::settings()['stats_days'];
 		return array(
 			'enabled'     => ARNSMESU_Tool_UI::flag( $raw, 'enabled' ),
 			'count_views' => ARNSMESU_Tool_UI::flag( $raw, 'count_views' ),
@@ -85,7 +86,7 @@ final class ARNSMESU_News {
 		?>
 		<div class="arnsmesu-field">
 			<label><strong><?php esc_html_e( 'Keep daily read counts for (days)', 'arn-smart-site-utilities-for-elementor' ); ?></strong>
-				<input type="number" min="30" max="1825" name="<?php echo esc_attr( ARNSMESU_Tool_UI::name( self::TOOL, 'stats_days' ) ); ?>" value="<?php echo esc_attr( (string) $s['stats_days'] ); ?>">
+				<input type="number" min="30" max="1825" required name="<?php echo esc_attr( ARNSMESU_Tool_UI::name( self::TOOL, 'stats_days' ) ); ?>" value="<?php echo esc_attr( (string) $s['stats_days'] ); ?>">
 			</label>
 			<p class="description"><?php esc_html_e( 'Older days are removed in the background.', 'arn-smart-site-utilities-for-elementor' ); ?></p>
 		</div>

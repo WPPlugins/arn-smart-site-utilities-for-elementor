@@ -289,9 +289,10 @@ final class ARNSMESU_HF {
 		self::$saving = true;
 		if ( $post_id ) {
 			$data['ID'] = (int) $post_id;
-			$result     = wp_update_post( $data, true );
+			// wp_update_post() and wp_insert_post() unslash: wp_slash() keeps a backslash in the layout name.
+			$result     = wp_update_post( wp_slash( $data ), true );
 		} else {
-			$result = wp_insert_post( $data, true );
+			$result = wp_insert_post( wp_slash( $data ), true );
 		}
 		if ( is_wp_error( $result ) ) {
 			self::$saving = false;

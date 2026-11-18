@@ -301,8 +301,8 @@ final class ARNSMESU_Forms {
 	}
 
 	/**
-	 * Keyed hash of the sender's address for the rate limit; the address itself
-	 * is never stored. Empty while the "ip_hash" setting is off.
+	 * Keyed hash of the sender's network for the rate limit (rate_network()); the
+	 * address itself is never stored. Empty while the "ip_hash" setting is off.
 	 *
 	 * @return string 64 hex characters or empty.
 	 */
@@ -312,6 +312,28 @@ final class ARNSMESU_Forms {
 		if ( empty( $settings['ip_hash'] ) || '' === $ip ) {
 			return '';
 		}
-		return hash_hmac( 'sha256', $ip, wp_salt( 'nonce' ) );
+		return hash_hmac( 'sha256', self::rate_network( $ip ), wp_salt( 'nonce' ) );
+	}
+
+	/**
+	 * What a rate limit counts an address as: an IPv4 address itself, an IPv6 address
+	 * as its /64 network. One IPv6 connection gets a whole /64, so a sender could take a
+	 * new address for every message and never reach a limit of single addresses. An
+	 * IPv4-mapped address (::ffff:203.0.113.9, from a dual-stack socket) is its IPv4
+	 * address: every IPv4 sender would otherwise share the network ::/64.
+	 *
+	 * @param string $ip Network address.
+	 * @return string
+	 */
+	public static function rate_network( $ip ) {
+		$ip     = (string) $ip;
+		$binary = false !== filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ? inet_pton( $ip ) : false;
+		if ( false === $binary || 16 !== strlen( $binary ) ) {
+			return $ip;
+		}
+		if ( str_repeat( "\0", 10 ) . "\xff\xff" === substr( $binary, 0, 12 ) ) {
+			return inet_ntop( substr( $binary, 12 ) );
+		}
+		return inet_ntop( substr( $binary, 0, 8 ) . str_repeat( "\0", 8 ) ) . '/64';
 	}
 }

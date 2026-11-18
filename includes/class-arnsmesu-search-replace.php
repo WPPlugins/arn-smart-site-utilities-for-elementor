@@ -117,7 +117,7 @@ final class ARNSMESU_Search_Replace {
 	/**
 	 * Primary key and text columns of a table. A table without text columns has
 	 * nothing to change and is passed over quietly; null means text columns
-	 * without a single-column primary key (the table is reported as skipped).
+	 * without a single-column, non-binary primary key (the table is reported as skipped).
 	 */
 	private static function table_info( $table ) {
 		global $wpdb;
@@ -126,10 +126,12 @@ final class ARNSMESU_Search_Replace {
 		$keys    = array();
 		$text    = array();
 		$numeric = false;
+		$binary  = false;
 		foreach ( (array) $columns as $column ) {
 			if ( 'PRI' === $column['Key'] ) {
 				$keys[]  = $column['Field'];
 				$numeric = (bool) preg_match( '/int/i', $column['Type'] );
+				$binary  = $binary || preg_match( '/binary|blob/i', $column['Type'] );
 			}
 			if ( preg_match( '/char|text/i', $column['Type'] ) && preg_match( '/^[A-Za-z0-9_$]+$/', $column['Field'] ) ) {
 				$text[] = $column['Field'];
@@ -143,7 +145,9 @@ final class ARNSMESU_Search_Replace {
 				'columns' => array(),
 			);
 		}
-		if ( 1 !== count( $keys ) || ! preg_match( '/^[A-Za-z0-9_$]+$/', $keys[0] ) ) {
+		// A binary key (Wordfence's wffilemods: BINARY(16)) cannot be kept as the job's place in the table or
+		// in the log's text column: such a table is reported as skipped, never read again and again.
+		if ( $binary || 1 !== count( $keys ) || ! preg_match( '/^[A-Za-z0-9_$]+$/', $keys[0] ) ) {
 			return null;
 		}
 		return array(
@@ -312,8 +316,10 @@ final class ARNSMESU_Search_Replace {
 		if ( ! is_array( $job ) || (int) $job['user'] !== get_current_user_id() ) {
 			wp_send_json_error( array( 'message' => __( 'This job is no longer available. Start again.', 'arn-smart-site-utilities-for-elementor' ) ), 404 );
 		}
-		if ( in_array( $job['mode'], array( 'apply', 'undo' ), true ) ) {
-			self::take_lock( $job['id'] );
+		// A job whose lock went to another run (it waited longer than the lock lives) stops; its log stays for an undo.
+		if ( in_array( $job['mode'], array( 'apply', 'undo' ), true ) && ! self::take_lock( $job['id'] ) ) {
+			delete_option( self::JOB_PREFIX . $job['id'] );
+			wp_send_json_error( array( 'message' => __( 'Another replace or undo took over while this one waited. What was changed so far can be undone in the list of runs.', 'arn-smart-site-utilities-for-elementor' ) ), 409 );
 		}
 
 		$deadline = microtime( true ) + self::STEP_SECONDS;
@@ -709,7 +715,7 @@ final class ARNSMESU_Search_Replace {
 			$result['after']     = $job['restored'] > 0 ? self::refresh_caches() : array();
 		}
 		if ( in_array( $job['mode'], array( 'apply', 'undo' ), true ) ) {
-			delete_option( self::LOCK );
+			self::release_lock( $job['id'] );
 			$result['runs'] = self::runs_for_screen();
 		}
 		return $result;
@@ -786,7 +792,8 @@ final class ARNSMESU_Search_Replace {
 
 	/**
 	 * Purge the page caches of known cache plugins. Also used by the Header &
-	 * Footer Builder after a save. Returns what was purged.
+	 * Footer Builder after a save or a delete, and by the setup wizard's apply
+	 * and Undo setup. Returns what was purged.
 	 */
 	public static function purge_page_caches() {
 		$done   = array();
@@ -947,21 +954,50 @@ final class ARNSMESU_Search_Replace {
 		update_option( self::DB_OPTION, self::DB_VERSION, false );
 	}
 
-	/** One run or undo at a time; a lock left by a broken run expires after ten minutes. */
+	/**
+	 * One run or undo at a time; a lock left by a broken run expires after ten minutes.
+	 * The lock is one options row "<job>:<time>" that a single INSERT IGNORE adds, so two
+	 * runs started at the same moment never both take it. Each step of the job that holds
+	 * it moves its time on; a stale lock is taken over only while it still holds the value
+	 * read, and the list of runs (RUNS) changes only under the lock.
+	 *
+	 * @param string $job_id Job ID.
+	 * @return bool Whether the job holds the lock now.
+	 */
 	private static function take_lock( $job_id ) {
-		$lock = get_option( self::LOCK );
-		if ( is_array( $lock ) && $lock['job'] !== $job_id && (int) $lock['time'] > time() - self::LOCK_SECONDS ) {
-			return false;
+		global $wpdb;
+		$value = $job_id . ':' . time();
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- An atomic lock row; the options cache would hide another request's row.
+		for ( $attempt = 0; $attempt < 2; $attempt++ ) {
+			if ( 1 === (int) $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO `$wpdb->options` ( `option_name`, `option_value`, `autoload` ) VALUES ( %s, %s, 'no' )", self::LOCK, $value ) ) ) {
+				return true;
+			}
+			$held  = (string) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM `$wpdb->options` WHERE option_name = %s", self::LOCK ) );
+			$parts = explode( ':', $held );
+			$owner = 2 === count( $parts ) ? $parts[0] : '';
+			$since = 2 === count( $parts ) ? (int) $parts[1] : 0;
+			if ( $owner === $job_id ) {
+				return $held === $value || 1 === (int) $wpdb->query( $wpdb->prepare( "UPDATE `$wpdb->options` SET option_value = %s WHERE option_name = %s AND option_value = %s", $value, self::LOCK, $held ) );
+			}
+			if ( $since > time() - self::LOCK_SECONDS ) {
+				return false;
+			}
+			$wpdb->query( $wpdb->prepare( "DELETE FROM `$wpdb->options` WHERE option_name = %s AND option_value = %s", self::LOCK, $held ) );
 		}
-		update_option(
-			self::LOCK,
-			array(
-				'job'  => $job_id,
-				'time' => time(),
-			),
-			false
-		);
-		return true;
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return false;
+	}
+
+	/**
+	 * Gives the lock back, only when the job still holds it.
+	 *
+	 * @param string $job_id Job ID.
+	 */
+	private static function release_lock( $job_id ) {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The lock row of take_lock().
+		$wpdb->query( $wpdb->prepare( "DELETE FROM `$wpdb->options` WHERE option_name = %s AND option_value LIKE %s", self::LOCK, $wpdb->esc_like( $job_id . ':' ) . '%' ) );
+		wp_cache_delete( self::LOCK, 'options' );
 	}
 
 	/** Jobs left behind by a closed browser tab are removed after a day. */

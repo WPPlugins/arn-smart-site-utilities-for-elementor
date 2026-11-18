@@ -380,7 +380,7 @@ final class ARNSMESU_Condition_Picker {
 	 * @return string[]
 	 */
 	private static function post_types() {
-		return array_values( array_diff( get_post_types( array( 'public' => true ) ), array( 'attachment', 'elementor_library' ) ) );
+		return array_values( array_diff( get_post_types( array( 'public' => true ) ), array( 'attachment', 'elementor_library', 'e-floating-buttons' ) ) );
 	}
 
 	/**

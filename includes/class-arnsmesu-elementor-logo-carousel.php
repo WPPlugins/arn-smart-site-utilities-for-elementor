@@ -499,8 +499,8 @@ final class ARNSMESU_Elementor_Logo_Carousel extends ARNSMESU_Elementor_Widget_B
 		<div class="arnsmesu-logo-carousel__item"<?php echo $duplicate ? ' aria-hidden="true"' : ''; ?>>
 			<?php if ( $link ) : ?>
 				<a class="arnsmesu-logo-carousel__link" href="<?php echo esc_url( $link ); ?>"<?php
-				// Attributes are assembled from fixed strings and escaped rel values.
-				echo $target . $rel . $tabindex; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				// Attributes are assembled from fixed strings, escaped rel values and the escaped custom attributes.
+				echo $target . $rel . $tabindex . $this->link_custom_attributes( $item['link'], array( 'href', 'target', 'rel', 'class', 'tabindex' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				?>>
 			<?php endif; ?>
 

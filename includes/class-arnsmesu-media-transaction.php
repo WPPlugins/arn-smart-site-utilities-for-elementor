@@ -34,16 +34,38 @@ final class ARNSMESU_Media_Transaction {
 		$post = get_post( $attachment_id ); if ( ! $post || 'attachment' !== $post->post_type ) { return new WP_Error( 'invalid_attachment', __( 'Invalid media attachment.', 'arn-smart-site-utilities-for-elementor' ) ); }
 		$file = get_attached_file( $attachment_id ); $current_name = $file ? wp_basename( $file ) : '';
 		$extension = strtolower( pathinfo( $current_name, PATHINFO_EXTENSION ) );
-		$base = sanitize_title( $input['filename_base'] ?? pathinfo( $current_name, PATHINFO_FILENAME ) ); if ( ! $base ) { $base = 'media-' . $attachment_id; }
+		$base = self::filename_base( self::input_text( $input, 'filename_base', pathinfo( $current_name, PATHINFO_FILENAME ) ) ); if ( ! $base ) { $base = 'media-' . $attachment_id; }
 		$new_name = $extension ? $base . '.' . $extension : $base;
 		$is_image = 0 === strpos( (string) $post->post_mime_type, 'image/' );
 		return array(
 			'attachment_id' => $attachment_id, 'current_filename' => $current_name, 'filename' => sanitize_file_name( $new_name ), 'filename_base' => $base,
-			'title' => sanitize_text_field( $input['title'] ?? $post->post_title ), 'slug' => sanitize_title( $input['slug'] ?? $base ),
-			'alt_text' => $is_image ? sanitize_text_field( $input['alt_text'] ?? get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) : '',
+			'title' => sanitize_text_field( self::input_text( $input, 'title', $post->post_title ) ), 'slug' => sanitize_title( self::input_text( $input, 'slug', $base ) ),
+			'alt_text' => $is_image ? sanitize_text_field( self::input_text( $input, 'alt_text', get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) ) : '',
 			'rename_file' => ! empty( $input['rename_file'] ), 'update_title' => ! empty( $input['update_title'] ), 'update_slug' => ! empty( $input['update_slug'] ), 'update_alt' => $is_image && ! empty( $input['update_alt'] ),
 			'file_available' => $file && file_exists( $file ) && self::directory_is_writable( dirname( $file ) ), 'mime_type' => $post->post_mime_type,
 		);
+	}
+
+	/** A text value of the change request, or the fallback when it is missing or not a single value. */
+	private static function input_text( $input, $key, $fallback ) {
+		return isset( $input[ $key ] ) && is_scalar( $input[ $key ] ) ? (string) $input[ $key ] : (string) $fallback;
+	}
+
+	/**
+	 * File name stem from free text. sanitize_title() percent-encodes letters outside Latin
+	 * (Arabic, Cyrillic …) and sanitize_file_name() then drops the "%" signs, which left names
+	 * such as "d8b5d988d8b1d8a9.jpg". Only those encoded UTF-8 bytes are decoded back, so the
+	 * name keeps its letters the way WordPress keeps them on upload.
+	 */
+	public static function filename_base( $value ) {
+		$base = preg_replace_callback(
+			'/%[89a-f][0-9a-f]/i',
+			function ( $octet ) {
+				return rawurldecode( $octet[0] );
+			},
+			sanitize_title( (string) $value )
+		);
+		return wp_check_invalid_utf8( (string) $base, true );
 	}
 
 	public static function apply( $attachment_id, $input ) {
@@ -106,17 +128,32 @@ final class ARNSMESU_Media_Transaction {
 		$post_update = array( 'ID' => $attachment_id ); if ( $preview['update_title'] ) { $post_update['post_title'] = $preview['title']; } if ( $preview['update_slug'] ) { $post_update['post_name'] = $preview['slug']; }
 		if ( count( $post_update ) > 1 ) { $updated = wp_update_post( wp_slash( $post_update ), true ); if ( is_wp_error( $updated ) ) { self::rollback_files_only( $attachment_id, $file_map, $state ); return $updated; } }
 		if ( $preview['update_alt'] ) { update_post_meta( $attachment_id, '_wp_attachment_image_alt', wp_slash( $preview['alt_text'] ) ); }
-		$references = $url_map ? self::replace_references( $url_map, $attachment_id ) : array();
-		if ( is_wp_error( $references ) ) { self::rollback_files_only( $attachment_id, $file_map, $state ); return $references; }
 		$companions = array_merge( self::move_companion_variants( $file_map ), self::move_side_files( $file_map ) );
 
-		$change = array( 'id' => wp_generate_uuid4(), 'time' => current_time( 'mysql', true ), 'user_id' => get_current_user_id(), 'before' => $state, 'after' => array( 'title' => get_the_title( $attachment_id ), 'slug' => get_post_field( 'post_name', $attachment_id ), 'alt' => (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ), 'file' => $new_file, 'url' => wp_get_attachment_url( $attachment_id ), 'metadata' => wp_get_attachment_metadata( $attachment_id ), 'backup_sizes' => get_post_meta( $attachment_id, '_wp_attachment_backup_sizes', true ) ), 'file_map' => $file_map, 'url_map' => $url_map, 'references' => $references, 'companions' => $companions );
+		$change = array( 'id' => wp_generate_uuid4(), 'time' => current_time( 'mysql', true ), 'user_id' => get_current_user_id(), 'before' => $state, 'after' => array( 'title' => get_the_title( $attachment_id ), 'slug' => get_post_field( 'post_name', $attachment_id ), 'alt' => (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ), 'file' => $new_file, 'url' => wp_get_attachment_url( $attachment_id ), 'metadata' => wp_get_attachment_metadata( $attachment_id ), 'backup_sizes' => get_post_meta( $attachment_id, '_wp_attachment_backup_sizes', true ) ), 'file_map' => $file_map, 'url_map' => $url_map, 'references' => array(), 'companions' => $companions );
 		$history = get_post_meta( $attachment_id, self::HISTORY_META, true ); $history = is_array( $history ) ? $history : array(); $history[] = $change; if ( count( $history ) > 20 ) { $history = array_slice( $history, -20 ); }
+		// The change is recorded before the content references are rewritten: a request cut off
+		// halfway on a large site still leaves an entry that Undo reverses (files and references).
 		update_post_meta( $attachment_id, self::HISTORY_META, wp_slash( $history ) ); update_post_meta( $attachment_id, '_arnsmesu_media_last_change_id', $change['id'] );
+		$failed     = array();
+		$references = $url_map ? self::replace_references( $url_map, $attachment_id, $failed ) : array();
+		if ( is_wp_error( $references ) ) {
+			self::rollback_files_only( $attachment_id, $file_map, $state );
+			self::restore_companion_variants( $companions );
+			array_pop( $history );
+			update_post_meta( $attachment_id, self::HISTORY_META, wp_slash( $history ) );
+			if ( $history ) { $last = end( $history ); update_post_meta( $attachment_id, '_arnsmesu_media_last_change_id', $last['id'] ); } else { delete_post_meta( $attachment_id, '_arnsmesu_media_last_change_id' ); }
+			return $references;
+		}
+		if ( $references ) {
+			$change['references'] = $references;
+			$history[ count( $history ) - 1 ] = $change;
+			update_post_meta( $attachment_id, self::HISTORY_META, wp_slash( $history ) );
+		}
 		do_action( 'arnsmesu_media_renamed', $attachment_id, $change );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WebPix owns this optional cross-plugin compatibility hook.
 		if ( has_action( 'arn_webpix_attachment_renamed' ) ) { do_action( 'arn_webpix_attachment_renamed', $attachment_id, $change['url_map'], $change['file_map'] ); }
-		return array( 'change_id' => $change['id'], 'filename' => wp_basename( $new_file ), 'url' => wp_get_attachment_url( $attachment_id ), 'references_updated' => count( $references ) );
+		return array( 'change_id' => $change['id'], 'filename' => wp_basename( $new_file ), 'url' => wp_get_attachment_url( $attachment_id ), 'references_updated' => count( $references ), 'references_failed' => $failed, 'notice' => self::references_notice( $failed ) );
 	}
 
 	public static function rollback( $attachment_id ) {
@@ -143,28 +180,31 @@ final class ARNSMESU_Media_Transaction {
 		}
 		$before = $change['before']; if ( ! empty( $before['file'] ) ) { update_attached_file( $attachment_id, $before['file'] ); } if ( is_array( $before['metadata'] ?? null ) ) { wp_update_attachment_metadata( $attachment_id, $before['metadata'] ); } if ( is_array( $before['backup_sizes'] ?? null ) ) { update_post_meta( $attachment_id, '_wp_attachment_backup_sizes', $before['backup_sizes'] ); }
 		wp_update_post( wp_slash( array( 'ID' => $attachment_id, 'post_title' => $before['title'], 'post_name' => $before['slug'] ) ) ); update_post_meta( $attachment_id, '_wp_attachment_image_alt', wp_slash( $before['alt'] ) );
-		if ( ! empty( $change['url_map'] ) ) { self::replace_references( array_flip( $change['url_map'] ), $attachment_id ); }
+		$failed = array();
+		if ( ! empty( $change['url_map'] ) ) { self::replace_references( array_flip( $change['url_map'] ), $attachment_id, $failed ); }
 		self::restore_companion_variants( isset( $change['companions'] ) ? (array) $change['companions'] : array() );
 		array_pop( $history ); update_post_meta( $attachment_id, self::HISTORY_META, wp_slash( $history ) ); if ( $history ) { $last = end( $history ); update_post_meta( $attachment_id, '_arnsmesu_media_last_change_id', $last['id'] ); } else { delete_post_meta( $attachment_id, '_arnsmesu_media_last_change_id' ); }
 		do_action( 'arnsmesu_media_rollback', $attachment_id, $change );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WebPix owns this optional cross-plugin compatibility hook.
 		if ( has_action( 'arn_webpix_attachment_renamed' ) ) { do_action( 'arn_webpix_attachment_renamed', $attachment_id, array_flip( (array) $change['url_map'] ), array_flip( (array) $change['file_map'] ) ); }
-		return array( 'restored' => true, 'filename' => wp_basename( $before['file'] ) );
+		return array( 'restored' => true, 'filename' => wp_basename( $before['file'] ), 'references_failed' => $failed );
 	}
 
 	/** Restore every recorded Site Utilities transaction until the original state is reached. */
 	public static function restore_original( $attachment_id ) {
-		$steps = 0; $last = null;
+		$steps = 0; $last = null; $failed = array();
 		while ( $steps < 20 ) {
 			$history = get_post_meta( $attachment_id, self::HISTORY_META, true );
 			if ( ! is_array( $history ) || ! $history ) { break; }
 			$last = self::rollback( $attachment_id );
 			if ( is_wp_error( $last ) ) { return $last; }
+			$failed = array_merge( $failed, $last['references_failed'] );
 			$steps++;
 		}
 		if ( 0 === $steps ) { return new WP_Error( 'nothing_to_restore', __( 'No Site Utilities media change is available to restore.', 'arn-smart-site-utilities-for-elementor' ) ); }
 		delete_post_meta( $attachment_id, self::ORIGINAL_META );
-		return array( 'restored' => true, 'steps' => $steps, 'filename' => $last['filename'] );
+		$failed = array_values( array_unique( $failed ) );
+		return array( 'restored' => true, 'steps' => $steps, 'filename' => $last['filename'], 'references_failed' => $failed, 'notice' => self::references_notice( $failed ) );
 	}
 
 	/**
@@ -263,7 +303,12 @@ final class ARNSMESU_Media_Transaction {
 		wp_update_post( wp_slash( array( 'ID' => $attachment_id, 'post_title' => $state['title'], 'post_name' => $state['slug'] ) ) ); update_post_meta( $attachment_id, '_wp_attachment_image_alt', wp_slash( $state['alt'] ) );
 	}
 
-	private static function replace_references( $map, $attachment_id ) {
+	/**
+	 * @param array<string,string> $map           Old address => new address.
+	 * @param int                  $attachment_id Renamed attachment.
+	 * @param int[]                $failed        Filled with the IDs of posts whose reference could not be rewritten.
+	 */
+	private static function replace_references( $map, $attachment_id, &$failed = array() ) {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- This user-triggered rename transaction must locate current URL references across content and serialized metadata. Every value is prepared and affected caches are explicitly invalidated or updated through WordPress APIs.
 		global $wpdb; if ( ! $map ) { return array(); }
 		$expanded_map = $map;
@@ -273,13 +318,102 @@ final class ARNSMESU_Media_Transaction {
 			if ( $escaped_old !== $old ) { $expanded_map[ $escaped_old ] = $escaped_new; }
 		}
 		$expanded_map = apply_filters( 'arnsmesu_media_reference_map', $expanded_map, $attachment_id );
-		$changes = array(); $needles = array_keys( $expanded_map );
-		$post_ids = array(); foreach ( $needles as $needle ) { $like = '%' . $wpdb->esc_like( $needle ) . '%'; $post_ids = array_merge( $post_ids, $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s", $like ) ) ); }
-		foreach ( array_unique( array_map( 'absint', $post_ids ) ) as $post_id ) { $old = (string) $wpdb->get_var( $wpdb->prepare( "SELECT post_content FROM {$wpdb->posts} WHERE ID=%d", $post_id ) ); $new = strtr( $old, $expanded_map ); if ( $new !== $old ) { $wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => $post_id ), array( '%s' ), array( '%d' ) ); clean_post_cache( $post_id ); $changes[] = array( 'type' => 'post_content', 'id' => $post_id ); } }
+		$changes = array(); $failed = array(); $needles = array_keys( $expanded_map );
+		$likes = array();
+		foreach ( $needles as $needle ) {
+			$likes[] = '%' . $wpdb->esc_like( $needle ) . '%';
+		}
+		// Each value is written only while it still holds the bytes it was read with, so a save made
+		// meanwhile is kept. The check compares MD5 hashes the database computes over the stored bytes:
+		// the query stays the size of the new value (an inline copy of the old value could pass
+		// max_allowed_packet on large Elementor data) and does not depend on the connection charset.
+		// A value changed in between is read again and rewritten, up to three times; one that still
+		// cannot be written is reported back instead of being skipped silently.
+		// One pass over each table for every address form at once, instead of one full-table scan per address.
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Only "LIKE %s" placeholders are joined; every value goes to prepare() in one array.
+		$post_ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE " . implode( ' OR ', array_fill( 0, count( $likes ), 'post_content LIKE %s' ) ), $likes ) );
+		foreach ( array_unique( array_map( 'absint', $post_ids ) ) as $post_id ) {
+			$outcome = 'unchanged';
+			for ( $attempt = 0; $attempt < 3; $attempt++ ) {
+				$row = $wpdb->get_row( $wpdb->prepare( "SELECT post_content, MD5(post_content) AS hash FROM {$wpdb->posts} WHERE ID=%d", $post_id ), ARRAY_A );
+				$old = $row ? (string) $row['post_content'] : '';
+				$new = strtr( $old, $expanded_map );
+				if ( $new === $old ) {
+					$outcome = 'unchanged';
+					break;
+				}
+				if ( 1 === $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->posts} SET post_content = %s WHERE ID = %d AND MD5(post_content) = %s", $new, $post_id, $row['hash'] ) ) ) {
+					$outcome = 'written';
+					break;
+				}
+				$outcome = 'failed';
+			}
+			clean_post_cache( $post_id );
+			if ( 'written' === $outcome ) {
+				$changes[] = array( 'type' => 'post_content', 'id' => $post_id );
+			} elseif ( 'failed' === $outcome ) {
+				$failed[] = $post_id;
+			}
+		}
 
-		$meta_ids = array(); foreach ( $needles as $needle ) { $like = '%' . $wpdb->esc_like( $needle ) . '%'; $meta_ids = array_merge( $meta_ids, $wpdb->get_col( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_value LIKE %s", $like ) ) ); }
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Only "LIKE %s" placeholders are joined; every value goes to prepare() in one array.
+		$meta_ids = $wpdb->get_col( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE " . implode( ' OR ', array_fill( 0, count( $likes ), 'meta_value LIKE %s' ) ), $likes ) );
 		$skip = array( '_wp_attached_file', '_wp_attachment_metadata', self::HISTORY_META, self::ORIGINAL_META );
-		foreach ( array_unique( array_map( 'absint', $meta_ids ) ) as $meta_id ) { $row = $wpdb->get_row( $wpdb->prepare( "SELECT post_id,meta_key,meta_value FROM {$wpdb->postmeta} WHERE meta_id=%d", $meta_id ), ARRAY_A ); if ( ! $row || in_array( $row['meta_key'], $skip, true ) || (int) $row['post_id'] === (int) $attachment_id ) { continue; } $value = maybe_unserialize( $row['meta_value'] ); $new_value = self::replace_recursive( $value, $expanded_map ); if ( $new_value !== $value ) { update_metadata_by_mid( 'post', $meta_id, $new_value ); $changes[] = array( 'type' => 'postmeta', 'id' => $meta_id ); } }
+		$elementor_posts = array();
+		foreach ( array_unique( array_map( 'absint', $meta_ids ) ) as $meta_id ) {
+			$outcome = 'unchanged';
+			for ( $attempt = 0; $attempt < 3; $attempt++ ) {
+				$row = $wpdb->get_row( $wpdb->prepare( "SELECT post_id,meta_key,meta_value,MD5(meta_value) AS hash FROM {$wpdb->postmeta} WHERE meta_id=%d", $meta_id ), ARRAY_A );
+				if ( ! $row || in_array( $row['meta_key'], $skip, true ) || (int) $row['post_id'] === (int) $attachment_id ) {
+					$outcome = 'unchanged';
+					break;
+				}
+				$value     = maybe_unserialize( $row['meta_value'] );
+				$new_value = self::replace_recursive( $value, $expanded_map );
+				if ( $new_value === $value ) {
+					$outcome = 'unchanged';
+					break;
+				}
+				if ( 1 === $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_value = %s WHERE meta_id = %d AND MD5(meta_value) = %s", maybe_serialize( $new_value ), $meta_id, $row['hash'] ) ) ) {
+					$outcome = 'written';
+					break;
+				}
+				$outcome = 'failed';
+			}
+			if ( ! $row ) {
+				continue;
+			}
+			wp_cache_delete( (int) $row['post_id'], 'post_meta' );
+			if ( 'written' === $outcome ) {
+				// Elementor records whoever fires this hook for _elementor_data as the page's last editor and
+				// stops trusting the page when that user lacks unfiltered_html. Swapping a media address is not
+				// an edit of the page, so the recorded editor is put back as it was.
+				$last_editor = '_elementor_data' === $row['meta_key'] ? get_post_meta( (int) $row['post_id'], '_elementor_data_last_editor' ) : null;
+				// What update_metadata_by_mid() announces, so caches that listen (page builders) refresh.
+				do_action( 'updated_post_meta', $meta_id, (int) $row['post_id'], $row['meta_key'], $new_value ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core's own meta hook.
+				if ( null !== $last_editor && get_post_meta( (int) $row['post_id'], '_elementor_data_last_editor' ) !== $last_editor ) {
+					delete_post_meta( (int) $row['post_id'], '_elementor_data_last_editor' );
+					if ( $last_editor ) {
+						add_post_meta( (int) $row['post_id'], '_elementor_data_last_editor', $last_editor[0], true );
+					}
+				}
+				if ( in_array( $row['meta_key'], array( '_elementor_data', '_elementor_page_settings' ), true ) ) {
+					$elementor_posts[] = (int) $row['post_id'];
+				}
+				$changes[] = array( 'type' => 'postmeta', 'id' => $meta_id );
+			} elseif ( 'failed' === $outcome ) {
+				$failed[] = (int) $row['post_id'];
+			}
+		}
+		// Elementor keeps each page's generated CSS (uploads/elementor/css/post-<id>.css, or the
+		// _elementor_css meta) and does not notice a rewritten address on its own, so background
+		// images would keep pointing at the old file. Dropping it makes Elementor build it again
+		// from the updated data on the next view, as it does after a save in the editor.
+		if ( $elementor_posts && class_exists( '\Elementor\Core\Files\CSS\Post' ) && isset( \Elementor\Plugin::$instance->files_manager ) ) {
+			foreach ( array_unique( $elementor_posts ) as $post_id ) {
+				\Elementor\Core\Files\CSS\Post::create( $post_id )->delete();
+			}
+		}
 
 		// Global options (widgets, theme mods, etc.) are site-wide configuration, not content
 		// the current user necessarily owns, so only rewrite them for users who can manage options.
@@ -288,7 +422,22 @@ final class ARNSMESU_Media_Transaction {
 			foreach ( array_unique( array_filter( array_map( 'sanitize_key', (array) $option_names ) ) ) as $name ) { $value = get_option( $name, null ); if ( null === $value ) { continue; } $new_value = self::replace_recursive( $value, $expanded_map ); if ( $new_value !== $value ) { update_option( $name, $new_value ); $changes[] = array( 'type' => 'option', 'id' => $name ); } }
 		}
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$failed = array_values( array_unique( $failed ) );
 		return $changes;
+	}
+
+	/** Names the posts that still use the old address, so the administrator can fix them by hand. */
+	private static function references_notice( $failed ) {
+		if ( ! $failed ) {
+			return '';
+		}
+		$names = array();
+		foreach ( $failed as $post_id ) {
+			$title   = get_the_title( $post_id );
+			$names[] = ( '' !== $title ? $title : __( '(no title)', 'arn-smart-site-utilities-for-elementor' ) ) . ' (#' . (int) $post_id . ')';
+		}
+		/* translators: 1: number of items, 2: comma-separated item titles with their IDs. */
+		return sprintf( _n( 'The media address could not be updated in %1$d item because it kept changing while it was saved. Update it by hand: %2$s', 'The media address could not be updated in %1$d items because they kept changing while they were saved. Update them by hand: %2$s', count( $failed ), 'arn-smart-site-utilities-for-elementor' ), count( $failed ), implode( ', ', $names ) );
 	}
 
 	private static function replace_recursive( $value, $map ) { if ( is_string( $value ) ) { return strtr( $value, $map ); } if ( is_array( $value ) ) { foreach ( $value as $key => $item ) { $value[ $key ] = self::replace_recursive( $item, $map ); } } elseif ( is_object( $value ) ) { foreach ( get_object_vars( $value ) as $key => $item ) { $value->{$key} = self::replace_recursive( $item, $map ); } } return $value; }

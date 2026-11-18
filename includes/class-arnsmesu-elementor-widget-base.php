@@ -59,6 +59,30 @@ abstract class ARNSMESU_Elementor_Widget_Base extends \Elementor\Widget_Base {
 	}
 
 	/**
+	 * The "Custom Attributes" of an Elementor URL control (key|value pairs, comma
+	 * separated) for a link the widget builds itself, as an attribute string. They
+	 * are read the way Elementor's add_link_attributes() reads them (no event
+	 * handlers, no href); the attributes the widget writes itself are left out, so
+	 * none is printed twice.
+	 *
+	 * @param array    $link     Value of the URL control.
+	 * @param string[] $reserved Attributes the widget writes on that link.
+	 * @return string
+	 */
+	protected function link_custom_attributes( $link, array $reserved = array( 'href', 'target', 'rel', 'class' ) ) {
+		if ( empty( $link['custom_attributes'] ) || ! is_string( $link['custom_attributes'] ) ) {
+			return '';
+		}
+		$html = '';
+		foreach ( \Elementor\Utils::parse_custom_attributes( $link['custom_attributes'] ) as $name => $value ) {
+			if ( ! in_array( $name, $reserved, true ) ) {
+				$html .= ' ' . esc_attr( $name ) . '="' . esc_attr( $value ) . '"';
+			}
+		}
+		return $html;
+	}
+
+	/**
 	 * Editor icon for a Start or End alignment option.
 	 *
 	 * Start and End follow the reading direction, so on an RTL site Start is

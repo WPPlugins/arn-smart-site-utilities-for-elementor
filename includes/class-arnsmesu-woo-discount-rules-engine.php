@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class ARNSMESU_Woo_Discount_Rules_Engine {
 
-	/** @var SplObjectStorage|null Price of each cart product before the module changed it, for this request. */
+	/** @var SplObjectStorage|null Price of each cart product before the module changed it, for this request: zone (ID, '' for none), price, other (another code had set it). */
 	private static $bases = null;
 
 	/** @var array<string,array> The discount of each cart line of the last calculation, by cart item key. */
@@ -74,7 +74,10 @@ final class ARNSMESU_Woo_Discount_Rules_Engine {
 	/**
 	 * The price of a cart product before the module changed it: its own price
 	 * (in a pricing zone the zone's price, VDX-D-04) the first time the module
-	 * meets it in this request.
+	 * meets it in this request. When the visitor's zone changes later in the
+	 * request (a new country at checkout), the price is taken again from the
+	 * product's saved prices in the new zone; a price other code had set before
+	 * the module met the product is kept.
 	 *
 	 * @param WC_Product $product Product of a cart line.
 	 * @return float
@@ -84,11 +87,24 @@ final class ARNSMESU_Woo_Discount_Rules_Engine {
 			self::$bases = new SplObjectStorage();
 		}
 
+		$zone = ARNSMESU_Woo_Zones::current();
+		$zone = $zone ? (string) $zone['id'] : '';
+
 		if ( ! isset( self::$bases[ $product ] ) ) {
-			self::$bases[ $product ] = (float) ARNSMESU_Woo_Zones::base_price( $product );
+			self::$bases[ $product ] = array(
+				'zone'  => $zone,
+				'price' => (float) ARNSMESU_Woo_Zones::base_price( $product ),
+				'other' => array_key_exists( 'price', $product->get_changes() ),
+			);
+		} elseif ( $zone !== self::$bases[ $product ]['zone'] && ! self::$bases[ $product ]['other'] ) {
+			self::$bases[ $product ] = array(
+				'zone'  => $zone,
+				'price' => (float) ARNSMESU_Woo_Zones::saved_price( $product ),
+				'other' => false,
+			);
 		}
 
-		return (float) self::$bases[ $product ];
+		return (float) self::$bases[ $product ]['price'];
 	}
 
 	/**

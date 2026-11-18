@@ -1,15 +1,16 @@
 <?php
 /**
- * Plugin Name: ARN Smart Site Utilities for Elementor
+ * Plugin Name: ARN Smart AI-Powered Site Utilities for Elementor
  * Plugin URI: https://arnsmart.com/vendix/
  * Description: Essential Elementor site utilities, centralized company data, SEO visibility tools and AI-assisted media workflows.
- * Version: 3.0.2
+ * Version: 3.1.0
  * Author: ARN Smart
  * Author URI: https://arnsmart.com/
  * Text Domain: arn-smart-site-utilities-for-elementor
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Requires Plugins: elementor
+ * Elementor tested up to: 4.4.1
  * License: GPLv2 or later
  */
 
@@ -17,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ARNSMESU_VERSION', '3.0.2' );
+define( 'ARNSMESU_VERSION', '3.1.0' );
 define( 'ARNSMESU_FILE', __FILE__ );
 define( 'ARNSMESU_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ARNSMESU_URL', plugin_dir_url( __FILE__ ) );
@@ -87,6 +88,8 @@ final class ARNSMESU_Plugin {
 			'class-arnsmesu-forms.php',
 			// Push Notifications: settings and boot; the other files of the module load where they are used (ARNSMESU_Push::load()).
 			'class-arnsmesu-push.php',
+			// Live results of ARN Header Search (VDX-F-067): its REST route; the script and style load with the widget.
+			'class-arnsmesu-live-search.php',
 		);
 		// Search & Replace, the Header & Footer screens, the setup wizard and the move of the old AI settings only answer wp-admin requests (screens, admin-ajax, admin-post).
 		if ( is_admin() ) {
@@ -123,6 +126,7 @@ final class ARNSMESU_Plugin {
 		ARNSMESU_Breadcrumb_Trail::init();
 		ARNSMESU_Icon_Library::init();
 		ARNSMESU_Text_Support::init();
+		ARNSMESU_Live_Search::init();
 
 		// Header & Footer Builder: layouts, the front-end output and the ARN Utilities → Header & Footer screens.
 		ARNSMESU_HF::init();
@@ -186,6 +190,13 @@ final class ARNSMESU_Plugin {
 		// Multilingual sites (VDX-D-03): WPML and Polylang; hooks nothing on a single-language site.
 		ARNSMESU_Multilingual::init();
 		$settings = ARNSMESU_Admin::get_settings();
+		// The AEO / GEO / AIO answer and source blocks are no longer part of this edition. Their tags stay
+		// registered (rendering nothing), also while the Visibility Engine is off, so content that still
+		// contains them does not print raw shortcode text; ARN Smart Vendix answers them while it runs the SEO part.
+		if ( ! ARNSMESU_Pro_Handover::handles( 'seo' ) ) {
+			add_shortcode( 'arnsmesu_answer_summary', '__return_empty_string' );
+			add_shortcode( 'arnsmesu_sources', '__return_empty_string' );
+		}
 		// While ARN Smart Vendix prints the SEO output from this plugin's fields, this plugin prints none.
 		if ( ARNSMESU_Admin::visibility_engine_enabled() && ! ARNSMESU_Pro_Handover::handles( 'seo' ) ) {
 			ARNSMESU_Meta::init();
@@ -224,10 +235,12 @@ final class ARNSMESU_Plugin {
 			ARNSMESU_Media_Intelligence::init();
 		}
 		if ( ! ARNSMESU_Pro_Handover::handles( 'woocommerce' ) ) {
-			if ( ! empty( $settings['store_type_enabled'] ) ) {
+			// Store Type and Product Identifiers work on WooCommerce products: like the other store modules, only with WooCommerce.
+			$woocommerce = class_exists( 'WooCommerce' );
+			if ( $woocommerce && ! empty( $settings['store_type_enabled'] ) ) {
 				ARNSMESU_Store_Type::init();
 			}
-			$pi_settings = isset( $settings['product_identifiers'] ) ? (array) $settings['product_identifiers'] : array();
+			$pi_settings = $woocommerce && isset( $settings['product_identifiers'] ) ? (array) $settings['product_identifiers'] : array();
 			foreach ( $pi_settings as $pi_field ) {
 				if ( ! empty( $pi_field['enabled'] ) ) {
 					ARNSMESU_Product_Identifiers::init();
@@ -261,6 +274,9 @@ final class ARNSMESU_Plugin {
 		// News: the reads and the corrections of posts while the News Widgets switch is on and ARN Smart Vendix does not run its newspaper module.
 		if ( ARNSMESU_News::enabled() && ! ARNSMESU_Pro_Handover::handles( 'news' ) ) {
 			ARNSMESU_News::init();
+		} elseif ( ! ARNSMESU_Pro_Handover::handles( 'news' ) ) {
+			// With News Widgets off, corrections already in posts print nothing instead of the raw shortcode text.
+			add_shortcode( 'arnsmesu_corrections', '__return_empty_string' );
 		}
 	}
 
@@ -424,5 +440,22 @@ function arnsmesu_deactivate_plugin() {
 	}
 }
 register_deactivation_hook( ARNSMESU_FILE, 'arnsmesu_deactivate_plugin' );
+
+/**
+ * wpmu_drop_tables: a site deleted from a network takes its tables with it
+ * (the Search & Replace log, form entries, push subscribers, questions and counts).
+ * WordPress drops only the tables this filter names; uninstall reaches existing sites only.
+ *
+ * @param string[] $tables Tables WordPress drops.
+ * @return string[]
+ */
+function arnsmesu_drop_site_tables( $tables ) {
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The table list of the site being deleted.
+	$own = $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $wpdb->prefix . 'arnvx_' ) . '%' ) );
+	$own[] = $wpdb->prefix . 'arnsmesu_replace_log';
+	return array_values( array_unique( array_merge( (array) $tables, $own ) ) );
+}
+add_filter( 'wpmu_drop_tables', 'arnsmesu_drop_site_tables' );
 
 ARNSMESU_Plugin::init();

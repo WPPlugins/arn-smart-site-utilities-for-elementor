@@ -46,18 +46,19 @@ final class ARNSMESU_Site_Banner {
 	 */
 	public static function sanitize_settings( $raw ) {
 		$raw   = is_array( $raw ) ? $raw : array();
-		$image = isset( $raw['image'] ) ? attachment_url_to_postid( esc_url_raw( wp_unslash( (string) $raw['image'] ) ) ) : 0;
+		// options.php has already unslashed the form; a list where one text belongs is ignored.
+		$image = isset( $raw['image'] ) && is_string( $raw['image'] ) ? attachment_url_to_postid( esc_url_raw( $raw['image'] ) ) : 0;
 		if ( $image && ! wp_attachment_is_image( $image ) ) {
 			$image = 0;
 		}
-		$link = isset( $raw['link'] ) ? esc_url_raw( trim( wp_unslash( (string) $raw['link'] ) ), array( 'http', 'https' ) ) : '';
+		$link = isset( $raw['link'] ) && is_string( $raw['link'] ) ? esc_url_raw( trim( $raw['link'] ), array( 'http', 'https' ) ) : '';
 		$rel  = isset( $raw['rel'] ) ? array_map( 'sanitize_key', (array) $raw['rel'] ) : array();
 
 		return array(
 			'enabled'       => ARNSMESU_Tool_UI::flag( $raw, 'enabled' ),
 			'image_desktop' => $image,
 			'link'          => $link,
-			'alt'           => isset( $raw['alt'] ) ? sanitize_text_field( wp_unslash( (string) $raw['alt'] ) ) : '',
+			'alt'           => isset( $raw['alt'] ) && is_string( $raw['alt'] ) ? sanitize_text_field( $raw['alt'] ) : '',
 			'new_tab'       => ARNSMESU_Tool_UI::flag( $raw, 'new_tab' ),
 			'rel'           => array_values( array_intersect( self::RELATIONS, $rel ) ),
 		);
@@ -111,6 +112,12 @@ final class ARNSMESU_Site_Banner {
 		if ( $rel ) {
 			$attributes .= ' rel="' . esc_attr( implode( ' ', $rel ) ) . '"';
 		}
+		// A link needs a name: with no alternative text it takes the image title, else the address host.
+		if ( '' === trim( $alt ) ) {
+			$name        = trim( (string) get_the_title( $image ) );
+			$name        = '' !== $name ? $name : (string) wp_parse_url( (string) $s['link'], PHP_URL_HOST );
+			$attributes .= '' !== $name ? ' aria-label="' . esc_attr( $name ) . '"' : '';
+		}
 		return '<a' . $attributes . '>' . $img . '</a>';
 	}
 
@@ -144,7 +151,7 @@ final class ARNSMESU_Site_Banner {
 		<div class="arnsmesu-field">
 			<label for="arnsmesu-site-banner-alt"><?php esc_html_e( 'Alternative text', 'arn-smart-site-utilities-for-elementor' ); ?></label>
 			<input id="arnsmesu-site-banner-alt" type="text" name="<?php echo esc_attr( ARNSMESU_Tool_UI::name( self::TOOL, 'alt' ) ); ?>" value="<?php echo esc_attr( $s['alt'] ); ?>">
-			<p class="description"><?php esc_html_e( 'Empty: the alternative text of the image in the Media Library.', 'arn-smart-site-utilities-for-elementor' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Empty: the alternative text of the image in the Media Library. Describe where the link goes; without any alternative text, a linked banner is named after the image title.', 'arn-smart-site-utilities-for-elementor' ); ?></p>
 		</div>
 		<fieldset class="arnsmesu-field">
 			<legend><strong><?php esc_html_e( 'Link options', 'arn-smart-site-utilities-for-elementor' ); ?></strong></legend>

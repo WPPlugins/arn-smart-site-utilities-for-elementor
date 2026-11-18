@@ -476,6 +476,10 @@ final class ARNSMESU_HF_Admin {
 		}
 		if ( 'delete' === $action ) {
 			wp_trash_post( $post_id );
+			// Pages cached with a published layout would keep showing it (as after ajax_save()).
+			if ( 'publish' === $post->post_status && class_exists( 'ARNSMESU_Search_Replace' ) ) {
+				ARNSMESU_Search_Replace::purge_page_caches();
+			}
 			wp_safe_redirect( add_query_arg( 'done', 'deleted', ARNSMESU_HF::list_url() ) );
 			exit;
 		}
@@ -506,7 +510,7 @@ final class ARNSMESU_HF_Admin {
 				'show_ui' => true,
 			)
 		);
-		unset( $types['attachment'], $types['elementor_library'] );
+		unset( $types['attachment'], $types['elementor_library'], $types['e-floating-buttons'] );
 		return array_values( $types );
 	}
 
@@ -744,7 +748,8 @@ final class ARNSMESU_HF_Admin {
 			foreach ( array_keys( ARNSMESU_HF_Rules::PAGE_META ) as $type ) {
 				unset( $settings[ self::PAGE_SETTING . $type ] );
 			}
-			update_post_meta( $post_id, '_elementor_page_settings', $settings );
+			// Elementor writes these settings slashed; update_post_meta() unslashes, so the backslashes of page CSS stay.
+			update_post_meta( $post_id, '_elementor_page_settings', wp_slash( $settings ) );
 		}
 	}
 

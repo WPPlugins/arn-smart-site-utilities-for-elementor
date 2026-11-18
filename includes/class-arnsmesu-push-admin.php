@@ -155,6 +155,24 @@ final class ARNSMESU_Push_Admin {
 				'no_found_rows'  => true,
 			)
 		);
+		// The pages already chosen stay in the list, so saving keeps them: also those the first
+		// MAX_PAGES titles do not reach and those no longer published.
+		$missing = array_values( array_diff( $chosen, array_map( 'intval', wp_list_pluck( $pages, 'ID' ) ) ) );
+		if ( $missing ) {
+			$pages = array_merge(
+				get_posts(
+					array(
+						'post_type'      => array( 'page', 'post' ),
+						'post_status'    => 'any',
+						'post__in'       => $missing,
+						'posts_per_page' => count( $missing ),
+						'orderby'        => 'post__in',
+						'no_found_rows'  => true,
+					)
+				),
+				$pages
+			);
+		}
 		echo '<p><label><strong>' . esc_html( $label ) . '</strong><br>';
 		echo '<select multiple size="6" name="' . esc_attr( ARNSMESU_Tool_UI::name( 'push', $key ) ) . '[]">';
 		foreach ( $pages as $page ) {

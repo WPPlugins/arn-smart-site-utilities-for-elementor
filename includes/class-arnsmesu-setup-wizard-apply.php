@@ -142,6 +142,11 @@ final class ARNSMESU_Setup_Wizard_Apply {
 			$changes['progress']   = array();
 			$changes['completed']  = 1;
 			$changes['applied_at'] = time();
+			// The apply changed what every page shows (header and footer, front page, menus, settings):
+			// pages cached before it would keep the old look.
+			if ( class_exists( 'ARNSMESU_Search_Replace' ) ) {
+				ARNSMESU_Search_Replace::purge_page_caches();
+			}
 		} else {
 			$changes['progress']          = $state['progress'];
 			$changes['progress'][ $step ] = 1;
@@ -240,6 +245,10 @@ final class ARNSMESU_Setup_Wizard_Apply {
 			}
 		}
 		ARNSMESU_HF::rebuild_index();
+		// Pages cached with the setup's header, footer, front page and menus would keep showing them.
+		if ( class_exists( 'ARNSMESU_Search_Replace' ) ) {
+			ARNSMESU_Search_Replace::purge_page_caches();
+		}
 
 		ARNSMESU_Setup_Wizard_Store::delete_backup();
 		ARNSMESU_Setup_Wizard_Store::update(
@@ -648,7 +657,7 @@ final class ARNSMESU_Setup_Wizard_Apply {
 	/**
 	 * The header of a site type: the logo, the menu and, at the end, a contact
 	 * button (business, with a Contact page), the search (news) or the product
-	 * search with the account and cart icons (store).
+	 * search with the account and cart icons (store; the account icon is hidden on phones).
 	 *
 	 * @param string $type  Site type.
 	 * @param array  $pages Page key => ID of the sample pages.
@@ -670,8 +679,12 @@ final class ARNSMESU_Setup_Wizard_Apply {
 			$end[] = ARNSMESU_HF_Model::element( 'search', array(), 'header' );
 		} elseif ( 'store' === $type ) {
 			$end[] = ARNSMESU_HF_Model::element( 'search', array( 'products' => 1 ), 'header' );
-			$end[] = ARNSMESU_HF_Model::element( 'account', array(), 'header' );
-			$end[] = ARNSMESU_HF_Model::element( 'cart', array(), 'header' );
+			// Phones keep the search and the cart next to the logo and the menu button: three icons
+			// would wrap the cart under the others on a 375 px screen. "Hide on" shows the account again.
+			$account            = ARNSMESU_HF_Model::element( 'account', array(), 'header' );
+			$account['hide_on'] = array( 'mobile' );
+			$end[]              = $account;
+			$end[]              = ARNSMESU_HF_Model::element( 'cart', array(), 'header' );
 		}
 		$columns = array(
 			ARNSMESU_HF_Model::column( array(), array( ARNSMESU_HF_Model::element( 'logo', array( 'source' => self::logo_source() ), 'header' ) ) ),

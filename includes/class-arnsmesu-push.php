@@ -20,8 +20,9 @@
  *   ARNSMESU_Push_Admin     ARN Utilities → Smart Features → Push Notifications
  *
  * Off by default. While off, init() only reads the settings (and draws the
- * settings section): no asset, inline script, REST route, job or query
- * argument. While on, a visitor request runs no query.
+ * settings section): no asset, inline script, REST route, sending job or query
+ * argument; once the tables exist, the personal data exporter and eraser and the
+ * retention cleanup stay registered. While on, a visitor request runs no query.
  *
  * ARN Smart Vendix keeps its subscribers and messages in the same tables,
  * under the same VAPID key, service worker address and settings keys. While
@@ -312,15 +313,21 @@ final class ARNSMESU_Push {
 			self::load( 'admin' );
 			ARNSMESU_Push_Admin::init();
 		}
+		// Subscriptions stay in the tables while the module is off (uninstall removes them):
+		// their personal data export and erase and the retention cleanup keep working.
+		// ARNSMESU_Push_Schema::DB_OPTION and DB_VERSION, read here so a page does not load that file.
+		$options = wp_load_alloptions();
+		if ( isset( $options['arnsmesu_push_db'] ) && '1' === $options['arnsmesu_push_db'] ) {
+			add_action( self::CRON_CLEANUP, array( __CLASS__, 'cleanup_job' ) );
+			add_filter( 'wp_privacy_personal_data_exporters', array( __CLASS__, 'register_exporter' ) );
+			add_filter( 'wp_privacy_personal_data_erasers', array( __CLASS__, 'register_eraser' ) );
+		}
 		if ( ! self::enabled() ) {
 			return;
 		}
 
 		add_action( self::CRON_SEND, array( __CLASS__, 'send_job' ) );
-		add_action( self::CRON_CLEANUP, array( __CLASS__, 'cleanup_job' ) );
 		add_action( 'rest_api_init', array( __CLASS__, 'register_routes' ) );
-		add_filter( 'wp_privacy_personal_data_exporters', array( __CLASS__, 'register_exporter' ) );
-		add_filter( 'wp_privacy_personal_data_erasers', array( __CLASS__, 'register_eraser' ) );
 		if ( is_admin() && ! wp_doing_ajax() ) {
 			add_action( 'admin_init', array( __CLASS__, 'admin_setup' ) );
 		}
@@ -446,7 +453,7 @@ final class ARNSMESU_Push {
 	}
 
 	/**
-	 * A one-line text of a submitted array, cut to a length.
+	 * A one-line text of a submitted array, cut to a length; "%50" is kept (ARNSMESU_Admin::clean_text()).
 	 *
 	 * @param array  $raw   Submitted values.
 	 * @param string $field Key.
@@ -454,7 +461,7 @@ final class ARNSMESU_Push {
 	 * @return string
 	 */
 	private static function clean_text( array $raw, $field, $max ) {
-		$text = isset( $raw[ $field ] ) && is_string( $raw[ $field ] ) ? sanitize_text_field( $raw[ $field ] ) : '';
+		$text = isset( $raw[ $field ] ) && is_string( $raw[ $field ] ) ? ARNSMESU_Admin::clean_text( $raw[ $field ] ) : '';
 		return mb_substr( $text, 0, $max );
 	}
 

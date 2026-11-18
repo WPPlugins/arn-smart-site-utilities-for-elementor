@@ -246,7 +246,8 @@ final class ARNSMESU_Admin_Notes {
 			array(
 				'post_type'    => self::POST_TYPE,
 				'post_status'  => 'publish',
-				'post_content' => $text,
+				// wp_insert_post() unslashes the content: wp_slash() keeps a backslash the note holds.
+				'post_content' => wp_slash( $text ),
 				'post_author'  => get_current_user_id(),
 			),
 			true

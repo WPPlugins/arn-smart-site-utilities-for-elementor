@@ -117,7 +117,7 @@ final class ARNSMESU_HF_Render {
 		if ( 'header' === $model['type'] ) {
 			if ( ! empty( $s['aside'] ) ) {
 				$out[] = $scope . '{grid-template-columns:' . (int) $s['aside_width'] . 'px minmax(0,1fr)}';
-				$out[] = $scope . ' .arnsmesu-hf__aside{' . self::decl( array( 'background' => $s['aside_bg'] ) ) . ( $s['aside_skew'] ? 'clip-path:polygon(0 0,100% 0,calc(100% - ' . (int) $s['aside_skew'] . 'px) 100%,0 100%);padding-inline-end:' . (int) $s['aside_skew'] . 'px;' : '' ) . '}';
+				$out[] = $scope . ' .arnsmesu-hf__aside{' . self::decl( array( 'background' => $s['aside_bg'] ) ) . ( $s['aside_skew'] ? '--arnsmesu-hf-aside-skew:' . (int) $s['aside_skew'] . 'px;clip-path:var(--arnsmesu-hf-aside-clip);padding-inline-end:' . (int) $s['aside_skew'] . 'px;' : '' ) . '}';
 			}
 			if ( ! empty( $s['transparent'] ) ) {
 				// Clear over the page top; the layout background comes back once the header sticks.
@@ -501,14 +501,7 @@ final class ARNSMESU_HF_Render {
 	}
 
 	private static function element_menu( array $s, $id ) {
-		$list = self::nav( $s, 'arnsmesu-hf-menu__list', 'arnsmesu-hf-menu-' . $id );
-		if ( '' === $list ) {
-			if ( ! current_user_can( 'edit_theme_options' ) ) {
-				return '';
-			}
-			$missing = '' !== self::chosen_location( $s ) ? __( 'Give this location a menu in Appearance → Menus → Manage Locations.', 'arn-smart-site-utilities-for-elementor' ) : __( 'Create a menu in Appearance → Menus.', 'arn-smart-site-utilities-for-elementor' );
-			return '<span class="arnsmesu-hf-empty">' . esc_html( $missing ) . '</span>';
-		}
+		// The rules come before the menu is known: the saved CSS keeps them for a menu added later.
 		self::rule(
 			$id,
 			'.arnsmesu-hf-menu__list',
@@ -522,6 +515,14 @@ final class ARNSMESU_HF_Render {
 		);
 		self::rule( $id, '.arnsmesu-hf-menu__list > .current-menu-item > a, .arnsmesu-hf-menu__list > .current-menu-ancestor > a', array( 'color' => $s['active_color'] ) );
 		self::rule( $id, '.arnsmesu-hf-menu__list .sub-menu', array( 'background' => $s['dropdown_bg'] ) );
+		$list = self::nav( $s, 'arnsmesu-hf-menu__list', 'arnsmesu-hf-menu-' . $id );
+		if ( '' === $list ) {
+			if ( ! current_user_can( 'edit_theme_options' ) ) {
+				return '';
+			}
+			$missing = '' !== self::chosen_location( $s ) ? __( 'Give this location a menu in Appearance → Menus → Manage Locations.', 'arn-smart-site-utilities-for-elementor' ) : __( 'Create a menu in Appearance → Menus.', 'arn-smart-site-utilities-for-elementor' );
+			return '<span class="arnsmesu-hf-empty">' . esc_html( $missing ) . '</span>';
+		}
 		$collapse = ! empty( $s['collapse'] );
 		return '<nav class="arnsmesu-hf-menu' . ( $collapse ? ' is-collapsing' : '' ) . '" aria-label="' . esc_attr__( 'Main menu', 'arn-smart-site-utilities-for-elementor' ) . '">'
 			. $list
@@ -574,23 +575,25 @@ final class ARNSMESU_HF_Render {
 	}
 
 	private static function element_text( array $s, $id ) {
+		// The rule comes before the text is known: its placeholders may be filled later (Company Data).
+		self::rule( $id, '', array( 'font-size' => $s['size'] . 'px', 'font-weight' => $s['weight'], 'text-transform' => $s['uppercase'] ? 'uppercase' : '', 'color' => $s['color'] ) );
 		$text = trim( self::placeholders( wp_kses_post( $s['content'] ) ) );
 		if ( '' === $text ) {
 			return '';
 		}
-		self::rule( $id, '', array( 'font-size' => $s['size'] . 'px', 'font-weight' => $s['weight'], 'text-transform' => $s['uppercase'] ? 'uppercase' : '', 'color' => $s['color'] ) );
 		return '<div class="arnsmesu-hf-text">' . nl2br( $text ) . '</div>';
 	}
 
 	private static function element_contact( array $s, $id ) {
+		// The rules come before the company data is known: the saved CSS keeps them for a value added later.
+		self::rule( $id, '.arnsmesu-hf-contact__icon', array( 'color' => $s['icon_color'] ) );
+		self::rule( $id, '.arnsmesu-hf-contact__icon.is-circle', array( 'border-color' => $s['icon_color'] ) );
+		self::rule( $id, '', array( 'color' => $s['color'] ) );
 		$value = self::company( $s['field'] );
 		if ( '' === $value ) {
 			return self::company_missing();
 		}
-		$link = self::company_link( $s['field'] );
-		self::rule( $id, '.arnsmesu-hf-contact__icon', array( 'color' => $s['icon_color'] ) );
-		self::rule( $id, '.arnsmesu-hf-contact__icon.is-circle', array( 'border-color' => $s['icon_color'] ) );
-		self::rule( $id, '', array( 'color' => $s['color'] ) );
+		$link       = self::company_link( $s['field'] );
 		$value_html = self::company_html( $s['field'], $value );
 		$value_html = '' !== $link ? '<a href="' . esc_url( $link ) . '">' . $value_html . '</a>' : $value_html;
 		$icon       = 'none' !== $s['icon_style'] ? '<span class="arnsmesu-hf-contact__icon is-' . esc_attr( $s['icon_style'] ) . '">' . self::icon( $s['field'] ) . '</span>' : '';
@@ -607,6 +610,9 @@ final class ARNSMESU_HF_Render {
 			'youtube'   => 'YouTube',
 			'tiktok'    => 'TikTok',
 		);
+		// The rules come before the links are known: the saved CSS keeps them for a link added later.
+		self::rule( $id, '.arnsmesu-hf-icon', array( 'width' => $s['size'] . 'px', 'height' => $s['size'] . 'px' ) );
+		self::rule( $id, '', array( 'color' => $s['color'] ) );
 		$items = '';
 		foreach ( array_map( 'trim', explode( ',', strtolower( $s['networks'] ) ) ) as $network ) {
 			if ( ! isset( $names[ $network ] ) || ! class_exists( 'ARNSMESU_Global_Company_Information' ) ) {
@@ -621,8 +627,6 @@ final class ARNSMESU_HF_Render {
 		if ( '' === $items ) {
 			return current_user_can( 'manage_options' ) ? '<span class="arnsmesu-hf-empty">' . esc_html__( 'Add social links in ARN Utilities → Company Data.', 'arn-smart-site-utilities-for-elementor' ) . '</span>' : '';
 		}
-		self::rule( $id, '.arnsmesu-hf-icon', array( 'width' => $s['size'] . 'px', 'height' => $s['size'] . 'px' ) );
-		self::rule( $id, '', array( 'color' => $s['color'] ) );
 		return '<div class="arnsmesu-hf-social is-' . esc_attr( $s['style'] ) . '">' . $items . '</div>';
 	}
 
@@ -733,6 +737,8 @@ final class ARNSMESU_HF_Render {
 	 * Layouts saved before "Labels" print codes.
 	 */
 	private static function element_language( array $s, $id ) {
+		// The rule comes before the languages are known: the saved CSS keeps it for a language plugin set up later.
+		self::rule( $id, '.is-active', array( 'background' => 'pill' === $s['style'] ? $s['color'] : '', 'color' => 'pill' === $s['style'] ? '#ffffff' : $s['color'] ) );
 		$labels = isset( $s['labels'] ) ? $s['labels'] : 'codes';
 		$items  = '';
 		foreach ( self::languages( $s ) as $language ) {
@@ -745,7 +751,6 @@ final class ARNSMESU_HF_Render {
 		if ( '' === $items ) {
 			return '';
 		}
-		self::rule( $id, '.is-active', array( 'background' => 'pill' === $s['style'] ? $s['color'] : '', 'color' => 'pill' === $s['style'] ? '#ffffff' : $s['color'] ) );
 		$classes = 'arnsmesu-hf-lang is-' . $s['style'] . ( 'codes' === $labels ? '' : ' is-' . $labels );
 		return '<div class="' . esc_attr( $classes ) . '">' . $items . '</div>';
 	}
@@ -801,10 +806,11 @@ final class ARNSMESU_HF_Render {
 	}
 
 	private static function element_cart( array $s, $id ) {
+		// The rule comes before WooCommerce is checked: the saved CSS keeps it for a store set up later.
+		self::rule( $id, '', array( 'color' => $s['color'] ) );
 		if ( ! function_exists( 'wc_get_cart_url' ) ) {
 			return '';
 		}
-		self::rule( $id, '', array( 'color' => $s['color'] ) );
 		$count = ( ! empty( $s['count'] ) && function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
 		$badge = ! empty( $s['count'] ) ? '<span class="arnsmesu-hf-badge arnsmesu-hf-cart-count"' . ( $count ? '' : ' hidden' ) . '>' . $count . '</span>' : '';
 		// WooCommerce's cart fragments script brings the count up to date (ARNSMESU_HF_Front::cart_fragment()),
@@ -857,6 +863,9 @@ final class ARNSMESU_HF_Render {
 	}
 
 	private static function element_links( array $s, $id ) {
+		// The rules come before the links are known: the saved CSS keeps them for a menu added later.
+		self::rule( $id, '.arnsmesu-hf-links__title', array( 'font-size' => $s['title_size'] . 'px', 'color' => $s['title_color'] ) );
+		self::rule( $id, '.arnsmesu-hf-links__list', array( 'font-size' => $s['size'] . 'px', 'gap' => $s['gap'] . 'px', 'color' => $s['color'] ) );
 		$list = '';
 		foreach ( self::link_items( $s ) as $item ) {
 			$list .= '<li><a href="' . esc_url( $item[1] ) . '">' . esc_html( $item[0] ) . '</a></li>';
@@ -864,8 +873,6 @@ final class ARNSMESU_HF_Render {
 		if ( '' === $list && '' === $s['title'] ) {
 			return '';
 		}
-		self::rule( $id, '.arnsmesu-hf-links__title', array( 'font-size' => $s['title_size'] . 'px', 'color' => $s['title_color'] ) );
-		self::rule( $id, '.arnsmesu-hf-links__list', array( 'font-size' => $s['size'] . 'px', 'gap' => $s['gap'] . 'px', 'color' => $s['color'] ) );
 		return '<div class="arnsmesu-hf-links' . ( $s['inline'] ? ' is-inline' : '' ) . '">'
 			. ( '' !== $s['title'] ? '<p class="arnsmesu-hf-links__title">' . esc_html( $s['title'] ) . '</p>' : '' )
 			. ( '' !== $list ? '<ul class="arnsmesu-hf-links__list">' . $list . '</ul>' : '' )

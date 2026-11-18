@@ -246,13 +246,16 @@ final class ARNSMESU_Push_Crypto {
 
 	/**
 	 * Makes the site's key pair once (admin path): nothing while the constants
-	 * are set or a pair is stored, which may be the other edition's. add_option()
-	 * fails when another request stored one first; that pair is kept. The public
-	 * mirror is written again when it differs from the pair.
+	 * are set or a pair is stored, which may be the other edition's. The pair is
+	 * stored with one INSERT IGNORE: when another request stored one first, that
+	 * pair is kept and read back from the database (add_option() would overwrite
+	 * it once WordPress's "no such option" cache answered). The public mirror is
+	 * written again when it differs from the pair.
 	 *
 	 * @return bool Whether the site has a key pair afterwards.
 	 */
 	public static function ensure_keys() {
+		global $wpdb;
 		if ( defined( self::CONSTANT_PUBLIC ) && defined( self::CONSTANT_PRIVATE ) ) {
 			return true;
 		}
@@ -263,7 +266,14 @@ final class ARNSMESU_Push_Crypto {
 				return false;
 			}
 			$pair['created'] = time();
-			add_option( self::VAPID_OPTION, $pair, '', false );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One atomic insert; the options cache is cleared below.
+			$wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO `$wpdb->options` ( `option_name`, `option_value`, `autoload` ) VALUES ( %s, %s, 'no' )", self::VAPID_OPTION, maybe_serialize( $pair ) ) );
+			wp_cache_delete( self::VAPID_OPTION, 'options' );
+			$missing = wp_cache_get( 'notoptions', 'options' );
+			if ( is_array( $missing ) && isset( $missing[ self::VAPID_OPTION ] ) ) {
+				unset( $missing[ self::VAPID_OPTION ] );
+				wp_cache_set( 'notoptions', $missing, 'options' );
+			}
 			$keys = self::keys();
 			if ( null === $keys ) {
 				return false;

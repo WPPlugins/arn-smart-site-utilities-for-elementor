@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 					<?php self::text_field( 'global_company_phone_1', __( 'Phone 1', 'arn-smart-site-utilities-for-elementor' ), $s, '[arnsmesu_company_phone]' ); ?>
 					<?php self::text_field( 'global_company_phone_2', __( 'Phone 2', 'arn-smart-site-utilities-for-elementor' ), $s, __( 'Optional. Both numbers are returned by [arnsmesu_company_phone].', 'arn-smart-site-utilities-for-elementor' ) ); ?>
 					<?php self::media_field( 'global_company_logo', __( 'Company logo', 'arn-smart-site-utilities-for-elementor' ), $s, 'image' ); ?>
-					<?php self::text_field( 'global_company_whatsapp', __( 'WhatsApp number', 'arn-smart-site-utilities-for-elementor' ), $s, '[arnsmesu_company_whatsapp]' ); ?>
+					<?php /* translators: %s: shortcode. */ self::text_field( 'global_company_whatsapp', __( 'WhatsApp number', 'arn-smart-site-utilities-for-elementor' ), $s, sprintf( __( 'International format with the country code, for example +44 20 7946 0958 (WhatsApp links need it). Shortcode: %s', 'arn-smart-site-utilities-for-elementor' ), '[arnsmesu_company_whatsapp]' ) ); ?>
 					<?php self::textarea_field( 'global_company_hours', __( 'Working hours', 'arn-smart-site-utilities-for-elementor' ), $s, '[arnsmesu_company_hours]' ); ?>
 					<?php self::text_field( 'global_company_map_url', __( 'Map URL', 'arn-smart-site-utilities-for-elementor' ), $s, '[arnsmesu_company_map]' ); ?>
 					<div class="arnsmesu-notice">

@@ -1235,7 +1235,8 @@ final class ARNSMESU_Setup_Wizard {
 	public static function handle_dismiss() {
 		self::verify( 'arnsmesu_setup_dismiss' );
 		self::engine( array( 'store' ) );
-		update_user_meta( get_current_user_id(), ARNSMESU_Setup_Wizard_Store::NOTICE_META, 1 );
+		// Per site (a user option): on a network, the reminder of each site is closed on its own.
+		update_user_option( get_current_user_id(), ARNSMESU_Setup_Wizard_Store::NOTICE_META, 1 );
 		$back = wp_get_referer();
 		wp_safe_redirect( $back ? $back : admin_url() );
 		exit;
@@ -1274,7 +1275,7 @@ final class ARNSMESU_Setup_Wizard {
 			return;
 		}
 		ARNSMESU_Setup_Wizard_Store::update( array() );
-		if ( get_user_meta( $user_id, ARNSMESU_Setup_Wizard_Store::NOTICE_META, true ) ) {
+		if ( get_user_option( ARNSMESU_Setup_Wizard_Store::NOTICE_META, $user_id ) ) {
 			return;
 		}
 		update_option( ARNSMESU_Setup_Wizard_Store::REDIRECT_OPTION, $user_id, false );
@@ -1329,7 +1330,7 @@ final class ARNSMESU_Setup_Wizard {
 		}
 		self::engine( array( 'store', 'profiles' ) );
 		$completed = ! empty( ARNSMESU_Setup_Wizard_Store::state()['completed'] );
-		$closed    = (bool) get_user_meta( get_current_user_id(), ARNSMESU_Setup_Wizard_Store::NOTICE_META, true );
+		$closed    = (bool) get_user_option( ARNSMESU_Setup_Wizard_Store::NOTICE_META, get_current_user_id() );
 		if ( $completed || $closed ) {
 			return;
 		}

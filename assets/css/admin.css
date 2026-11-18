@@ -1176,8 +1176,13 @@ body[class*="_page_arn-smart-site-utilities-for-elementor-"] #wpcontent {
 	height: 78px;
 	object-fit: contain;
 	object-position: left center;
-	padding-right: 28px;
-	border-right: 1px solid rgba(255,255,255,.5);
+	padding-inline-end: 28px;
+	border-inline-end: 1px solid rgba(255,255,255,.5);
+}
+
+/* object-position has no start keyword: the logo keeps to the start side on right-to-left screens too. */
+.rtl .arnsmesu-product-header__brand img {
+	object-position: right center;
 }
 
 .arnsmesu-product-header h1 {
@@ -1344,7 +1349,7 @@ body[class*="_page_arn-smart-site-utilities-for-elementor-"] #wpcontent {
 	text-decoration: none;
 	font-weight: 600;
 }
-.arnsmesu-quick-actions a:after { content: "›"; margin-left: auto; color: var(--arnsmesu-orange); font-size: 24px; }
+.arnsmesu-quick-actions a:after { content: "›"; margin-inline-start: auto; color: var(--arnsmesu-orange); font-size: 24px; }
 
 .arnsmesu-modules-card { margin-top: 18px; }
 .arnsmesu-module-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 14px; }
@@ -1362,7 +1367,7 @@ body[class*="_page_arn-smart-site-utilities-for-elementor-"] #wpcontent {
 .arnsmesu-module-grid article strong { display: block; }
 .arnsmesu-module-grid article p { min-height: 34px; margin: 5px 0 9px; color: #68737d; font-size: 12px; }
 .arnsmesu-module-grid article > a { grid-column: 1/-1; padding-top: 10px; border-top: 1px solid #edf0f2; color: var(--arnsmesu-orange); text-decoration: none; font-weight: 600; }
-.arnsmesu-module-grid article > a b { float: right; font-size: 20px; }
+.arnsmesu-module-grid article > a b { float: inline-end; font-size: 20px; }
 
 .arnsmesu-settings-form { margin-top: 18px; }
 .arnsmesu-settings-view { margin-top: 18px; }

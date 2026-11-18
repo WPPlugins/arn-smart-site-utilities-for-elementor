@@ -59,8 +59,9 @@ final class ARNSMESU_Push_Front {
 		if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
 			return false;
 		}
-		$s  = ARNSMESU_Push::settings();
-		$id = is_singular() ? (int) get_queried_object_id() : 0;
+		$s = ARNSMESU_Push::settings();
+		// A single post or page, and the Posts page and the Shop page: the picker lists them too.
+		$id = ARNSMESU_HF_Rules::page_id();
 		if ( $id && self::page_listed( $id, $s['hide_pages'] ) ) {
 			return false;
 		}
@@ -135,6 +136,10 @@ final class ARNSMESU_Push_Front {
 			'key'     => ARNSMESU_Push::public_key(),
 			'sw'      => ARNSMESU_Push::sw_url(),
 			'scope'   => ARNSMESU_Push::sw_scope(),
+			// The browser keeps the reader's state per site: the sites of a network in folders share one
+			// origin, so each one but the main site has a key of its own. A single site and the main site
+			// keep the key ARN Smart Vendix reads, so the state carries over to it.
+			'store'   => is_multisite() && ! is_main_site() ? 'arnvx_push_' . get_current_blog_id() : 'arnvx_push',
 			'rest'    => ARNSMESU_Push::rest_base(),
 			// Signed-in readers link their subscription to the account (test notifications).
 			'nonce'   => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
@@ -218,6 +223,10 @@ final class ARNSMESU_Push_Front {
 	 */
 	public static function pwa_plugin_active() {
 		$active = (array) get_option( 'active_plugins', array() );
+		// A plugin activated for the whole network is in the network's own list.
+		if ( is_multisite() ) {
+			$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+		}
 		return (bool) array_intersect( self::PWA_PLUGINS, $active );
 	}
 
@@ -231,9 +240,11 @@ final class ARNSMESU_Push_Front {
 		/**
 		 * Whether the web app manifest link is printed (iPhone and iPad need one for web push).
 		 *
+		 * Its own hook: arnsmesu_push_manifest filters the manifest array itself.
+		 *
 		 * @param bool $print True while the setting is on and no PWA plugin is active.
 		 */
-		if ( ! apply_filters( 'arnsmesu_push_manifest', ! empty( $s['manifest'] ) && ! self::pwa_plugin_active() ) ) {
+		if ( ! apply_filters( 'arnsmesu_push_manifest_link', ! empty( $s['manifest'] ) && ! self::pwa_plugin_active() ) ) {
 			return;
 		}
 		echo '<link rel="manifest" href="' . esc_url( ARNSMESU_Push::manifest_url() ) . '">' . "\n";

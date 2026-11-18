@@ -15,10 +15,8 @@ final class ARNSMESU_Meta {
 		add_filter( 'pre_get_document_title', array( __CLASS__, 'filter_document_title' ), 20 );
 		add_action( 'wp_head', array( __CLASS__, 'output_meta' ), 2 );
 		add_action( 'wp', array( __CLASS__, 'suppress_duplicate_core_meta' ) );
-		// The AEO / GEO / AIO answer and source blocks are no longer part of this edition.
-		// The tags stay registered (rendering nothing) so content that still contains them does not print raw shortcode text.
-		add_shortcode( 'arnsmesu_answer_summary', '__return_empty_string' );
-		add_shortcode( 'arnsmesu_sources', '__return_empty_string' );
+		// The retired answer and source tags are registered by ARNSMESU_Plugin::init_conditional_modules(),
+		// also while the Visibility Engine is off.
 	}
 
 	/**
@@ -29,7 +27,7 @@ final class ARNSMESU_Meta {
 	 */
 	public static function suppress_duplicate_core_meta() {
 		add_filter( 'wp_robots', array( __CLASS__, 'filter_robots' ), PHP_INT_MAX );
-		$post_id = is_singular() ? get_queried_object_id() : 0;
+		$post_id = ARNSMESU_HF_Rules::page_id();
 		if ( ! self::should_output( 'seo', $post_id ) ) { return; }
 		remove_action( 'wp_head', 'rel_canonical' );
 	}
@@ -84,10 +82,10 @@ final class ARNSMESU_Meta {
 
 	/**
 	 * The robots directives this plugin asks for on this page ('index', 'nofollow' and
-	 * the like). A single post takes its robots field, every other page (the home page,
-	 * post lists, archives, search results, 404) and a post without the field take the
-	 * default robots. None where this plugin has no say: a post with its SEO switched
-	 * off, a draft or a protected post keeps the robots of WordPress.
+	 * the like). A single post, the Posts page and the Shop page take their robots field,
+	 * every other page (the home page, post lists, archives, search results, 404) and a
+	 * post without the field take the default robots. None where this plugin has no say:
+	 * a post with its SEO switched off, a draft or a protected post keeps the robots of WordPress.
 	 *
 	 * @return string[]
 	 */
@@ -96,9 +94,9 @@ final class ARNSMESU_Meta {
 			return array( 'noindex', 'nofollow' );
 		}
 
-		$value = '';
-		if ( is_singular() ) {
-			$post_id = get_queried_object_id();
+		$value   = '';
+		$post_id = ARNSMESU_HF_Rules::page_id();
+		if ( $post_id ) {
 			if ( ! self::should_output( 'seo', $post_id ) ) {
 				return array();
 			}
@@ -230,6 +228,13 @@ final class ARNSMESU_Meta {
 		$text = array( '_arnsmesu_seo_mode', '_arnsmesu_schema_mode', '_arnsmesu_focus_keyphrase', '_arnsmesu_search_intent', '_arnsmesu_meta_title', '_arnsmesu_social_title', '_arnsmesu_robots', '_arnsmesu_schema_type', '_arnsmesu_schema_name', '_arnsmesu_service_type' );
 		$areas = array( '_arnsmesu_secondary_phrases', '_arnsmesu_meta_description', '_arnsmesu_social_description', '_arnsmesu_area_served' );
 		$urls  = array( '_arnsmesu_canonical', '_arnsmesu_social_image' );
+		// The box sends one text value per field: a request carrying a list anywhere is refused
+		// before any field is written (it used to empty some fields, then fail on PHP 8).
+		foreach ( array_merge( $text, $areas, $urls ) as $key ) {
+			if ( isset( $_POST[ $key ] ) && ! is_string( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only the type is checked here.
+				return;
+			}
+		}
 		foreach ( $text as $key ) { self::save_value( $post_id, $key, 'text' ); }
 		foreach ( $areas as $key ) { self::save_value( $post_id, $key, 'textarea' ); }
 		foreach ( $urls as $key ) { self::save_value( $post_id, $key, 'url' ); }
@@ -253,29 +258,59 @@ final class ARNSMESU_Meta {
 		return $global;
 	}
 
+	/**
+	 * The SEO title of the page: its own SEO title, else the default title template. A single
+	 * post, the Posts page and the Shop page (ARNSMESU_HF_Rules::page_id()) take it.
+	 */
 	public static function filter_document_title( $title ) {
-		if ( ! is_singular() || ! self::should_output( 'seo', get_queried_object_id() ) ) { return $title; }
-		$post_id = get_queried_object_id();
+		$post_id = ARNSMESU_HF_Rules::page_id();
+		if ( ! $post_id || ! self::should_output( 'seo', $post_id ) ) { return $title; }
 		$custom = get_post_meta( $post_id, '_arnsmesu_meta_title', true );
-		if ( $custom ) { return $custom; }
+		// WordPress prints a pre_get_document_title value as it is, so it is escaped here as core escapes its own title.
+		if ( $custom ) { return esc_html( wp_strip_all_tags( (string) $custom ) ); }
 		$template = ARNSMESU_Admin::get_settings()['default_meta_title'];
-		return $template ? strtr( $template, array( '%title%' => get_the_title( $post_id ), '%sitename%' => get_bloginfo( 'name' ) ) ) : $title;
+		return $template ? esc_html( self::default_title( $post_id ) ) : $title;
+	}
+
+	/**
+	 * The title a post prints when its SEO title is empty: the default title template, else
+	 * the document title WordPress gives the page ("Title - Site name"; the site name and the
+	 * tagline on a static front page). Built from the post, so the social sharing preview of
+	 * the edit screen shows the same title as the page.
+	 */
+	public static function default_title( $post_id ) {
+		$template = (string) ARNSMESU_Admin::get_settings()['default_meta_title'];
+		if ( '' !== $template ) {
+			return self::plain_text( strtr( $template, array( '%title%' => get_the_title( $post_id ), '%sitename%' => get_bloginfo( 'name' ) ) ) );
+		}
+		$front = 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === (int) $post_id;
+		$parts = $front ? array( 'title' => get_bloginfo( 'name', 'display' ), 'tagline' => get_bloginfo( 'description', 'display' ) ) : array( 'title' => get_the_title( $post_id ), 'site' => get_bloginfo( 'name', 'display' ) );
+		$parts = apply_filters( 'document_title_parts', $parts ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core's own title hook.
+		$sep   = apply_filters( 'document_title_separator', '-' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core's own title hook.
+		return self::plain_text( implode( " $sep ", array_filter( (array) $parts ) ) );
+	}
+
+	/** The meta description the page prints: its own, else the default description, else its excerpt. */
+	public static function page_description( $post_id ) {
+		$description = get_post_meta( $post_id, '_arnsmesu_meta_description', true ) ?: ARNSMESU_Admin::get_settings()['default_meta_description'];
+		if ( ! $description ) { $description = self::description( $post_id, 28 ); }
+		return self::plain_text( $description );
 	}
 
 	public static function output_meta() {
-		if ( ! is_singular() ) { return; }
-		$post_id = get_queried_object_id();
-		if ( ! self::should_output( 'seo', $post_id ) ) { return; }
+		$post_id = ARNSMESU_HF_Rules::page_id();
+		if ( ! $post_id || ! self::should_output( 'seo', $post_id ) ) { return; }
 		$s = ARNSMESU_Admin::get_settings();
 		$title = self::plain_text( get_post_meta( $post_id, '_arnsmesu_meta_title', true ) ?: wp_get_document_title() );
-		$description = get_post_meta( $post_id, '_arnsmesu_meta_description', true ) ?: $s['default_meta_description'];
-		if ( ! $description ) { $description = self::description( $post_id, 28 ); }
-		$description = self::plain_text( $description );
-		$canonical = self::canonical_url( $post_id );
-		if ( $description ) { self::meta_tag( 'name', 'description', $description ); }
+		$description = self::page_description( $post_id );
+		// The Posts page and the Shop page are lists: page 2 and later are their own address.
+		$paged = is_singular() ? 0 : (int) get_query_var( 'paged' );
+		$canonical = $paged > 1 ? get_pagenum_link( $paged ) : self::canonical_url( $post_id );
+		// ARN Contix prints the description and the social tags of the pages it owns; a second set would only duplicate them.
+		$contix = ARNSMESU_Social_Preview::contix_owns( $post_id );
+		if ( $description && ! $contix ) { self::meta_tag( 'name', 'description', $description ); }
 		echo '<link rel="canonical" href="' . esc_url( $canonical ) . '">' . "\n";
-		// ARN Contix prints the social tags of the pages it owns; a second set would only duplicate them.
-		if ( empty( $s['social_meta_enabled'] ) || ARNSMESU_Social_Preview::contix_owns( $post_id ) ) { return; }
+		if ( empty( $s['social_meta_enabled'] ) || $contix ) { return; }
 		$social_title = get_post_meta( $post_id, '_arnsmesu_social_title', true ) ?: $title;
 		$social_description = get_post_meta( $post_id, '_arnsmesu_social_description', true ) ?: $description;
 		$image = get_post_meta( $post_id, '_arnsmesu_social_image', true ) ?: get_the_post_thumbnail_url( $post_id, 'full' );
@@ -307,7 +342,8 @@ final class ARNSMESU_Meta {
 	/** Whether an ARN module should produce public output for the current request. */
 	public static function should_output( $module, $post_id = 0 ) {
 		if ( in_array( $module, array( 'seo', 'schema' ), true ) && ARNSMESU_Sitemap::external_seo_active() ) { return false; }
-		$allowed = ! is_admin() && ! is_feed() && ! is_404() && ! is_search() && ! is_archive();
+		// The Shop page is a product archive that is a page of its own: its SEO box applies there.
+		$allowed = ! is_admin() && ! is_feed() && ! is_404() && ! is_search() && ( ! is_archive() || ( $post_id && (int) $post_id === ARNSMESU_HF_Rules::page_id() ) );
 		if ( $allowed && $post_id ) {
 			$post = get_post( $post_id );
 			$allowed = $post && 'publish' === $post->post_status && 'attachment' !== $post->post_type && ! post_password_required( $post );
@@ -364,7 +400,13 @@ final class ARNSMESU_Meta {
 	/** Canonical URL shared by SEO, social metadata and JSON-LD. */
 	public static function canonical_url( $post_id ) {
 		$custom = esc_url_raw( get_post_meta( $post_id, '_arnsmesu_canonical', true ) );
-		return $custom ?: get_permalink( $post_id );
+		if ( $custom ) {
+			return $custom;
+		}
+		// WordPress's own canonical keeps the page of a split post (<!--nextpage-->) and of the
+		// comments; it is empty for a post without a public address (Draft Preview Links).
+		$canonical = wp_get_canonical_url( $post_id );
+		return $canonical ?: get_permalink( $post_id );
 	}
 
 	/** Safe plain-text description fallback that does not expose protected content. */
@@ -406,17 +448,18 @@ final class ARNSMESU_Meta {
 	}
 
 	public static function lines( $value, $urls_only = false ) {
-		$out = array(); foreach ( preg_split( '/\r\n|\r|\n/', (string) $value ) as $line ) { $line = trim( $line ); if ( $urls_only ) { $line = esc_url_raw( $line ); } else { $line = sanitize_text_field( $line ); } if ( $line ) { $out[] = $line; } } return array_values( array_unique( $out ) );
+		$out = array(); foreach ( preg_split( '/\r\n|\r|\n/', (string) $value ) as $line ) { $line = trim( $line ); if ( $urls_only ) { $line = esc_url_raw( $line ); } else { $line = ARNSMESU_Admin::clean_text( $line ); } if ( $line ) { $out[] = $line; } } return array_values( array_unique( $out ) );
 	}
 
 	private static function meta_tag( $attribute, $key, $value ) { if ( '' !== (string) $value ) { echo '<meta ' . esc_attr( $attribute ) . '="' . esc_attr( $key ) . '" content="' . esc_attr( $value ) . '">' . "\n"; } }
 	// The save() entry point verifies the nonce and edit capability before this helper is called.
 	private static function save_value( $post_id, $key, $type ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by save().
 		$raw = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- save() verifies the nonce; the declared field type determines sanitization below.
-		$value = 'url' === $type ? esc_url_raw( $raw ) : ( 'textarea' === $type ? sanitize_textarea_field( $raw ) : sanitize_text_field( $raw ) );
+		$value = 'url' === $type ? esc_url_raw( $raw ) : ARNSMESU_Admin::clean_text( $raw, 'textarea' === $type );
 		self::update_or_delete( $post_id, $key, $value );
 	}
-	private static function update_or_delete( $post_id, $key, $value ) { '' === $value ? delete_post_meta( $post_id, $key ) : update_post_meta( $post_id, $key, $value ); }
+	// update_post_meta() unslashes the value: wp_slash() keeps a backslash the field holds.
+	private static function update_or_delete( $post_id, $key, $value ) { '' === $value ? delete_post_meta( $post_id, $key ) : update_post_meta( $post_id, $key, wp_slash( $value ) ); }
 	private static function enforce_allowed( $post_id, $key, $allowed ) { $value = get_post_meta( $post_id, $key, true ); if ( ! in_array( $value, $allowed, true ) ) { delete_post_meta( $post_id, $key ); } }
 	private static function section_heading( $title, $description = '' ) { echo '<header class="arnsmesu-meta-section__header"><h3>' . esc_html( $title ) . '</h3>'; if ( $description ) { echo '<p class="description">' . esc_html( $description ) . '</p>'; } echo '</header>'; }
 	private static function render_analysis_summary( $result ) {

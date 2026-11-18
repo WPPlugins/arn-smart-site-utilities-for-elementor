@@ -36,6 +36,9 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  */
 final class ARNSMESU_Product_Identifiers {
 
+	/** @var array<int,WC_Product[]> Variations of the variable products of the admin list, by product ID, for this request. */
+	private static $variations = array();
+
 	public static function field_keys() {
 		return array( 'mpn', 'gtin', 'gtip', 'manufacturer', 'supplier', 'cost', 'shipping_cost', 'other_costs' );
 	}
@@ -140,7 +143,8 @@ final class ARNSMESU_Product_Identifiers {
 		$output = array();
 		foreach ( self::field_definitions() as $key => $def ) {
 			$row = isset( $raw[ $key ] ) && is_array( $raw[ $key ] ) ? $raw[ $key ] : array();
-			$label = isset( $row['label'] ) ? sanitize_text_field( wp_unslash( $row['label'] ) ) : '';
+			// options.php has already unslashed the form.
+			$label = isset( $row['label'] ) && is_string( $row['label'] ) ? sanitize_text_field( $row['label'] ) : '';
 			$output[ $key ] = array(
 				'enabled'    => empty( $row['enabled'] ) ? 0 : 1,
 				'label'      => ( '' !== trim( $label ) ) ? $label : $def['default_label'],
@@ -184,7 +188,7 @@ final class ARNSMESU_Product_Identifiers {
 		add_action( 'woocommerce_product_quick_edit_save', array( __CLASS__, 'save_quick_edit_fields' ) );
 		add_action( 'admin_footer-edit.php', array( __CLASS__, 'print_quick_edit_script' ) );
 
-		add_action( 'woocommerce_product_meta_start', array( __CLASS__, 'render_frontend_simple' ) );
+		add_action( 'woocommerce_product_meta_start', array( __CLASS__, 'render_frontend_product' ) );
 		add_filter( 'woocommerce_available_variation', array( __CLASS__, 'render_frontend_variation' ), 10, 3 );
 
 		add_filter( 'woocommerce_structured_data_product', array( __CLASS__, 'add_structured_data' ), 10, 2 );
@@ -442,9 +446,7 @@ final class ARNSMESU_Product_Identifiers {
 
 		$values = array();
 		if ( $product->is_type( 'variable' ) ) {
-			foreach ( $product->get_children() as $variation_id ) {
-				$variation = wc_get_product( $variation_id );
-				if ( ! $variation ) { continue; }
+			foreach ( self::variations( $product ) as $variation ) {
 				$value = self::get_value( $variation, $key, $field );
 				if ( '' !== $value && ! in_array( $value, $values, true ) ) { $values[] = $value; }
 			}
@@ -460,15 +462,36 @@ final class ARNSMESU_Product_Identifiers {
 		echo $values ? esc_html( implode( ', ', $values ) ) : '<span class="na">&mdash;</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() applied above; the em-dash fallback is a static string.
 	}
 
+	/**
+	 * The variations of a variable product of the list, loaded once per request with their posts and
+	 * meta read together (_prime_post_caches()); every column of the row uses the same objects.
+	 *
+	 * @param WC_Product $product Variable product.
+	 * @return WC_Product[]
+	 */
+	private static function variations( $product ) {
+		$id = $product->get_id();
+		if ( ! isset( self::$variations[ $id ] ) ) {
+			$ids = array_map( 'absint', $product->get_children() );
+			if ( $ids ) {
+				_prime_post_caches( $ids, false, true );
+			}
+			self::$variations[ $id ] = array();
+			foreach ( $ids as $variation_id ) {
+				$variation = wc_get_product( $variation_id );
+				if ( $variation ) { self::$variations[ $id ][] = $variation; }
+			}
+		}
+		return self::$variations[ $id ];
+	}
+
 	/** Cost column: shows the cost itself, plus a live net-profit margin — selling price with tax removed, minus cost, minus shipping cost (if tracked). Never stored, always computed fresh. */
 	private static function render_cost_column( $product ) {
 		$def = self::field_definitions()['cost'];
 		$cost = self::get_value( $product, 'cost', $def );
 		if ( $product->is_type( 'variable' ) ) {
 			$costs = array();
-			foreach ( $product->get_children() as $variation_id ) {
-				$variation = wc_get_product( $variation_id );
-				if ( ! $variation ) { continue; }
+			foreach ( self::variations( $product ) as $variation ) {
 				$v_cost = self::get_value( $variation, 'cost', $def );
 				if ( '' !== $v_cost ) { $costs[] = (float) $v_cost; }
 			}
@@ -600,9 +623,10 @@ final class ARNSMESU_Product_Identifiers {
 
 	/* ---------------- Frontend display ---------------- */
 
-	public static function render_frontend_simple() {
+	/** The product's own values, every product type; a variation's own values come with the variation (render_frontend_variation()). */
+	public static function render_frontend_product() {
 		global $product;
-		if ( ! $product instanceof WC_Product || ! $product->is_type( 'simple' ) ) { return; }
+		if ( ! $product instanceof WC_Product ) { return; }
 		foreach ( self::active_fields() as $key => $field ) {
 			if ( empty( $field['frontend'] ) ) { continue; }
 			$value = self::get_value( $product, $key, $field );

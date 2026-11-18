@@ -68,7 +68,8 @@
     function apply(row) {
       note(row, window.arnsmesuMedia.i18n.working, false);
       return request("arnsmesu_media_apply", row, { changes: JSON.stringify(changes(row)) }).then(function (data) {
-        note(row, window.arnsmesuMedia.i18n.applied + " · " + (data.result.filename || ""), false);
+        // A reference that kept changing during the rename is named, so it can be fixed by hand.
+        note(row, window.arnsmesuMedia.i18n.applied + " · " + (data.result.filename || "") + (data.result.notice ? " · " + data.result.notice : ""), Boolean(data.result.notice));
         row.classList.add("is-applied");
         return data;
       }).catch(function (error) { note(row, error.message, true); throw error; });
@@ -90,7 +91,11 @@
       if (event.target.matches("[data-arnsmesu-apply]") && row && window.confirm(window.arnsmesuMedia.i18n.confirmApply)) apply(row).catch(function () {});
       if (event.target.matches("[data-arnsmesu-rollback]") && row && window.confirm(window.arnsmesuMedia.i18n.confirmRestore)) {
         note(row, window.arnsmesuMedia.i18n.working, false);
-        request("arnsmesu_media_rollback", row).then(function () { note(row, window.arnsmesuMedia.i18n.restored, false); window.location.reload(); }).catch(function (error) { note(row, error.message, true); });
+        request("arnsmesu_media_rollback", row).then(function (data) {
+          // The page is reloaded only when every reference was restored; otherwise the list stays readable.
+          if (data.result && data.result.notice) { note(row, window.arnsmesuMedia.i18n.restored + " · " + data.result.notice, true); return; }
+          note(row, window.arnsmesuMedia.i18n.restored, false); window.location.reload();
+        }).catch(function (error) { note(row, error.message, true); });
       }
       if (event.target.matches("[data-arnsmesu-batch-preview]")) {
         const rows = selectedRows(); if (!rows.length) { window.alert(window.arnsmesuMedia.i18n.select); return; } runSequential(rows, preview);

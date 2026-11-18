@@ -68,8 +68,17 @@ final class ARNSMESU_Preview_Links {
 		return array( 'draft', 'pending', 'future' );
 	}
 
+	/**
+	 * Whether the user may open a post's draft to everyone: only someone who could publish it.
+	 * A Contributor's own draft stays behind editorial approval.
+	 */
+	private static function can_share( $post_type ) {
+		$object = get_post_type_object( $post_type );
+		return $object && current_user_can( $object->cap->publish_posts );
+	}
+
 	public static function add_meta_box( $post_type ) {
-		if ( in_array( $post_type, (array) self::settings()['post_types'], true ) ) {
+		if ( in_array( $post_type, (array) self::settings()['post_types'], true ) && self::can_share( $post_type ) ) {
 			add_meta_box( 'arnsmesu-preview-links', __( 'Draft preview link', 'arn-smart-site-utilities-for-elementor' ), array( __CLASS__, 'render_meta_box' ), $post_type, 'side', 'default' );
 		}
 	}
@@ -138,7 +147,11 @@ final class ARNSMESU_Preview_Links {
 		return $html . '</ul>';
 	}
 
-	/** Links that have not ended. Ended ones are dropped from storage. */
+	/**
+	 * Links that have not ended. Reading never writes the list: ended links are dropped when
+	 * the list is changed (change_links()), so no request writes back a link revoked (or drops
+	 * one created) at the same moment.
+	 */
 	private static function active_links( $post_id ) {
 		$links = get_post_meta( $post_id, self::META, true );
 		$links = is_array( $links ) ? $links : array();
@@ -148,10 +161,27 @@ final class ARNSMESU_Preview_Links {
 				$live[ $id ] = $link;
 			}
 		}
-		if ( count( $live ) !== count( $links ) ) {
-			update_post_meta( $post_id, self::META, $live );
-		}
 		return $live;
+	}
+
+	/**
+	 * Changes the links of a post under a short lock (ARNSMESU_Admin::take_row_lock()), from a
+	 * fresh read of them, so two editors or two tabs creating and revoking at the same moment
+	 * keep each other's change. Ended links go with the change.
+	 *
+	 * @param int      $post_id Post ID.
+	 * @param callable $change  Takes the live links and returns them changed.
+	 * @return bool Whether the change was written (false while another request kept the lock).
+	 */
+	private static function change_links( $post_id, callable $change ) {
+		$lock = 'arnsmesu_preview_lock_' . (int) $post_id;
+		if ( ! ARNSMESU_Admin::wait_row_lock( $lock, 30 ) ) {
+			return false;
+		}
+		wp_cache_delete( $post_id, 'post_meta' );
+		update_post_meta( $post_id, self::META, call_user_func( $change, self::active_links( $post_id ) ) );
+		ARNSMESU_Admin::release_row_lock( $lock );
+		return true;
 	}
 
 	private static function hash( $token ) {
@@ -160,26 +190,35 @@ final class ARNSMESU_Preview_Links {
 
 	public static function ajax() {
 		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
-		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) || ! check_ajax_referer( self::NONCE, 'nonce', false ) ) {
+		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) || ! self::can_share( get_post_type( $post_id ) ) || ! check_ajax_referer( self::NONCE, 'nonce', false ) ) {
 			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'arn-smart-site-utilities-for-elementor' ) ), 403 );
 		}
 		$post = get_post( $post_id );
 		if ( ! $post || ! in_array( $post->post_type, (array) self::settings()['post_types'], true ) ) {
 			wp_send_json_error( array( 'message' => __( 'Preview links are not enabled for this content type.', 'arn-smart-site-utilities-for-elementor' ) ), 400 );
 		}
-		$do  = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
-		$url = '';
+		$do    = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
+		$url   = '';
+		$saved = false;
 		if ( 'create' === $do ) {
 			$hours = isset( $_POST['hours'] ) ? absint( $_POST['hours'] ) : 24;
 			$hours = in_array( $hours, array( 1, 24, 168 ), true ) ? $hours : 24;
 			$url   = self::create( $post_id, $hours );
+			$saved = '' !== $url;
 		} elseif ( 'revoke' === $do ) {
-			$links = self::active_links( $post_id );
 			$id    = isset( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '';
-			unset( $links[ $id ] );
-			update_post_meta( $post_id, self::META, $links );
+			$saved = self::change_links(
+				$post_id,
+				static function ( $links ) use ( $id ) {
+					unset( $links[ $id ] );
+					return $links;
+				}
+			);
 		} else {
 			wp_send_json_error( array( 'message' => __( 'Unknown request.', 'arn-smart-site-utilities-for-elementor' ) ), 400 );
+		}
+		if ( ! $saved ) {
+			wp_send_json_error( array( 'message' => __( 'The links of this content are being changed in another window. Try again in a moment.', 'arn-smart-site-utilities-for-elementor' ) ), 409 );
 		}
 		wp_send_json_success(
 			array(
@@ -189,20 +228,29 @@ final class ARNSMESU_Preview_Links {
 		);
 	}
 
-	/** Stores a new link (oldest ones make room) and returns its full address. */
+	/**
+	 * Stores a new link (oldest ones make room) and returns its full address, '' when the
+	 * list could not be changed. The link names its post ("post"), so a copy of the post's
+	 * meta on another post (a duplicate, an import) does not open that post.
+	 */
 	private static function create( $post_id, $hours ) {
-		$links = self::active_links( $post_id );
-		while ( count( $links ) >= self::MAX_LINKS ) {
-			array_shift( $links );
-		}
 		$token = wp_generate_password( 32, false, false );
 		$hash  = self::hash( $token );
-		$links[ substr( $hash, 0, 12 ) ] = array(
-			'hash'    => $hash,
-			'expires' => time() + $hours * HOUR_IN_SECONDS,
+		$saved = self::change_links(
+			$post_id,
+			static function ( $links ) use ( $post_id, $hash, $hours ) {
+				while ( count( $links ) >= self::MAX_LINKS ) {
+					array_shift( $links );
+				}
+				$links[ substr( $hash, 0, 12 ) ] = array(
+					'hash'    => $hash,
+					'expires' => time() + $hours * HOUR_IN_SECONDS,
+					'post'    => (int) $post_id,
+				);
+				return $links;
+			}
 		);
-		update_post_meta( $post_id, self::META, $links );
-		return add_query_arg( self::QUERY_VAR, $post_id . '.' . $token, home_url( '/' ) );
+		return $saved ? add_query_arg( self::QUERY_VAR, $post_id . '.' . $token, home_url( '/' ) ) : '';
 	}
 
 	/* Visitor request --------------------------------------------------- */
@@ -219,6 +267,11 @@ final class ARNSMESU_Preview_Links {
 		}
 		$hash = self::hash( $match[2] );
 		foreach ( self::active_links( $post_id ) as $link ) {
+			// A link of another post (its meta copied here) does not open this one. Links made before
+			// 3.1.0 name no post and keep working until they end (seven days at most).
+			if ( isset( $link['post'] ) && (int) $link['post'] !== $post_id ) {
+				continue;
+			}
 			if ( hash_equals( $link['hash'], $hash ) ) {
 				return $post_id;
 			}
@@ -287,6 +340,8 @@ final class ARNSMESU_Preview_Links {
 	public static function send_headers() {
 		nocache_headers();
 		header( 'X-Robots-Tag: noindex, nofollow, noarchive' );
+		// The token is in the address: it is not sent on to other sites as the referrer.
+		header( 'Referrer-Policy: no-referrer' );
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
 			define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Standard constant that page cache plugins read.
 		}

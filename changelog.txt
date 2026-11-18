@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 3.0.2 =
+
+* Preserved concurrent edits during Search & Replace and Undo.
+* Updated the shared ARN Free AI module to 1.0.5.
+
 = 3.0.1 =
 
 * Changed: The ARN Utilities screens have the menu bar and page width of ARN Smart Vendix: the nine sections fit in one row, the page sits in the middle of wide screens on the gray background, and on a narrow screen the menu scrolls sideways.

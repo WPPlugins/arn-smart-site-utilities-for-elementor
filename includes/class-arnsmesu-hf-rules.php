@@ -105,7 +105,7 @@ final class ARNSMESU_HF_Rules {
 				$match = is_post_type_archive( $arg ) || ( 'post' === $arg && ( is_category() || is_tag() || is_date() || is_author() ) );
 				break;
 			case 'post':
-				$match = is_singular() && in_array( (int) $arg, self::queried_ids(), true );
+				$match = in_array( (int) $arg, self::page_ids(), true );
 				break;
 			case 'term':
 				$match = ( is_category() || is_tag() || is_tax() ) && in_array( (int) $arg, self::queried_ids(), true );
@@ -208,7 +208,7 @@ final class ARNSMESU_HF_Rules {
 	}
 
 	/**
-	 * The layout chosen on the single page of this request (PAGE_META):
+	 * The layout chosen on the page of this request (PAGE_META, page_id()):
 	 * array( 'id' => layout ID, 'rule' => 'post:<page ID>' ), null for "none",
 	 * or false when the page leaves it to the display rules. The rule names the
 	 * page, as a layout set for one page does (names_page()).
@@ -218,11 +218,11 @@ final class ARNSMESU_HF_Rules {
 	 * @return array|null|false
 	 */
 	private static function page_choice( $type, array $index ) {
-		if ( ! isset( self::PAGE_META[ $type ] ) || ! is_singular() ) {
+		$page_id = self::page_id();
+		if ( ! isset( self::PAGE_META[ $type ] ) || ! $page_id ) {
 			return false;
 		}
-		$page_id = (int) get_queried_object_id();
-		$value   = self::page_value( $page_id, $type );
+		$value = self::page_value( $page_id, $type );
 		if ( self::PAGE_NONE === $value ) {
 			return null;
 		}
@@ -270,6 +270,37 @@ final class ARNSMESU_HF_Rules {
 	 */
 	private static function original( $id, $type ) {
 		return class_exists( 'ARNSMESU_Multilingual' ) ? ARNSMESU_Multilingual::original_id( $id, $type ) : (int) $id;
+	}
+
+	/**
+	 * The page that stands for this request: a single post or page, and the two
+	 * lists that are pages of their own, the Posts page (Settings → Reading) and
+	 * WooCommerce's Shop page; 0 for any other request. Its header and footer
+	 * choice and a post:<id> rule apply there, and so do the SEO box
+	 * (ARNSMESU_Meta) and the page lists of the push box.
+	 *
+	 * @return int
+	 */
+	public static function page_id() {
+		if ( is_singular() ) {
+			return (int) get_queried_object_id();
+		}
+		if ( is_home() && ! is_front_page() ) {
+			return (int) get_option( 'page_for_posts' );
+		}
+		if ( function_exists( 'is_shop' ) && function_exists( 'wc_get_page_id' ) && is_shop() ) {
+			return max( 0, (int) wc_get_page_id( 'shop' ) );
+		}
+		return 0;
+	}
+
+	/** page_id() and, on a multilingual site, its original. */
+	private static function page_ids() {
+		$id = self::page_id();
+		if ( ! $id ) {
+			return array();
+		}
+		return array_values( array_unique( array( $id, self::original( $id, (string) get_post_type( $id ) ) ) ) );
 	}
 
 	/**
@@ -355,7 +386,8 @@ final class ARNSMESU_HF_Rules {
 			'404'    => self::label( '404' ),
 		);
 		foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $type => $object ) {
-			if ( 'attachment' === $type || 'elementor_library' === $type ) {
+			// Media, Elementor templates and Elementor's Floating Elements have no page a visitor browses.
+			if ( in_array( $type, array( 'attachment', 'elementor_library', 'e-floating-buttons' ), true ) ) {
 				continue;
 			}
 			$out[ 'singular:' . $type ] = self::label( 'singular:' . $type );

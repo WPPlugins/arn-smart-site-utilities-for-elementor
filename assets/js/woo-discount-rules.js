@@ -29,12 +29,18 @@
 	function writeNudge( nudge, template, count, price ) {
 		var parts = String( template ).split( '%1$s' );
 		var strong = document.createElement( 'strong' );
+		// A translation may put the price (%2$s) before the count (%1$s): it is filled in on either side.
+		var withPrice = function ( text ) {
+			return String( text || '' ).replace( '%2$s', function () {
+				return price;
+			} );
+		};
 
 		strong.textContent = String( count );
 		nudge.textContent = '';
-		nudge.appendChild( document.createTextNode( parts[ 0 ] ) );
+		nudge.appendChild( document.createTextNode( withPrice( parts[ 0 ] ) ) );
 		nudge.appendChild( strong );
-		nudge.appendChild( document.createTextNode( ( parts[ 1 ] || '' ).replace( '%2$s', price ) ) );
+		nudge.appendChild( document.createTextNode( withPrice( parts[ 1 ] ) ) );
 		nudge.hidden = false;
 	}
 

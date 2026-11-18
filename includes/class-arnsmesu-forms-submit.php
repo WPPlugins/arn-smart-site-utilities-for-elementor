@@ -113,8 +113,44 @@ final class ARNSMESU_Forms_Submit {
 
 		$settings = ARNSMESU_Forms::settings();
 		$ip_hash  = ARNSMESU_Forms::ip_hash();
-		if ( ! self::rate_ok( $form, $ip_hash, $settings ) ) {
+		// The count and the new entry of one sender (or, without an address, of one form) go one request at a
+		// time: requests sent at the same moment would all see a count below the limit and all be stored. A
+		// request waits for the lock, so a second sender at the same moment is stored after the first one.
+		$lock = 'arnsmesu_forms_rate_' . substr( '' !== $ip_hash ? $ip_hash : md5( $form['key'] ), 0, 32 );
+		if ( ! ARNSMESU_Admin::wait_row_lock( $lock, 30 ) ) {
 			return self::answer( 'rate', 429 );
+		}
+		try {
+			$stored = self::store( $form, $input, $ip_hash, $settings );
+		} finally {
+			ARNSMESU_Admin::release_row_lock( $lock );
+		}
+		if ( isset( $stored['answer'] ) ) {
+			return $stored['answer'];
+		}
+		$entry = $stored['entry'];
+		$spam  = $entry['spam_reason'];
+
+		if ( '' === $spam ) {
+			$notification = ARNSMESU_Forms_Notify::notify( $entry, $form );
+			ARNSMESU_Forms_Entries::set_notification( $entry['id'], $notification['status'], $notification['to'] );
+			do_action( ARNSMESU_Forms::ENTRY_SAVED, $entry['id'], $entry, $form );
+		}
+		return self::success( $form );
+	}
+
+	/**
+	 * The rate limit, the checks and the new entry of a message (process(), under its lock).
+	 *
+	 * @param array  $form     Form.
+	 * @param array  $input    Request fields.
+	 * @param string $ip_hash  Address hash or empty.
+	 * @param array  $settings Module settings.
+	 * @return array array( 'entry' => stored entry with its id ) or array( 'answer' => refusal of process() ).
+	 */
+	private static function store( array $form, array $input, $ip_hash, array $settings ) {
+		if ( ! self::rate_ok( $form, $ip_hash, $settings ) ) {
+			return array( 'answer' => self::answer( 'rate', 429 ) );
 		}
 
 		$raw    = isset( $input['fields'] ) && is_array( $input['fields'] ) ? $input['fields'] : array();
@@ -122,7 +158,7 @@ final class ARNSMESU_Forms_Submit {
 		$result = self::validate( $form, $raw, $page );
 		$spam   = self::spam_reason( $input, $settings );
 		if ( '' === $spam && $result['errors'] ) {
-			return self::answer( 'invalid', 400, array( 'errors' => $result['errors'] ) );
+			return array( 'answer' => self::answer( 'invalid', 400, array( 'errors' => $result['errors'] ) ) );
 		}
 
 		$content_hash = self::content_hash( $form, $result['values'] );
@@ -143,22 +179,16 @@ final class ARNSMESU_Forms_Submit {
 			'ip_hash'      => $ip_hash,
 			'content_hash' => $content_hash,
 			'created_gmt'  => gmdate( 'Y-m-d H:i:s' ),
-			// Spam is never e-mailed; the others get the result of the notification below.
+			// Spam is never e-mailed; the others get the result of the notification (process(), after the lock).
 			'notify_status' => '' === $spam ? '' : 'spam',
 			'lang'          => ARNSMESU_Forms::entry_language( $input, $form['post_id'] ),
 		);
 		$entry['id'] = ARNSMESU_Forms_Entries::insert( $entry );
 		if ( ! $entry['id'] ) {
-			return self::answer( 'error', 500 );
+			return array( 'answer' => self::answer( 'error', 500 ) );
 		}
 		ARNSMESU_Forms_Entries::plan_cleanup( 'spam' === $entry['status'] );
-
-		if ( '' === $spam ) {
-			$notification = ARNSMESU_Forms_Notify::notify( $entry, $form );
-			ARNSMESU_Forms_Entries::set_notification( $entry['id'], $notification['status'], $notification['to'] );
-			do_action( ARNSMESU_Forms::ENTRY_SAVED, $entry['id'], $entry, $form );
-		}
-		return self::success( $form );
+		return array( 'entry' => $entry );
 	}
 
 	/* Checks ----------------------------------------------------------------- */
@@ -291,7 +321,7 @@ final class ARNSMESU_Forms_Submit {
 			return self::check_choices( $field, $value );
 		}
 		$text = is_scalar( $value ) ? (string) $value : '';
-		$text = 'textarea' === $type ? sanitize_textarea_field( $text ) : sanitize_text_field( $text );
+		$text = ARNSMESU_Admin::clean_text( $text, 'textarea' === $type );
 
 		// A single check box and the consent box send "1".
 		if ( 'checkbox' === $type || 'acceptance' === $type ) {

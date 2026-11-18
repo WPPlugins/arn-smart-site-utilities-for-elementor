@@ -369,7 +369,7 @@ $arnsmesu_can_run = 'apply' === $step && ! empty( $data['steps'] );
 						</div>
 						<div class="arnsmesu-setup__field">
 							<label for="arnsmesu-setup-whatsapp"><?php esc_html_e( 'WhatsApp', 'arn-smart-site-utilities-for-elementor' ); ?></label>
-							<input id="arnsmesu-setup-whatsapp" type="tel" dir="ltr" name="<?php echo esc_attr( $arnsmesu_name ); ?>[whatsapp]" value="<?php echo esc_attr( $arnsmesu_company['whatsapp'] ); ?>">
+							<input id="arnsmesu-setup-whatsapp" type="tel" dir="ltr" name="<?php echo esc_attr( $arnsmesu_name ); ?>[whatsapp]" value="<?php echo esc_attr( $arnsmesu_company['whatsapp'] ); ?>" placeholder="+44 20 7946 0958" title="<?php esc_attr_e( 'International format with the country code (WhatsApp links need it).', 'arn-smart-site-utilities-for-elementor' ); ?>">
 						</div>
 						<div class="arnsmesu-setup__field is-wide">
 							<label for="arnsmesu-setup-address"><?php esc_html_e( 'Address', 'arn-smart-site-utilities-for-elementor' ); ?> <span class="arnsmesu-setup__optional"><?php esc_html_e( '(optional)', 'arn-smart-site-utilities-for-elementor' ); ?></span></label>

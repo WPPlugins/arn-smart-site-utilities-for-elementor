@@ -13,7 +13,8 @@ trait ARNSMESU_Admin_Sanitize {
 
 	/** Normalize the explicit permanent-data-removal preference. */
 	public static function sanitize_uninstall_preference( $value ) {
-		return empty( $value ) ? 0 : 1;
+		// Only the checkbox's own value turns permanent removal on; "no", "false" or a list do not.
+		return ( is_scalar( $value ) && '1' === (string) $value ) ? 1 : 0;
 	}
 
 	/**
@@ -23,11 +24,20 @@ trait ARNSMESU_Admin_Sanitize {
 	 * @return array
 	 */
 	public static function sanitize_settings( $input ) {
-		$input = is_array( $input ) ? $input : array();
-		$scope = isset( $input['_settings_scope'] ) ? sanitize_key( $input['_settings_scope'] ) : '';
-		unset( $input['_settings_scope'] );
 		$previous_settings = get_option( self::OPTION_KEY, array() );
 		$previous_settings = is_array( $previous_settings ) ? $previous_settings : array();
+		// Every settings form names its section. A form save (options.php) without a section in text,
+		// or with no settings at all, is not one of them: it changes nothing. Code that writes the whole
+		// option (setup wizard, Pro handover) sends no section and rebuilds every setting, as before.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- options.php checked the nonce of this group.
+		$form_save = isset( $_POST['option_page'] ) && 'arnsmesu_settings_group' === $_POST['option_page'];
+		if ( $form_save && ( ! is_array( $input ) || ! isset( $input['_settings_scope'] ) || ! is_string( $input['_settings_scope'] ) || '' === sanitize_key( $input['_settings_scope'] ) ) ) {
+			add_settings_error( self::OPTION_KEY, 'invalid_settings_scope', __( 'The settings section could not be verified. No Site Utilities settings were changed.', 'arn-smart-site-utilities-for-elementor' ), 'error' );
+			return $previous_settings;
+		}
+		$input = is_array( $input ) ? $input : array();
+		$scope = isset( $input['_settings_scope'] ) && is_string( $input['_settings_scope'] ) ? sanitize_key( $input['_settings_scope'] ) : '';
+		unset( $input['_settings_scope'] );
 
 		$schema = self::settings_schema();
 		$output = array();
@@ -138,11 +148,12 @@ trait ARNSMESU_Admin_Sanitize {
 			if ( ! is_array( $raw ) || ! empty( $raw['_remove'] ) ) {
 				continue;
 			}
-			$label = isset( $raw['label'] ) ? sanitize_text_field( wp_unslash( $raw['label'] ) ) : '';
+			// options.php has already unslashed the form; a list where one text belongs is dropped (no PHP 8 TypeError).
+			$label = isset( $raw['label'] ) && is_string( $raw['label'] ) ? sanitize_text_field( $raw['label'] ) : '';
 			if ( '' === trim( $label ) ) {
 				continue;
 			}
-			$id = ( ! empty( $raw['id'] ) && preg_match( '/^qm_[a-z0-9]{6,20}$/', $raw['id'] ) ) ? $raw['id'] : ( 'qm_' . substr( md5( wp_generate_password( 16, false ) ), 0, 12 ) );
+			$id = ( ! empty( $raw['id'] ) && is_string( $raw['id'] ) && preg_match( '/^qm_[a-z0-9]{6,20}$/', $raw['id'] ) ) ? $raw['id'] : ( 'qm_' . substr( md5( wp_generate_password( 16, false ) ), 0, 12 ) );
 
 			$post_type = isset( $raw['post_type'] ) ? sanitize_key( $raw['post_type'] ) : 'product';
 			if ( ! post_type_exists( $post_type ) ) { $post_type = 'product'; }
@@ -151,7 +162,7 @@ trait ARNSMESU_Admin_Sanitize {
 
 			$taxonomy = isset( $raw['taxonomy'] ) ? sanitize_key( $raw['taxonomy'] ) : '';
 			if ( $taxonomy && ! taxonomy_exists( $taxonomy ) ) { $taxonomy = ''; }
-			$term = ( $taxonomy && ! empty( $raw['term'] ) ) ? sanitize_title( wp_unslash( $raw['term'] ) ) : '';
+			$term = ( $taxonomy && ! empty( $raw['term'] ) && is_string( $raw['term'] ) ) ? sanitize_title( $raw['term'] ) : '';
 
 			$stock_status = isset( $raw['stock_status'] ) ? sanitize_key( $raw['stock_status'] ) : '';
 			if ( ! in_array( $stock_status, $allowed_stock, true ) ) { $stock_status = ''; }
@@ -163,8 +174,8 @@ trait ARNSMESU_Admin_Sanitize {
 			if ( ! in_array( $capability, $allowed_capabilities, true ) ) { $capability = 'read'; }
 
 			$extra_query = array();
-			if ( ! empty( $raw['extra_query'] ) ) {
-				parse_str( sanitize_text_field( wp_unslash( $raw['extra_query'] ) ), $parsed );
+			if ( ! empty( $raw['extra_query'] ) && is_string( $raw['extra_query'] ) ) {
+				parse_str( sanitize_text_field( $raw['extra_query'] ), $parsed );
 				foreach ( (array) $parsed as $key => $value ) {
 					$key = sanitize_key( $key );
 					if ( '' === $key || in_array( $key, $blocked_query_keys, true ) || is_array( $value ) ) { continue; }
@@ -175,8 +186,8 @@ trait ARNSMESU_Admin_Sanitize {
 			$items[] = array(
 				'id'             => $id,
 				'active'         => empty( $raw['active'] ) ? 0 : 1,
-				'group_label'    => isset( $raw['group_label'] ) ? sanitize_text_field( wp_unslash( $raw['group_label'] ) ) : '',
-				'group_icon'     => ! empty( $raw['group_icon'] ) ? sanitize_html_class( $raw['group_icon'] ) : 'dashicons-list-view',
+				'group_label'    => isset( $raw['group_label'] ) && is_string( $raw['group_label'] ) ? sanitize_text_field( $raw['group_label'] ) : '',
+				'group_icon'     => ! empty( $raw['group_icon'] ) && is_string( $raw['group_icon'] ) ? sanitize_html_class( $raw['group_icon'] ) : 'dashicons-list-view',
 				'group_position' => ( isset( $raw['group_position'] ) && '' !== $raw['group_position'] ) ? absint( $raw['group_position'] ) : '',
 				'label'          => $label,
 				'post_type'      => $post_type,

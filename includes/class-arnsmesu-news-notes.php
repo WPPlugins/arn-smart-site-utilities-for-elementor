@@ -97,6 +97,8 @@ final class ARNSMESU_News_Notes {
 				'type' => (string) $note['type'],
 				'time' => (int) $note['time'],
 				'text' => $text,
+				// The key of the box that added it ('' for notes added before 3.1.0).
+				'form' => isset( $note['form'] ) && is_string( $note['form'] ) ? substr( sanitize_key( $note['form'] ), 0, 32 ) : '',
 			);
 		}
 		usort(
@@ -121,7 +123,8 @@ final class ARNSMESU_News_Notes {
 			delete_post_meta( $post_id, self::TIME_META );
 			return;
 		}
-		update_post_meta( $post_id, self::META, $notes );
+		// update_post_meta() unslashes the value: without wp_slash() a backslash in a note is lost on every save.
+		update_post_meta( $post_id, self::META, wp_slash( $notes ) );
 		update_post_meta( $post_id, self::TIME_META, (int) $notes[0]['time'] );
 	}
 
@@ -145,6 +148,7 @@ final class ARNSMESU_News_Notes {
 		$labels = self::labels();
 		wp_nonce_field( self::NONCE, self::NONCE . '_nonce' );
 		?>
+		<input type="hidden" name="arnsmesu_news_note[form]" value="<?php echo esc_attr( strtolower( wp_generate_password( 12, false ) ) ); ?>">
 		<p>
 			<label for="arnsmesu-news-note-type" class="screen-reader-text"><?php esc_html_e( 'Kind of note', 'arn-smart-site-utilities-for-elementor' ); ?></label>
 			<select id="arnsmesu-news-note-type" name="arnsmesu_news_note[type]" class="widefat">
@@ -193,13 +197,24 @@ final class ARNSMESU_News_Notes {
 		$remove = isset( $_POST['arnsmesu_news_note_remove'] ) && is_array( $_POST['arnsmesu_news_note_remove'] ) ? array_map( 'sanitize_key', wp_unslash( $_POST['arnsmesu_news_note_remove'] ) ) : array();
 		$new    = isset( $_POST['arnsmesu_news_note'] ) && is_array( $_POST['arnsmesu_news_note'] ) ? wp_unslash( $_POST['arnsmesu_news_note'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each field is sanitized in new_note().
 		$notes  = array();
-		foreach ( self::notes( $post_id ) as $note ) {
+		$stored = self::notes( $post_id );
+		foreach ( $stored as $note ) {
 			if ( ! in_array( $note['id'], $remove, true ) ) {
 				$notes[] = $note;
 			}
 		}
 		$note = self::new_note( $new );
-		if ( $note ) {
+		// The block editor sends the box again with every later save and never redraws it. A note
+		// already added from this box (the same form) is not added a second time: when its text or
+		// kind was corrected in the box meanwhile, that note takes the correction (and keeps its
+		// time unless the box gives one), instead of a second note next to the wrong one.
+		$index = $note && '' !== $note['form'] ? array_search( $note['form'], wp_list_pluck( $notes, 'form' ), true ) : false;
+		if ( false !== $index ) {
+			if ( empty( $new['time'] ) ) {
+				$note['time'] = $notes[ $index ]['time'];
+			}
+			$notes[ $index ] = $note;
+		} elseif ( $note && ! in_array( $note['id'], wp_list_pluck( $stored, 'id' ), true ) ) {
 			$notes[] = $note;
 		}
 		self::store( $post_id, $notes );
@@ -208,11 +223,12 @@ final class ARNSMESU_News_Notes {
 	/**
 	 * A note from the box fields, null when its text is empty.
 	 *
-	 * @param array $fields type, text, time (Y-m-d\TH:i in site time, empty: now).
+	 * @param array $fields type, text, time (Y-m-d\TH:i in site time, empty: now) and form
+	 *                      (the box's own key: the same form, kind and text give the same note id).
 	 * @return array|null
 	 */
 	public static function new_note( array $fields ) {
-		$text = isset( $fields['text'] ) && is_string( $fields['text'] ) ? sanitize_textarea_field( $fields['text'] ) : '';
+		$text = isset( $fields['text'] ) && is_string( $fields['text'] ) ? ARNSMESU_Admin::clean_text( $fields['text'], true ) : '';
 		$text = trim( function_exists( 'mb_substr' ) ? mb_substr( $text, 0, self::MAX_TEXT ) : substr( $text, 0, self::MAX_TEXT ) );
 		if ( '' === $text ) {
 			return null;
@@ -225,11 +241,13 @@ final class ARNSMESU_News_Notes {
 				$time = $given->getTimestamp();
 			}
 		}
+		$form = isset( $fields['form'] ) && is_string( $fields['form'] ) ? substr( sanitize_key( $fields['form'] ), 0, 32 ) : '';
 		return array(
-			'id'   => strtolower( wp_generate_password( 8, false ) ),
+			'id'   => '' !== $form ? substr( md5( $form . '|' . $type . '|' . $text ), 0, 8 ) : strtolower( wp_generate_password( 8, false ) ),
 			'type' => $type,
 			'time' => $time,
 			'text' => $text,
+			'form' => $form,
 		);
 	}
 
@@ -237,7 +255,12 @@ final class ARNSMESU_News_Notes {
 
 	/** On a post with notes: the box after the content and its styles. */
 	public static function route() {
-		if ( ! is_singular( self::POST_TYPES ) || ! self::notes( (int) get_queried_object_id() ) ) {
+		if ( ! is_singular( self::POST_TYPES ) ) {
+			return;
+		}
+		$post_id = (int) get_queried_object_id();
+		// A password protected post shows its notes only after the password, like its text.
+		if ( post_password_required( $post_id ) || ! self::notes( $post_id ) ) {
 			return;
 		}
 		add_filter( 'the_content', array( __CLASS__, 'append_box' ), 25 );
@@ -250,7 +273,7 @@ final class ARNSMESU_News_Notes {
 
 	/** The box after the content of the post being read, once per page. */
 	public static function append_box( $content ) {
-		if ( self::$printed || ! in_the_loop() || ! is_main_query() || (int) get_the_ID() !== (int) get_queried_object_id() ) {
+		if ( self::$printed || ! in_the_loop() || ! is_main_query() || (int) get_the_ID() !== (int) get_queried_object_id() || post_password_required( (int) get_queried_object_id() ) ) {
 			return $content;
 		}
 		self::$printed = true;

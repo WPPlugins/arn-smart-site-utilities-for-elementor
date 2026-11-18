@@ -37,9 +37,36 @@ final class ARNSMESU_Social_Preview {
 		);
 	}
 
-	/** True when ARN Contix writes the social tags of this page itself. */
+	/**
+	 * True when ARN Contix writes the description and the social tags of this page itself,
+	 * by Contix's own rule. Contix 2.0.5 and later decide it on every page view: a page
+	 * Contix transferred (any stored owner) is its own unless Yoast SEO or Rank Math runs,
+	 * whatever owner the transfer stored. Earlier versions take only a stored "contix". With
+	 * Contix switched off its mark stays on the page, so this plugin prints them again.
+	 */
 	public static function contix_owns( $post_id ) {
-		return 'contix' === get_post_meta( $post_id, '_contix_meta_owner', true );
+		if ( ! defined( 'CONTIX_VERSION' ) ) {
+			return false;
+		}
+		$owner = (string) get_post_meta( $post_id, '_contix_meta_owner', true );
+		if ( version_compare( (string) CONTIX_VERSION, '2.0.5', '<' ) ) {
+			return 'contix' === $owner;
+		}
+		return '' !== $owner
+			&& ! defined( 'RANK_MATH_VERSION' ) && ! class_exists( 'RankMath', false )
+			&& ! defined( 'WPSEO_VERSION' ) && ! class_exists( 'WPSEO_Options', false );
+	}
+
+	/**
+	 * True when ARN Contix prints the structured data (JSON-LD) of this page itself, while it runs.
+	 * Contix 2.0.5 and later leave a WooCommerce product's graph to the SEO plugin or WooCommerce,
+	 * so a product stays with this plugin; earlier versions print it on products too.
+	 */
+	public static function contix_schema( $post_id ) {
+		if ( ! defined( 'CONTIX_VERSION' ) || 'contix' !== get_post_meta( $post_id, '_contix_schema_owner', true ) ) {
+			return false;
+		}
+		return version_compare( (string) CONTIX_VERSION, '2.0.5', '<' ) || 'product' !== get_post_type( $post_id );
 	}
 
 	/** The card and its buttons, printed inside the SEO box right after the social image field. */
@@ -52,11 +79,10 @@ final class ARNSMESU_Social_Preview {
 		$thumbnail    = (string) get_the_post_thumbnail_url( $post->ID, 'large' );
 		$fallback_img = '' !== $thumbnail ? $thumbnail : (string) $s['default_social_image'];
 		$title        = (string) get_post_meta( $post->ID, '_arnsmesu_meta_title', true );
-		$description  = (string) get_post_meta( $post->ID, '_arnsmesu_meta_description', true );
 		?>
 		<div class="arnsmesu-social" data-arnsmesu-social
-			data-fallback-title="<?php echo esc_attr( '' !== $title ? $title : get_the_title( $post ) ); ?>"
-			data-fallback-description="<?php echo esc_attr( '' !== $description ? $description : ARNSMESU_Meta::description( $post->ID, 28 ) ); ?>"
+			data-fallback-title="<?php echo esc_attr( '' !== $title ? ARNSMESU_Meta::plain_text( $title ) : ARNSMESU_Meta::default_title( $post->ID ) ); ?>"
+			data-fallback-description="<?php echo esc_attr( ARNSMESU_Meta::page_description( $post->ID ) ); ?>"
 			data-fallback-image="<?php echo esc_url( $fallback_img ); ?>">
 			<div class="arnsmesu-social__image" data-arnsmesu-social-image></div>
 			<div class="arnsmesu-social__text">

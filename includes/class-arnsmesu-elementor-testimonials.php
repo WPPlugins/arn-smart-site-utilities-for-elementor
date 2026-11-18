@@ -448,6 +448,7 @@ final class ARNSMESU_Elementor_Testimonials extends ARNSMESU_Elementor_Widget_Ba
 								if ( $rel ) {
 									echo ' rel="' . esc_attr( implode( ' ', array_unique( $rel ) ) ) . '"';
 								}
+								echo $this->link_custom_attributes( $item['link'], array( 'href', 'target', 'rel', 'class', 'aria-label' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- link_custom_attributes() escapes every name and value.
 								?> aria-label="<?php echo esc_attr( $source_label ); ?>"></a>
 							<?php endif; ?>
 						</article>

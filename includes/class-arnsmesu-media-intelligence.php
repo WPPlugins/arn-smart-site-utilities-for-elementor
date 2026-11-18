@@ -106,7 +106,11 @@ final class ARNSMESU_Media_Intelligence {
 	public static function ajax_apply() {
 		$id = self::verify_ajax();
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- verify_ajax() validates nonce/capability; the transaction preview sanitizes every accepted field.
-		$raw = isset( $_POST['changes'] ) ? json_decode( wp_unslash( $_POST['changes'] ), true ) : array(); if ( ! is_array( $raw ) ) { $raw = array(); }
+		$raw = isset( $_POST['changes'] ) && is_string( $_POST['changes'] ) ? json_decode( wp_unslash( $_POST['changes'] ), true ) : null;
+		// The screen sends one JSON object of text values; anything else is refused before a file or reference changes.
+		if ( ! is_array( $raw ) || array_filter( $raw, static function ( $value ) { return ! is_scalar( $value ) && null !== $value; } ) ) {
+			wp_send_json_error( array( 'message' => __( 'The changes could not be read. Reload the page and try again.', 'arn-smart-site-utilities-for-elementor' ) ), 400 );
+		}
 		$result = ARNSMESU_Media_Transaction::apply( $id, $raw ); if ( is_wp_error( $result ) ) { wp_send_json_error( array( 'message' => $result->get_error_message() ) ); }
 		wp_send_json_success( array( 'result' => $result ) );
 	}

@@ -34,16 +34,30 @@ final class ARNSMESU_Store_Type {
 		}
 	}
 
-	/** Independently remove Grouped/External from the product type dropdown. */
+	/**
+	 * Removes the core product types the store does not offer from the product type dropdown.
+	 * Only the four types the setting lists are filtered: types added by other plugins stay,
+	 * and the type of the existing product being edited stays, so saving it never changes its type.
+	 */
 	public static function filter_product_types( $product_types ) {
 		$settings = ARNSMESU_Admin::get_settings();
 		$allowed = isset( $settings['store_type_allowed_product_types'] ) ? (array) $settings['store_type_allowed_product_types'] : array( 'simple', 'variable', 'grouped', 'external' );
-		foreach ( array_keys( $product_types ) as $type ) {
-			if ( ! in_array( $type, $allowed, true ) ) {
+		$current = self::edited_product_type();
+		foreach ( array( 'simple', 'variable', 'grouped', 'external' ) as $type ) {
+			if ( $type !== $current && ! in_array( $type, $allowed, true ) ) {
 				unset( $product_types[ $type ] );
 			}
 		}
 		return $product_types;
+	}
+
+	/** Type of the existing product open in the product editor, or '' anywhere else. */
+	private static function edited_product_type() {
+		$post = is_admin() ? get_post() : null;
+		if ( ! $post || 'product' !== $post->post_type || 'auto-draft' === $post->post_status || ! class_exists( 'WC_Product_Factory' ) ) {
+			return '';
+		}
+		return (string) WC_Product_Factory::get_product_type( $post->ID );
 	}
 
 	public static function remove_virtual_downloadable_options( $options ) {

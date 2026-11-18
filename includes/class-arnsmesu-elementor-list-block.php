@@ -958,6 +958,7 @@ final class ARNSMESU_Elementor_List_Block extends ARNSMESU_Elementor_Widget_Base
 					$link_attributes = ' href="' . esc_url( $link_url ) . '"';
 					$link_attributes .= ! empty( $item['link']['is_external'] ) ? ' target="_blank"' : '';
 					$link_attributes .= $rel ? ' rel="' . esc_attr( implode( ' ', array_unique( $rel ) ) ) . '"' : '';
+					$link_attributes .= $this->link_custom_attributes( $item['link'] );
 				}
 			?>
 				<<?php echo esc_attr( $item_tag ); ?> class="arnsmesu-list-block__item"<?php echo $link_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built above from esc_url()/esc_attr()-wrapped pieces and static strings only. ?>>
@@ -980,6 +981,7 @@ final class ARNSMESU_Elementor_List_Block extends ARNSMESU_Elementor_Widget_Base
 											$rel[] = 'noopener';
 										}
 										echo $rel ? ' rel="' . esc_attr( implode( ' ', array_unique( $rel ) ) ) . '"' : '';
+										echo $this->link_custom_attributes( $item['link'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- link_custom_attributes() escapes every name and value.
 										?>
 									><?php echo esc_html( $item_title ); ?></a>
 								<?php else : ?>

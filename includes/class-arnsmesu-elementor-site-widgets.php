@@ -609,11 +609,37 @@ final class ARNSMESU_Elementor_Header_Search extends ARNSMESU_Elementor_Widget_B
 	public function get_title() { return __( 'ARN Header Search', 'arn-smart-site-utilities-for-elementor' ); }
 	public function get_icon() { return 'eicon-search'; }
 	public function get_categories() { return array( 'arn-smart-site-utilities' ); }
-	public function get_style_depends() { return array( 'arnsmesu-site-widgets' ); }
+	public function get_style_depends() { return array_merge( array( 'arnsmesu-site-widgets' ), ARNSMESU_Live_Search::editor_depends() ); }
+	public function get_script_depends() {
+		return ARNSMESU_Live_Search::editor_depends();
+	}
 	protected function register_controls() {
 		$this->start_controls_section( 'content', array( 'label' => __( 'Search', 'arn-smart-site-utilities-for-elementor' ) ) );
 		$this->add_control( 'placeholder', array( 'label' => __( 'Placeholder', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Search…', 'arn-smart-site-utilities-for-elementor' ) ) );
 		$this->add_control( 'products_only', array( 'label' => __( 'Search WooCommerce Products', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::SWITCHER, 'return_value' => 'yes' ) );
+		// Live results (VDX-F-067): off by default, so a header saved before 3.1.0 stays as it was.
+		$this->add_control(
+			'live_search',
+			array(
+				'label'        => __( 'Live results', 'arn-smart-site-utilities-for-elementor' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+				'separator'    => 'before',
+				'description'  => __( "Live results list products, posts and pages with WordPress's own search.", 'arn-smart-site-utilities-for-elementor' ),
+			)
+		);
+		$this->add_control(
+			'live_limit',
+			array(
+				'label'       => __( 'Number of results', 'arn-smart-site-utilities-for-elementor' ),
+				'type'        => \Elementor\Controls_Manager::NUMBER,
+				'min'         => ARNSMESU_Live_Search::MIN_LIMIT,
+				'max'         => ARNSMESU_Live_Search::MAX_LIMIT,
+				'placeholder' => (string) ARNSMESU_Live_Search::settings()['limit'],
+				'condition'   => array( 'live_search' => 'yes' ),
+			)
+		);
 		$this->end_controls_section();
 		$this->start_controls_section( 'style', array( 'label' => __( 'Search', 'arn-smart-site-utilities-for-elementor' ), 'tab' => \Elementor\Controls_Manager::TAB_STYLE ) );
 		$this->add_control( 'text_color', array( 'label' => __( 'Text Color', 'arn-smart-site-utilities-for-elementor' ), 'type' => \Elementor\Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .arnsmesu-header-search' => 'color:{{VALUE}};' ) ) );
@@ -623,8 +649,9 @@ final class ARNSMESU_Elementor_Header_Search extends ARNSMESU_Elementor_Widget_B
 		$this->end_controls_section();
 	}
 	protected function render() {
-		$s = $this->get_settings_for_display();
-		echo '<form class="arnsmesu-header-search" role="search" method="get" action="' . esc_url( home_url( '/' ) ) . '"><label class="screen-reader-text" for="arnsmesu-header-search-' . esc_attr( $this->get_id() ) . '">' . esc_html__( 'Search', 'arn-smart-site-utilities-for-elementor' ) . '</label><input id="arnsmesu-header-search-' . esc_attr( $this->get_id() ) . '" type="search" name="s" placeholder="' . esc_attr( $s['placeholder'] ?? __( 'Search…', 'arn-smart-site-utilities-for-elementor' ) ) . '">';
+		$s    = $this->get_settings_for_display();
+		$live = ARNSMESU_Live_Search::widget_config( $s );
+		echo '<form class="arnsmesu-header-search" role="search" method="get" action="' . esc_url( home_url( '/' ) ) . '"' . ( null === $live ? '' : ' data-arnsmesu-live-search="' . esc_attr( (string) wp_json_encode( $live ) ) . '"' ) . '><label class="screen-reader-text" for="arnsmesu-header-search-' . esc_attr( $this->get_id() ) . '">' . esc_html__( 'Search', 'arn-smart-site-utilities-for-elementor' ) . '</label><input id="arnsmesu-header-search-' . esc_attr( $this->get_id() ) . '" type="search" name="s" placeholder="' . esc_attr( $s['placeholder'] ?? __( 'Search…', 'arn-smart-site-utilities-for-elementor' ) ) . '">';
 		if ( 'yes' === ( $s['products_only'] ?? '' ) && class_exists( 'WooCommerce' ) ) { echo '<input type="hidden" name="post_type" value="product">'; }
 		echo '<button type="submit" aria-label="' . esc_attr__( 'Search', 'arn-smart-site-utilities-for-elementor' ) . '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg></button></form>';
 	}
@@ -662,15 +689,22 @@ final class ARNSMESU_Elementor_Header_Tools extends ARNSMESU_Elementor_Widget_Ba
 	protected function render() {
 		$s = $this->get_settings_for_display();
 		$account = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
-		$cart = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' );
 		$items = array(
 			'account'  => array( $account, __( 'Account', 'arn-smart-site-utilities-for-elementor' ) ),
 			'wishlist' => array( $this->list_url( $s, 'wishlist' ), __( 'Wishlist', 'arn-smart-site-utilities-for-elementor' ) ),
 			'compare'  => array( $this->list_url( $s, 'compare' ), __( 'Compare', 'arn-smart-site-utilities-for-elementor' ) ),
-			'cart'     => array( $cart, __( 'Cart', 'arn-smart-site-utilities-for-elementor' ) ),
 		);
+		// Without WooCommerce there is no cart page: the icon would lead to a 404.
+		if ( function_exists( 'wc_get_cart_url' ) ) {
+			$items['cart'] = array( wc_get_cart_url(), __( 'Cart', 'arn-smart-site-utilities-for-elementor' ) );
+			// WooCommerce's cart fragments script keeps the count up to date (ARNSMESU_HF_Front::cart_fragment());
+			// WooCommerce loads it only with its own mini cart.
+			if ( 'yes' === ( $s['show_cart'] ?? '' ) ) {
+				wp_enqueue_script( 'wc-cart-fragments' );
+			}
+		}
 		echo '<nav class="arnsmesu-header-tools" aria-label="' . esc_attr__( 'Header actions', 'arn-smart-site-utilities-for-elementor' ) . '">';
-		foreach ( $items as $key => $item ) { if ( 'yes' !== ( $s[ 'show_' . $key ] ?? '' ) ) { continue; } echo '<a class="arnsmesu-header-tool arnsmesu-header-tool--' . esc_attr( $key ) . '" href="' . esc_url( $item[0] ) . '" aria-label="' . esc_attr( $item[1] ) . '">' . wp_kses( $this->icon( $key ), array( 'svg' => array( 'viewbox' => true, 'aria-hidden' => true ), 'circle' => array( 'cx' => true, 'cy' => true, 'r' => true ), 'path' => array( 'd' => true ) ) ); if ( 'cart' === $key && function_exists( 'WC' ) && WC()->cart ) { echo '<span>' . esc_html( WC()->cart->get_cart_contents_count() ) . '</span>'; } echo '</a>'; }
+		foreach ( $items as $key => $item ) { if ( 'yes' !== ( $s[ 'show_' . $key ] ?? '' ) ) { continue; } echo '<a class="arnsmesu-header-tool arnsmesu-header-tool--' . esc_attr( $key ) . '" href="' . esc_url( $item[0] ) . '" aria-label="' . esc_attr( $item[1] ) . '">' . wp_kses( $this->icon( $key ), array( 'svg' => array( 'viewbox' => true, 'aria-hidden' => true ), 'circle' => array( 'cx' => true, 'cy' => true, 'r' => true ), 'path' => array( 'd' => true ) ) ); if ( 'cart' === $key && function_exists( 'WC' ) && WC()->cart ) { echo ARNSMESU_HF_Front::header_tools_count(); } echo '</a>'; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- header_tools_count() escapes its markup.
 		echo '</nav>';
 	}
 }

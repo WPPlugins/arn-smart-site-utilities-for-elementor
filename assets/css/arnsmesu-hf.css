@@ -56,11 +56,20 @@
 	display: grid;
 }
 
+/*
+ * The aside slant (--arnsmesu-hf-aside-skew from the layout) cuts the edge toward the
+ * bar: the right edge on left-to-right pages, the left edge on right-to-left ones.
+ */
 .arnsmesu-hf__aside {
+	--arnsmesu-hf-aside-clip: polygon(0 0, 100% 0, calc(100% - var(--arnsmesu-hf-aside-skew, 0px)) 100%, 0 100%);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	padding: 12px 24px;
+}
+
+[dir="rtl"] .arnsmesu-hf__aside {
+	--arnsmesu-hf-aside-clip: polygon(0 0, 100% 0, 100% 100%, var(--arnsmesu-hf-aside-skew, 0px) 100%);
 }
 
 .arnsmesu-hf__rows {

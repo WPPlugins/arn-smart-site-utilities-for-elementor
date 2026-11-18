@@ -189,6 +189,80 @@ final class ARNSMESU_Admin {
 	}
 
 	/**
+	 * sanitize_text_field() (or sanitize_textarea_field() for several lines) for free text,
+	 * keeping percent signs: WordPress removes every "%" followed by two hex digits, which
+	 * turns "%50 indirim" into "indirim" and "%100 pamuk" into "0 pamuk".
+	 *
+	 * @param mixed $value     Submitted value; anything but one text gives ''.
+	 * @param bool  $multiline Keep line breaks.
+	 * @return string
+	 */
+	public static function clean_text( $value, $multiline = false ) {
+		$marker = "\u{E000}";
+		$text   = str_replace( array( $marker, '%' ), array( '', $marker ), is_scalar( $value ) ? (string) $value : '' );
+		$text   = $multiline ? sanitize_textarea_field( $text ) : sanitize_text_field( $text );
+		return str_replace( $marker, '%', $text );
+	}
+
+	/**
+	 * Takes a short lock: one row of the options table that a single INSERT IGNORE adds, as
+	 * WP_Upgrader::create_lock() does (add_option() would let two requests both "add" it). A lock
+	 * older than $seconds was left by a broken request and is taken over.
+	 *
+	 * @param string $name    Option name of the lock.
+	 * @param int    $seconds Life of the lock.
+	 * @return bool Whether this request holds the lock now.
+	 */
+	public static function take_row_lock( $name, $seconds ) {
+		global $wpdb;
+		for ( $attempt = 0; $attempt < 2; $attempt++ ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- An atomic lock row; the options cache would hide another request's row.
+			if ( 1 === (int) $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO `$wpdb->options` ( `option_name`, `option_value`, `autoload` ) VALUES ( %s, %s, 'no' )", $name, (string) time() ) ) ) {
+				return true;
+			}
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The age of the other request's lock row.
+			$since = (int) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM `$wpdb->options` WHERE option_name = %s", $name ) );
+			if ( $since > time() - (int) $seconds ) {
+				return false;
+			}
+			// A stale lock goes only while it still holds the time read above, so two requests never both take it over.
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The stale lock row.
+			$wpdb->query( $wpdb->prepare( "DELETE FROM `$wpdb->options` WHERE option_name = %s AND option_value = %s", $name, (string) $since ) );
+		}
+		return false;
+	}
+
+	/**
+	 * Takes a lock of take_row_lock(), waiting up to two seconds (20 × 100 ms) while another
+	 * request holds it: requests sent at the same moment then go one after the other instead
+	 * of failing.
+	 *
+	 * @param string $name    Option name of the lock.
+	 * @param int    $seconds Life of the lock.
+	 * @return bool Whether this request holds the lock now.
+	 */
+	public static function wait_row_lock( $name, $seconds ) {
+		$held = self::take_row_lock( $name, $seconds );
+		for ( $wait = 0; $wait < 20 && ! $held; $wait++ ) {
+			usleep( 100000 );
+			$held = self::take_row_lock( $name, $seconds );
+		}
+		return $held;
+	}
+
+	/**
+	 * Gives a lock of take_row_lock() back.
+	 *
+	 * @param string $name Option name of the lock.
+	 */
+	public static function release_row_lock( $name ) {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The lock row of take_row_lock().
+		$wpdb->query( $wpdb->prepare( "DELETE FROM `$wpdb->options` WHERE option_name = %s", $name ) );
+		wp_cache_delete( $name, 'options' );
+	}
+
+	/**
 	 * Get settings with defaults.
 	 *
 	 * @return array

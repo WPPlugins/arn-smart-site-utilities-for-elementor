@@ -249,6 +249,26 @@ final class ARNSMESU_Elementor_Responsive_Image extends ARNSMESU_Elementor_Widge
 		return '' !== trim( $alt ) ? $alt : (string) get_the_title( $image['id'] );
 	}
 
+	/**
+	 * The width and height of an image of the widget as attributes, so the browser keeps its
+	 * room before it loads (no layout shift; the Elementor editor does not take a widget below
+	 * the fold for an empty one): those of the attachment, or of Elementor's own placeholder
+	 * image (1200 × 800); '' for an image of another address.
+	 *
+	 * @param array $image Value of a media control.
+	 * @return string
+	 */
+	private function dimension_attributes( $image ) {
+		$size = ! empty( $image['id'] ) ? wp_get_attachment_image_src( (int) $image['id'], 'full' ) : false;
+		if ( $size && ! empty( $size[1] ) && ! empty( $size[2] ) ) {
+			return ' width="' . (int) $size[1] . '" height="' . (int) $size[2] . '"';
+		}
+		if ( defined( 'ELEMENTOR_ASSETS_URL' ) && ELEMENTOR_ASSETS_URL . 'images/placeholder.png' === (string) $image['url'] ) {
+			return ' width="1200" height="800"';
+		}
+		return '';
+	}
+
 	protected function render() {
 		$s = $this->get_settings_for_display();
 		if ( empty( $s['desktop_image']['url'] ) ) { return; }
@@ -276,14 +296,20 @@ final class ARNSMESU_Elementor_Responsive_Image extends ARNSMESU_Elementor_Widge
 		if ( ! empty( $s['link']['is_external'] ) ) { $rel_values[] = 'noopener'; }
 		$rel = $rel_values ? ' rel="' . esc_attr( implode( ' ', $rel_values ) ) . '"' : '';
 		$loading = in_array( $s['loading'] ?? 'lazy', array( 'lazy', 'eager' ), true ) ? ( $s['loading'] ?? 'lazy' ) : 'lazy';
+		// The editor and its preview show the image at once, wherever it is on the page.
+		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() || \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
+			$loading = 'eager';
+		}
 		?>
 		<div <?php echo $this->get_render_attribute_string( 'wrapper' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes registered render attributes. ?>>
 			<div class="arnsmesu-responsive-image__stage arnsmesu-visual-slot__stage">
-				<?php if ( $link ) : ?><a class="arnsmesu-responsive-image__link" href="<?php echo esc_url( $link ); ?>"<?php echo $target . $rel; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributes are assembled from fixed strings and escaped rel values. ?>><?php endif; ?>
+				<?php if ( $link ) : ?><a class="arnsmesu-responsive-image__link" href="<?php echo esc_url( $link ); ?>"<?php echo $target . $rel . $this->link_custom_attributes( $s['link'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributes are assembled from fixed strings, escaped rel values and the escaped custom attributes. ?>><?php endif; ?>
 				<picture>
-					<source media="(max-width:767px)" srcset="<?php echo esc_url( $mobile['url'] ); ?>">
-					<source media="(max-width:1024px)" srcset="<?php echo esc_url( $tablet['url'] ); ?>">
-					<img class="arnsmesu-responsive-image__image arnsmesu-visual-slot__image" src="<?php echo esc_url( $desktop['url'] ); ?>" alt="<?php echo esc_attr( $this->get_alt( $desktop, $s['alt_text'] ?? '' ) ); ?>" loading="<?php echo esc_attr( $loading ); ?>" decoding="async">
+					<?php // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- dimension_attributes() prints integers only. ?>
+					<source media="(max-width:767px)" srcset="<?php echo esc_url( $mobile['url'] ); ?>"<?php echo $this->dimension_attributes( $mobile ); ?>>
+					<source media="(max-width:1024px)" srcset="<?php echo esc_url( $tablet['url'] ); ?>"<?php echo $this->dimension_attributes( $tablet ); ?>>
+					<img class="arnsmesu-responsive-image__image arnsmesu-visual-slot__image" src="<?php echo esc_url( $desktop['url'] ); ?>" alt="<?php echo esc_attr( $this->get_alt( $desktop, $s['alt_text'] ?? '' ) ); ?>"<?php echo $this->dimension_attributes( $desktop ); ?> loading="<?php echo esc_attr( $loading ); ?>" decoding="async">
+					<?php // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</picture>
 				<?php if ( $link ) : ?></a><?php endif; ?>
 			</div>

@@ -25,8 +25,11 @@ final class ARNSMESU_Structured_Data {
 	}
 
 	public static function output() {
-		$post_id = is_singular() ? get_queried_object_id() : 0;
+		// A single post, and the Posts page and the Shop page, whose SEO box offers the Schema fields too.
+		$post_id = ARNSMESU_HF_Rules::page_id();
 		if ( ! ARNSMESU_Meta::should_output( 'schema', $post_id ) || ( ! $post_id && ! is_front_page() ) ) { return; }
+		// ARN Contix prints its own validated graph on the pages it owns: one graph per page.
+		if ( $post_id && ARNSMESU_Social_Preview::contix_schema( $post_id ) ) { return; }
 		$s = ARNSMESU_Admin::get_settings();
 		$home = trailingslashit( home_url( '/' ) ); $org_id = $home . '#organization'; $website_id = $home . '#website';
 		$organization = self::organization( $s, $org_id );
@@ -54,8 +57,10 @@ final class ARNSMESU_Structured_Data {
 		// Without slash-escaping, a value containing "</script>" would close this tag early
 		// and let anything that follows run as HTML/JS — a stored XSS. Keeping slashes escaped
 		// (the WP default) neutralizes that, and the str_replace() below is a second,
-		// defense-in-depth guard against the same "</script>" breakout.
-		$json = wp_json_encode( $data, JSON_UNESCAPED_UNICODE );
+		// defense-in-depth guard against the same "</script>" breakout. JSON_HEX_TAG and
+		// JSON_HEX_AMP also escape every "<", ">" and "&": a decoded name such as "<!--<script>"
+		// would otherwise switch the HTML parser into script escape states and swallow the page.
+		$json = wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP );
 			if ( false !== $json ) {
 				$json = str_replace( '</', '<\/', $json );
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON is encoded by WordPress and script-closing sequences are neutralized above.
@@ -85,7 +90,8 @@ final class ARNSMESU_Structured_Data {
 	private static function page_nodes( $post_id, $s, $org_id, $website_id ) {
 		$url = ARNSMESU_Meta::canonical_url( $post_id ); $requested = get_post_meta( $post_id, '_arnsmesu_schema_type', true ) ?: ( is_singular( 'post' ) ? 'BlogPosting' : 'WebPage' );
 		$requested = self::safe_type( $requested, 'WebPage', array( 'WebPage', 'AboutPage', 'ContactPage', 'CollectionPage', 'Service', 'Product', 'SoftwareApplication', 'Article', 'BlogPosting' ) );
-		$name = get_post_meta( $post_id, '_arnsmesu_schema_name', true ) ?: get_the_title( $post_id ); $description = get_post_meta( $post_id, '_arnsmesu_meta_description', true ) ?: ARNSMESU_Meta::description( $post_id, 35 );
+		// JSON-LD carries plain text: the title's HTML entities (&#8220;, &amp;) are decoded as the BreadcrumbList does.
+		$name = trim( html_entity_decode( wp_strip_all_tags( (string) ( get_post_meta( $post_id, '_arnsmesu_schema_name', true ) ?: get_the_title( $post_id ) ) ), ENT_QUOTES, 'UTF-8' ) ); $description = get_post_meta( $post_id, '_arnsmesu_meta_description', true ) ?: ARNSMESU_Meta::description( $post_id, 35 );
 		$page_type = in_array( $requested, array( 'AboutPage', 'ContactPage', 'CollectionPage' ), true ) ? $requested : 'WebPage';
 		$page = array( '@type' => $page_type, '@id' => $url . '#webpage', 'url' => $url, 'name' => $name, 'description' => ARNSMESU_Meta::plain_text( $description ), 'inLanguage' => get_bloginfo( 'language' ), 'datePublished' => get_the_date( DATE_W3C, $post_id ), 'dateModified' => get_the_modified_date( DATE_W3C, $post_id ) );
 		if ( $website_id ) { $page['isPartOf'] = array( '@id' => $website_id ); } if ( $org_id ) { $page['about'] = array( '@id' => $org_id ); }

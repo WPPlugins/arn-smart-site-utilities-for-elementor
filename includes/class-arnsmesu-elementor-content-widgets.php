@@ -519,6 +519,22 @@ final class ARNSMESU_Elementor_Content_Grid extends ARNSMESU_Elementor_Content_B
 		if ( '' !== $category ) {
 			$args['category_name'] = $category;
 		}
+		// Products as the shop lists them: none hidden from the catalog, none out of stock while the store hides those.
+		if ( 'product' === $type && function_exists( 'wc_get_product_visibility_term_ids' ) ) {
+			$hidden = wc_get_product_visibility_term_ids();
+			$terms  = array( isset( $hidden['exclude-from-catalog'] ) ? $hidden['exclude-from-catalog'] : 0 );
+			if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) && isset( $hidden['outofstock'] ) ) {
+				$terms[] = $hidden['outofstock'];
+			}
+			$args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- WooCommerce's catalog visibility, as its own shop query applies it.
+				array(
+					'taxonomy' => 'product_visibility',
+					'field'    => 'term_taxonomy_id',
+					'terms'    => array_values( array_filter( array_map( 'intval', $terms ) ) ),
+					'operator' => 'NOT IN',
+				),
+			);
+		}
 		$query = new \WP_Query( $args );
 
 		$empty = ! $query->have_posts();

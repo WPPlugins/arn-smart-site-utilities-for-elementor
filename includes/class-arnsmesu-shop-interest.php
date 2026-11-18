@@ -50,7 +50,8 @@ final class ARNSMESU_Shop_Interest {
 
 	public static function sanitize_settings( $raw ) {
 		$raw  = is_array( $raw ) ? $raw : array();
-		$days = isset( $raw['stats_days'] ) ? absint( $raw['stats_days'] ) : 365;
+		// An empty or unsent field keeps the saved period: absint( '' ) saved 30 days and the next cleanup deleted older counts.
+		$days = isset( $raw['stats_days'] ) && is_scalar( $raw['stats_days'] ) && '' !== trim( (string) $raw['stats_days'] ) ? absint( $raw['stats_days'] ) : (int) self::settings()['stats_days'];
 		return array(
 			'enabled'    => ARNSMESU_Tool_UI::flag( $raw, 'enabled' ),
 			'stats_days' => max( 30, min( 1825, $days ) ),
@@ -367,7 +368,7 @@ KEY day (day)
 		?>
 		<div class="arnsmesu-field">
 			<label><strong><?php esc_html_e( 'Keep daily counts for (days)', 'arn-smart-site-utilities-for-elementor' ); ?></strong>
-				<input type="number" min="30" max="1825" name="<?php echo esc_attr( ARNSMESU_Tool_UI::name( self::TOOL, 'stats_days' ) ); ?>" value="<?php echo esc_attr( (string) $s['stats_days'] ); ?>">
+				<input type="number" min="30" max="1825" required name="<?php echo esc_attr( ARNSMESU_Tool_UI::name( self::TOOL, 'stats_days' ) ); ?>" value="<?php echo esc_attr( (string) $s['stats_days'] ); ?>">
 			</label>
 		</div>
 		<div class="arnsmesu-notice"><p><?php esc_html_e( 'A product view is counted once per browser session with a small request after the page loads, so cached pages are counted too; adds to cart are counted when they happen. No cookies and no personal data are used; search engine bots and shop managers are not counted.', 'arn-smart-site-utilities-for-elementor' ); ?></p></div>

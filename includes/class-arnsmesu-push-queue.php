@@ -114,7 +114,7 @@ final class ARNSMESU_Push_Queue {
 		if ( ! isset( self::KINDS[ $kind ] ) ) {
 			return new WP_Error( 'arnsmesu_push_kind', __( 'Unknown kind of notification.', 'arn-smart-site-utilities-for-elementor' ) );
 		}
-		$title = isset( $message['title'] ) ? mb_substr( sanitize_text_field( (string) $message['title'] ), 0, 190 ) : '';
+		$title = isset( $message['title'] ) ? mb_substr( ARNSMESU_Admin::clean_text( $message['title'] ), 0, 190 ) : '';
 		if ( '' === $title ) {
 			return new WP_Error( 'arnsmesu_push_title', __( 'A notification needs a title.', 'arn-smart-site-utilities-for-elementor' ) );
 		}
@@ -131,7 +131,7 @@ final class ARNSMESU_Push_Queue {
 		$ttl     = isset( $message['ttl'] ) && is_numeric( $message['ttl'] ) ? max( 0, min( self::MAX_TTL, (int) $message['ttl'] ) ) : self::KINDS[ $kind ][0];
 		$url     = isset( $message['url'] ) ? esc_url_raw( (string) $message['url'], array( 'http', 'https' ) ) : '';
 		$image   = isset( $message['image'] ) ? esc_url_raw( (string) $message['image'], array( 'https' ) ) : '';
-		$body    = isset( $message['body'] ) ? sanitize_textarea_field( (string) $message['body'] ) : '';
+		$body    = isset( $message['body'] ) ? ARNSMESU_Admin::clean_text( $message['body'], true ) : '';
 
 		$row = array(
 			'kind'          => $kind,

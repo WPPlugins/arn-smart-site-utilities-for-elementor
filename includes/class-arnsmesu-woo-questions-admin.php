@@ -173,7 +173,9 @@ final class ARNSMESU_Woo_Questions_Admin {
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- check_admin_referer() follows for the chosen action.
-		$do = isset( $_REQUEST['do'] ) ? sanitize_key( wp_unslash( $_REQUEST['do'] ) ) : '';
+		// Compared as sent: "DELETE" is no action (sanitize_key() would make it "delete").
+		$do = isset( $_REQUEST['do'] ) && is_string( $_REQUEST['do'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['do'] ) ) : '';
+		$do = in_array( $do, array( 'empty_spam', 'empty_trash', 'publish', 'spam', 'trash', 'unspam', 'restore', 'delete' ), true ) ? $do : '';
 		$id = isset( $_REQUEST['id'] ) ? absint( $_REQUEST['id'] ) : 0;
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
 
@@ -193,8 +195,8 @@ final class ARNSMESU_Woo_Questions_Admin {
 
 		switch ( $do ) {
 			case 'publish':
-				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified above.
-				$answer = isset( $_POST['answer'] ) ? trim( sanitize_textarea_field( wp_unslash( $_POST['answer'] ) ) ) : '';
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Verified above; ARNSMESU_Admin::clean_text() is sanitize_textarea_field() that keeps "%50".
+				$answer = isset( $_POST['answer'] ) ? trim( ARNSMESU_Admin::clean_text( wp_unslash( $_POST['answer'] ), true ) ) : '';
 				if ( '' === $answer ) {
 					self::back( 'empty', '' );
 				}
@@ -202,7 +204,9 @@ final class ARNSMESU_Woo_Questions_Admin {
 				if ( ! ARNSMESU_Woo_Questions_Store::answer( $row, $answer, get_current_user_id() ) ) {
 					self::back( 'error', '' );
 				}
-				$emailed = self::email_answer( $id );
+				// Only the first answer is e-mailed: an answer published while the e-mail was off is not
+				// sent later by "Update answer" once the e-mail is turned on.
+				$emailed = $first && self::email_answer( $id );
 				self::back( $emailed ? 'emailed' : ( $first ? 'published' : 'updated' ), '' );
 				break;
 			case 'spam':
@@ -221,6 +225,10 @@ final class ARNSMESU_Woo_Questions_Admin {
 				self::back( $changed ? 'restored' : 'error', $row->status );
 				break;
 			case 'delete':
+				// Deleting for good is offered only in Spam and Trash; one question's nonce covers all its actions.
+				if ( ! in_array( $row->status, array( ARNSMESU_Woo_Questions_Store::SPAM, ARNSMESU_Woo_Questions_Store::TRASH ), true ) ) {
+					self::back( 'error', '' );
+				}
 				ARNSMESU_Woo_Questions_Store::delete( $row );
 				self::back( 'deleted', $row->status );
 				break;

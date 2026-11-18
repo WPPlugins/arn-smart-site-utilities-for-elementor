@@ -70,19 +70,12 @@ final class ARNSMESU_Woo_Questions_Store {
 			return;
 		}
 		self::install();
-		delete_option( self::LOCK );
+		ARNSMESU_Admin::release_row_lock( self::LOCK );
 	}
 
-	/** One upgrade at a time; a lock left by a broken request expires after LOCK_SECONDS. */
+	/** One upgrade at a time (an atomic lock row, ARNSMESU_Admin::take_row_lock()); a lock left by a broken request expires after LOCK_SECONDS. */
 	private static function take_lock() {
-		if ( add_option( self::LOCK, time(), '', false ) ) {
-			return true;
-		}
-		if ( (int) get_option( self::LOCK ) > time() - self::LOCK_SECONDS ) {
-			return false;
-		}
-		delete_option( self::LOCK );
-		return add_option( self::LOCK, time(), '', false );
+		return ARNSMESU_Admin::take_row_lock( self::LOCK, self::LOCK_SECONDS );
 	}
 
 	/**

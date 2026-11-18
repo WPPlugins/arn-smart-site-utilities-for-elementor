@@ -96,12 +96,26 @@ final class ARNSMESU_Global_Company_Information {
 	public static function link( $type, $fallback = '' ) {
 		switch ( sanitize_key( $type ) ) {
 			case 'phone': $v = self::value( 'company_phone_1' ); return $v ? 'tel:' . preg_replace( '/[^0-9+]/', '', $v ) : $fallback;
-			case 'whatsapp': $v = self::value( 'company_whatsapp' ); return $v ? 'https://wa.me/' . preg_replace( '/\D/', '', $v ) : $fallback;
+			case 'whatsapp': $v = self::whatsapp_url( self::value( 'company_whatsapp' ) ); return $v ? $v : $fallback;
 			case 'email': $v = self::value( 'site_email' ); return $v ? 'mailto:' . sanitize_email( $v ) : $fallback;
 			case 'map': return self::value( 'company_map', $fallback );
 			case 'website': return self::value( 'site_url', $fallback );
 			default: return self::value( 'social_' . sanitize_key( $type ), $fallback );
 		}
+	}
+
+	/**
+	 * The wa.me address of a WhatsApp number. wa.me takes the international number as
+	 * digits only: "+90 532 …" and "0090 532 …" both give 90532…; '' without digits. A
+	 * number without its country code cannot be reached there, so the field asks for the
+	 * international format.
+	 */
+	public static function whatsapp_url( $number ) {
+		$digits = preg_replace( '/\D/', '', (string) $number );
+		if ( 0 === strpos( $digits, '00' ) ) {
+			$digits = substr( $digits, 2 );
+		}
+		return '' !== $digits ? 'https://wa.me/' . $digits : '';
 	}
 
 	public static function field_link( $field, $fallback = '' ) {
@@ -199,7 +213,12 @@ final class ARNSMESU_Global_Company_Information {
 		}
 		// The number itself reads left to right, also on right-to-left pages; a label follows the page.
 		$direction = $a['label'] ? '' : ' dir="ltr"';
-		return '<a class="arnsmesu-company-whatsapp" href="' . esc_url( self::link( 'whatsapp' ) ) . '"' . $direction . '>' . esc_html( $a['label'] ? $a['label'] : $number ) . '</a>';
+		// The link goes to the number shown, the fallback one too.
+		$url = self::whatsapp_url( $number );
+		if ( '' === $url ) {
+			return '<span class="arnsmesu-company-whatsapp"' . $direction . '>' . esc_html( $a['label'] ? $a['label'] : $number ) . '</span>';
+		}
+		return '<a class="arnsmesu-company-whatsapp" href="' . esc_url( $url ) . '"' . $direction . '>' . esc_html( $a['label'] ? $a['label'] : $number ) . '</a>';
 	}
 	public static function company_map( $atts ) { $a = shortcode_atts( array( 'label'=>__( 'View on map', 'arn-smart-site-utilities-for-elementor' ), 'fallback'=>'' ), $atts, 'arnsmesu_company_map' ); $url = self::link( 'map', $a['fallback'] ); return $url ? '<a class="arnsmesu-company-map" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $a['label'] ) . '</a>' : ''; }
 	public static function company_social( $atts ) { $a = shortcode_atts( array( 'network'=>'', 'label'=>'', 'fallback'=>'' ), $atts, 'arnsmesu_company_social' ); $network = sanitize_key( $a['network'] ); $url = self::link( $network, $a['fallback'] ); return $url ? '<a class="arnsmesu-company-social arnsmesu-company-social--' . esc_attr( $network ) . '" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $a['label'] ? $a['label'] : ucfirst( $network ) ) . '</a>' : ''; }

@@ -67,6 +67,27 @@ final class ARNSMESU_Woo_Zones_Front {
 
 		add_action( 'woocommerce_checkout_create_order', array( __CLASS__, 'order_zone' ) );
 		add_action( 'woocommerce_store_api_checkout_update_order_from_request', array( __CLASS__, 'order_zone' ) );
+
+		add_action( 'woocommerce_store_api_cart_update_customer_from_request', array( __CLASS__, 'address_entered' ) );
+		add_action( 'woocommerce_store_api_checkout_update_customer_from_request', array( __CLASS__, 'address_entered' ) );
+	}
+
+	/**
+	 * The block cart and checkout (Store API) send the address the customer
+	 * entered, but mark no shipping as calculated, as the classic checkout and the
+	 * cart's shipping calculator do. The address then names the zone
+	 * (ARNSMESU_Woo_Zones::customer_country()) before the cart is calculated.
+	 *
+	 * @param WC_Customer $customer Customer of the session.
+	 */
+	public static function address_entered( $customer ) {
+		if ( ! $customer instanceof WC_Customer ) {
+			return;
+		}
+
+		if ( '' !== (string) $customer->get_shipping_country() || '' !== (string) $customer->get_billing_country() ) {
+			$customer->set_calculated_shipping( true );
+		}
 	}
 
 	/* Prices on the page --------------------------------------------------------------- */

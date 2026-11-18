@@ -131,7 +131,7 @@ final class ARNSMESU_Elementor_FAQ extends ARNSMESU_Elementor_Widget_Base {
 					</div>
 					<?php
 					if ( $schema_enabled ) {
-						$schema[] = array( '@type' => 'Question', 'name' => $item['question'], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => wp_strip_all_tags( $item['answer'] ) ) );
+						$schema[] = array( '@type' => 'Question', 'name' => trim( html_entity_decode( wp_strip_all_tags( (string) $item['question'] ), ENT_QUOTES, 'UTF-8' ) ), 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => wp_strip_all_tags( $item['answer'] ) ) );
 					}
 				endforeach;
 				?>
@@ -189,7 +189,7 @@ final class ARNSMESU_Elementor_FAQ extends ARNSMESU_Elementor_Widget_Base {
 			'@id'        => ARNSMESU_Meta::canonical_url( $post_id ) . '#faq',
 			'mainEntity' => $questions,
 		);
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON is encoded and closing tags are neutralized.
-		echo '<script type="application/ld+json">' . str_replace( '</', '<\/', wp_json_encode( $data, JSON_UNESCAPED_UNICODE ) ) . '</script>';
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON with <, > and & escaped, closing tags neutralized.
+		echo '<script type="application/ld+json">' . str_replace( '</', '<\/', wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ) ) . '</script>';
 	}
 }

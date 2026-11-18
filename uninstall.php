@@ -26,13 +26,25 @@ function arnsmesu_uninstall_site_data() {
 	foreach ( (array) $replace_jobs as $replace_job ) {
 		delete_option( $replace_job );
 	}
+	// Short lock rows (ARNSMESU_Admin::take_row_lock()) a broken request can leave behind.
+	foreach ( array( 'arnsmesu_forms_rate_', 'arnsmesu_qa_rate_lock_', 'arnsmesu_preview_lock_' ) as $lock_prefix ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time uninstall removal of temporary lock rows.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $lock_prefix ) . '%' ) );
+	}
+	// Short-lived transients: the unsaved models of the Header & Footer preview and the setup wizard's error messages.
+	foreach ( array( 'arnsmesu_hf_preview_', 'arnsmesu_setup_error_' ) as $transient_prefix ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time uninstall removal of temporary transients.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_' . $transient_prefix ) . '%', $wpdb->esc_like( '_transient_timeout_' . $transient_prefix ) . '%' ) );
+	}
 	// The setup wizard's choices, the backup of its last apply and the one-time redirect.
 	foreach ( array( 'arnsmesu_setup_state', 'arnsmesu_setup_backup', 'arnsmesu_setup_redirect' ) as $setup_option ) {
 		delete_option( $setup_option );
 	}
+	// The closed setup reminder of this site (a user option: the users' meta under this site's table prefix).
+	delete_metadata( 'user', 0, $wpdb->get_blog_prefix() . 'arnsmesu_setup_notice_dismissed', '', true );
 
 	if ( $delete_all_data ) {
-		foreach ( array( 'arnsmesu_settings', 'arnsmesu_version', 'arnsmesu_site_report', 'arnsmesu_ai_usage', 'arnsmesu_replace_runs', 'arnsmesu_replace_db', 'arnsmesu_hf_index', 'arnsmesu_handover_seen' ) as $option_name ) {
+		foreach ( array( 'arnsmesu_settings', 'arnsmesu_version', 'arnsmesu_site_report', 'arnsmesu_ai_usage', 'arnsmesu_replace_runs', 'arnsmesu_replace_db', 'arnsmesu_hf_index', 'arnsmesu_handover_seen', 'arnsmesu_ml_strings_hash' ) as $option_name ) {
 			delete_option( $option_name );
 		}
 		// The Search & Replace change log (old values kept for undo).
@@ -43,12 +55,13 @@ function arnsmesu_uninstall_site_data() {
 		require_once __DIR__ . '/includes/class-arnsmesu-google-fonts.php';
 		ARNSMESU_Google_Fonts::remove_all();
 
-		// Header & Footer layouts and Admin Notes; their meta goes with them.
+		// Header & Footer layouts and Admin Notes; their meta goes with them. Every status is
+		// listed: 'any' leaves out the trashed and auto-draft ones.
 		do {
 			$post_ids = get_posts(
 				array(
 					'post_type'              => array( 'arnsmesu_layout', 'arnsmesu_note' ),
-					'post_status'            => 'any',
+					'post_status'            => array_keys( get_post_stati() ),
 					'posts_per_page'         => 100,
 					'fields'                 => 'ids',
 					'orderby'                => 'ID',
@@ -180,7 +193,7 @@ if ( is_multisite() ) {
 	$arnsmesu_cleanup_sites[] = get_current_blog_id();
 }
 
-// The closed setup reminder of every user (user meta is shared by the sites of a network).
+// The closed setup reminder of every user as versions before 3.1.0 kept it, shared by the sites of a network.
 delete_metadata( 'user', 0, 'arnsmesu_setup_notice_dismissed', '', true );
 
 if ( $arnsmesu_cleanup_sites ) {
