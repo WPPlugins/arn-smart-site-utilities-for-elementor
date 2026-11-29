@@ -1,0 +1,299 @@
+/*
+ * Listings (VDX-F-072 b): "Report this listing" (inline form, or a modal dialog made by
+ * listings-report.js), the removal and appeal block of a removed listing in the owner's list
+ * of listings, a reporter's complaint about a decision, and the job application form (its
+ * fields use the field and button rules of listings.css). Loaded only where they are printed.
+ *
+ * Text keeps the theme's colour; states are shown by text and shape as well as by colour (a
+ * bar beside a message, a thicker field border). Logical properties keep right-to-left
+ * layouts right; nothing is wider than the screen from 320 px.
+ */
+
+.arnsmesu-lst-report,
+.arnsmesu-lst-appeal,
+.arnsmesu-lst-complaint,
+.arnsmesu-lst-apply {
+	--arnsmesu-lst-report-line: rgba(127, 127, 127, 0.35);
+	--arnsmesu-lst-report-surface: rgba(127, 127, 127, 0.08);
+	--arnsmesu-lst-report-danger: var(--vendix-color-danger, #b42318);
+	--arnsmesu-lst-report-success: var(--vendix-color-success, #067647);
+}
+
+/* The link that opens the report form: a summary without JavaScript, a button with it. */
+
+.arnsmesu-lst-report__open {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--vendix-color-link, inherit);
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.arnsmesu-lst-report__open:focus-visible,
+.arnsmesu-lst-appeal__toggle:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.arnsmesu-lst-report__panel {
+	margin-block-start: 1rem;
+	padding: 1rem;
+	border: 1px solid var(--arnsmesu-lst-report-line);
+	border-radius: 0.5rem;
+	background: var(--arnsmesu-lst-report-surface);
+}
+
+.arnsmesu-lst-report__dialog {
+	box-sizing: border-box;
+	inline-size: min(40rem, calc(100vw - 2rem));
+	max-block-size: calc(100vh - 2rem);
+	padding: 0;
+	border: 1px solid var(--arnsmesu-lst-report-line);
+	border-radius: 0.5rem;
+	background: var(--vendix-color-bg-light, #fff);
+	color: var(--vendix-color-text, inherit);
+}
+
+.arnsmesu-lst-report__dialog::backdrop {
+	background: rgba(0, 0, 0, 0.5);
+}
+
+.arnsmesu-lst-report__dialog .arnsmesu-lst-report__panel {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+
+.arnsmesu-lst-report__head {
+	display: flex;
+	gap: 1rem;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+.arnsmesu-lst-report__title {
+	margin-block: 0 0.5rem;
+	font-size: 1.25rem;
+}
+
+.arnsmesu-lst-report__intro,
+.arnsmesu-lst-report__privacy {
+	margin-block: 0 1rem;
+}
+
+/* Fields of the report and appeal forms. */
+
+.arnsmesu-lst-report__field {
+	margin-block: 0 1rem;
+}
+
+.arnsmesu-lst-report__field > label,
+.arnsmesu-lst-report__identity > legend {
+	display: block;
+	margin-block-end: 0.25rem;
+	font-weight: 600;
+}
+
+.arnsmesu-lst-report__field select,
+.arnsmesu-lst-report__field textarea,
+.arnsmesu-lst-report__field input[type="text"],
+.arnsmesu-lst-report__field input[type="email"],
+.arnsmesu-lst-appeal__field textarea,
+.arnsmesu-lst-complaint__field textarea {
+	box-sizing: border-box;
+	inline-size: 100%;
+	max-inline-size: 100%;
+}
+
+.arnsmesu-lst-report__field [aria-invalid="true"] {
+	border: 2px solid var(--arnsmesu-lst-report-danger);
+}
+
+.arnsmesu-lst-report__field--check,
+.arnsmesu-lst-apply__check {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: flex-start;
+}
+
+.arnsmesu-lst-report__field--check > label,
+.arnsmesu-lst-apply__check > label {
+	flex: 1 1 0;
+	min-inline-size: 0;
+	margin: 0;
+	font-weight: 400;
+}
+
+.arnsmesu-lst-report__identity {
+	min-inline-size: 0;
+	margin: 0 0 1rem;
+	padding: 0.75rem;
+	border: 1px solid var(--arnsmesu-lst-report-line);
+	border-radius: 0.375rem;
+}
+
+.arnsmesu-lst-report__hint,
+.arnsmesu-lst-appeal__hint,
+.arnsmesu-lst-complaint__hint {
+	display: block;
+	margin-block: 0 0.25rem;
+	font-size: 0.875em;
+}
+
+.arnsmesu-lst-report__error {
+	display: block;
+	flex-basis: 100%;
+	margin-block-start: 0.25rem;
+	color: var(--arnsmesu-lst-report-danger);
+	font-weight: 600;
+}
+
+/* The honeypots: out of sight and out of the tab order (aria-hidden in the markup). */
+
+.arnsmesu-lst-report__hp,
+.arnsmesu-lst-apply__hp {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.arnsmesu-lst-report__actions,
+.arnsmesu-lst-appeal__actions,
+.arnsmesu-lst-complaint__actions {
+	margin: 0;
+}
+
+.arnsmesu-lst-report__status {
+	margin-block: 0.5rem 0;
+}
+
+/* Messages: the error summary, the notice after a form sent without JavaScript, the answer. */
+
+.arnsmesu-lst-report__errors,
+.arnsmesu-lst-report__notice,
+.arnsmesu-lst-report__done,
+.arnsmesu-lst-appeal__notice,
+.arnsmesu-lst-complaint__notice,
+.arnsmesu-lst-apply__notice {
+	margin-block: 0 1rem;
+	padding: 0.75rem 1rem;
+	border-inline-start: 4px solid var(--arnsmesu-lst-report-success);
+	background: var(--arnsmesu-lst-report-surface);
+}
+
+.arnsmesu-lst-report__errors,
+.arnsmesu-lst-report__notice--error,
+.arnsmesu-lst-appeal__notice--error,
+.arnsmesu-lst-complaint__notice--error,
+.arnsmesu-lst-apply__notice--error {
+	border-inline-start-color: var(--arnsmesu-lst-report-danger);
+}
+
+.arnsmesu-lst-report__errors > p {
+	margin-block: 0 0.5rem;
+	font-weight: 600;
+}
+
+.arnsmesu-lst-report__errors > ul {
+	margin-block: 0;
+	padding-inline-start: 1.25rem;
+}
+
+.arnsmesu-lst-report__errors:focus,
+.arnsmesu-lst-report__done:focus,
+.arnsmesu-lst-apply__notice:focus {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* The removal and the appeal of a removed listing; the decision a reporter complains about. */
+
+.arnsmesu-lst-appeal__toggle {
+	cursor: pointer;
+}
+
+.arnsmesu-lst-appeal__body {
+	margin-block-start: 0.75rem;
+	padding: 0.75rem;
+	border: 1px solid var(--arnsmesu-lst-report-line);
+	border-radius: 0.375rem;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-lst-appeal__reasons,
+.arnsmesu-lst-complaint__reasons {
+	margin-block: 0 1rem;
+}
+
+.arnsmesu-lst-appeal__reasons dt,
+.arnsmesu-lst-complaint__reasons dt {
+	font-weight: 600;
+}
+
+.arnsmesu-lst-appeal__reasons dd,
+.arnsmesu-lst-complaint__reasons dd {
+	margin-block: 0 0.5rem;
+	margin-inline-start: 0;
+}
+
+.arnsmesu-lst-appeal__field > label,
+.arnsmesu-lst-complaint__field > label {
+	display: block;
+	margin-block-end: 0.25rem;
+	font-weight: 600;
+}
+
+.arnsmesu-lst-appeal__state,
+.arnsmesu-lst-appeal__redress,
+.arnsmesu-lst-complaint__state,
+.arnsmesu-lst-complaint__redress {
+	margin-block: 0 0.75rem;
+}
+
+/* The job application form and the complaint block. */
+
+.arnsmesu-lst-apply,
+.arnsmesu-lst-complaint {
+	margin-block: 2rem 0;
+	padding: 1rem;
+	border: 1px solid var(--arnsmesu-lst-report-line);
+	border-radius: 0.5rem;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-lst-apply__title,
+.arnsmesu-lst-complaint__title {
+	margin-block: 0 0.75rem;
+	font-size: 1.25rem;
+}
+
+.arnsmesu-lst-apply__intro,
+.arnsmesu-lst-apply__closed,
+.arnsmesu-lst-apply__external {
+	margin-block: 0 1rem;
+}
+
+.arnsmesu-lst-apply__form {
+	display: grid;
+	gap: 1rem;
+}
+
+.arnsmesu-lst-apply__form textarea.arnsmesu-lst-input {
+	min-block-size: 8rem;
+	resize: vertical;
+}
+
+.arnsmesu-lst-apply__form input[type="file"] {
+	max-inline-size: 100%;
+}
+
+.arnsmesu-lst-apply__actions {
+	margin: 0;
+}

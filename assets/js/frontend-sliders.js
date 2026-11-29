@@ -7,26 +7,65 @@
   const managedEvent = runtime.managedEvent;
   const managedObserver = runtime.managedObserver;
 
-  // A lazy image in a hidden slide only starts loading when its slide is shown, so the
-  // slide would appear empty for a moment. Once the slider is near the screen, the
-  // slides next to the active one load ahead. Returns the call that marks the active slide.
+  // The image of a hidden slide whose addresses wait in data-src, data-srcset and
+  // data-sizes (Pro VDX-P-278) gets them back, so the browser fetches it.
+  function wakeSlide(slide) {
+    slide.querySelectorAll("source[data-srcset], img[data-src], img[data-srcset]").forEach(function (element) {
+      ["sizes", "srcset", "src"].forEach(function (name) {
+        const value = element.getAttribute("data-" + name);
+        if (value === null) return;
+        element.setAttribute(name, value);
+        element.removeAttribute("data-" + name);
+      });
+    });
+  }
+
+  // The slides after the first keep their image addresses in data attributes, as
+  // Chrome fetches a lazy image of a hidden slide at page open. A slide gets its
+  // image just before it is shown; so that it does not appear empty for a moment,
+  // once the slider is near the screen the next slide's image comes after the page
+  // has loaded, and the previous slide's too when the visitor reaches for the
+  // slider: the pointer over it (a tap sends mouseenter before its click) or the
+  // focus in it. Returns the call that marks the active slide.
   function slidePreloader(root, slides) {
     let nearScreen = !("IntersectionObserver" in window);
+    let loaded = document.readyState === "complete";
+    let reached = false;
     let current = 0;
 
     function load(index) {
       const slide = slides[(index + slides.length) % slides.length];
-      const image = slide ? slide.querySelector('img[loading="lazy"]') : null;
+      if (!slide) return;
+      wakeSlide(slide);
+      const image = slide.querySelector('img[loading="lazy"]');
       if (image) image.loading = "eager";
     }
 
     function around(index) {
       current = index;
+      wakeSlide(slides[index]);
       if (!nearScreen) return;
-      load(index);
-      load(index + 1);
-      load(index - 1);
+      if (loaded || reached) {
+        load(index);
+        load(index + 1);
+      }
+      if (reached) load(index - 1);
     }
+
+    function reach() {
+      if (reached) return;
+      reached = true;
+      around(current);
+    }
+
+    if (!loaded) {
+      managedEvent(root, window, "load", function () {
+        loaded = true;
+        around(current);
+      });
+    }
+    managedEvent(root, root, "mouseenter", reach);
+    managedEvent(root, root, "focusin", reach);
 
     if (!nearScreen) {
       const observer = new IntersectionObserver(function (entries) {
@@ -190,6 +229,7 @@
     const prev = hero.querySelector(".arnsmesu-hero__arrow--prev");
     const next = hero.querySelector(".arnsmesu-hero__arrow--next");
     const dots = Array.from(hero.querySelectorAll(".arnsmesu-hero__dots button"));
+    const toggle = hero.querySelector(".arnsmesu-hero__toggle");
 
     let config = {};
     try {
@@ -203,6 +243,23 @@
     const motionQuery = window.matchMedia
       ? window.matchMedia("(prefers-reduced-motion: reduce)")
       : null;
+
+    // The visitor's choice on the play / pause button: "play", "pause" or none
+    // yet. Without a choice the autoplay runs unless the visitor prefers
+    // reduced motion; pressing play starts it then too.
+    let choice = "";
+
+    function playing() {
+      if (choice) return choice === "play";
+      return !(motionQuery && motionQuery.matches);
+    }
+
+    function renderToggle() {
+      if (!toggle) return;
+      const on = playing();
+      toggle.dataset.state = on ? "playing" : "paused";
+      toggle.setAttribute("aria-label", toggle.getAttribute(on ? "data-label-pause" : "data-label-play") || "");
+    }
     const preload = slidePreloader(hero, slides);
 
     // The slides glide to their places with the slide transition; the classes
@@ -284,9 +341,10 @@
     // The autoplay waits until the first load animation has ended.
     function restart() {
       window.clearInterval(timer);
+      renderToggle();
       if (
         config.autoplay &&
-        !(motionQuery && motionQuery.matches) &&
+        playing() &&
         !document.hidden &&
         introDone(hero)
       ) {
@@ -317,6 +375,14 @@
         restart();
       });
     });
+
+    // Play starts the autoplay at once, also while the pointer or the focus
+    // is on the hero; pause holds it until the visitor presses play.
+    if (toggle)
+      managedEvent(hero, toggle, "click", function () {
+        choice = playing() ? "pause" : "play";
+        restart();
+      });
 
     managedEvent(hero, hero, "keydown", function (event) {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;

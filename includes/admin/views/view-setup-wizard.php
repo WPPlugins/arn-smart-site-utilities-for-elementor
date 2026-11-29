@@ -25,10 +25,7 @@ $arnsmesu_is_step  = false !== $position;
 $arnsmesu_post_url = admin_url( 'admin-post.php' );
 $arnsmesu_field    = ARNSMESU_Setup_Wizard::FIELD;
 $arnsmesu_exit_url = admin_url( 'admin.php?page=' . ARNSMESU_Setup_Wizard::PARENT );
-$arnsmesu_profile  = $data['type_label'];
-if ( '' !== $arnsmesu_profile && '' !== $data['level_label'] ) {
-	$arnsmesu_profile .= ' · ' . $data['level_label'];
-}
+$arnsmesu_profile  = '' !== $data['type_label'] ? implode( ' · ', array_filter( array( $data['type_label'], $data['level_label'], $data['variant_label'] ), 'strlen' ) ) : '';
 // The Apply screen with a site type chosen: the engine has steps to run.
 $arnsmesu_can_run = 'apply' === $step && ! empty( $data['steps'] );
 ?>
@@ -124,20 +121,40 @@ $arnsmesu_can_run = 'apply' === $step && ! empty( $data['steps'] );
 				<?php elseif ( 'type' === $step ) : ?>
 					<h2><?php esc_html_e( 'What are you building?', 'arn-smart-site-utilities-for-elementor' ); ?></h2>
 					<p class="arnsmesu-setup__lead"><?php esc_html_e( 'Pick the closest match. You can change every feature later in ARN Utilities.', 'arn-smart-site-utilities-for-elementor' ); ?></p>
-					<div class="arnsmesu-setup__cards" role="radiogroup" aria-label="<?php esc_attr_e( 'Site type and level', 'arn-smart-site-utilities-for-elementor' ); ?>">
+					<div class="arnsmesu-setup__cards" role="group" aria-label="<?php esc_attr_e( 'Site type and level', 'arn-smart-site-utilities-for-elementor' ); ?>">
 						<?php
-						$arnsmesu_icons   = array(
-							'business' => 'dashicons-building',
-							'news'     => 'dashicons-media-document',
-							'store'    => 'dashicons-cart',
-						);
-						$arnsmesu_summary = array( '', '' );
+						$arnsmesu_summary = array( '', '', '' );
 						foreach ( $data['types'] as $arnsmesu_type => $arnsmesu_type_data ) :
+							// The sub-option of this card: the saved one on the saved type, the type's own choice ('') on the others.
+							$arnsmesu_variant = $arnsmesu_type === $data['type'] && isset( $arnsmesu_type_data['variants'][ $data['variant'] ] ) ? $data['variant'] : '';
+							$arnsmesu_suffix  = '' !== $arnsmesu_variant ? ' · ' . $arnsmesu_type_data['variants'][ $arnsmesu_variant ]['label'] : '';
+							$arnsmesu_card    = $data['cards'][ $arnsmesu_type ];
 							?>
 							<div class="arnsmesu-setup__card">
-								<div class="arnsmesu-setup__thumb" aria-hidden="true"><span class="dashicons <?php echo esc_attr( isset( $arnsmesu_icons[ $arnsmesu_type ] ) ? $arnsmesu_icons[ $arnsmesu_type ] : 'dashicons-admin-site' ); ?>"></span></div>
+								<?php if ( $arnsmesu_card['look'] ) : ?>
+									<?php // A sketch of the demo's home page in its own colours beside the icon (10-06). ?>
+									<div class="arnsmesu-setup__thumb has-demo" aria-hidden="true">
+										<svg class="arnsmesu-setup__sketch" viewBox="0 0 96 60" width="96" height="60" focusable="false">
+											<rect x="0.5" y="0.5" width="95" height="59" rx="5" fill="#fff" stroke="#e4e1dc"></rect>
+											<path d="M5 0.5h86a4.5 4.5 0 0 1 4.5 4.5v6h-95v-6A4.5 4.5 0 0 1 5 0.5z" fill="<?php echo esc_attr( $arnsmesu_card['look']['primary'] ); ?>"></path>
+											<rect x="8" y="18" width="40" height="5" rx="2" fill="<?php echo esc_attr( $arnsmesu_card['look']['primary'] ); ?>"></rect>
+											<rect x="8" y="27" width="30" height="3" rx="1.5" fill="#c3c4c7"></rect>
+											<rect x="8" y="34" width="18" height="6" rx="3" fill="<?php echo esc_attr( $arnsmesu_card['look']['accent'] ); ?>"></rect>
+											<rect x="56" y="16" width="32" height="24" rx="2" fill="<?php echo esc_attr( $arnsmesu_card['look']['accent'] ); ?>" fill-opacity="0.25"></rect>
+											<rect x="8" y="46" width="24" height="8" rx="2" fill="<?php echo esc_attr( $arnsmesu_card['look']['primary'] ); ?>" fill-opacity="0.15"></rect>
+											<rect x="36" y="46" width="24" height="8" rx="2" fill="<?php echo esc_attr( $arnsmesu_card['look']['primary'] ); ?>" fill-opacity="0.15"></rect>
+											<rect x="64" y="46" width="24" height="8" rx="2" fill="<?php echo esc_attr( $arnsmesu_card['look']['primary'] ); ?>" fill-opacity="0.15"></rect>
+										</svg>
+										<span class="dashicons <?php echo esc_attr( $arnsmesu_type_data['icon'] ); ?>"></span>
+									</div>
+								<?php else : ?>
+									<div class="arnsmesu-setup__thumb" aria-hidden="true"><span class="dashicons <?php echo esc_attr( $arnsmesu_type_data['icon'] ); ?>"></span></div>
+								<?php endif; ?>
 								<h3 id="arnsmesu-setup-type-<?php echo esc_attr( $arnsmesu_type ); ?>"><?php echo esc_html( $arnsmesu_type_data['label'] ); ?></h3>
 								<p><?php echo esc_html( $arnsmesu_type_data['desc'] ); ?></p>
+								<?php if ( '' !== $arnsmesu_card['demo_url'] ) : ?>
+									<p><a href="<?php echo esc_url( $arnsmesu_card['demo_url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'View demo', 'arn-smart-site-utilities-for-elementor' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'arn-smart-site-utilities-for-elementor' ); ?></span></a></p>
+								<?php endif; ?>
 								<div class="arnsmesu-setup__levels" role="group" aria-labelledby="arnsmesu-setup-type-<?php echo esc_attr( $arnsmesu_type ); ?>">
 									<?php
 									foreach ( $arnsmesu_type_data['levels'] as $arnsmesu_level => $arnsmesu_level_data ) :
@@ -152,16 +169,67 @@ $arnsmesu_can_run = 'apply' === $step && ! empty( $data['steps'] );
 											<?php
 											continue;
 										endif;
+										$arnsmesu_includes = $arnsmesu_card['includes'][ $arnsmesu_level ];
 										if ( $arnsmesu_value === $data['selected'] ) {
-											$arnsmesu_summary = array( $arnsmesu_title, $arnsmesu_level_data['summary'] );
+											$arnsmesu_summary = array( $arnsmesu_title . $arnsmesu_suffix, $arnsmesu_level_data['summary'], $arnsmesu_includes[ $arnsmesu_variant ] );
 										}
 										?>
 										<label class="arnsmesu-setup__level">
-											<input class="screen-reader-text" type="radio" name="<?php echo esc_attr( $arnsmesu_field ); ?>[profile]" value="<?php echo esc_attr( $arnsmesu_value ); ?>" data-title="<?php echo esc_attr( $arnsmesu_title ); ?>" data-summary="<?php echo esc_attr( $arnsmesu_level_data['summary'] ); ?>"<?php checked( $arnsmesu_value, $data['selected'] ); ?>>
+											<?php // What the level brings with each sub-option of the card ('' its own choice), for the summary row. ?>
+											<input class="screen-reader-text" type="radio" name="<?php echo esc_attr( $arnsmesu_field ); ?>[profile]" value="<?php echo esc_attr( $arnsmesu_value ); ?>" data-title="<?php echo esc_attr( $arnsmesu_title ); ?>" data-summary="<?php echo esc_attr( $arnsmesu_level_data['summary'] ); ?>" data-includes="<?php echo esc_attr( (string) wp_json_encode( $arnsmesu_includes ) ); ?>"<?php checked( $arnsmesu_value, $data['selected'] ); ?>>
 											<span><?php echo esc_html( $arnsmesu_level_data['label'] ); ?></span>
 										</label>
 									<?php endforeach; ?>
 								</div>
+								<?php if ( $arnsmesu_type_data['variants'] ) : ?>
+									<?php
+									// The sub-options of the type (ARNSMESU_Setup_Wizard_Types): its own choice first, then each variant in its order.
+									$arnsmesu_variants = array(
+										'' => array(
+											'label' => '' !== $arnsmesu_type_data['variant_label'] ? $arnsmesu_type_data['variant_label'] : __( 'General', 'arn-smart-site-utilities-for-elementor' ),
+											'desc'  => '',
+											'group' => $arnsmesu_type_data['variant_group'],
+										),
+									) + $arnsmesu_type_data['variants'];
+									// The choices of one group go together under its heading, where the first of them comes; choices without a group ('') have no heading.
+									$arnsmesu_groups = array();
+									foreach ( $arnsmesu_variants as $arnsmesu_variant_id => $arnsmesu_variant_data ) {
+										$arnsmesu_groups[ $arnsmesu_variant_data['group'] ][ $arnsmesu_variant_id ] = $arnsmesu_variant_data;
+									}
+									$arnsmesu_group_number = 0;
+									?>
+									<fieldset class="arnsmesu-setup__variants">
+										<legend class="arnsmesu-setup__variants-title"><?php echo esc_html( '' !== $arnsmesu_type_data['variants_legend'] ? $arnsmesu_type_data['variants_legend'] : __( 'Kind of site', 'arn-smart-site-utilities-for-elementor' ) ); ?></legend>
+										<?php foreach ( $arnsmesu_groups as $arnsmesu_group => $arnsmesu_group_variants ) : ?>
+											<?php
+											$arnsmesu_group_id = '';
+											if ( '' !== (string) $arnsmesu_group ) {
+												$arnsmesu_group_number++;
+												$arnsmesu_group_id = 'arnsmesu-setup-variant-group-' . $arnsmesu_type . '-' . $arnsmesu_group_number;
+											}
+											?>
+											<?php if ( '' !== $arnsmesu_group_id ) : ?>
+												<h4 class="arnsmesu-setup__variants-title" id="<?php echo esc_attr( $arnsmesu_group_id ); ?>"><?php echo esc_html( $arnsmesu_group ); ?></h4>
+											<?php endif; ?>
+											<div class="arnsmesu-setup__variant-options"<?php echo '' !== $arnsmesu_group_id ? ' role="group" aria-labelledby="' . esc_attr( $arnsmesu_group_id ) . '"' : ''; ?>>
+												<?php foreach ( $arnsmesu_group_variants as $arnsmesu_variant_id => $arnsmesu_variant_data ) : ?>
+													<?php $arnsmesu_desc_id = 'arnsmesu-setup-variant-' . $arnsmesu_type . '-' . $arnsmesu_variant_id; ?>
+													<label class="arnsmesu-setup__variant">
+														<input class="screen-reader-text" type="radio" name="<?php echo esc_attr( $arnsmesu_field . '[variant][' . $arnsmesu_type . ']' ); ?>" value="<?php echo esc_attr( $arnsmesu_variant_id ); ?>" data-title="<?php echo esc_attr( '' !== $arnsmesu_variant_id ? $arnsmesu_variant_data['label'] : '' ); ?>"<?php echo '' !== $arnsmesu_variant_data['desc'] ? ' aria-describedby="' . esc_attr( $arnsmesu_desc_id ) . '"' : ''; ?><?php checked( (string) $arnsmesu_variant_id, $arnsmesu_variant ); ?>>
+														<span><?php echo esc_html( $arnsmesu_variant_data['label'] ); ?></span>
+													</label>
+												<?php endforeach; ?>
+											</div>
+										<?php endforeach; ?>
+										<?php foreach ( $arnsmesu_groups as $arnsmesu_group_variants ) : ?>
+											<?php foreach ( $arnsmesu_group_variants as $arnsmesu_variant_id => $arnsmesu_variant_data ) : ?>
+												<?php if ( '' !== $arnsmesu_variant_data['desc'] ) : ?>
+													<span class="arnsmesu-setup__desc" id="<?php echo esc_attr( 'arnsmesu-setup-variant-' . $arnsmesu_type . '-' . $arnsmesu_variant_id ); ?>"><b><?php echo esc_html( $arnsmesu_variant_data['label'] ); ?>:</b> <?php echo esc_html( $arnsmesu_variant_data['desc'] ); ?></span>
+												<?php endif; ?>
+											<?php endforeach; ?>
+										<?php endforeach; ?>
+									</fieldset>
+								<?php endif; ?>
 							</div>
 						<?php endforeach; ?>
 					</div>
@@ -170,6 +238,7 @@ $arnsmesu_can_run = 'apply' === $step && ! empty( $data['steps'] );
 							<div>
 								<strong data-arnsmesu-setup-summary-title><?php echo esc_html( $arnsmesu_summary[0] ); ?></strong>
 								<span class="arnsmesu-setup__desc" data-arnsmesu-setup-summary><?php echo esc_html( $arnsmesu_summary[1] ); ?></span>
+								<span class="arnsmesu-setup__desc" data-arnsmesu-setup-includes><?php echo esc_html( $arnsmesu_summary[2] ); ?></span>
 							</div>
 						</div>
 					</div>
@@ -179,14 +248,7 @@ $arnsmesu_can_run = 'apply' === $step && ! empty( $data['steps'] );
 					</p>
 
 				<?php elseif ( 'plugins' === $step ) : ?>
-					<?php
-					$arnsmesu_titles = array(
-						'business' => __( 'Plugins for a business site', 'arn-smart-site-utilities-for-elementor' ),
-						'news'     => __( 'Plugins for a news site', 'arn-smart-site-utilities-for-elementor' ),
-						'store'    => __( 'Plugins for an online store', 'arn-smart-site-utilities-for-elementor' ),
-					);
-					?>
-					<h2><?php echo esc_html( isset( $arnsmesu_titles[ $data['type'] ] ) ? $arnsmesu_titles[ $data['type'] ] : __( 'Plugins for your site', 'arn-smart-site-utilities-for-elementor' ) ); ?></h2>
+					<h2><?php echo esc_html( $data['plugins_title'] ); ?></h2>
 					<p class="arnsmesu-setup__lead"><?php echo $data['plugins'] ? esc_html__( 'These are needed for the kind of site you picked.', 'arn-smart-site-utilities-for-elementor' ) : esc_html__( 'Nothing else is needed for this kind of site.', 'arn-smart-site-utilities-for-elementor' ); ?></p>
 					<div class="arnsmesu-setup__rows">
 						<div class="arnsmesu-setup__row">
@@ -375,6 +437,56 @@ $arnsmesu_can_run = 'apply' === $step && ! empty( $data['steps'] );
 							<label for="arnsmesu-setup-address"><?php esc_html_e( 'Address', 'arn-smart-site-utilities-for-elementor' ); ?> <span class="arnsmesu-setup__optional"><?php esc_html_e( '(optional)', 'arn-smart-site-utilities-for-elementor' ); ?></span></label>
 							<textarea id="arnsmesu-setup-address" rows="2" name="<?php echo esc_attr( $arnsmesu_name ); ?>[address]" autocomplete="street-address"><?php echo esc_textarea( $arnsmesu_company['address'] ); ?></textarea>
 						</div>
+						<div class="arnsmesu-setup__field is-wide">
+							<label for="arnsmesu-setup-hours"><?php esc_html_e( 'Working hours', 'arn-smart-site-utilities-for-elementor' ); ?> <span class="arnsmesu-setup__optional"><?php esc_html_e( '(optional)', 'arn-smart-site-utilities-for-elementor' ); ?></span></label>
+							<textarea id="arnsmesu-setup-hours" rows="3" name="<?php echo esc_attr( $arnsmesu_name ); ?>[hours]" aria-describedby="arnsmesu-setup-hours-hint"><?php echo esc_textarea( $arnsmesu_company['hours'] ); ?></textarea>
+							<span class="arnsmesu-setup__desc" id="arnsmesu-setup-hours-hint"><?php esc_html_e( 'One line per day or group of days, for example "Mon–Fri 9:00–18:00". Shown on the demo pages instead of their sample hours.', 'arn-smart-site-utilities-for-elementor' ); ?></span>
+						</div>
+					</div>
+					<h3 class="arnsmesu-setup__group-title"><?php esc_html_e( 'Site title and icon', 'arn-smart-site-utilities-for-elementor' ); ?></h3>
+					<div class="arnsmesu-setup__fields">
+						<div class="arnsmesu-setup__field">
+							<label for="arnsmesu-setup-site-title"><?php esc_html_e( 'Site title', 'arn-smart-site-utilities-for-elementor' ); ?></label>
+							<input id="arnsmesu-setup-site-title" type="text" name="<?php echo esc_attr( $arnsmesu_name ); ?>[site_title]" value="<?php echo esc_attr( $arnsmesu_company['site_title'] ); ?>">
+						</div>
+						<div class="arnsmesu-setup__field">
+							<label for="arnsmesu-setup-tagline"><?php esc_html_e( 'Tagline', 'arn-smart-site-utilities-for-elementor' ); ?> <span class="arnsmesu-setup__optional"><?php esc_html_e( '(optional)', 'arn-smart-site-utilities-for-elementor' ); ?></span></label>
+							<input id="arnsmesu-setup-tagline" type="text" name="<?php echo esc_attr( $arnsmesu_name ); ?>[tagline]" value="<?php echo esc_attr( $arnsmesu_company['tagline'] ); ?>"<?php echo $data['default_tagline'] ? ' aria-describedby="arnsmesu-setup-tagline-hint"' : ''; ?>>
+							<?php if ( $data['default_tagline'] ) : ?>
+								<span class="arnsmesu-setup__desc" id="arnsmesu-setup-tagline-hint"><?php esc_html_e( 'Left empty, WordPress\'s default tagline "Just another WordPress site" is removed.', 'arn-smart-site-utilities-for-elementor' ); ?></span>
+							<?php endif; ?>
+						</div>
+						<div class="arnsmesu-setup__field is-wide">
+							<label for="arnsmesu-setup-site-icon-choose"><?php esc_html_e( 'Site icon', 'arn-smart-site-utilities-for-elementor' ); ?> <span class="arnsmesu-setup__optional"><?php esc_html_e( '(optional)', 'arn-smart-site-utilities-for-elementor' ); ?></span></label>
+							<?php $arnsmesu_icon = '' !== $arnsmesu_company['site_icon'] ? (string) wp_get_attachment_image_url( (int) $arnsmesu_company['site_icon'], 'thumbnail' ) : ''; ?>
+							<div class="arnsmesu-setup__logo" data-arnsmesu-setup-icon>
+								<span class="arnsmesu-setup__logo-preview">
+									<img src="<?php echo esc_url( $arnsmesu_icon ); ?>" alt="" data-arnsmesu-setup-icon-image<?php echo '' === $arnsmesu_icon ? ' hidden' : ''; ?>>
+								</span>
+								<input type="hidden" name="<?php echo esc_attr( $arnsmesu_name ); ?>[site_icon]" value="<?php echo esc_attr( $arnsmesu_company['site_icon'] ); ?>" data-arnsmesu-setup-icon-id>
+								<button type="button" id="arnsmesu-setup-site-icon-choose" class="arnsmesu-setup__btn" data-arnsmesu-setup-icon-choose hidden aria-describedby="arnsmesu-setup-site-icon-hint"><?php esc_html_e( 'Choose from Media Library', 'arn-smart-site-utilities-for-elementor' ); ?></button>
+							</div>
+							<span class="arnsmesu-setup__desc" id="arnsmesu-setup-site-icon-hint"><?php esc_html_e( 'The small image in browser tabs and on phone home screens; a square image of at least 512 × 512 pixels. You can also set it in Appearance → Customize → Site Identity.', 'arn-smart-site-utilities-for-elementor' ); ?></span>
+						</div>
+					</div>
+					<h3 class="arnsmesu-setup__group-title"><?php esc_html_e( 'Social profiles', 'arn-smart-site-utilities-for-elementor' ); ?></h3>
+					<div class="arnsmesu-setup__fields">
+						<?php
+						$arnsmesu_networks = array(
+							'facebook'  => 'Facebook',
+							'instagram' => 'Instagram',
+							'linkedin'  => 'LinkedIn',
+							'x'         => 'X',
+							'youtube'   => 'YouTube',
+							'tiktok'    => 'TikTok',
+						);
+						foreach ( $arnsmesu_networks as $arnsmesu_network => $arnsmesu_network_label ) :
+							?>
+							<div class="arnsmesu-setup__field">
+								<label for="arnsmesu-setup-social-<?php echo esc_attr( $arnsmesu_network ); ?>"><?php echo esc_html( $arnsmesu_network_label ); ?></label>
+								<input id="arnsmesu-setup-social-<?php echo esc_attr( $arnsmesu_network ); ?>" type="url" dir="ltr" name="<?php echo esc_attr( $arnsmesu_name ); ?>[social_<?php echo esc_attr( $arnsmesu_network ); ?>]" value="<?php echo esc_attr( $arnsmesu_company[ 'social_' . $arnsmesu_network ] ); ?>" placeholder="https://">
+							</div>
+						<?php endforeach; ?>
 					</div>
 
 				<?php elseif ( 'apply' === $step && ! $arnsmesu_can_run ) : ?>
@@ -423,13 +535,36 @@ $arnsmesu_can_run = 'apply' === $step && ! empty( $data['steps'] );
 							if ( '' !== $arnsmesu_company['whatsapp'] ) {
 								$arnsmesu_phone_line[] = __( 'WhatsApp', 'arn-smart-site-utilities-for-elementor' );
 							}
+							$arnsmesu_more = array();
+							if ( '' !== $arnsmesu_company['hours'] ) {
+								$arnsmesu_more[] = __( 'working hours', 'arn-smart-site-utilities-for-elementor' );
+							}
+							$arnsmesu_social = count( array_filter( array_intersect_key( $arnsmesu_company, array_flip( array( 'social_facebook', 'social_instagram', 'social_linkedin', 'social_x', 'social_youtube', 'social_tiktok' ) ) ), 'strlen' ) );
+							if ( $arnsmesu_social ) {
+								/* translators: %d: number of social profiles. */
+								$arnsmesu_more[] = sprintf( _n( '%d social profile', '%d social profiles', $arnsmesu_social, 'arn-smart-site-utilities-for-elementor' ), $arnsmesu_social );
+							}
 							$arnsmesu_lines = array_filter(
 								array(
 									implode( ' · ', array_filter( $arnsmesu_name_line ) ),
 									implode( ' · ', array_filter( $arnsmesu_phone_line ) ),
 									$arnsmesu_company['email'],
+									implode( ' · ', $arnsmesu_more ),
 								)
 							);
+							if ( isset( $data['identity']['blogname'] ) ) {
+								/* translators: %s: the new site title. */
+								$arnsmesu_lines[] = sprintf( __( 'Site title: %s', 'arn-smart-site-utilities-for-elementor' ), $data['identity']['blogname'] );
+							}
+							if ( isset( $data['identity']['blogdescription'] ) ) {
+								$arnsmesu_lines[] = '' !== $data['identity']['blogdescription']
+									/* translators: %s: the new tagline. */
+									? sprintf( __( 'Tagline: %s', 'arn-smart-site-utilities-for-elementor' ), $data['identity']['blogdescription'] )
+									: __( 'WordPress\'s default tagline is removed.', 'arn-smart-site-utilities-for-elementor' );
+							}
+							if ( isset( $data['identity']['site_icon'] ) ) {
+								$arnsmesu_lines[] = __( 'New site icon', 'arn-smart-site-utilities-for-elementor' );
+							}
 							if ( $data['admin_email'] ) {
 								$arnsmesu_lines[] = __( "The administrator's e-mail address is removed from Company Data so it is not published.", 'arn-smart-site-utilities-for-elementor' );
 							}
@@ -460,12 +595,56 @@ $arnsmesu_can_run = 'apply' === $step && ! empty( $data['steps'] );
 							</span>
 						</label>
 					<?php endif; ?>
+					<?php if ( $data['demo_parts'] ) : ?>
+						<?php
+						// The parts of the site type's demo, each on its own (PZ-TF-02); the hidden field keeps the choice when none is ticked.
+						$arnsmesu_demo_boxes = array(
+							'pages'   => array( __( 'Install the demo pages', 'arn-smart-site-utilities-for-elementor' ), __( 'The demo\'s pages with their sections and its menus.', 'arn-smart-site-utilities-for-elementor' ) ),
+							'records' => array( __( 'Install the sample records', 'arn-smart-site-utilities-for-elementor' ), __( 'The listings, profiles and other records the demo pages show. Without them the lists on those pages stay empty until you add your own.', 'arn-smart-site-utilities-for-elementor' ) ),
+						);
+						?>
+						<input type="hidden" name="<?php echo esc_attr( $arnsmesu_field ); ?>[demo_scope][shown]" value="1">
+						<?php foreach ( $data['demo_parts'] as $arnsmesu_part ) : ?>
+							<label class="arnsmesu-setup__check">
+								<input class="screen-reader-text" type="checkbox" name="<?php echo esc_attr( $arnsmesu_field . '[demo_scope][' . $arnsmesu_part . ']' ); ?>" value="1"<?php checked( ! empty( $state['demo_scope'][ $arnsmesu_part ] ) ); ?>>
+								<span class="arnsmesu-setup__box" aria-hidden="true"></span>
+								<span>
+									<strong><?php echo esc_html( $arnsmesu_demo_boxes[ $arnsmesu_part ][0] ); ?></strong>
+									<span class="arnsmesu-setup__desc"><?php echo esc_html( $arnsmesu_demo_boxes[ $arnsmesu_part ][1] ); ?></span>
+								</span>
+							</label>
+						<?php endforeach; ?>
+					<?php endif; ?>
+					<?php $arnsmesu_warnings = array_filter( wp_list_pluck( $data['checks'], 'note' ), 'strlen' ); ?>
+					<?php // What the server and plugins bring: open while something may stop the apply (PZ-TF-02). ?>
+					<details class="arnsmesu-setup__checks"<?php echo $arnsmesu_warnings ? ' open' : ''; ?>>
+						<summary>
+							<?php
+							/* translators: %d: number of warnings. */
+							echo esc_html( $arnsmesu_warnings ? sprintf( _n( 'Before you apply: %d thing to check', 'Before you apply: %d things to check', count( $arnsmesu_warnings ), 'arn-smart-site-utilities-for-elementor' ), count( $arnsmesu_warnings ) ) : __( 'Before you apply: the server and plugins are ready', 'arn-smart-site-utilities-for-elementor' ) );
+							?>
+						</summary>
+						<div class="arnsmesu-setup__rows">
+							<?php foreach ( $data['checks'] as $arnsmesu_check ) : ?>
+								<div class="arnsmesu-setup__row">
+									<div>
+										<strong><?php echo esc_html( $arnsmesu_check['label'] ); ?></strong>
+										<?php if ( '' !== $arnsmesu_check['note'] ) : ?>
+											<span class="arnsmesu-setup__desc"><?php echo esc_html( $arnsmesu_check['note'] ); ?></span>
+										<?php endif; ?>
+									</div>
+									<span class="arnsmesu-setup__status is-<?php echo esc_attr( $arnsmesu_check['status'] ); ?>"><bdi><?php echo esc_html( $arnsmesu_check['value'] ); ?></bdi></span>
+								</div>
+							<?php endforeach; ?>
+						</div>
+					</details>
 					<div class="arnsmesu-setup__callout">
-						<?php echo wp_kses( __( 'A backup of your Site Utilities settings, theme site type, front page and menu locations is kept. <strong>Undo setup</strong> restores them and moves the pages and layouts created here to the Trash.', 'arn-smart-site-utilities-for-elementor' ), array( 'strong' => array() ) ); ?>
+						<?php echo wp_kses( __( 'A backup of your Site Utilities settings, theme site type, front page and menu locations is kept. <strong>Undo setup</strong> restores them and moves the pages and layouts created here to the Trash; pages, records and menus you change after the setup stay.', 'arn-smart-site-utilities-for-elementor' ), array( 'strong' => array() ) ); ?>
 					</div>
 					<ol class="arnsmesu-setup__run" data-arnsmesu-setup-run aria-live="polite" hidden></ol>
 					<div class="arnsmesu-setup__callout is-error" role="alert" data-arnsmesu-setup-error hidden>
 						<span data-arnsmesu-setup-error-text></span>
+						<button type="button" class="arnsmesu-setup__btn arnsmesu-setup__retry" data-arnsmesu-setup-retry hidden><?php esc_html_e( 'Try this step again', 'arn-smart-site-utilities-for-elementor' ); ?></button>
 						<a href="<?php echo esc_url( ARNSMESU_Setup_Wizard::url( 'undo' ) ); ?>" data-arnsmesu-setup-error-undo hidden><?php esc_html_e( 'Undo what was applied', 'arn-smart-site-utilities-for-elementor' ); ?></a>
 					</div>
 					<div class="arnsmesu-setup__callout is-warn" role="status" data-arnsmesu-setup-finished hidden>

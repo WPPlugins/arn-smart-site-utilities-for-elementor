@@ -1,0 +1,977 @@
+{
+  "demo": {
+    "id": "fitness-beauty-gym",
+    "site_type": "fitness-beauty",
+    "sub_option": "gym",
+    "title": "Gym and studio",
+    "brand": "Pellwick Studio",
+    "tagline": "Strength, yoga, pilates and boxing under one roof",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Pellwick Studio",
+    "email": "hello.pellwick@example.com",
+    "phone": "+1 555 0188",
+    "whatsapp": "",
+    "address": {
+      "street": "1427 Larkmoor Avenue, Suite 4",
+      "city": "Boise",
+      "region": "ID",
+      "postal_code": "83702",
+      "country": "US"
+    },
+    "map": {
+      "lat": 43.62,
+      "lng": -116.2,
+      "precision": "city centre, 2 decimals; does not point at a building"
+    },
+    "hours": [
+      {
+        "days": "Mon-Thu",
+        "open": "06:30",
+        "close": "21:00"
+      },
+      {
+        "days": "Fri",
+        "open": "06:30",
+        "close": "20:00"
+      },
+      {
+        "days": "Sat",
+        "open": "08:00",
+        "close": "14:00"
+      },
+      {
+        "days": "Sun",
+        "open": "09:00",
+        "close": "13:00"
+      }
+    ],
+    "access": [
+      "Step-free entrance from the parking lot side.",
+      "Changing rooms with lockers; bring your own padlock.",
+      "Bike racks by the front door."
+    ],
+    "resources": [
+      {
+        "key": "studio-one",
+        "label": "Studio One",
+        "capacity": 16
+      },
+      {
+        "key": "reformer-room",
+        "label": "Reformer Room",
+        "capacity": 6
+      },
+      {
+        "key": "strength-floor",
+        "label": "Strength Floor",
+        "capacity": 10
+      },
+      {
+        "key": "boxing-corner",
+        "label": "Boxing Corner",
+        "capacity": 12
+      }
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#0B6466",
+      "accent": "#D7F264"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#0B6466",
+      "design_color_secondary": "#16212B",
+      "design_color_accent": "#D7F264",
+      "design_color_heading": "#10181F",
+      "design_color_text": "#36414C",
+      "design_color_link": "",
+      "design_color_link_hover": "#10181F",
+      "design_color_muted": "#5A6572",
+      "design_color_border": "#D5DDE3",
+      "design_color_bg_light": "#F2F6F5",
+      "design_color_bg_dark": "#10181F"
+    }
+  },
+  "content_model": {
+    "types": [],
+    "taxonomies": []
+  },
+  "terms": {},
+  "profiles": [],
+  "records": [],
+  "forms": [
+    {
+      "id": "previsit",
+      "form_name": "Before your first class",
+      "heading": "Before your first class",
+      "description": "Three short questions so your coach can say hello and help you settle in. We do not ask for health details online.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "radio",
+          "label": "Have you trained in a studio like ours before?",
+          "name": "experience",
+          "required": true,
+          "options": [
+            "Yes",
+            "A little",
+            "No, this is new for me"
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Is there anything about your health, an injury or a pregnancy that you would like to talk through with your coach before class?",
+          "name": "talk_first",
+          "required": true,
+          "options": [
+            "Yes, I would like a quick word before class",
+            "No"
+          ]
+        },
+        {
+          "type": "acceptance",
+          "label": "I have read the studio policies and I will work at my own pace and stop if something does not feel right.",
+          "name": "studio_rules",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Pellwick Studio keeps these answers to prepare my first class, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "success_heading": "Thank you",
+      "success_message": "Your coach will see your answers before class. If you said yes to the health question, arrive five minutes early.",
+      "notify": "yes",
+      "email_to": "{company_email}"
+    },
+    {
+      "id": "contact",
+      "form_name": "Contact",
+      "heading": "Send us a message",
+      "description": "For questions about classes, training or your booking. To cancel a booking, use the link in your confirmation e-mail.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Pellwick Studio keeps this message to reply to me, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Message sent",
+      "success_message": "We reply within one working day.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "example_notice": true
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Pellwick Studio · Boise",
+            "heading": "Strength, yoga, pilates and boxing under one roof",
+            "description": "Small classes, coaches who learn your name and a timetable that starts at 6:45 am. Come for one class or make it part of your week.",
+            "button": "See the timetable",
+            "second_button": "Book a free studio intro"
+          },
+          "image": "fb-gym-hero"
+        },
+        {
+          "free_source": "new:timetable",
+          "texts": {
+            "heading": "Today at the studio",
+            "description": "Tap a class to see its time and how many spaces are left.",
+            "empty_today": "No classes today. See the full week.",
+            "link_text": "Full week"
+          },
+          "settings": {
+            "view": "today",
+            "max_rows": 6,
+            "link_page": "timetable",
+            "book_page": "book"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Ways to train",
+            "items": [
+              {
+                "title": "Group classes",
+                "text": "Eight class types from Slow Yoga to Boxing Fundamentals, for 6 to 16 people.",
+                "button": "See the classes"
+              },
+              {
+                "title": "Personal training",
+                "text": "One-to-one or with a friend. Your coach writes down every session so the next one starts where you left off.",
+                "button": "Book a session"
+              },
+              {
+                "title": "Reformer room",
+                "text": "Six reformers and a teacher who shows you the machine first. Start with a private session, then join a class.",
+                "button": "About the reformer"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "Your first visit",
+            "button": "Before your first class",
+            "steps": [
+              {
+                "title": "Book",
+                "text": "Choose a class on the timetable or a free studio intro. You get a confirmation e-mail with a link to cancel."
+              },
+              {
+                "title": "Tell us a little",
+                "text": "Answer three short questions before you come. No health details online; your coach asks in person if you want to talk."
+              },
+              {
+                "title": "Arrive ten minutes early",
+                "text": "Bring water and a towel. Mats, blocks and gloves are here."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "heading": "Coaches",
+            "description": "Four coaches, each with their own classes.",
+            "button": "Meet the coaches",
+            "members": [
+              {
+                "name": "Maren H.",
+                "role": "Strength coach",
+                "photo": "fb-portrait-maren"
+              },
+              {
+                "name": "Theo R.",
+                "role": "Boxing and conditioning coach",
+                "photo": "fb-portrait-theo"
+              },
+              {
+                "name": "Ayla K.",
+                "role": "Yoga teacher",
+                "photo": "fb-portrait-ayla"
+              },
+              {
+                "name": "Jonah P.",
+                "role": "Pilates teacher",
+                "photo": "fb-portrait-jonah"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-pricing-table",
+          "texts": {
+            "heading": "Prices at a glance",
+            "description": "Prices in USD. All prices are on the prices page.",
+            "plans": [
+              {
+                "name": "Single class",
+                "price": "25",
+                "period": "per class",
+                "button": "Book a class",
+                "features": [
+                  "Any group class except Reformer Pilates"
+                ]
+              },
+              {
+                "name": "Personal training",
+                "price": "95",
+                "period": "60 minutes",
+                "button": "Book a session",
+                "features": [
+                  "One to one",
+                  "Session notes kept by your coach"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Not sure where to start?",
+            "description": "Book a free 30-minute studio intro. We show you round, talk about what you would like to do and suggest two or three classes.",
+            "badge": "First visit",
+            "second_button": "Call the studio",
+            "button": "Book an intro"
+          }
+        }
+      ]
+    },
+    {
+      "key": "classes",
+      "slug": "classes",
+      "title": "Classes & Training",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "eyebrow": "Pellwick Studio",
+            "heading": "Classes & training",
+            "description": "Eight group classes, one-to-one sessions and a reformer room. Every class has a lighter option, so you can start where you are."
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "heading": "Group classes",
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "Strength Basics",
+                    "text": "Squats, hinges, presses and pulls with barbells, kettlebells and dumbbells. The coach sets the weights with you.",
+                    "details": "50 min · All levels"
+                  },
+                  {
+                    "title": "Conditioning Circuit",
+                    "text": "Timed stations with rowers, bikes, ropes and body-weight moves. Rest whenever you need to.",
+                    "details": "45 min · All levels"
+                  },
+                  {
+                    "title": "Vinyasa Flow",
+                    "text": "A flowing yoga class that links breath and movement, with easier and harder options for each pose.",
+                    "details": "60 min · Some yoga helps"
+                  },
+                  {
+                    "title": "Slow Yoga & Stretch",
+                    "text": "Longer holds, slower pace and plenty of props. A good first class if you are new to yoga.",
+                    "details": "60 min · Beginners welcome"
+                  },
+                  {
+                    "title": "Mobility Hour",
+                    "text": "Joint-by-joint movement and stretching on the mat. Short, calm and easy to fit before work.",
+                    "details": "45 min · All levels"
+                  },
+                  {
+                    "title": "Mat Pilates",
+                    "text": "Controlled movements on the mat, with small balls and bands. The teacher shows each exercise before you try it.",
+                    "details": "50 min · All levels"
+                  },
+                  {
+                    "title": "Reformer Pilates",
+                    "text": "Pilates on the reformer machine, six people per class. If you have not used a reformer before, book a private session first.",
+                    "details": "50 min · After one private session"
+                  },
+                  {
+                    "title": "Boxing Fundamentals",
+                    "text": "Stance, footwork and combinations on bags and pads. No sparring, no contact with other people.",
+                    "details": "60 min · All levels"
+                  }
+                ]
+              }
+            ],
+            "book": "See times"
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "groups": [
+              {
+                "title": "Personal training",
+                "text": "One-to-one sessions planned around the movements you want to learn. Your coach keeps notes from session to session.",
+                "cards": [
+                  {
+                    "title": "Studio intro",
+                    "text": "A short first visit: a walk round the studio, a chat about what you would like to do and a few easy movements.",
+                    "details": "30 min · No charge"
+                  },
+                  {
+                    "title": "Personal training, 60 minutes",
+                    "text": "One-to-one session planned around the movements you want to learn or practice. Your coach adjusts the plan as you go.",
+                    "details": "60 min · $95"
+                  },
+                  {
+                    "title": "Personal training, 30 minutes",
+                    "text": "A shorter session for checking technique or keeping a routine going between classes.",
+                    "details": "30 min · $55"
+                  }
+                ]
+              },
+              {
+                "title": "Private yoga and pilates",
+                "text": "Learn the basics at your own pace, or get to know the reformer before joining a class.",
+                "cards": [
+                  {
+                    "title": "Private yoga or mobility, 60 minutes",
+                    "text": "A one-to-one session to learn the basics at your own pace or work on the poses you find hard in class.",
+                    "details": "60 min · $90"
+                  }
+                ]
+              }
+            ],
+            "book": "Book"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Before you book",
+            "items": [
+              {
+                "q": "Do I need to be fit to join a class?",
+                "a": "No. Every class has a lighter option, and the coach shows it before each exercise."
+              },
+              {
+                "q": "What if a class is full?",
+                "a": "Full classes are marked \"Full\". Choose another time on the timetable."
+              },
+              {
+                "q": "Can I bring a friend?",
+                "a": "Yes, they book their own place."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "timetable",
+      "slug": "timetable",
+      "title": "Timetable",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Timetable",
+            "description": "Book up to 30 days ahead. Cancel up to 6 hours before the class starts from the link in your confirmation e-mail."
+          }
+        },
+        {
+          "free_source": "new:timetable",
+          "texts": {
+            "class_filter_label": "Class",
+            "all_classes": "All classes",
+            "spaces": "{n} spaces",
+            "full_text": "Full",
+            "dialog_button": "Book this class",
+            "dialog_payment": "Pays for one class.",
+            "screen_reader_row": "{class}, {day} {start} to {end}, {n} spaces left.",
+            "empty": "No classes match. Choose another class.",
+            "this_week": "This week",
+            "next_week": "Next week"
+          },
+          "settings": {
+            "view": "week",
+            "book_page": "book"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Good to know",
+            "button": "Studio policies",
+            "items": [
+              "Arrive ten minutes early for your first class.",
+              "Doors open 15 minutes before the first class of the day.",
+              "Late by more than ten minutes? Please wait for the next class; joining late is not safe in every class.",
+              {
+                "text": "Can't make it? Cancel from your confirmation e-mail up to 6 hours before."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "coaches",
+      "slug": "coaches",
+      "title": "Coaches",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Coaches",
+            "description": "Four coaches, each with their own classes. You can book personal training with Maren or Theo, private yoga with Ayla and private reformer sessions with Jonah."
+          }
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "button": "Book a time",
+            "members": [
+              {
+                "name": "Maren H.",
+                "role": "Strength coach",
+                "bio": "Maren runs Strength Basics and most of the personal training. She plans sessions in small steps and writes down what you lifted, so next time starts where you left off.",
+                "photo": "fb-portrait-maren"
+              },
+              {
+                "name": "Theo R.",
+                "role": "Boxing and conditioning coach",
+                "bio": "Theo teaches Boxing Fundamentals and the Conditioning Circuit. Pad work, footwork and combinations, with no sparring in any class.",
+                "photo": "fb-portrait-theo"
+              },
+              {
+                "name": "Ayla K.",
+                "role": "Yoga teacher",
+                "bio": "Ayla teaches Vinyasa Flow, Slow Yoga & Stretch and the Mobility Hour. Every class has an easier and a harder option for each pose.",
+                "photo": "fb-portrait-ayla"
+              },
+              {
+                "name": "Jonah P.",
+                "role": "Pilates teacher",
+                "bio": "Jonah teaches Mat Pilates and the reformer classes. New to the reformer? Book a private session first and he will show you how the machine works.",
+                "photo": "fb-portrait-jonah"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Teach at Pellwick",
+            "description": "We sometimes look for cover teachers. Send a short note about what you teach.",
+            "button": "Get in touch"
+          }
+        }
+      ]
+    },
+    {
+      "key": "book",
+      "slug": "book",
+      "title": "Book a Session",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Book a session",
+            "description": "Personal training, private yoga and reformer sessions, and the free studio intro. For group classes, use the timetable.",
+            "button": "Book a group class"
+          }
+        },
+        {
+          "free_source": "new:booking",
+          "texts": {
+            "button": "Confirm booking"
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Prefer to book by phone?",
+            "description": "Call the front desk on +1 555 0188 (staffed from 7:00)."
+          }
+        }
+      ]
+    },
+    {
+      "key": "prices",
+      "slug": "prices",
+      "title": "Prices",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Prices",
+            "description": "Pay for one class or one session at a time. No joining fee. Prices in USD; tax is added at checkout where it applies."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-pricing-table",
+          "texts": {
+            "heading": "Pay as you go",
+            "plans": [
+              {
+                "name": "Single class",
+                "price": "25",
+                "period": "per class",
+                "button": "Book a class",
+                "features": [
+                  "Any group class except Reformer Pilates"
+                ]
+              },
+              {
+                "name": "Single reformer class",
+                "price": "38",
+                "period": "per class",
+                "button": "See reformer times",
+                "features": [
+                  "One place in a Reformer Pilates class"
+                ]
+              },
+              {
+                "name": "Personal training",
+                "price": "95",
+                "period": "60 minutes (30 minutes: 55)",
+                "button": "Book a session",
+                "features": [
+                  "One to one"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions about paying",
+            "items": [
+              {
+                "q": "Do I pay when I book?",
+                "a": "Yes, for classes and sessions booked online."
+              },
+              {
+                "q": "Can I get a refund?",
+                "a": "If you cancel within the cancellation time, the payment goes back to your card. See the policies for details."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "before-your-visit",
+      "slug": "before-your-visit",
+      "title": "Before Your First Class",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Before your first class",
+            "description": "A few things to know, and three short questions for your coach."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "items": [
+              "Arrive ten minutes early. The front desk shows you the changing rooms and the room for your class.",
+              "Bring water and a towel. Mats, blocks, straps and boxing gloves are here.",
+              "Your coach will show an easier and a harder option for each exercise. Work at your own pace and stop if something does not feel right.",
+              "If you would like to talk about an injury or your health, tell your coach before class. You do not need to write it down online."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "previsit"
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "How we use your answers is explained in our Privacy Policy."
+          }
+        }
+      ]
+    },
+    {
+      "key": "policies",
+      "slug": "policies",
+      "title": "Studio Policies",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Studio policies",
+            "description": "The short version: book ahead, cancel early if you can't come, and work at your own pace."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Booking and cancelling",
+            "items": [
+              {
+                "q": "How far ahead can I book?",
+                "a": "Up to 30 days."
+              },
+              {
+                "q": "How do I cancel?",
+                "a": "From the link in your confirmation e-mail, up to 6 hours before the class."
+              },
+              {
+                "q": "What happens if I cancel later or do not come?",
+                "a": "A single paid class is not refunded after that time."
+              },
+              {
+                "q": "What if the studio cancels a class?",
+                "a": "We e-mail you and refund your payment in full."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "In the studio",
+            "items": [
+              "Wipe your mat and equipment after use.",
+              "Lockers are for the time you are here; bring your own padlock.",
+              "Under-16s can join classes marked \"All levels\" with a parent's permission.",
+              "Take part at your own pace. Your coach shows lighter options; stop if something does not feel right and tell your coach."
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Payments and refunds",
+            "body": "Payments are taken through our online shop. Refunds go back to the card you paid with, usually within a few working days, depending on your bank."
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Something not covered here?",
+            "button": "Contact us"
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Visit the studio",
+            "description": "Step-free entrance from the parking lot side. Bike racks by the front door. The front desk is staffed from 07:00. Class times are on the timetable."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image",
+          "texts": {},
+          "image": "fb-gym-reception"
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "contact"
+        }
+      ]
+    },
+    {
+      "key": "privacy",
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "free_source": "new:text-blocks",
+          "texts": {
+            "blocks": [
+              {
+                "heading": "Who we are",
+                "text": "Pellwick Studio, [legal name and registered address]. Contact: hello.pellwick@example.com."
+              },
+              {
+                "heading": "What we keep and why",
+                "items": [
+                  "Bookings: your name, e-mail, phone (if you give it), what you booked and when. We need this to hold your place and to contact you about it.",
+                  "Payments: handled by our online shop and payment provider. We do not see or keep your full card number.",
+                  "Before-your-visit answers: we ask only yes or no about your health. Details are talked through in person and not written down online.",
+                  "Messages: what you send through the contact form."
+                ]
+              },
+              {
+                "heading": "How long we keep it",
+                "items": [
+                  "Bookings and payments: [number] years, for our accounts.",
+                  "Contact messages: [number] months.",
+                  "Accounts: until you ask us to delete yours."
+                ]
+              },
+              {
+                "heading": "Photos",
+                "text": "We do not publish photos of members without their written permission."
+              },
+              {
+                "heading": "Your rights",
+                "text": "You can ask for a copy of your data, ask us to correct it or delete it. Use the request form [link to the WordPress personal data request page] or write to us. We reply within [number] days."
+              },
+              {
+                "heading": "Changes",
+                "text": "We update this notice when what we do changes. Last updated: [date]."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Classes & Training",
+        "link": {
+          "page": "classes"
+        }
+      },
+      {
+        "label": "Timetable",
+        "link": {
+          "page": "timetable"
+        }
+      },
+      {
+        "label": "Coaches",
+        "link": {
+          "page": "coaches"
+        }
+      },
+      {
+        "label": "Prices",
+        "link": {
+          "page": "prices"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Book a Class",
+        "link": {
+          "page": "timetable"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Timetable",
+        "link": {
+          "page": "timetable"
+        }
+      },
+      {
+        "label": "Prices",
+        "link": {
+          "page": "prices"
+        }
+      },
+      {
+        "label": "Before Your First Class",
+        "link": {
+          "page": "before-your-visit"
+        }
+      },
+      {
+        "label": "Studio Policies",
+        "link": {
+          "page": "policies"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "page": "privacy"
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "fb-gym-hero",
+      "kind": "hero",
+      "pack_path": "fitness-beauty-gym/fb-gym-hero.webp",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "id": "fb-gym-reception",
+      "kind": "wide",
+      "pack_path": "fitness-beauty-gym/fb-gym-reception.webp",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "fb-portrait-maren",
+      "kind": "portrait",
+      "pack_path": "fitness-beauty-gym/fb-portrait-maren.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "fb-portrait-theo",
+      "kind": "portrait",
+      "pack_path": "fitness-beauty-gym/fb-portrait-theo.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "fb-portrait-ayla",
+      "kind": "portrait",
+      "pack_path": "fitness-beauty-gym/fb-portrait-ayla.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "fb-portrait-jonah",
+      "kind": "portrait",
+      "pack_path": "fitness-beauty-gym/fb-portrait-jonah.webp",
+      "width": 400,
+      "height": 400
+    }
+  ],
+  "user_decisions": [
+    "Example texts (response times, cancellation and no-show rules, deposit and refund terms) stay. The wizard inserts it as an editable sample with an \"Example: edit before publishing\" notice; sections and products that carry it have \"example_notice\": true. It is not a promise of the product."
+  ]
+}

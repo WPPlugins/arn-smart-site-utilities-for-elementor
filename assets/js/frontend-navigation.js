@@ -64,13 +64,20 @@
 			item.classList.add("is-open");
 			button.setAttribute("aria-expanded", "true");
 			answer.hidden = false;
+			// The opened answer tells the widgets inside it that they are shown
+			// (lifecycle contentShown, event "arnsmesu:content-shown"), after the animation.
 			if (duration !== 0) {
 				answer.style.height = "0px";
 				requestAnimationFrame(function () {
 					answer.style.transition = "height " + duration + "ms ease";
 					answer.style.height = answer.scrollHeight + "px";
 				});
-				timers.set(item, window.setTimeout(function () { clearAnimation(item, answer); }, duration));
+				timers.set(item, window.setTimeout(function () {
+					clearAnimation(item, answer);
+					runtime.contentShown(answer, "faq");
+				}, duration));
+			} else {
+				runtime.contentShown(answer, "faq");
 			}
 			if (deepLink && updateHash && item.id && window.history && window.history.replaceState) {
 				window.history.replaceState(null, "", "#" + item.id);

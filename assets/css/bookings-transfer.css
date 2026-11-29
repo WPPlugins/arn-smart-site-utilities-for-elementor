@@ -1,0 +1,261 @@
+/*
+ * Transfer booking form (templates/bookings/transfer-booking.php): the trip's
+ * places, date and time in rows that wrap, the passengers, the route's price,
+ * then the details. Colors come from the theme's design colors
+ * (--vendix-color-*) with fallbacks; logical properties keep the form right in
+ * RTL. Nothing is wider than its column: below 480px every row stacks, so a
+ * phone never scrolls sideways. Loaded only on a page with the widget.
+ */
+
+.arnsmesu-transfer {
+	--arnsmesu-transfer-gap: 16px;
+	--arnsmesu-transfer-radius: 8px;
+	--arnsmesu-transfer-border: var(--vendix-color-border, #d6dae1);
+	--arnsmesu-transfer-text: var(--vendix-color-text, #1f2933);
+	--arnsmesu-transfer-muted: var(--vendix-color-muted, #5f6b7a);
+	--arnsmesu-transfer-accent: var(--vendix-color-primary, #d71920);
+	--arnsmesu-transfer-danger: var(--vendix-color-danger, #c62828);
+	--arnsmesu-transfer-surface: var(--vendix-color-bg-light, #f6f7f9);
+	/* The white of the fields keeps dark text, also where a dark Design System palette makes the
+	   page's text light. */
+	--arnsmesu-transfer-paper: #fff;
+	--arnsmesu-transfer-ink: #1f2933;
+	box-sizing: border-box;
+	max-width: 720px;
+	color: var(--arnsmesu-transfer-text);
+}
+
+.arnsmesu-transfer *,
+.arnsmesu-transfer *::before,
+.arnsmesu-transfer *::after {
+	box-sizing: inherit;
+}
+
+.arnsmesu-transfer__heading {
+	margin: 0 0 var(--arnsmesu-transfer-gap);
+	color: var(--vendix-color-heading, inherit);
+}
+
+.arnsmesu-transfer__noscript,
+.arnsmesu-transfer-missing {
+	margin: 0 0 var(--arnsmesu-transfer-gap);
+	padding: 12px 14px;
+	border: 1px solid var(--arnsmesu-transfer-border);
+	border-radius: var(--arnsmesu-transfer-radius);
+}
+
+/* Fields ------------------------------------------------------------------------ */
+
+.arnsmesu-transfer__group {
+	min-width: 0;
+	margin: 0 0 var(--arnsmesu-transfer-gap);
+	padding: 0;
+	border: 0;
+}
+
+.arnsmesu-transfer__legend {
+	margin: 0 0 10px;
+	padding: 0;
+	font-weight: 700;
+	font-size: 1.05em;
+	color: var(--vendix-color-heading, inherit);
+}
+
+/* Two or more fields side by side; their error line under them all. */
+.arnsmesu-transfer__row {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 12px;
+	margin-block-end: 12px;
+}
+
+.arnsmesu-transfer__row[hidden],
+.arnsmesu-transfer__lines[hidden],
+.arnsmesu-transfer__total[hidden],
+.arnsmesu-transfer__error[hidden],
+.arnsmesu-transfer__form[hidden],
+.arnsmesu-transfer__done[hidden] {
+	display: none;
+}
+
+.arnsmesu-transfer__row .arnsmesu-transfer__field {
+	flex: 1 1 160px;
+	margin-block-end: 0;
+}
+
+.arnsmesu-transfer__field {
+	min-width: 0;
+	margin-block-end: 12px;
+}
+
+.arnsmesu-transfer__label {
+	display: block;
+	margin: 0 0 6px;
+	font-weight: 600;
+	font-size: 0.95em;
+}
+
+.arnsmesu-transfer__required {
+	color: var(--arnsmesu-transfer-danger);
+}
+
+.arnsmesu-transfer__control {
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 12px;
+	border: 1px solid var(--arnsmesu-transfer-border);
+	border-radius: var(--arnsmesu-transfer-radius);
+	background: var(--arnsmesu-transfer-paper);
+	color: var(--arnsmesu-transfer-ink);
+	font: inherit;
+}
+
+textarea.arnsmesu-transfer__control {
+	min-height: 88px;
+	resize: vertical;
+}
+
+.arnsmesu-transfer__help,
+.arnsmesu-transfer__note {
+	margin: 4px 0 0;
+	font-size: 0.875em;
+	color: var(--arnsmesu-transfer-muted);
+}
+
+.arnsmesu-transfer__note {
+	margin: 0 0 10px;
+}
+
+.arnsmesu-transfer__error {
+	flex-basis: 100%;
+	margin: 4px 0 0;
+	font-size: 0.875em;
+	color: var(--arnsmesu-transfer-danger);
+}
+
+.is-error .arnsmesu-transfer__control {
+	border-color: var(--arnsmesu-transfer-danger);
+}
+
+.arnsmesu-transfer__field--check {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: start;
+	column-gap: 10px;
+}
+
+.arnsmesu-transfer__field--check .arnsmesu-transfer__help,
+.arnsmesu-transfer__field--check .arnsmesu-transfer__error {
+	grid-column: 2;
+}
+
+.arnsmesu-transfer__check {
+	width: 20px;
+	height: 20px;
+	margin: 2px 0 0;
+	accent-color: var(--arnsmesu-transfer-accent);
+}
+
+/* Price ------------------------------------------------------------------------- */
+
+.arnsmesu-transfer__price {
+	margin-block-start: 12px;
+	padding: 12px 14px;
+	border-radius: var(--arnsmesu-transfer-radius);
+	background: var(--arnsmesu-transfer-surface);
+}
+
+.arnsmesu-transfer__lines {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 4px 12px;
+	margin: 0 0 8px;
+}
+
+.arnsmesu-transfer__lines dt {
+	margin: 0;
+}
+
+.arnsmesu-transfer__lines dd {
+	margin: 0;
+	text-align: end;
+	white-space: nowrap;
+}
+
+.arnsmesu-transfer__total {
+	margin: 0;
+	font-weight: 700;
+	font-size: 1.1em;
+}
+
+/* Sending ----------------------------------------------------------------------- */
+
+.arnsmesu-transfer__submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 12px 24px;
+	border: 0;
+	border-radius: var(--arnsmesu-transfer-radius);
+	background: var(--arnsmesu-transfer-accent);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.arnsmesu-transfer__submit:disabled {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+.arnsmesu-transfer__control:focus-visible,
+.arnsmesu-transfer__check:focus-visible,
+.arnsmesu-transfer__submit:focus-visible,
+.arnsmesu-transfer__done:focus-visible {
+	outline: 2px solid var(--arnsmesu-transfer-accent);
+	outline-offset: 2px;
+}
+
+.arnsmesu-transfer__status {
+	min-height: 1.5em;
+	margin: 0;
+	color: var(--arnsmesu-transfer-muted);
+}
+
+/* The honeypot: out of sight and out of the keyboard order, still in the form. */
+.arnsmesu-transfer__trap {
+	position: absolute;
+	inset-inline-start: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.arnsmesu-transfer__done {
+	padding: var(--arnsmesu-transfer-gap);
+	border: 1px solid var(--arnsmesu-transfer-border);
+	border-radius: var(--arnsmesu-transfer-radius);
+	background: var(--arnsmesu-transfer-surface);
+}
+
+.arnsmesu-transfer__done p {
+	margin: 0 0 8px;
+}
+
+.arnsmesu-transfer__done-title {
+	font-weight: 700;
+	font-size: 1.1em;
+}
+
+@media (max-width: 480px) {
+	.arnsmesu-transfer__row .arnsmesu-transfer__field {
+		flex-basis: 100%;
+		margin-block-end: 12px;
+	}
+
+	.arnsmesu-transfer__submit {
+		width: 100%;
+	}
+}

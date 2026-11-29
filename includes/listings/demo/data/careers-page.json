@@ -1,0 +1,1099 @@
+{
+  "demo": {
+    "id": "careers-page",
+    "site_type": "jobs",
+    "sub_option": "careers",
+    "title": "Company careers page",
+    "brand": "Halvard Outdoor Co.",
+    "tagline": "Careers at an outdoor gear maker in Salt Lake City",
+    "locale": "en_US",
+    "currency": "USD",
+    "units": {}
+  },
+  "company": {
+    "name": "Halvard Outdoor Co.",
+    "email": "careers.halvard@example.com",
+    "phone": "+1 555 0180",
+    "whatsapp": "",
+    "address": {
+      "street": "1875 Kestwell Avenue",
+      "city": "Salt Lake City",
+      "region": "UT",
+      "postal_code": "84104",
+      "country": "US"
+    },
+    "map": {
+      "lat": 40.76,
+      "lng": -111.89,
+      "precision": "city centre, 2 decimals"
+    },
+    "hours": [
+      {
+        "days": "Mon-Fri",
+        "open": "08:30",
+        "close": "17:00"
+      }
+    ],
+    "sites": [
+      {
+        "name": "Head office and design studio",
+        "city": "Salt Lake City",
+        "region": "UT"
+      },
+      {
+        "name": "Warehouse",
+        "city": "Salt Lake City",
+        "region": "UT"
+      },
+      {
+        "name": "Ogden store",
+        "city": "Ogden",
+        "region": "UT"
+      },
+      {
+        "name": "Provo store",
+        "city": "Provo",
+        "region": "UT"
+      },
+      {
+        "name": "Boise store",
+        "city": "Boise",
+        "region": "ID"
+      }
+    ]
+  },
+  "listing_settings": {
+    "submission": {
+      "employers": false
+    },
+    "expiry_days": 45,
+    "report_link": "off",
+    "resume_retention": "deleted when the candidate asks or by hand; the consent text says so",
+    "jobposting_schema": true,
+    "rss": "/jobs/feed/"
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#2f5d50",
+      "accent": "#d99a2b"
+    },
+    "font_pair": "poppins",
+    "design_tokens": {
+      "design_color_primary": "#2f5d50",
+      "design_color_secondary": "#3b3a36",
+      "design_color_accent": "#d99a2b",
+      "design_color_heading": "#1f2a26",
+      "design_color_text": "#3c4743",
+      "design_color_link": "",
+      "design_color_link_hover": "",
+      "design_color_muted": "#5f6964",
+      "design_color_border": "#e2e4df",
+      "design_color_bg_light": "#f6f6f2",
+      "design_color_bg_dark": "#1f2a26"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "jb_job",
+        "plural": "Jobs",
+        "singular": "Job"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "jb_department",
+        "plural": "Departments",
+        "singular": "Department",
+        "types": [
+          "jb_job"
+        ],
+        "filter": "select"
+      },
+      {
+        "key": "jb_job_type",
+        "plural": "Job Types",
+        "singular": "Job Type",
+        "types": [
+          "jb_job"
+        ],
+        "filter": "multi"
+      },
+      {
+        "key": "jb_location",
+        "plural": "Job Locations",
+        "singular": "Job Location",
+        "types": [
+          "jb_job"
+        ],
+        "filter": "select"
+      }
+    ]
+  },
+  "terms": {
+    "jb_department": [
+      {
+        "name": "Retail Stores",
+        "slug": "retail-stores",
+        "description": "Help customers choose gear and keep our stores running."
+      },
+      {
+        "name": "Warehouse and Fulfillment",
+        "slug": "warehouse-fulfillment",
+        "description": "Receive, store, pick and ship every order."
+      },
+      {
+        "name": "Product and Design",
+        "slug": "product-design",
+        "description": "Design, test and improve our packs, tents and apparel."
+      },
+      {
+        "name": "Customer Care",
+        "slug": "customer-care",
+        "description": "Answer questions and sort out orders and repairs."
+      },
+      {
+        "name": "Technology",
+        "slug": "technology",
+        "description": "Build and run our online store and internal tools."
+      },
+      {
+        "name": "Marketing",
+        "slug": "marketing",
+        "description": "Tell people what we make and why."
+      }
+    ],
+    "jb_job_type": [
+      {
+        "name": "Full-time",
+        "slug": "full-time"
+      },
+      {
+        "name": "Part-time",
+        "slug": "part-time"
+      },
+      {
+        "name": "Seasonal",
+        "slug": "seasonal"
+      }
+    ],
+    "jb_location": [
+      {
+        "name": "Utah",
+        "slug": "utah"
+      },
+      {
+        "name": "Salt Lake City",
+        "slug": "salt-lake-city",
+        "parent": "utah"
+      },
+      {
+        "name": "Ogden",
+        "slug": "ogden",
+        "parent": "utah"
+      },
+      {
+        "name": "Provo",
+        "slug": "provo",
+        "parent": "utah"
+      },
+      {
+        "name": "Idaho",
+        "slug": "idaho"
+      },
+      {
+        "name": "Boise",
+        "slug": "boise",
+        "parent": "idaho"
+      },
+      {
+        "name": "Remote (US)",
+        "slug": "remote-us"
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "h01",
+      "type": "jb_job",
+      "title": "Retail Sales Associate, Ogden Store",
+      "slug": "retail-sales-associate-ogden",
+      "excerpt": "Part-time, evenings and weekends. Help customers find the right gear.",
+      "content": "Help customers choose packs, tents, footwear and clothing, run the till and keep the shop floor tidy. We train you on our products in your first weeks.\n\nAbout 20 to 28 hours a week, including evenings and weekends.",
+      "terms": {
+        "jb_department": [
+          "retail-stores"
+        ],
+        "jb_job_type": [
+          "part-time"
+        ],
+        "jb_location": [
+          "ogden"
+        ]
+      },
+      "fields": {
+        "jb_workplace": "onsite",
+        "jb_salary_min": 16.5,
+        "jb_salary_max": 18.5,
+        "jb_salary_unit": "HOUR",
+        "jb_salary_visible": "1",
+        "jb_responsibilities": "Advise customers on gear\nRun the till and handle returns\nRestock and tidy the shop floor",
+        "jb_requirements": "Interest in hiking, camping or climbing\nAvailable on weekends",
+        "jb_benefits": "Staff discount on our products\nPaid time off for part-time staff",
+        "jb_city": "Ogden",
+        "jb_region": "UT",
+        "jb_postal": "84401",
+        "jb_filled": ""
+      },
+      "dates": {
+        "posted_days_ago": 3,
+        "expires_in_days": 42
+      }
+    },
+    {
+      "id": "h02",
+      "type": "jb_job",
+      "title": "Store Supervisor, Provo",
+      "slug": "store-supervisor-provo",
+      "excerpt": "Run shifts, coach a small team and keep the store ready for customers.",
+      "content": "Lead shifts in our Provo store: open and close, plan breaks, coach new team members and handle tricky customer questions.\n\nYou report to the store manager and cover for them on their days off.",
+      "terms": {
+        "jb_department": [
+          "retail-stores"
+        ],
+        "jb_job_type": [
+          "full-time"
+        ],
+        "jb_location": [
+          "provo"
+        ]
+      },
+      "fields": {
+        "jb_workplace": "onsite",
+        "jb_salary_min": 21,
+        "jb_salary_max": 24,
+        "jb_salary_unit": "HOUR",
+        "jb_salary_visible": "1",
+        "jb_responsibilities": "Open and close the store\nPlan the shift and breaks\nCoach new team members",
+        "jb_requirements": "One year leading shifts in retail or hospitality",
+        "jb_benefits": "Health, dental and vision insurance\nStaff discount\nPaid time off",
+        "jb_city": "Provo",
+        "jb_region": "UT",
+        "jb_postal": "84601",
+        "jb_filled": ""
+      },
+      "dates": {
+        "posted_days_ago": 6,
+        "expires_in_days": 39
+      }
+    },
+    {
+      "id": "h03",
+      "type": "jb_job",
+      "title": "Warehouse Picker and Packer",
+      "slug": "warehouse-picker-packer",
+      "excerpt": "Day shift at our Salt Lake City warehouse.",
+      "content": "Pick online orders, pack them with care and get them ready for the carriers. You will also receive deliveries and put stock away.\n\nMonday to Friday, 7:00 to 15:30.",
+      "terms": {
+        "jb_department": [
+          "warehouse-fulfillment"
+        ],
+        "jb_job_type": [
+          "full-time"
+        ],
+        "jb_location": [
+          "salt-lake-city"
+        ]
+      },
+      "fields": {
+        "jb_workplace": "onsite",
+        "jb_salary_min": 18.5,
+        "jb_salary_max": 20.5,
+        "jb_salary_unit": "HOUR",
+        "jb_salary_visible": "1",
+        "jb_responsibilities": "Pick and pack online orders\nReceive and put away stock\nKeep the warehouse safe and tidy",
+        "jb_requirements": "Able to lift up to 40 lb\nCareful with details",
+        "jb_benefits": "Health, dental and vision insurance\nStaff discount\n401(k)",
+        "jb_city": "Salt Lake City",
+        "jb_region": "UT",
+        "jb_postal": "84104",
+        "jb_filled": ""
+      },
+      "dates": {
+        "posted_days_ago": 2,
+        "expires_in_days": 43
+      }
+    },
+    {
+      "id": "h04",
+      "type": "jb_job",
+      "title": "Inventory Control Lead",
+      "slug": "inventory-control-lead",
+      "excerpt": "Keep stock counts accurate across the warehouse and three stores.",
+      "content": "Plan cycle counts, investigate stock differences and work with buyers and store managers so the numbers in our system match the shelves.",
+      "terms": {
+        "jb_department": [
+          "warehouse-fulfillment"
+        ],
+        "jb_job_type": [
+          "full-time"
+        ],
+        "jb_location": [
+          "salt-lake-city"
+        ]
+      },
+      "fields": {
+        "jb_workplace": "onsite",
+        "jb_salary_min": 54000,
+        "jb_salary_max": 62000,
+        "jb_salary_unit": "YEAR",
+        "jb_salary_visible": "1",
+        "jb_responsibilities": "Plan and run cycle counts\nInvestigate stock differences\nTrain staff on stock procedures",
+        "jb_requirements": "Two years in inventory or warehouse operations\nGood spreadsheet skills",
+        "jb_benefits": "Health, dental and vision insurance\n401(k) with match\nPaid time off",
+        "jb_city": "Salt Lake City",
+        "jb_region": "UT",
+        "jb_postal": "84104",
+        "jb_filled": ""
+      },
+      "dates": {
+        "posted_days_ago": 10,
+        "expires_in_days": 35
+      }
+    },
+    {
+      "id": "h05",
+      "type": "jb_job",
+      "title": "Apparel Technical Designer",
+      "slug": "apparel-technical-designer",
+      "excerpt": "Turn designs into tech packs and fit them with our factories. Hybrid.",
+      "content": "Create tech packs, grade specs and fit comments for our outdoor apparel, and work with our factory partners through sampling.\n\nHybrid: three days a week in the Salt Lake City design studio.",
+      "terms": {
+        "jb_department": [
+          "product-design"
+        ],
+        "jb_job_type": [
+          "full-time"
+        ],
+        "jb_location": [
+          "salt-lake-city"
+        ]
+      },
+      "fields": {
+        "jb_workplace": "hybrid",
+        "jb_salary_min": 72000,
+        "jb_salary_max": 85000,
+        "jb_salary_unit": "YEAR",
+        "jb_salary_visible": "1",
+        "jb_responsibilities": "Write tech packs and grade specs\nRun fit sessions\nTrack samples with factories",
+        "jb_requirements": "Three years in technical design for apparel\nPattern and fit knowledge",
+        "jb_benefits": "Health, dental and vision insurance\nGear testing days\n401(k) with match",
+        "jb_city": "Salt Lake City",
+        "jb_region": "UT",
+        "jb_postal": "84104",
+        "jb_filled": ""
+      },
+      "dates": {
+        "posted_days_ago": 8,
+        "expires_in_days": 37
+      }
+    },
+    {
+      "id": "h06",
+      "type": "jb_job",
+      "title": "Customer Care Specialist (Remote)",
+      "slug": "customer-care-specialist-remote",
+      "excerpt": "Help customers by e-mail, chat and phone from anywhere in the US.",
+      "content": "Answer questions about orders, sizing and repairs by e-mail, chat and phone. You will arrange warranty repairs with our repair partner and keep customers updated.\n\nShifts between 7:00 and 19:00 Mountain time.",
+      "terms": {
+        "jb_department": [
+          "customer-care"
+        ],
+        "jb_job_type": [
+          "full-time"
+        ],
+        "jb_location": [
+          "remote-us"
+        ]
+      },
+      "fields": {
+        "jb_workplace": "remote",
+        "jb_remote_region": "United States",
+        "jb_salary_min": 41000,
+        "jb_salary_max": 46000,
+        "jb_salary_unit": "YEAR",
+        "jb_salary_visible": "1",
+        "jb_responsibilities": "Answer customer questions\nArrange repairs and returns\nNote common problems for the product team",
+        "jb_requirements": "One year of customer service\nQuiet place to work and a reliable internet connection",
+        "jb_benefits": "Health, dental and vision insurance\nHome office allowance\nStaff discount",
+        "jb_filled": ""
+      },
+      "dates": {
+        "posted_days_ago": 1,
+        "expires_in_days": 44
+      }
+    },
+    {
+      "id": "h07",
+      "type": "jb_job",
+      "title": "Front-End Developer",
+      "slug": "front-end-developer",
+      "excerpt": "Work on our online store: speed, accessibility and checkout. Hybrid or remote.",
+      "content": "Improve our online store: page speed, accessibility and the checkout. You will build components, review code and work closely with design and customer care.\n\nHybrid in Salt Lake City or remote in the US.",
+      "terms": {
+        "jb_department": [
+          "technology"
+        ],
+        "jb_job_type": [
+          "full-time"
+        ],
+        "jb_location": [
+          "salt-lake-city",
+          "remote-us"
+        ]
+      },
+      "fields": {
+        "jb_workplace": "hybrid",
+        "jb_remote_region": "United States",
+        "jb_salary_min": 98000,
+        "jb_salary_max": 118000,
+        "jb_salary_unit": "YEAR",
+        "jb_salary_visible": "1",
+        "jb_responsibilities": "Build and maintain store components\nImprove page speed and accessibility\nReview code",
+        "jb_requirements": "Three years of front-end development\nKnowledge of accessible HTML and CSS",
+        "jb_benefits": "Health, dental and vision insurance\nLearning budget\n401(k) with match",
+        "jb_city": "Salt Lake City",
+        "jb_region": "UT",
+        "jb_postal": "84104",
+        "jb_filled": ""
+      },
+      "dates": {
+        "posted_days_ago": 5,
+        "expires_in_days": 40
+      }
+    },
+    {
+      "id": "h08",
+      "type": "jb_job",
+      "title": "Seasonal Bike Technician, Boise Store",
+      "slug": "seasonal-bike-technician-boise",
+      "excerpt": "Spring and summer season in our Boise store workshop.",
+      "content": "Service and repair bikes in our Boise store workshop during the busy season: tune-ups, wheel truing, brake bleeds and new bike builds.\n\nSeasonal role from March to September.",
+      "terms": {
+        "jb_department": [
+          "retail-stores"
+        ],
+        "jb_job_type": [
+          "seasonal"
+        ],
+        "jb_location": [
+          "boise"
+        ]
+      },
+      "fields": {
+        "jb_workplace": "onsite",
+        "jb_salary_min": 19,
+        "jb_salary_max": 23,
+        "jb_salary_unit": "HOUR",
+        "jb_salary_visible": "1",
+        "jb_responsibilities": "Tune-ups and repairs\nNew bike builds\nExplain work to customers",
+        "jb_requirements": "Bike workshop experience\nOwn basic tools are a plus",
+        "jb_benefits": "Staff discount\nEnd-of-season bonus",
+        "jb_city": "Boise",
+        "jb_region": "ID",
+        "jb_postal": "83702",
+        "jb_filled": ""
+      },
+      "dates": {
+        "posted_days_ago": 4,
+        "expires_in_days": 41
+      }
+    },
+    {
+      "id": "h09",
+      "type": "jb_job",
+      "title": "Content Marketing Coordinator",
+      "slug": "content-marketing-coordinator",
+      "excerpt": "Plan and write gear guides, e-mails and product stories. Hybrid.",
+      "content": "Plan and write gear guides, product stories and e-mails with our designers and store teams. You will keep the content calendar and look after product photos.\n\nThis position has been filled.",
+      "terms": {
+        "jb_department": [
+          "marketing"
+        ],
+        "jb_job_type": [
+          "full-time"
+        ],
+        "jb_location": [
+          "salt-lake-city"
+        ]
+      },
+      "fields": {
+        "jb_workplace": "hybrid",
+        "jb_salary_min": 52000,
+        "jb_salary_max": 58000,
+        "jb_salary_unit": "YEAR",
+        "jb_salary_visible": "1",
+        "jb_city": "Salt Lake City",
+        "jb_region": "UT",
+        "jb_postal": "84104",
+        "jb_filled": "1"
+      },
+      "dates": {
+        "posted_days_ago": 30,
+        "expires_in_days": 15
+      }
+    }
+  ],
+  "woo_products": [],
+  "forms": [
+    {
+      "id": "job-application",
+      "template": "contact",
+      "form_name": "Job application",
+      "heading": "Apply for this job",
+      "description": "Your application goes to the Halvard hiring team. Only the team and site administrators can open your resume.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "First name",
+          "name": "first_name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "text",
+          "label": "Last name",
+          "name": "last_name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "tel",
+          "label": "Phone (optional)",
+          "name": "phone",
+          "required": false,
+          "width": "50"
+        },
+        {
+          "type": "file",
+          "label": "Resume (PDF or Word, up to 5 MB)",
+          "name": "resume",
+          "required": true,
+          "accept": ".pdf,.doc,.docx",
+          "max_mb": 5,
+          "storage": "protected"
+        },
+        {
+          "type": "textarea",
+          "label": "Why this job? (optional)",
+          "name": "cover_letter",
+          "required": false
+        },
+        {
+          "type": "hidden",
+          "label": "Job",
+          "name": "job",
+          "hidden_source": "page_title"
+        },
+        {
+          "type": "hidden",
+          "label": "Job address",
+          "name": "job_url",
+          "hidden_source": "page_url"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Halvard Outdoor Co. stores my application and resume to assess it. I can ask for a copy or for deletion at any time.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send application",
+      "success_heading": "Thank you for applying",
+      "success_message": "We read every application and reply by e-mail.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "email_subject": "New application: {field:job}",
+      "autoreply": "yes"
+    },
+    {
+      "id": "open-application",
+      "template": "contact",
+      "form_name": "Open application",
+      "heading": "No role for you right now?",
+      "description": "Send an open application and tell us which team you would like to join.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "First name",
+          "name": "first_name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "text",
+          "label": "Last name",
+          "name": "last_name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true
+        },
+        {
+          "type": "select",
+          "label": "Team",
+          "name": "team",
+          "required": true,
+          "options": [
+            "Retail Stores",
+            "Warehouse and Fulfillment",
+            "Product and Design",
+            "Customer Care",
+            "Technology",
+            "Marketing"
+          ]
+        },
+        {
+          "type": "file",
+          "label": "Resume (PDF or Word, up to 5 MB)",
+          "name": "resume",
+          "required": true,
+          "accept": ".pdf,.doc,.docx",
+          "max_mb": 5,
+          "storage": "protected"
+        },
+        {
+          "type": "textarea",
+          "label": "A few words about you",
+          "name": "message",
+          "required": false
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Halvard Outdoor Co. stores my open application and resume. I can ask for a copy or for deletion at any time.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "yes"
+    },
+    {
+      "id": "data-request",
+      "template": "contact",
+      "form_name": "Applicant data request",
+      "heading": "Ask for your data or its deletion",
+      "description": "We confirm the request by e-mail before we act on it.",
+      "fields": [
+        {
+          "type": "email",
+          "label": "E-mail used in your application",
+          "name": "email",
+          "required": true
+        },
+        {
+          "type": "radio",
+          "label": "Request",
+          "name": "request",
+          "required": true,
+          "options": [
+            "Send me a copy of my data",
+            "Delete my data"
+          ]
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Halvard Outdoor Co. uses my e-mail address to confirm and carry out this request.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send request",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "yes"
+    }
+  ],
+  "pages": [
+    {
+      "key": "careers",
+      "slug": "careers",
+      "title": "Careers",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Careers at Halvard",
+            "heading": "Make gear for people who go outside",
+            "description": "We design, sell and repair outdoor gear from Salt Lake City, with stores in Ogden, Provo and Boise.",
+            "button": "See open positions",
+            "second_button": "How we hire"
+          },
+          "background_image": "hc-hero"
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "What we offer",
+            "items": [
+              {
+                "title": "Pay on every job ad",
+                "text": "Each role shows its pay range."
+              },
+              {
+                "title": "Health cover",
+                "text": "Health, dental and vision insurance for full-time staff."
+              },
+              {
+                "title": "Gear testing days",
+                "text": "Paid days outside to test what we make."
+              },
+              {
+                "title": "Staff discount",
+                "text": "On everything we sell."
+              },
+              {
+                "title": "Time off",
+                "text": "Paid time off from the first month, part-time staff included."
+              },
+              {
+                "title": "Repairs, not waste",
+                "text": "Our repair desk keeps gear in use; staff learn repairs too."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:term-cards",
+          "texts": {
+            "heading": "Our teams"
+          },
+          "settings": {
+            "taxonomy": "jb_department",
+            "show": [
+              "name",
+              "description",
+              "open jobs (live count)"
+            ],
+            "icons": true
+          }
+        },
+        {
+          "free_source": "new:listing-results",
+          "texts": {
+            "heading": "Open positions",
+            "button": "All open positions"
+          },
+          "settings": {
+            "post_type": "jb_job",
+            "filters": [
+              [
+                "vendix:jb_filled",
+                "empty",
+                ""
+              ]
+            ],
+            "order_by": "date",
+            "per_page": 6,
+            "layout": "list",
+            "item_template": "listing-item:jb_job"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How we hire",
+            "steps": [
+              {
+                "title": "Apply",
+                "text": "Send your resume with the form on the job page."
+              },
+              {
+                "title": "First call",
+                "text": "A 20-minute call with the hiring team."
+              },
+              {
+                "title": "Meet the team",
+                "text": "A practical task or a store visit, depending on the role."
+              },
+              {
+                "title": "Offer",
+                "text": "We reply to every candidate who reaches this stage."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "open-application",
+          "texts": {}
+        }
+      ]
+    },
+    {
+      "key": "open-positions",
+      "slug": "open-positions",
+      "title": "Open Positions",
+      "sections": [
+        {
+          "free_source": "new:listing-results",
+          "texts": {
+            "heading": "Open positions",
+            "empty": "No open positions match. Try another team or send an open application."
+          },
+          "settings": {
+            "post_type": "jb_job",
+            "hide_filled": true,
+            "views": [
+              "list"
+            ],
+            "filters": [
+              "keyword",
+              "jb_department",
+              "jb_location",
+              "jb_job_type",
+              "jb_workplace"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "life-at-halvard",
+      "slug": "life-at-halvard",
+      "title": "Life at Halvard",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "In the stores",
+            "description": "Our stores are small, with a repair corner and staff who use the gear they sell.",
+            "items": [
+              "Product training in your first weeks",
+              "Shifts planned two weeks ahead"
+            ]
+          },
+          "image": "hc-store"
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "In the warehouse",
+            "description": "One warehouse ships every online order and restocks the stores.",
+            "items": [
+              "Day shifts, Monday to Friday",
+              "Safety training before you start"
+            ]
+          },
+          "image": "hc-warehouse"
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "In the design studio",
+            "description": "Designers, pattern makers and the repair team share one studio in Salt Lake City.",
+            "items": [
+              "Hybrid work for studio roles",
+              "Gear testing days outside"
+            ]
+          },
+          "image": "hc-studio"
+        }
+      ]
+    },
+    {
+      "key": "faq",
+      "slug": "careers-faq",
+      "title": "Careers FAQ",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions from candidates",
+            "items": [
+              {
+                "q": "Can I apply for more than one job?",
+                "a": "Yes. Apply to each job you are interested in."
+              },
+              {
+                "q": "Do I need an account?",
+                "a": "No. Applying works without an account."
+              },
+              {
+                "q": "How long does it take?",
+                "a": "It depends on the role; the job page shows the closing date."
+              },
+              {
+                "q": "I need an adjustment for the interview.",
+                "a": "Tell us in the application or by e-mail and we will arrange it."
+              },
+              {
+                "q": "Can you sponsor a work visa?",
+                "a": "Each job says if sponsorship is possible; if it does not say, ask us before applying."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "candidate-privacy",
+      "slug": "candidate-privacy",
+      "title": "Candidate Privacy",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Your application data",
+            "items": [
+              {
+                "q": "What do we keep?",
+                "a": "The details in the form, your resume and any notes the hiring team adds."
+              },
+              {
+                "q": "Who can see it?",
+                "a": "The hiring team for the role and the site administrators. Resumes are not in a public folder."
+              },
+              {
+                "q": "How long do we keep it?",
+                "a": "Until the role is filled and for as long as you agree we may contact you about other roles; you can ask for deletion at any time."
+              },
+              {
+                "q": "How do I get a copy or delete it?",
+                "a": "Use the form below. We confirm by e-mail first."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "data-request",
+          "texts": {}
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Open Positions",
+        "link": {
+          "page": "open-positions"
+        }
+      },
+      {
+        "label": "Life at Halvard",
+        "link": {
+          "page": "life-at-halvard"
+        }
+      },
+      {
+        "label": "How We Hire",
+        "link": {
+          "page_anchor": [
+            "careers",
+            "how-we-hire"
+          ]
+        }
+      },
+      {
+        "label": "FAQ",
+        "link": {
+          "page": "faq"
+        }
+      },
+      {
+        "label": "Apply",
+        "link": {
+          "page": "open-positions"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Open Positions",
+        "link": {
+          "page": "open-positions"
+        }
+      },
+      {
+        "label": "Candidate Privacy",
+        "link": {
+          "page": "candidate-privacy"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "privacy_page": true
+        }
+      },
+      {
+        "label": "Jobs RSS Feed",
+        "link": {
+          "url": "/jobs/feed/"
+        }
+      }
+    ]
+  },
+  "media": {
+    "pack": {
+      "name": "vendix-demo-media-careers-page",
+      "root": "careers-page/",
+      "manifest": "manifest.json"
+    }
+  },
+  "images": [
+    {
+      "id": "hc-hero",
+      "kind": "hero_wide",
+      "pack_path": "careers-page/hc-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Mountain trail at morning with two hikers seen from behind carrying packs"
+    },
+    {
+      "id": "hc-store",
+      "kind": "hero_split",
+      "pack_path": "careers-page/hc-store.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Small outdoor gear store interior with packs on a wall and a repair corner"
+    },
+    {
+      "id": "hc-warehouse",
+      "kind": "hero_split",
+      "pack_path": "careers-page/hc-warehouse.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Clean warehouse aisle with boxed orders on a packing table"
+    },
+    {
+      "id": "hc-studio",
+      "kind": "studio_library",
+      "pack_path": "careers-page/hc-studio.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Calm studio room with two desks"
+    }
+  ],
+  "user_decisions": [
+    "\"We read every application\" and similar replies stay. Example text kept by user decision 2026-11-23: the wizard inserts it as an editable sample with an \"Example: edit before publishing\" notice; it is not a promise of the product."
+  ]
+}

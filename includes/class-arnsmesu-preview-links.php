@@ -185,7 +185,7 @@ final class ARNSMESU_Preview_Links {
 	}
 
 	private static function hash( $token ) {
-		return hash_hmac( 'sha256', $token, wp_salt( 'auth' ) );
+		return ARNSMESU_Site_Key::hash( 'preview-link', $token );
 	}
 
 	public static function ajax() {

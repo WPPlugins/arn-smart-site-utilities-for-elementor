@@ -1,0 +1,141 @@
+/*
+ * ARN Smart Site Utilities education: the "Course details" and "Instructor details" boxes of the
+ * edit screens and the Education screen (after admin.css, whose header, panels, fields and notices
+ * it uses). Logical properties, so right-to-left screens mirror.
+ */
+
+.arnsmesu-ed-editor fieldset {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.arnsmesu-ed-editor legend {
+	padding: 0 4px;
+	font-weight: 600;
+}
+
+.arnsmesu-ed-editor label,
+.arnsmesu-ed-intake-form label {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 4px;
+	max-width: 100%;
+	margin-block: 0 12px;
+	margin-inline: 0 16px;
+	vertical-align: top;
+}
+
+.arnsmesu-ed-editor label.arnsmesu-ed-check {
+	flex-direction: row;
+	align-items: flex-start;
+}
+
+.arnsmesu-ed-checks {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 0 12px;
+}
+
+.arnsmesu-ed-intake-form .arnsmesu-ed-wide {
+	display: flex;
+	width: 100%;
+}
+
+.arnsmesu-ed-intake-form p.arnsmesu-ed-wide {
+	flex-direction: row;
+	gap: 8px;
+}
+
+.arnsmesu-ed-filters form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+}
+
+.arnsmesu-ed-filters label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.arnsmesu-ed-table-wrap {
+	overflow-x: auto;
+}
+
+.arnsmesu-ed-list td {
+	vertical-align: top;
+}
+
+.arnsmesu-ed-badge {
+	display: inline-block;
+	padding: 0 6px;
+	border-radius: 3px;
+	background: #f0f0f1;
+	font-size: 12px;
+}
+
+.arnsmesu-ed-badge.is-active {
+	background: #edfaef;
+	color: #00450c;
+}
+
+.arnsmesu-ed-badge.is-cancelled,
+.arnsmesu-ed-badge.is-expired {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.arnsmesu-ed-actions form {
+	display: inline-block;
+	margin-block: 0 4px;
+	margin-inline: 0 4px;
+}
+
+.arnsmesu-ed-actions .button {
+	margin-block: 0 4px;
+}
+
+.arnsmesu-ed-pages {
+	margin-top: 12px;
+}
+
+.arnsmesu-ed-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 16px 0;
+	padding: 6px;
+	border: 1px solid var(--arnsmesu-line, #dfe3e7);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.arnsmesu-ed-tabs__item {
+	padding: 8px 14px;
+	border-radius: 8px;
+	color: var(--arnsmesu-ink, #16202a);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.arnsmesu-ed-tabs__item:hover,
+.arnsmesu-ed-tabs__item:focus {
+	background: #f6f7f7;
+	color: var(--arnsmesu-ink, #16202a);
+}
+
+.arnsmesu-ed-tabs__item[aria-current="page"] {
+	background: var(--arnsmesu-orange, #ff8a00);
+	color: #fff;
+}
+
+.arnsmesu-ed-card {
+	margin-bottom: 16px;
+}
+
+.arnsmesu-ed-card h2 {
+	margin-top: 0;
+}

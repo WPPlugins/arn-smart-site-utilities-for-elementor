@@ -1,0 +1,165 @@
+/* Menu & Orders (VDX-F-080 f1a): the "Menu" tab of the product screen, Products → Menu and Products → Import menu. */
+
+.arnsmesu-dn-product .arnsmesu-dn-may-contain {
+	margin: 0;
+	padding: 12px;
+	border: 0;
+}
+
+.arnsmesu-dn-product .arnsmesu-dn-may-contain legend {
+	padding: 0;
+	font-weight: 600;
+}
+
+.arnsmesu-dn-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-inline-end: 16px;
+	line-height: 2;
+}
+
+.arnsmesu-dn-editor {
+	padding: 12px;
+}
+
+.arnsmesu-dn-editor-title {
+	margin: 0 0 8px;
+	font-size: 14px;
+}
+
+.arnsmesu-dn-group-row {
+	margin: 0 0 16px;
+	padding: 12px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #ffffff;
+}
+
+.arnsmesu-dn-group-row legend {
+	padding-inline: 4px;
+	font-weight: 600;
+}
+
+.arnsmesu-dn-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin: 0 0 8px;
+}
+
+.arnsmesu-dn-row label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.arnsmesu-dn-choices input[type="text"] {
+	inline-size: 100%;
+}
+
+.arnsmesu-dn-choices select[multiple] {
+	min-inline-size: 140px;
+}
+
+.arnsmesu-dn-choice-actions,
+.arnsmesu-dn-row-actions {
+	white-space: nowrap;
+}
+
+.arnsmesu-dn-row-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0 0;
+}
+
+/* Products → Menu ---------------------------------------------------------------- */
+
+.arnsmesu-dn-admin-menu {
+	margin-block: 24px;
+	padding: 16px;
+	border: 1px solid #c3c4c7;
+	background: #ffffff;
+}
+
+.arnsmesu-dn-admin-section {
+	margin-block-start: 16px;
+}
+
+.arnsmesu-dn-admin-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-block-end: 8px;
+}
+
+.arnsmesu-dn-admin-head h2,
+.arnsmesu-dn-admin-head h3 {
+	margin: 0;
+	margin-inline-end: 8px;
+}
+
+.arnsmesu-dn-arrow {
+	min-inline-size: 32px;
+}
+
+.arnsmesu-dn-arrows {
+	white-space: nowrap;
+}
+
+.arnsmesu-dn-soldout[aria-pressed="true"] {
+	border-color: #b32d2e;
+	background: #b32d2e;
+	color: #ffffff;
+}
+
+.arnsmesu-dn-admin-status {
+	color: #50575e;
+}
+
+/* The dishes of a menu keep their columns; on a phone the table scrolls sideways inside the card (its hidden button texts too). */
+.arnsmesu-dn-admin-scroll {
+	position: relative;
+	overflow-x: auto;
+}
+
+.arnsmesu-dn-admin-items {
+	min-inline-size: 560px;
+}
+
+/* The QR code of the menu: a card like the menus under it; the 480 px code fits a phone screen. */
+.arnsmesu-dn-admin-qr {
+	margin-block: 24px;
+	padding: 16px;
+	border: 1px solid #c3c4c7;
+	background: #ffffff;
+}
+
+.arnsmesu-dn-admin-qr h2 {
+	margin-block-start: 0;
+}
+
+.arnsmesu-dn-admin-qr svg {
+	display: block;
+	inline-size: min(100%, 240px);
+	block-size: auto;
+	border: 1px solid #dcdcde;
+}
+
+.arnsmesu-dn-admin-qr code {
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-dn-admin-qr .button {
+	margin-block-end: 4px;
+}
+
+/* Products → Import menu: the file field and the long choices fit a phone. */
+.arnsmesu-dn-import select,
+.arnsmesu-dn-import input[type="file"] {
+	max-inline-size: 100%;
+}

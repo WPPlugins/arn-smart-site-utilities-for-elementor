@@ -1,0 +1,31 @@
+.arnsmesu-commerce-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block: 12px;
+}
+
+.arnsmesu-commerce-status__item {
+    padding: 5px 10px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    color: inherit;
+    font-size: 0.875em;
+    line-height: 1.5;
+}
+
+.arnsmesu-commerce-portfolio-card {
+    padding: 16px;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+}
+
+.arnsmesu-commerce-portfolio-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.arnsmesu-commerce-portfolio-card h3 {
+    margin-block: 12px;
+}

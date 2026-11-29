@@ -309,11 +309,14 @@ final class ARNSMESU_HF {
 		return $post_id;
 	}
 
-	/** Every layout of a type (published and drafts), newest first. */
-	public static function layouts( $type = '' ) {
+	/**
+	 * Every layout of a type, newest first: published and drafts, or those in the
+	 * Trash ($status 'trash', the Trash view of the list, VDX-P-231 #5).
+	 */
+	public static function layouts( $type = '', $status = '' ) {
 		$args = array(
 			'post_type'      => self::POST_TYPE,
-			'post_status'    => array( 'publish', 'draft' ),
+			'post_status'    => 'trash' === $status ? array( 'trash' ) : array( 'publish', 'draft' ),
 			'posts_per_page' => 200,
 			// Newest edit first; within the same second the newer post wins.
 			'orderby'        => array(

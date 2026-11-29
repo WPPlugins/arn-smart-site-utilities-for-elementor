@@ -4,6 +4,10 @@
  *
  * No license, no ARN server, no automatic fallback between engines, providers or models.
  *
+ * On a multisite network (1.0.8) the network administrator can give one AI connection to chosen sites. The site's own
+ * stored settings (settings(), changed only through update()) are then kept as they are; requests, readiness, prices
+ * and monthly limits use the effective settings (effective()), whose connection fields come from the network.
+ *
  * @package ARN_Free_AI
  */
 
@@ -11,10 +15,16 @@ defined( 'ABSPATH' ) || exit;
 
 final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- Shared ARN Free AI library: every ARN Free plugin bundles the same copy and only the newest one loads, so the name must be identical in all of them.
 
-	const VERSION      = '1.0.6';
-	const OPTION       = 'arn_free_ai_settings';
-	const TEST_PRODUCT = 'settings';
-	const MAX_MESSAGES = 50;
+	const VERSION        = '1.0.8';
+	const OPTION         = 'arn_free_ai_settings';
+	const NETWORK_OPTION = 'arn_free_ai_network';
+	const TEST_PRODUCT   = 'settings';
+	const MAX_MESSAGES   = 50;
+
+	/**
+	 * The connection fields of the settings: the part a network can share with its sites (1.0.8).
+	 */
+	const CONNECTION = array( 'engine', 'text_provider', 'image_provider', 'providers', 'prices', 'limits' );
 
 	/**
 	 * Settings read once per request.
@@ -24,12 +34,21 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 	private static $settings = null;
 
 	/**
-	 * Default settings.
+	 * Network sharing record read once per request (1.0.8, multisite only).
+	 *
+	 * @var array|null
+	 */
+	private static $network = null;
+
+	/**
+	 * Default settings. An empty engine means that no engine was chosen yet (see engine()); "off" is the
+	 * administrator's choice to send no AI requests (1.0.7). "format" marks settings written by 1.0.7 or later.
 	 *
 	 * @return array
 	 */
 	public static function defaults() {
 		return array(
+			'format'         => 2,
 			'engine'         => '',
 			'engine_origin'  => '',
 			'text_provider'  => '',
@@ -47,28 +66,150 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 	}
 
 	/**
-	 * Current settings.
+	 * The site's own stored settings. update(), the migration and the move of old keys work on these; requests use
+	 * effective().
 	 *
 	 * @return array
 	 */
 	public static function settings() {
 		if ( null === self::$settings ) {
-			$stored         = get_option( self::OPTION, array() );
-			self::$settings = array_merge( self::defaults(), is_array( $stored ) ? $stored : array() );
+			$stored = get_option( self::OPTION, array() );
+			$stored = is_array( $stored ) ? $stored : array();
+			// Up to 1.0.6 the "Off" choice was stored as an empty engine. Saved settings of those versions with an
+			// empty engine keep it as "off", so the default engine of 1.0.7 does not turn AI on where it was off.
+			if ( ! isset( $stored['format'] ) && '' === (string) ( $stored['engine'] ?? '' ) && '' !== (string) ( $stored['revision'] ?? '' ) ) {
+				$stored['engine'] = 'off';
+			}
+			self::$settings = array_merge( self::defaults(), $stored );
 		}
 
 		return self::$settings;
 	}
 
 	/**
-	 * Forgets the settings read in this request (after a save).
+	 * The settings requests use (1.0.8): the site's own settings, or, while the network shares its connection with
+	 * this site, the site's settings with the connection fields of the network ("engine_origin" counts as empty).
+	 * "products", "migrated", the revision and the site's usage table stay the site's own.
+	 *
+	 * @return array
 	 */
-	public static function forget() {
-		self::$settings = null;
+	public static function effective() {
+		$settings = self::settings();
+		if ( ! self::shared() ) {
+			return $settings;
+		}
+
+		$settings                  = array_merge( $settings, self::network()['config'] );
+		$settings['engine_origin'] = '';
+
+		return $settings;
 	}
 
 	/**
-	 * Changes the settings under a database lock and gives them a new revision.
+	 * Whether this site uses the AI connection of the network administrator (1.0.8): sharing is on and the site is
+	 * on the network's list. Always false on a single site, which never reads the network option.
+	 *
+	 * @return bool
+	 */
+	public static function shared() {
+		if ( ! is_multisite() ) {
+			return false;
+		}
+
+		$network = self::network();
+
+		return $network['enabled'] && in_array( get_current_blog_id(), $network['sites'], true );
+	}
+
+	/**
+	 * The network sharing record of the current network (1.0.8): format, enabled, sites (IDs given the connection),
+	 * config (the connection fields, in the shape of the site settings, marked with the "network" scope so that their
+	 * keys open only with the network key) and revision. Read once per request from the network options cache; on a
+	 * single site the defaults, without reading anything.
+	 *
+	 * @return array
+	 */
+	public static function network() {
+		if ( null === self::$network ) {
+			$stored = is_multisite() ? get_network_option( null, self::NETWORK_OPTION, array() ) : array();
+			$stored = is_array( $stored ) ? $stored : array();
+			$config = is_array( $stored['config'] ?? null ) ? $stored['config'] : array();
+
+			self::$network = array(
+				'format'   => 1,
+				'enabled'  => ! empty( $stored['enabled'] ),
+				'sites'    => self::site_ids( $stored['sites'] ?? array() ),
+				'config'   => array_merge(
+					array_intersect_key( self::defaults(), array_flip( self::CONNECTION ) ),
+					array_intersect_key( $config, array_flip( self::CONNECTION ) ),
+					array( 'scope' => 'network' )
+				),
+				'revision' => (string) ( $stored['revision'] ?? '' ),
+			);
+		}
+
+		return self::$network;
+	}
+
+	/**
+	 * The network's connection as a settings array (1.0.8), for the network screen, its test and its model list:
+	 * the defaults with the network's connection fields and the network's revision.
+	 *
+	 * @return array
+	 */
+	public static function network_settings() {
+		$network = self::network();
+
+		return array_merge( self::defaults(), $network['config'], array( 'revision' => $network['revision'] ) );
+	}
+
+	/**
+	 * The stored connection of one scope (1.0.8): "network" for the network screen, otherwise the site's own.
+	 *
+	 * @param string $scope site or network.
+	 * @return array
+	 */
+	public static function scope_settings( $scope ) {
+		return 'network' === $scope ? self::network_settings() : self::settings();
+	}
+
+	/**
+	 * Site IDs as a list of distinct positive integers.
+	 *
+	 * @param mixed $ids Stored or posted IDs.
+	 * @return int[]
+	 */
+	private static function site_ids( $ids ) {
+		return array_values( array_unique( array_filter( array_map( 'absint', (array) $ids ) ) ) );
+	}
+
+	/**
+	 * The engine requests use (1.0.7, AI-031): the administrator's choice (direct, wordpress or off) or, while no
+	 * engine was chosen, WordPress's own AI Client when this WordPress has it (7.0 and later). Otherwise an empty
+	 * string: AI is not set up.
+	 *
+	 * @param array $settings ARN Free AI settings.
+	 * @return string direct, wordpress, off or an empty string.
+	 */
+	public static function engine( array $settings ) {
+		$engine = (string) $settings['engine'];
+		if ( '' === $engine && ARN_Free_AI_WordPress::available() ) {
+			return 'wordpress';
+		}
+
+		return in_array( $engine, array( 'direct', 'wordpress', 'off' ), true ) ? $engine : '';
+	}
+
+	/**
+	 * Forgets the site settings and the network record read in this request (after a save).
+	 */
+	public static function forget() {
+		self::$settings = null;
+		self::$network  = null;
+	}
+
+	/**
+	 * Changes the site's own stored settings under a database lock and gives them a new revision.
 	 *
 	 * @param callable $change Receives the fresh settings and returns the changed ones or a WP_Error.
 	 * @return array|WP_Error The saved settings.
@@ -92,6 +233,70 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 			self::forget();
 
 			return self::settings();
+		} finally {
+			self::unlock( $lock );
+		}
+	}
+
+	/**
+	 * Changes the network sharing record of the current network under a database lock and gives it a new revision
+	 * (1.0.8). Only the connection fields of the config are stored.
+	 *
+	 * @param callable $change Receives the fresh record (see network()) and returns the changed one or a WP_Error.
+	 * @return array|WP_Error The saved record.
+	 */
+	public static function update_network( callable $change ) {
+		$lock = 'arn_free_ai_network_' . get_current_network_id();
+		if ( ! self::lock( $lock ) ) {
+			return new WP_Error( 'arn_free_ai_busy', __( 'The settings are being saved elsewhere. Try again in a moment.', 'arn-smart-site-utilities-for-elementor' ) );
+		}
+
+		try {
+			// Read past the network options cache: another request may have saved the record since this one read it.
+			wp_cache_delete( get_current_network_id() . ':' . self::NETWORK_OPTION, 'site-options' );
+			self::forget();
+			$changed = call_user_func( $change, self::network() );
+			if ( is_wp_error( $changed ) ) {
+				return $changed;
+			}
+
+			update_network_option(
+				null,
+				self::NETWORK_OPTION,
+				array(
+					'format'   => 1,
+					'enabled'  => ! empty( $changed['enabled'] ),
+					'sites'    => self::site_ids( $changed['sites'] ?? array() ),
+					'config'   => array_intersect_key( (array) ( $changed['config'] ?? array() ), array_flip( self::CONNECTION ) ),
+					'revision' => wp_generate_uuid4(),
+				)
+			);
+			self::forget();
+
+			return self::network();
+		} finally {
+			self::unlock( $lock );
+		}
+	}
+
+	/**
+	 * "Delete network AI settings" (1.0.8): removes the network sharing record and the network key under the network
+	 * lock. The sites' own settings are not touched; shared sites use them again at once.
+	 *
+	 * @return true|WP_Error
+	 */
+	public static function delete_network() {
+		$lock = 'arn_free_ai_network_' . get_current_network_id();
+		if ( ! self::lock( $lock ) ) {
+			return new WP_Error( 'arn_free_ai_busy', __( 'The settings are being saved elsewhere. Try again in a moment.', 'arn-smart-site-utilities-for-elementor' ) );
+		}
+
+		try {
+			delete_network_option( null, self::NETWORK_OPTION );
+			ARN_Free_AI_Vault::delete_network_key();
+			self::forget();
+
+			return true;
 		} finally {
 			self::unlock( $lock );
 		}
@@ -177,7 +382,7 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 	 * @return bool
 	 */
 	public static function ready( $capability = 'text', $product = '' ) {
-		$settings = self::settings();
+		$settings = self::effective();
 		$policy   = (array) ( $settings['products'][ sanitize_key( $product ) ] ?? array() );
 		if ( '' !== $product && isset( $policy['allowed'] ) && ! $policy['allowed'] ) {
 			return false;
@@ -211,7 +416,7 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 			return new WP_Error( 'arn_free_ai_product', __( 'This plugin is not registered with ARN Free AI.', 'arn-smart-site-utilities-for-elementor' ) );
 		}
 
-		$settings = self::settings();
+		$settings = self::effective();
 		$policy   = (array) ( $settings['products'][ $product ] ?? array() );
 		if ( isset( $policy['allowed'] ) && ! $policy['allowed'] ) {
 			return new WP_Error( 'arn_free_ai_disabled', __( 'AI is turned off for this plugin under Settings → ARN Free AI.', 'arn-smart-site-utilities-for-elementor' ) );
@@ -223,11 +428,15 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 	/**
 	 * Administrator test with the values typed on the settings screen. Nothing is saved.
 	 *
-	 * @param array $draft engine, provider, model, endpoint, key (empty uses the saved key).
+	 * A test of the site screen is recorded in the site's usage table as before. A test of the network screen (1.0.8)
+	 * uses the network's connection and is not recorded: the network screen has no usage table of its own.
+	 *
+	 * @param array  $draft engine, provider, model, endpoint, key (empty uses the saved key).
+	 * @param string $scope site or network.
 	 * @return array|WP_Error
 	 */
-	public static function test( array $draft ) {
-		$settings           = self::settings();
+	public static function test( array $draft, $scope = 'site' ) {
+		$settings           = self::scope_settings( $scope );
 		$settings['engine'] = 'wordpress' === ( $draft['engine'] ?? '' ) ? 'wordpress' : 'direct';
 
 		if ( 'direct' === $settings['engine'] ) {
@@ -262,7 +471,7 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 			'timeout'    => 60,
 		);
 
-		return self::execute( self::TEST_PRODUCT, 'test', $messages, $options, $settings, trim( (string) ( $draft['key'] ?? '' ) ) );
+		return self::execute( self::TEST_PRODUCT, 'test', $messages, $options, $settings, trim( (string) ( $draft['key'] ?? '' ) ), 'network' !== $scope );
 	}
 
 	/**
@@ -293,7 +502,7 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 	 * @return array|WP_Error
 	 */
 	public static function route( array $settings, $capability ) {
-		$engine = (string) $settings['engine'];
+		$engine = self::engine( $settings );
 		if ( 'wordpress' === $engine ) {
 			return array(
 				'engine'   => 'wordpress',
@@ -348,9 +557,10 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 	 * @param array  $options   Options.
 	 * @param array  $settings  Settings to use.
 	 * @param string $draft_key Key typed for a test, or empty.
+	 * @param bool   $record    Whether the request goes into the usage table (false only for a network test, 1.0.8).
 	 * @return array|WP_Error
 	 */
-	private static function execute( $product, $feature, array $messages, array $options, array $settings, $draft_key ) {
+	private static function execute( $product, $feature, array $messages, array $options, array $settings, $draft_key, $record = true ) {
 		$normalized = self::normalize( $messages );
 		if ( is_wp_error( $normalized ) ) {
 			return $normalized;
@@ -370,7 +580,7 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 			}
 		}
 
-		if ( ! ARN_Free_AI_Usage::ready() ) {
+		if ( $record && ! ARN_Free_AI_Usage::ready() ) {
 			return new WP_Error( 'arn_free_ai_storage', __( 'AI usage storage is not ready, so no request was sent. Open Settings → ARN Free AI once to finish the setup.', 'arn-smart-site-utilities-for-elementor' ) );
 		}
 
@@ -390,7 +600,8 @@ final class ARN_Free_AI { // phpcs:ignore WordPress.NamingConventions.PrefixAllG
 			? ARN_Free_AI_WordPress::send( $messages, $options )
 			: ARN_Free_AI_Providers::send( $route, $key, $messages, $options );
 
-		$cost = ARN_Free_AI_Usage::record( $product, $feature, $route['engine'], $route, $result, $settings );
+		// An unrecorded network test has no cost: its answer only says whether the connection works.
+		$cost = $record ? ARN_Free_AI_Usage::record( $product, $feature, $route['engine'], $route, $result, $settings ) : null;
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}

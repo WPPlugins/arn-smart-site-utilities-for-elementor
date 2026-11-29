@@ -29,6 +29,18 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 						</div>
 					<?php endif; ?>
 
+					<?php if (
+						get_option( 'blog_public' )
+						&& ! empty( $s['visibility_engine_enabled'] )
+						&& ! empty( $s['seo_enabled'] )
+						&& ! ARNSMESU_Sitemap::external_seo_active()
+						&& in_array( 'noindex', array_map( 'trim', explode( ',', $s['default_robots'] ) ), true )
+					) : ?>
+						<div class="arnsmesu-notice arnsmesu-notice--warning">
+							<p><strong><?php esc_html_e( 'Default robots request noindex.', 'arn-smart-site-utilities-for-elementor' ); ?></strong> <?php esc_html_e( 'Pages without their own robots directive inherit this request. Review page overrides before changing the default. This is a saved-setting warning, not a live indexing check.', 'arn-smart-site-utilities-for-elementor' ); ?></p>
+						</div>
+					<?php endif; ?>
+
 					<fieldset class="arnsmesu-engine__settings" data-arnsmesu-engine-settings>
 						<legend class="screen-reader-text"><?php esc_html_e( 'SEO and visibility settings', 'arn-smart-site-utilities-for-elementor' ); ?></legend>
 
@@ -37,9 +49,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 					<?php self::toggle( 'seo_enabled', __( 'Enable ARN SEO output', 'arn-smart-site-utilities-for-elementor' ), $s ); ?>
 					<?php self::toggle( 'analysis_enabled', __( 'Enable SEO / GEO / AIO readiness scoring', 'arn-smart-site-utilities-for-elementor' ), $s ); ?>
 					<?php self::toggle( 'social_meta_enabled', __( 'Output Open Graph and X/Twitter metadata', 'arn-smart-site-utilities-for-elementor' ), $s ); ?>
-					<?php /* translators: %title% and %sitename% are literal template tokens entered by the user. */ ?>
-					<?php self::text_field( 'default_meta_title', __( 'Default title template', 'arn-smart-site-utilities-for-elementor' ), $s, __( 'Use %title% and %sitename%. Leave empty for WordPress defaults.', 'arn-smart-site-utilities-for-elementor' ) ); ?>
-					<?php self::textarea_field( 'default_meta_description', __( 'Default meta description', 'arn-smart-site-utilities-for-elementor' ), $s ); ?>
+					<?php /* translators: 1: %title%, 2: %excerpt%, 3: %sitename%; template tokens the user types as they are. */ ?>
+					<?php self::text_field( 'default_meta_title', __( 'Default title template', 'arn-smart-site-utilities-for-elementor' ), $s, sprintf( __( 'Use %1$s, %2$s and %3$s. Leave empty for WordPress defaults.', 'arn-smart-site-utilities-for-elementor' ), '%title%', '%excerpt%', '%sitename%' ) ); ?>
+					<?php /* translators: 1: %excerpt%, 2: %title%, 3: %sitename%; template tokens the user types as they are. */ ?>
+					<?php self::textarea_field( 'default_meta_description', __( 'Default meta description', 'arn-smart-site-utilities-for-elementor' ), $s, sprintf( __( 'Used where a page has no description or text of its own. With %1$s it is the template of every page without its own description; %2$s and %3$s also work.', 'arn-smart-site-utilities-for-elementor' ), '%excerpt%', '%title%', '%sitename%' ) ); ?>
 					<?php self::media_field( 'default_social_image', __( 'Default social sharing image', 'arn-smart-site-utilities-for-elementor' ), $s, 'image' ); ?>
 					<?php self::text_field( 'twitter_site', __( 'X/Twitter site account', 'arn-smart-site-utilities-for-elementor' ), $s, __( 'Example: @arnsmart', 'arn-smart-site-utilities-for-elementor' ) ); ?>
 					<div class="arnsmesu-field">

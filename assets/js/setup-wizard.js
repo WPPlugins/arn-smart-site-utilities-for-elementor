@@ -1,8 +1,8 @@
 /*
  * Setup wizard (VDX-F-008): ARN Utilities → Setup. The steps work without this
  * script; it adds the profile summary of the site type step, the plugin buttons
- * (admin-ajax), the Media Library for the logo, the Apply progress (one
- * admin-ajax request per step) and the undo window.
+ * (admin-ajax), the Media Library for the logo and the site icon, the Apply
+ * progress (one admin-ajax request per step, a step tried again) and the undo window.
  */
 (function () {
   "use strict";
@@ -10,23 +10,33 @@
   const settings = window.arnsmesuSetup || { ajaxUrl: "", i18n: {} };
   const i18n = settings.i18n || {};
 
+  // Waits before a step is tried again by itself (milliseconds): two more tries at most.
+  const RETRY_WAITS = [3000, 8000];
+
   // One admin-ajax request of the wizard; resolves with the "data" of a success answer.
-  // A failure rejects with the server's message, or the translated general one (network errors included).
+  // A failure rejects with the server's message, or the translated general one (network errors included);
+  // "passing" marks a failure that may not happen again: no answer, an answer that is not JSON (a time
+  // limit or a fatal error of the server) or a gateway error (502, 503, 504).
   function request(body) {
     return fetch(settings.ajaxUrl, {
       method: "POST",
       credentials: "same-origin",
       body: body
     }).then(function (response) {
-      return response.json().catch(function () {
-        return { success: false, data: {} };
+      const gateway = response.status >= 502 && response.status <= 504;
+      return response.json().then(function (answer) {
+        return { answer: answer, passing: gateway };
+      }, function () {
+        return { answer: { success: false, data: {} }, passing: true };
       });
     }, function () {
-      return { success: false, data: {} };
-    }).then(function (answer) {
+      return { answer: { success: false, data: {} }, passing: true };
+    }).then(function (result) {
+      const answer = result.answer;
       if (!answer || !answer.success) {
         const error = new Error(answer && answer.data && answer.data.message ? answer.data.message : i18n.failed);
         error.data = answer && answer.data ? answer.data : {};
+        error.passing = result.passing;
         throw error;
       }
       return answer.data || {};
@@ -42,15 +52,32 @@
     element.appendChild(hidden);
   }
 
-  // Site type: the summary row follows the chosen level.
+  // Site type: the summary row follows the chosen level and the sub-option of its card,
+  // with what they bring (the level's "data-includes": sub-option => text, "" its own choice).
   const summaryTitle = document.querySelector("[data-arnsmesu-setup-summary-title]");
   const summaryText = document.querySelector("[data-arnsmesu-setup-summary]");
+  const summaryIncludes = document.querySelector("[data-arnsmesu-setup-includes]");
+  function showSummary() {
+    const level = document.querySelector(".arnsmesu-setup__level input[type=radio]:checked");
+    if (!level) return;
+    const card = level.closest(".arnsmesu-setup__card");
+    const variant = card ? card.querySelector(".arnsmesu-setup__variant input[type=radio]:checked") : null;
+    const variantTitle = variant ? variant.getAttribute("data-title") || "" : "";
+    summaryTitle.textContent = (level.getAttribute("data-title") || "") + (variantTitle ? " · " + variantTitle : "");
+    summaryText.textContent = level.getAttribute("data-summary") || "";
+    if (summaryIncludes) {
+      let includes = {};
+      try {
+        includes = JSON.parse(level.getAttribute("data-includes") || "{}") || {};
+      } catch (error) {
+        includes = {};
+      }
+      summaryIncludes.textContent = includes[variant ? variant.value : ""] || "";
+    }
+  }
   if (summaryTitle && summaryText) {
-    document.querySelectorAll(".arnsmesu-setup__level input[type=radio]").forEach(function (radio) {
-      radio.addEventListener("change", function () {
-        summaryTitle.textContent = radio.getAttribute("data-title") || "";
-        summaryText.textContent = radio.getAttribute("data-summary") || "";
-      });
+    document.querySelectorAll(".arnsmesu-setup__level input[type=radio], .arnsmesu-setup__variant input[type=radio]").forEach(function (radio) {
+      radio.addEventListener("change", showSummary);
     });
   }
 
@@ -125,6 +152,34 @@
     });
   }
 
+  // Company: the site icon from the Media Library (its attachment ID goes into the hidden field).
+  const icon = document.querySelector("[data-arnsmesu-setup-icon]");
+  if (icon && window.wp && window.wp.media) {
+    const chooseIcon = icon.querySelector("[data-arnsmesu-setup-icon-choose]");
+    const iconId = icon.querySelector("[data-arnsmesu-setup-icon-id]");
+    const iconImage = icon.querySelector("[data-arnsmesu-setup-icon-image]");
+    let iconFrame = null;
+    chooseIcon.hidden = false;
+    chooseIcon.addEventListener("click", function () {
+      if (!iconFrame) {
+        iconFrame = window.wp.media({
+          title: i18n.iconTitle,
+          button: { text: i18n.iconUse },
+          library: { type: "image" },
+          multiple: false
+        });
+        iconFrame.on("select", function () {
+          const attachment = iconFrame.state().get("selection").first().toJSON();
+          const sizes = attachment.sizes || {};
+          iconId.value = attachment.id ? String(attachment.id) : "";
+          iconImage.src = sizes.thumbnail ? sizes.thumbnail.url : attachment.url || "";
+          iconImage.hidden = iconId.value === "";
+        });
+      }
+      iconFrame.open();
+    });
+  }
+
   // Undo: the window instead of the undo screen; the form is sent once. Once an apply ran on
   // this page the window's lines are out of date: the links then open the undo screen.
   const undoDialog = document.getElementById("arnsmesu-setup-undo");
@@ -145,6 +200,18 @@
   }
   const undoForm = document.querySelector("form[data-arnsmesu-setup-undo-form]");
   if (undoForm) {
+    // A finished setup offers its settings and its content on their own: Undo needs one of them ticked.
+    const undoParts = document.querySelectorAll("input[type=checkbox][form='" + undoForm.id + "']");
+    undoParts.forEach(function (box) {
+      box.addEventListener("change", function () {
+        const none = !Array.prototype.some.call(undoParts, function (part) {
+          return part.checked;
+        });
+        document.querySelectorAll("button[form='" + undoForm.id + "']").forEach(function (button) {
+          button.disabled = none;
+        });
+      });
+    });
     undoForm.addEventListener("submit", function (event) {
       if (undoForm.getAttribute("data-sent")) {
         event.preventDefault();
@@ -165,12 +232,15 @@
   const errorBox = applyForm.querySelector("[data-arnsmesu-setup-error]");
   const errorText = applyForm.querySelector("[data-arnsmesu-setup-error-text]");
   const errorUndo = applyForm.querySelector("[data-arnsmesu-setup-error-undo]");
+  const retryButton = applyForm.querySelector("[data-arnsmesu-setup-retry]");
   const finishedBox = applyForm.querySelector("[data-arnsmesu-setup-finished]");
   const doneLink = applyForm.querySelector("[data-arnsmesu-setup-done]");
   const applyButton = applyForm.querySelector("[data-arnsmesu-setup-apply-button]");
   const nonce = applyForm.querySelector("input[name=_wpnonce]").value;
   const applyLabel = applyButton.textContent;
   let running = false;
+  // The step that stopped, run again by "Try this step again".
+  let resume = null;
 
   function leaveGuard(event) {
     event.preventDefault();
@@ -215,7 +285,9 @@
     return { item: item, text: text, status: status };
   }
 
-  function stop(row, error) {
+  // A step stopped: its row is marked, the message shows with "Try this step again" (again), when a
+  // step stopped, and "Undo what was applied"; Apply opens again.
+  function stop(row, error, again) {
     if (row) {
       row.item.className = "is-failed";
       row.status.className = "arnsmesu-setup__status is-error";
@@ -223,11 +295,25 @@
     }
     errorText.textContent = error.message + " " + i18n.stopped;
     errorUndo.hidden = !(error.data && error.data.undo);
+    resume = again || null;
+    retryButton.hidden = !resume;
     errorBox.hidden = false;
     hold(false);
     applyButton.disabled = false;
     applyButton.textContent = applyLabel;
   }
+
+  retryButton.addEventListener("click", function () {
+    if (!resume || running) return;
+    const again = resume;
+    resume = null;
+    retryButton.hidden = true;
+    errorBox.hidden = true;
+    applyButton.disabled = true;
+    applyButton.textContent = i18n.applying;
+    hold(true);
+    again();
+  });
 
   function finish(done, notes) {
     hold(false);
@@ -241,14 +327,21 @@
     doneLink.focus();
   }
 
-  function runSteps(steps, index, done, notes) {
+  // One step after another. A step that stopped for its time budget (the server's "retry") or with no
+  // usable answer ("passing") runs again by itself after a wait (RETRY_WAITS); after that, or for any
+  // other error, the list stops at it and "Try this step again" runs it again.
+  function runSteps(steps, index, done, notes, tries) {
     if (index >= steps.length) {
       finish(done, notes);
       return;
     }
     const row = steps[index].row;
+    const tried = tries || 0;
     row.item.className = "is-running";
-    row.status.textContent = i18n.working;
+    if (!tried) {
+      row.status.className = "arnsmesu-setup__status";
+      row.status.textContent = i18n.working;
+    }
     request(stepBody(steps[index].id)).then(function (data) {
       row.item.className = "is-done";
       row.status.className = "arnsmesu-setup__status is-ok";
@@ -258,9 +351,19 @@
         small.textContent = note;
         row.text.appendChild(small);
       });
-      runSteps(steps, index + 1, done, notes + (data.notes || []).length);
+      runSteps(steps, index + 1, done, notes + (data.notes || []).length, 0);
     }).catch(function (error) {
-      stop(row, error);
+      if ((error.passing || (error.data && error.data.retry)) && tried < RETRY_WAITS.length) {
+        // "Trying again (1 of 2)…" until the step runs again.
+        row.status.textContent = String(i18n.retrying).replace("%1$d", String(tried + 1)).replace("%2$d", String(RETRY_WAITS.length));
+        window.setTimeout(function () {
+          runSteps(steps, index, done, notes, tried + 1);
+        }, RETRY_WAITS[tried]);
+        return;
+      }
+      stop(row, error, function () {
+        runSteps(steps, index, done, notes, 0);
+      });
     });
   }
 
@@ -271,6 +374,7 @@
     applyButton.disabled = true;
     applyButton.textContent = i18n.applying;
     errorBox.hidden = true;
+    resume = null;
     runList.textContent = "";
     // The form's own fields first (the sample pages choice), then hold the screen.
     const body = new FormData(applyForm);
@@ -281,7 +385,7 @@
         return { id: step.id, row: addRow(step) };
       });
       runList.hidden = false;
-      runSteps(steps, 0, data.done, 0);
+      runSteps(steps, 0, data.done, 0, 0);
     }).catch(function (error) {
       stop(null, error);
     });

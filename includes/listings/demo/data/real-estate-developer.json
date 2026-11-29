@@ -1,0 +1,1557 @@
+{
+  "demo": {
+    "id": "real-estate-developer",
+    "site_type": "real-estate",
+    "sub_option": "developer",
+    "title": "Construction and property developer",
+    "brand": "Corvane Developments",
+    "tagline": "New homes and design-build renovation in the Denver area",
+    "locale": "en_US",
+    "currency": "USD",
+    "units": {
+      "area": "sq_ft",
+      "area_alternative": "m2"
+    }
+  },
+  "company": {
+    "name": "Corvane Developments",
+    "email": "office.corvane@example.com",
+    "phone": "+1 555 0125",
+    "whatsapp": "",
+    "address": {
+      "street": "2750 Tamsin Lane",
+      "city": "Denver",
+      "region": "CO",
+      "postal_code": "80205",
+      "country": "US"
+    },
+    "map": {
+      "lat": 39.74,
+      "lng": -104.99,
+      "precision": "city centre, 2 decimals; does not point at a building"
+    },
+    "hours": [
+      {
+        "days": "Mon-Fri",
+        "open": "08:00",
+        "close": "17:00"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "dv-sales",
+        "name": "Nadia Farrow",
+        "role": "New Homes Sales",
+        "email": "nadia.farrow@example.com",
+        "phone": "+1 555 0126"
+      },
+      {
+        "id": "dv-build",
+        "name": "Elliot Brandt",
+        "role": "Renovation and Design-Build",
+        "email": "elliot.brandt@example.com",
+        "phone": "+1 555 0127"
+      }
+    ]
+  },
+  "listing_settings": {
+    "submission": {
+      "members": false
+    },
+    "report_link": "off",
+    "unit_table": {
+      "columns": [
+        "building",
+        "floor",
+        "unit",
+        "type",
+        "area",
+        "bedrooms",
+        "bathrooms",
+        "facing",
+        "price",
+        "status"
+      ],
+      "price_optional": true,
+      "sort": true
+    },
+    "status_colors": {
+      "available": "design_color_success",
+      "reserved": "design_color_warning",
+      "sold": "design_color_muted"
+    },
+    "map": {
+      "provider": "OpenStreetMap",
+      "api_key": false,
+      "marker": "approximate circle"
+    }
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#263238",
+      "accent": "#c4470f"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#263238",
+      "design_color_secondary": "#455a64",
+      "design_color_accent": "#c4470f",
+      "design_color_heading": "#1c2427",
+      "design_color_text": "#37474f",
+      "design_color_link": "#b83d0d",
+      "design_color_link_hover": "#263238",
+      "design_color_muted": "#5f6f76",
+      "design_color_border": "#dfe3e5",
+      "design_color_bg_light": "#f4f5f6",
+      "design_color_bg_dark": "#1c2427"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "re_project",
+        "plural": "Projects",
+        "singular": "Project"
+      },
+      {
+        "key": "re_unit",
+        "plural": "Units",
+        "singular": "Unit"
+      },
+      {
+        "key": "re_work",
+        "plural": "Our Work",
+        "singular": "Work"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "re_location",
+        "plural": "Areas",
+        "singular": "Area",
+        "types": [
+          "re_project",
+          "re_work"
+        ],
+        "filter": "select"
+      },
+      {
+        "key": "re_work_category",
+        "plural": "Work Categories",
+        "singular": "Work Category",
+        "types": [
+          "re_work"
+        ],
+        "filter": "select"
+      }
+    ]
+  },
+  "terms": {
+    "re_location": [
+      {
+        "name": "Denver",
+        "slug": "denver"
+      },
+      {
+        "name": "RiNo",
+        "slug": "rino",
+        "parent": "denver"
+      },
+      {
+        "name": "Highland",
+        "slug": "highland",
+        "parent": "denver"
+      },
+      {
+        "name": "Washington Park",
+        "slug": "washington-park",
+        "parent": "denver"
+      },
+      {
+        "name": "Lakewood",
+        "slug": "lakewood"
+      },
+      {
+        "name": "Arvada",
+        "slug": "arvada"
+      },
+      {
+        "name": "Englewood",
+        "slug": "englewood"
+      },
+      {
+        "name": "Littleton",
+        "slug": "littleton"
+      },
+      {
+        "name": "Aurora",
+        "slug": "aurora"
+      }
+    ],
+    "re_work_category": [
+      {
+        "name": "Renovation",
+        "slug": "renovation"
+      },
+      {
+        "name": "Additions",
+        "slug": "additions"
+      },
+      {
+        "name": "Commercial Fit-Out",
+        "slug": "commercial-fit-out"
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "prj-millrace",
+      "type": "re_project",
+      "title": "Millrace Lofts",
+      "slug": "millrace-lofts",
+      "excerpt": "84 loft condos in a six-story brick and steel building in RiNo. Under construction.",
+      "content": "Millrace Lofts is a six-story building of 84 condos on a corner site in RiNo, with studios, one- and two-bedroom homes and four penthouses with private terraces.\n\nResidents get secure bike storage, a shared roof deck, package lockers and one parking space with most two-bedroom homes. The sales office is open on weekdays by appointment.",
+      "terms": {
+        "re_location": [
+          "rino"
+        ]
+      },
+      "fields": {
+        "re_project_status": "construction",
+        "re_completion": "Q4 2027",
+        "re_total_units": 84,
+        "re_unit_types": "Studios\n1 bedroom\n2 bedrooms\n2 bedrooms + den (penthouse)",
+        "re_price_from": 329000,
+        "re_amenities": "Shared roof deck\nSecure bike storage\nPackage lockers\nEV-ready parking",
+        "re_neighborhood": "RiNo",
+        "re_lat": 39.77,
+        "re_lng": -104.98,
+        "re_sales_contact": "dv-sales",
+        "re_gallery": [
+          "dv-img-mill-b",
+          "dv-img-mill-c"
+        ]
+      },
+      "featured_image": "dv-img-mill-a",
+      "dates": {
+        "posted_days_ago": 90
+      },
+      "flags": {
+        "featured": true
+      }
+    },
+    {
+      "id": "prj-juniper",
+      "type": "re_project",
+      "title": "Juniper Court Townhomes",
+      "slug": "juniper-court-townhomes",
+      "excerpt": "24 three-bedroom townhomes in Lakewood. Completed; one home still available.",
+      "content": "Juniper Court is a group of 24 three-bedroom townhomes around a shared green in Lakewood. Each home has a two-car garage, a private patio and a flexible room on the ground floor.\n\nConstruction finished in 2025. One home remains available.",
+      "terms": {
+        "re_location": [
+          "lakewood"
+        ]
+      },
+      "fields": {
+        "re_project_status": "completed",
+        "re_completion": "Completed 2025",
+        "re_total_units": 24,
+        "re_unit_types": "3-bedroom townhomes",
+        "re_price_from": 615000,
+        "re_amenities": "Shared green\nTwo-car garages\nPrivate patios",
+        "re_neighborhood": "Lakewood",
+        "re_lat": 39.7,
+        "re_lng": -105.08,
+        "re_sales_contact": "dv-sales",
+        "re_gallery": [
+          "dv-img-jun-b",
+          "dv-img-jun-c"
+        ]
+      },
+      "featured_image": "dv-img-jun-a",
+      "dates": {
+        "posted_days_ago": 400
+      },
+      "flags": {}
+    },
+    {
+      "id": "prj-alder",
+      "type": "re_project",
+      "title": "Alder Street Residences",
+      "slug": "alder-street-residences",
+      "excerpt": "40 homes planned in Highland. Register your interest for the sales launch.",
+      "content": "Alder Street Residences is a planned four-story building of 40 homes in Highland, from one-bedroom condos to three-bedroom corner homes.\n\nPlans are being finalized and prices are not set yet. Register your interest to receive the floor plans and the launch date first.",
+      "terms": {
+        "re_location": [
+          "highland"
+        ]
+      },
+      "fields": {
+        "re_project_status": "upcoming",
+        "re_completion": "Sales launch to be announced",
+        "re_total_units": 40,
+        "re_unit_types": "1 bedroom\n2 bedrooms\n3 bedrooms",
+        "re_price_on_request": "1",
+        "re_neighborhood": "Highland",
+        "re_lat": 39.76,
+        "re_lng": -105.01,
+        "re_sales_contact": "dv-sales",
+        "re_gallery": [
+          "dv-img-ald-b",
+          "dv-img-ald-c"
+        ]
+      },
+      "featured_image": "dv-img-ald-a",
+      "dates": {
+        "posted_days_ago": 20
+      },
+      "flags": {}
+    },
+    {
+      "id": "u-m201",
+      "type": "re_unit",
+      "title": "Millrace 201",
+      "fields": {
+        "re_unit_project": "prj-millrace",
+        "re_unit_building": "Main",
+        "re_unit_floor": 2,
+        "re_unit_type": "studio",
+        "re_unit_area": 480,
+        "re_unit_bedrooms": 0,
+        "re_unit_bathrooms": 1,
+        "re_unit_facing": "e",
+        "re_unit_price": 329000,
+        "re_unit_status": "available"
+      }
+    },
+    {
+      "id": "u-m203",
+      "type": "re_unit",
+      "title": "Millrace 203",
+      "fields": {
+        "re_unit_project": "prj-millrace",
+        "re_unit_building": "Main",
+        "re_unit_floor": 2,
+        "re_unit_type": "1bed",
+        "re_unit_area": 650,
+        "re_unit_bedrooms": 1,
+        "re_unit_bathrooms": 1,
+        "re_unit_facing": "w",
+        "re_unit_price": 389000,
+        "re_unit_status": "available"
+      }
+    },
+    {
+      "id": "u-m305",
+      "type": "re_unit",
+      "title": "Millrace 305",
+      "fields": {
+        "re_unit_project": "prj-millrace",
+        "re_unit_building": "Main",
+        "re_unit_floor": 3,
+        "re_unit_type": "1bed",
+        "re_unit_area": 690,
+        "re_unit_bedrooms": 1,
+        "re_unit_bathrooms": 1,
+        "re_unit_facing": "e",
+        "re_unit_price": 402000,
+        "re_unit_status": "reserved"
+      }
+    },
+    {
+      "id": "u-m308",
+      "type": "re_unit",
+      "title": "Millrace 308",
+      "fields": {
+        "re_unit_project": "prj-millrace",
+        "re_unit_building": "Main",
+        "re_unit_floor": 3,
+        "re_unit_type": "2bed",
+        "re_unit_area": 1060,
+        "re_unit_bedrooms": 2,
+        "re_unit_bathrooms": 2,
+        "re_unit_facing": "se",
+        "re_unit_price": 559000,
+        "re_unit_status": "available"
+      }
+    },
+    {
+      "id": "u-m402",
+      "type": "re_unit",
+      "title": "Millrace 402",
+      "fields": {
+        "re_unit_project": "prj-millrace",
+        "re_unit_building": "Main",
+        "re_unit_floor": 4,
+        "re_unit_type": "studio",
+        "re_unit_area": 495,
+        "re_unit_bedrooms": 0,
+        "re_unit_bathrooms": 1,
+        "re_unit_facing": "n",
+        "re_unit_price": 336000,
+        "re_unit_status": "sold"
+      }
+    },
+    {
+      "id": "u-m406",
+      "type": "re_unit",
+      "title": "Millrace 406",
+      "fields": {
+        "re_unit_project": "prj-millrace",
+        "re_unit_building": "Main",
+        "re_unit_floor": 4,
+        "re_unit_type": "1bed",
+        "re_unit_area": 720,
+        "re_unit_bedrooms": 1,
+        "re_unit_bathrooms": 1,
+        "re_unit_facing": "s",
+        "re_unit_price": 425000,
+        "re_unit_status": "available"
+      }
+    },
+    {
+      "id": "u-m410",
+      "type": "re_unit",
+      "title": "Millrace 410",
+      "fields": {
+        "re_unit_project": "prj-millrace",
+        "re_unit_building": "Main",
+        "re_unit_floor": 4,
+        "re_unit_type": "2bed",
+        "re_unit_area": 1120,
+        "re_unit_bedrooms": 2,
+        "re_unit_bathrooms": 2,
+        "re_unit_facing": "sw",
+        "re_unit_price": 589000,
+        "re_unit_status": "sold"
+      }
+    },
+    {
+      "id": "u-m502",
+      "type": "re_unit",
+      "title": "Millrace 502",
+      "fields": {
+        "re_unit_project": "prj-millrace",
+        "re_unit_building": "Main",
+        "re_unit_floor": 5,
+        "re_unit_type": "2bed",
+        "re_unit_area": 1150,
+        "re_unit_bedrooms": 2,
+        "re_unit_bathrooms": 2,
+        "re_unit_facing": "se",
+        "re_unit_price": 615000,
+        "re_unit_status": "available"
+      }
+    },
+    {
+      "id": "u-m507",
+      "type": "re_unit",
+      "title": "Millrace 507",
+      "fields": {
+        "re_unit_project": "prj-millrace",
+        "re_unit_building": "Main",
+        "re_unit_floor": 5,
+        "re_unit_type": "1bed",
+        "re_unit_area": 700,
+        "re_unit_bedrooms": 1,
+        "re_unit_bathrooms": 1,
+        "re_unit_facing": "w",
+        "re_unit_price": 418000,
+        "re_unit_status": "reserved"
+      }
+    },
+    {
+      "id": "u-m601",
+      "type": "re_unit",
+      "title": "Millrace 601 (Penthouse)",
+      "fields": {
+        "re_unit_project": "prj-millrace",
+        "re_unit_building": "Main",
+        "re_unit_floor": 6,
+        "re_unit_type": "2bed_den",
+        "re_unit_area": 1420,
+        "re_unit_bedrooms": 2,
+        "re_unit_bathrooms": 2.5,
+        "re_unit_facing": "s",
+        "re_unit_status": "available"
+      }
+    },
+    {
+      "id": "u-j1",
+      "type": "re_unit",
+      "title": "Juniper Court 1",
+      "fields": {
+        "re_unit_project": "prj-juniper",
+        "re_unit_building": "North row",
+        "re_unit_floor": 1,
+        "re_unit_type": "3bed_town",
+        "re_unit_area": 1720,
+        "re_unit_bedrooms": 3,
+        "re_unit_bathrooms": 2.5,
+        "re_unit_facing": "s",
+        "re_unit_price": 615000,
+        "re_unit_status": "sold"
+      }
+    },
+    {
+      "id": "u-j2",
+      "type": "re_unit",
+      "title": "Juniper Court 2",
+      "fields": {
+        "re_unit_project": "prj-juniper",
+        "re_unit_building": "North row",
+        "re_unit_floor": 1,
+        "re_unit_type": "3bed_town",
+        "re_unit_area": 1720,
+        "re_unit_bedrooms": 3,
+        "re_unit_bathrooms": 2.5,
+        "re_unit_facing": "s",
+        "re_unit_price": 615000,
+        "re_unit_status": "sold"
+      }
+    },
+    {
+      "id": "u-j3",
+      "type": "re_unit",
+      "title": "Juniper Court 3",
+      "fields": {
+        "re_unit_project": "prj-juniper",
+        "re_unit_building": "North row",
+        "re_unit_floor": 1,
+        "re_unit_type": "3bed_town",
+        "re_unit_area": 1760,
+        "re_unit_bedrooms": 3,
+        "re_unit_bathrooms": 2.5,
+        "re_unit_facing": "s",
+        "re_unit_price": 622000,
+        "re_unit_status": "sold"
+      }
+    },
+    {
+      "id": "u-j4",
+      "type": "re_unit",
+      "title": "Juniper Court 4",
+      "fields": {
+        "re_unit_project": "prj-juniper",
+        "re_unit_building": "South row",
+        "re_unit_floor": 1,
+        "re_unit_type": "3bed_town",
+        "re_unit_area": 1720,
+        "re_unit_bedrooms": 3,
+        "re_unit_bathrooms": 2.5,
+        "re_unit_facing": "n",
+        "re_unit_price": 609000,
+        "re_unit_status": "sold"
+      }
+    },
+    {
+      "id": "u-j5",
+      "type": "re_unit",
+      "title": "Juniper Court 5",
+      "fields": {
+        "re_unit_project": "prj-juniper",
+        "re_unit_building": "South row",
+        "re_unit_floor": 1,
+        "re_unit_type": "3bed_town",
+        "re_unit_area": 1720,
+        "re_unit_bedrooms": 3,
+        "re_unit_bathrooms": 2.5,
+        "re_unit_facing": "n",
+        "re_unit_price": 615000,
+        "re_unit_status": "reserved"
+      }
+    },
+    {
+      "id": "u-j6",
+      "type": "re_unit",
+      "title": "Juniper Court 6",
+      "fields": {
+        "re_unit_project": "prj-juniper",
+        "re_unit_building": "South row",
+        "re_unit_floor": 1,
+        "re_unit_type": "3bed_town",
+        "re_unit_area": 1790,
+        "re_unit_bedrooms": 3,
+        "re_unit_bathrooms": 2.5,
+        "re_unit_facing": "e",
+        "re_unit_price": 629000,
+        "re_unit_status": "available"
+      }
+    },
+    {
+      "id": "w-kitchen",
+      "type": "re_work",
+      "title": "Kitchen Remodel in Washington Park",
+      "slug": "kitchen-remodel-washington-park",
+      "excerpt": "Closed galley kitchen opened to the dining room, with a new island and pantry wall.",
+      "content": "We removed a non-structural wall between the galley kitchen and the dining room, moved the sink to a new island and built a full-height pantry wall.\n\nNew electrical and lighting, quartz counters and oak flooring matched to the rest of the house.",
+      "terms": {
+        "re_location": [
+          "washington-park"
+        ],
+        "re_work_category": [
+          "renovation"
+        ]
+      },
+      "fields": {
+        "re_work_year": 2025,
+        "re_work_scope": "Wall removal\nKitchen island\nPantry wall\nElectrical and lighting\nFlooring",
+        "re_work_before": "dv-img-w1-before",
+        "re_work_after": "dv-img-w1-after"
+      },
+      "featured_image": "dv-img-w1-after",
+      "dates": {
+        "posted_days_ago": 120
+      }
+    },
+    {
+      "id": "w-basement",
+      "type": "re_work",
+      "title": "Basement Finish in Arvada",
+      "slug": "basement-finish-arvada",
+      "excerpt": "Unfinished basement turned into a family room, guest bedroom and bathroom.",
+      "content": "The owners wanted more space without moving. We framed and insulated the basement, added an egress window for the new guest bedroom and built a full bathroom.\n\nThe family room has a wet bar and built-in storage under the stairs.",
+      "terms": {
+        "re_location": [
+          "arvada"
+        ],
+        "re_work_category": [
+          "renovation"
+        ]
+      },
+      "fields": {
+        "re_work_year": 2025,
+        "re_work_scope": "Framing and insulation\nEgress window\nFull bathroom\nWet bar\nBuilt-in storage",
+        "re_work_before": "dv-img-w2-before",
+        "re_work_after": "dv-img-w2-after"
+      },
+      "featured_image": "dv-img-w2-after",
+      "dates": {
+        "posted_days_ago": 150
+      }
+    },
+    {
+      "id": "w-addition",
+      "type": "re_work",
+      "title": "Second-Story Addition in Highland",
+      "slug": "second-story-addition-highland",
+      "excerpt": "A new upper floor with two bedrooms and a bathroom on a 1920s brick home.",
+      "content": "We added a second floor to a single-story brick home, with two bedrooms, a bathroom and a laundry room, and a new staircase from the living room.\n\nThe design keeps the brick front and steps the new floor back from the street.",
+      "terms": {
+        "re_location": [
+          "highland"
+        ],
+        "re_work_category": [
+          "additions"
+        ]
+      },
+      "fields": {
+        "re_work_year": 2024,
+        "re_work_scope": "Structural design and permits\nNew second floor\nStaircase\nBathroom and laundry",
+        "re_work_before": "dv-img-w3-before",
+        "re_work_after": "dv-img-w3-after"
+      },
+      "featured_image": "dv-img-w3-after",
+      "dates": {
+        "posted_days_ago": 300
+      }
+    },
+    {
+      "id": "w-retail",
+      "type": "re_work",
+      "title": "Retail Fit-Out in Englewood",
+      "slug": "retail-fit-out-englewood",
+      "excerpt": "Shell space fitted out as a bakery with a counter, kitchen and seating.",
+      "content": "Fit-out of a 1,600 sq ft shell unit as a bakery: front counter and display, commercial kitchen with hood, restrooms and a small seating area.\n\nWe coordinated the health department inspection and the sign permit with the tenant.",
+      "terms": {
+        "re_location": [
+          "englewood"
+        ],
+        "re_work_category": [
+          "commercial-fit-out"
+        ]
+      },
+      "fields": {
+        "re_work_year": 2025,
+        "re_work_scope": "Front counter and display\nCommercial kitchen\nRestrooms\nSeating area\nPermits",
+        "re_work_before": "dv-img-w4-before",
+        "re_work_after": "dv-img-w4-after"
+      },
+      "featured_image": "dv-img-w4-after",
+      "dates": {
+        "posted_days_ago": 90
+      }
+    },
+    {
+      "id": "w-wholehome",
+      "type": "re_work",
+      "title": "Whole-Home Renovation in Littleton",
+      "slug": "whole-home-renovation-littleton",
+      "excerpt": "A 1970s split-level updated room by room while the family lived nearby.",
+      "content": "New windows, insulation and siding outside; a new kitchen, two bathrooms and refinished floors inside. The layout stayed the same except for a wider opening between the kitchen and living room.\n\nWork was done in two phases over five months.",
+      "terms": {
+        "re_location": [
+          "littleton"
+        ],
+        "re_work_category": [
+          "renovation"
+        ]
+      },
+      "fields": {
+        "re_work_year": 2024,
+        "re_work_scope": "Windows, insulation and siding\nKitchen\nTwo bathrooms\nFlooring\nWider kitchen opening",
+        "re_work_before": "dv-img-w5-before",
+        "re_work_after": "dv-img-w5-after"
+      },
+      "featured_image": "dv-img-w5-after",
+      "dates": {
+        "posted_days_ago": 260
+      }
+    },
+    {
+      "id": "w-dental",
+      "type": "re_work",
+      "title": "Dental Office Build-Out in Aurora",
+      "slug": "dental-office-build-out-aurora",
+      "excerpt": "Four treatment rooms, a sterilization room and a reception area in an office unit.",
+      "content": "Build-out of an office unit as a dental practice with four treatment rooms, a sterilization room, a lab, staff room and a reception area.\n\nPlumbing and electrical were laid out with the practice's equipment supplier.",
+      "terms": {
+        "re_location": [
+          "aurora"
+        ],
+        "re_work_category": [
+          "commercial-fit-out"
+        ]
+      },
+      "fields": {
+        "re_work_year": 2025,
+        "re_work_scope": "Treatment rooms\nSterilization room and lab\nReception\nPlumbing and electrical for equipment",
+        "re_work_before": "dv-img-w6-before",
+        "re_work_after": "dv-img-w6-after"
+      },
+      "featured_image": "dv-img-w6-after",
+      "dates": {
+        "posted_days_ago": 60
+      }
+    }
+  ],
+  "woo_products": [],
+  "forms": [
+    {
+      "id": "register-interest",
+      "template": "contact",
+      "form_name": "Project interest",
+      "heading": "Register your interest",
+      "description": "Get floor plans, prices and the launch date for this project.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "tel",
+          "label": "Phone (optional)",
+          "name": "phone",
+          "required": false,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Budget",
+          "name": "budget",
+          "required": false,
+          "options": [
+            "Under $400,000",
+            "$400,000 to $550,000",
+            "$550,000 to $700,000",
+            "Over $700,000"
+          ],
+          "width": "50"
+        },
+        {
+          "type": "checkbox",
+          "label": "Home types",
+          "name": "types",
+          "required": false,
+          "options": [
+            "Studio",
+            "1 bedroom",
+            "2 bedrooms",
+            "3 bedrooms or townhome"
+          ]
+        },
+        {
+          "type": "hidden",
+          "label": "Project",
+          "name": "project",
+          "hidden_source": "page_title"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Corvane Developments stores these details to send me news about this project, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Register",
+      "success_heading": "You are on the list",
+      "success_message": "We will send the floor plans and prices when they are ready.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "yes"
+    },
+    {
+      "id": "request-quote",
+      "template": "quote",
+      "form_name": "Quote request",
+      "heading": "Request a quote",
+      "description": "Tell us about the work. We reply with next steps and, if it fits, a site visit.",
+      "fields": [
+        {
+          "type": "select",
+          "label": "Type of work",
+          "name": "work_type",
+          "required": true,
+          "options": [
+            "Kitchen remodel",
+            "Bathroom remodel",
+            "Basement finish",
+            "Addition",
+            "Whole-home renovation",
+            "Commercial fit-out",
+            "New build"
+          ]
+        },
+        {
+          "type": "text",
+          "label": "Property ZIP code",
+          "name": "zip",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Budget",
+          "name": "budget",
+          "required": false,
+          "options": [
+            "Under $50,000",
+            "$50,000 to $150,000",
+            "$150,000 to $400,000",
+            "Over $400,000",
+            "Not sure yet"
+          ],
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "When would you like to start?",
+          "name": "start",
+          "required": false,
+          "options": [
+            "As soon as possible",
+            "In 1 to 3 months",
+            "In 3 to 6 months",
+            "Later"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Describe the work",
+          "name": "description",
+          "required": true
+        },
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "tel",
+          "label": "Phone",
+          "name": "phone",
+          "required": false
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Corvane Developments stores these details to prepare a quote, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send request",
+      "success_heading": "Request received",
+      "success_message": "We will reply by e-mail.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "yes"
+    },
+    {
+      "id": "contact",
+      "template": "contact",
+      "form_name": "Contact",
+      "heading": "Send us a message",
+      "description": "",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "options": [
+            "New homes",
+            "Renovation or build",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Corvane Developments stores this message to answer it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "yes"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Denver area",
+            "heading": "New homes and careful renovation",
+            "description": "We build small residential projects and take on design-build renovation and commercial fit-outs.",
+            "button": "See our projects",
+            "second_button": "Request a quote"
+          },
+          "background_image": "dv-hero"
+        },
+        {
+          "free_source": "new:listing-results",
+          "texts": {
+            "heading": "Current projects",
+            "button": "All projects"
+          },
+          "settings": {
+            "post_type": "re_project",
+            "filters": [
+              [
+                "vendix:re_project_status",
+                "!=",
+                "completed"
+              ]
+            ],
+            "per_page": 3,
+            "item_template": "listing-item:re_project"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "What we do",
+            "cards": [
+              {
+                "title": "New residential projects",
+                "text": "Condos and townhomes from site purchase to handover.",
+                "button": "Projects"
+              },
+              {
+                "title": "Design-build renovation",
+                "text": "Kitchens, basements, additions and whole-home updates with one team.",
+                "button": "Our work"
+              },
+              {
+                "title": "Commercial fit-out",
+                "text": "Shops, offices and clinics fitted out to the tenant's plans.",
+                "button": "Request a quote"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {
+            "heading": "Recent work",
+            "button": "See all work"
+          },
+          "settings": {
+            "post_type": "re_work",
+            "per_page": 3,
+            "order_by": "date",
+            "item_template": "listing-item:re_work"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How a renovation works",
+            "steps": [
+              {
+                "title": "Visit",
+                "text": "We see the space and talk through what you need."
+              },
+              {
+                "title": "Design and price",
+                "text": "Drawings and a fixed-scope price you can compare."
+              },
+              {
+                "title": "Permits",
+                "text": "We prepare and file the permit drawings."
+              },
+              {
+                "title": "Build",
+                "text": "One site lead and a weekly update."
+              },
+              {
+                "title": "Handover",
+                "text": "A walk-through and a written list of anything left to finish."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "title": "Planning a project?",
+            "description": "Send a few lines and we will reply with next steps.",
+            "button_text": "Request a quote",
+            "second_button_text": "Call us",
+            "badge": ""
+          }
+        }
+      ]
+    },
+    {
+      "key": "projects",
+      "slug": "our-projects",
+      "title": "Projects",
+      "sections": [
+        {
+          "free_source": "new:listing-results",
+          "texts": {
+            "heading": "Projects"
+          },
+          "settings": {
+            "post_type": "re_project",
+            "tabs_field": "re_project_status",
+            "tabs": [
+              "construction",
+              "upcoming",
+              "completed"
+            ],
+            "views": [
+              "grid",
+              "map"
+            ],
+            "filters": [
+              "re_location"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "our-work",
+      "slug": "work",
+      "title": "Our Work",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {
+            "heading": "Our work"
+          },
+          "settings": {
+            "post_type": "re_work",
+            "per_page": 12,
+            "term_filter": "re_work_category",
+            "item_template": "listing-item:re_work"
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "slug": "services",
+      "title": "Services",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "heading": "Design-build, one team",
+            "description": "The same team draws, prices and builds your project, so there is one person to call.",
+            "button": "Request a quote",
+            "second_button": "See our work"
+          },
+          "image": "dv-process"
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Kitchens and bathrooms",
+                "text": "Layout changes, cabinets, tile and fixtures."
+              },
+              {
+                "title": "Basements",
+                "text": "Framing, insulation, egress windows and bathrooms."
+              },
+              {
+                "title": "Additions",
+                "text": "New rooms and upper floors, with structural design."
+              },
+              {
+                "title": "Whole-home renovation",
+                "text": "Phased work, inside and out."
+              },
+              {
+                "title": "Commercial fit-out",
+                "text": "Retail, office and clinic interiors."
+              },
+              {
+                "title": "Permits",
+                "text": "Drawings and filings with the city."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions",
+            "items": [
+              {
+                "q": "Do you work outside Denver?",
+                "a": "We take work across the Denver metro area."
+              },
+              {
+                "q": "Can we live at home during the work?",
+                "a": "Often yes. We plan phases and dust control with you before we start."
+              },
+              {
+                "q": "Do you handle permits?",
+                "a": "Yes, we prepare the drawings and file them."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "request-a-quote",
+      "slug": "request-a-quote",
+      "title": "Request a Quote",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "request-quote",
+          "texts": {}
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "About Corvane",
+            "description": "Corvane Developments builds small residential projects in the Denver area and runs a design-build team for renovations and fit-outs.",
+            "items": [
+              "Projects sized for their street",
+              "Clear unit availability on every project page",
+              "One site lead for each renovation"
+            ],
+            "button": "Contact us"
+          },
+          "image": "dv-about"
+        },
+        {
+          "free_source": "widget:arnsmesu-contact-cards",
+          "texts": {
+            "heading": "Who to contact",
+            "cards": [
+              {
+                "title": "Nadia Farrow",
+                "subtitle": "New Homes Sales",
+                "description": "Questions about our projects and available homes.",
+                "phone": "+1 555 0126",
+                "email": "nadia.farrow@example.com"
+              },
+              {
+                "title": "Elliot Brandt",
+                "subtitle": "Renovation and Design-Build",
+                "description": "Quotes, site visits and work in progress.",
+                "phone": "+1 555 0127",
+                "email": "elliot.brandt@example.com"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Contact"
+          },
+          "settings": {
+            "from": "Company Data",
+            "map": "OSM, city centre"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "contact",
+          "texts": {}
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Projects",
+        "link": {
+          "page": "projects"
+        },
+        "children": [
+          {
+            "label": "Millrace Lofts",
+            "link": {
+              "record": "prj-millrace"
+            }
+          },
+          {
+            "label": "Juniper Court Townhomes",
+            "link": {
+              "record": "prj-juniper"
+            }
+          },
+          {
+            "label": "Alder Street Residences",
+            "link": {
+              "record": "prj-alder"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Services",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Our Work",
+        "link": {
+          "page": "our-work"
+        }
+      },
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Request a Quote",
+        "link": {
+          "page": "request-a-quote"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Projects",
+        "link": {
+          "page": "projects"
+        }
+      },
+      {
+        "label": "Our Work",
+        "link": {
+          "page": "our-work"
+        }
+      },
+      {
+        "label": "Services",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "media": {
+    "pack": {
+      "name": "vendix-demo-media-real-estate-developer",
+      "root": "real-estate-developer/",
+      "manifest": "manifest.json"
+    }
+  },
+  "images": [
+    {
+      "id": "dv-hero",
+      "kind": "hero_library_wide",
+      "pack_path": "real-estate-developer/dv-hero.webp",
+      "width": 1600,
+      "height": 686,
+      "alt": "Architectural model on a table in a bright, empty room"
+    },
+    {
+      "id": "dv-process",
+      "kind": "hero_split",
+      "pack_path": "real-estate-developer/dv-process.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Architectural plans and a presentation board on a desk"
+    },
+    {
+      "id": "dv-about",
+      "kind": "hero_split",
+      "pack_path": "real-estate-developer/dv-about.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Worktable with printed project boards"
+    },
+    {
+      "id": "dv-img-mill-a",
+      "kind": "listing",
+      "pack_path": "real-estate-developer/dv-img-mill-a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Rendering of a six-story brick and steel loft building on a street corner, daylight"
+    },
+    {
+      "id": "dv-img-mill-b",
+      "kind": "gallery",
+      "pack_path": "real-estate-developer/dv-img-mill-b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Rendering of a loft interior with large steel windows"
+    },
+    {
+      "id": "dv-img-mill-c",
+      "kind": "gallery",
+      "pack_path": "real-estate-developer/dv-img-mill-c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Rendering of a shared roof deck with planters"
+    },
+    {
+      "id": "dv-img-jun-a",
+      "kind": "listing",
+      "pack_path": "real-estate-developer/dv-img-jun-a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Row of finished three-story townhomes around a lawn"
+    },
+    {
+      "id": "dv-img-jun-b",
+      "kind": "gallery",
+      "pack_path": "real-estate-developer/dv-img-jun-b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Townhome living room with patio doors"
+    },
+    {
+      "id": "dv-img-jun-c",
+      "kind": "gallery",
+      "pack_path": "real-estate-developer/dv-img-jun-c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Private patio behind a townhome"
+    },
+    {
+      "id": "dv-img-ald-a",
+      "kind": "listing",
+      "pack_path": "real-estate-developer/dv-img-ald-a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Early massing rendering of a four-story residential building, soft grey"
+    },
+    {
+      "id": "dv-img-ald-b",
+      "kind": "gallery",
+      "pack_path": "real-estate-developer/dv-img-ald-b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Concept rendering of a corner balcony"
+    },
+    {
+      "id": "dv-img-ald-c",
+      "kind": "gallery",
+      "pack_path": "real-estate-developer/dv-img-ald-c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Street-level concept sketch of the entrance"
+    },
+    {
+      "id": "dv-img-w1-before",
+      "kind": "gallery",
+      "pack_path": "real-estate-developer/dv-img-w1-before.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Dated closed galley kitchen"
+    },
+    {
+      "id": "dv-img-w1-after",
+      "kind": "listing",
+      "pack_path": "real-estate-developer/dv-img-w1-after.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Open kitchen with island and full-height pantry wall"
+    },
+    {
+      "id": "dv-img-w2-before",
+      "kind": "gallery",
+      "pack_path": "real-estate-developer/dv-img-w2-before.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Unfinished basement with concrete walls"
+    },
+    {
+      "id": "dv-img-w2-after",
+      "kind": "listing",
+      "pack_path": "real-estate-developer/dv-img-w2-after.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Finished basement family room with wet bar"
+    },
+    {
+      "id": "dv-img-w3-before",
+      "kind": "gallery",
+      "pack_path": "real-estate-developer/dv-img-w3-before.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Single-story 1920s brick house"
+    },
+    {
+      "id": "dv-img-w3-after",
+      "kind": "listing",
+      "pack_path": "real-estate-developer/dv-img-w3-after.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Same brick house with a set-back second floor"
+    },
+    {
+      "id": "dv-img-w4-before",
+      "kind": "gallery",
+      "pack_path": "real-estate-developer/dv-img-w4-before.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Empty shell retail unit"
+    },
+    {
+      "id": "dv-img-w4-after",
+      "kind": "listing",
+      "pack_path": "real-estate-developer/dv-img-w4-after.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Small bakery interior with counter and seating"
+    },
+    {
+      "id": "dv-img-w5-before",
+      "kind": "gallery",
+      "pack_path": "real-estate-developer/dv-img-w5-before.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "1970s split-level house exterior, dated siding"
+    },
+    {
+      "id": "dv-img-w5-after",
+      "kind": "listing",
+      "pack_path": "real-estate-developer/dv-img-w5-after.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Same split-level with new siding and windows"
+    },
+    {
+      "id": "dv-img-w6-before",
+      "kind": "gallery",
+      "pack_path": "real-estate-developer/dv-img-w6-before.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Empty office unit with exposed ceiling"
+    },
+    {
+      "id": "dv-img-w6-after",
+      "kind": "listing",
+      "pack_path": "real-estate-developer/dv-img-w6-after.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Clean dental treatment room"
+    }
+  ],
+  "user_decisions": []
+}

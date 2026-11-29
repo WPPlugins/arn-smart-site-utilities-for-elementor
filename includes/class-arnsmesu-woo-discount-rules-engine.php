@@ -62,13 +62,28 @@ final class ARNSMESU_Woo_Discount_Rules_Engine {
 	}
 
 	/**
-	 * Whether a cart line takes discounts: a product with a quantity.
+	 * Whether a cart line takes discounts: a product with a quantity, unless
+	 * another part of this plugin leaves it out.
 	 *
 	 * @param array $item Cart line.
 	 * @return bool
 	 */
 	public static function counts_line( $item ) {
-		return is_array( $item ) && isset( $item['data'], $item['product_id'], $item['quantity'] ) && $item['data'] instanceof WC_Product && (float) $item['quantity'] > 0;
+		if ( ! is_array( $item ) || ! isset( $item['data'], $item['product_id'], $item['quantity'] ) || ! $item['data'] instanceof WC_Product || (float) $item['quantity'] <= 0 ) {
+			return false;
+		}
+
+		/**
+		 * Whether a cart line takes part in the Quantity Discounts. Other parts of this
+		 * plugin answer false for lines whose price they own (4.0.0: the payment lines
+		 * of ARNSMESU_Payments, which take no discount unless their kind allows it).
+		 *
+		 * @since 4.0.0
+		 *
+		 * @param bool  $counts Whether the line counts.
+		 * @param array $item   Cart line.
+		 */
+		return (bool) apply_filters( 'arnsmesu/woo_discount_rules/counts_line', true, $item );
 	}
 
 	/**

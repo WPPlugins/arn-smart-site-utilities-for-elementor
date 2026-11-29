@@ -1,0 +1,420 @@
+/*
+ * ARN Smart Site Utilities events: the ticket box, the event list and month calendar, and the buyer's
+ * ticket page (templates/events/). Colours follow the theme where they can (currentColor,
+ * inherit); touch targets are at least 44px; right-to-left pages mirror with logical
+ * properties.
+ */
+
+.arnsmesu-tk-box {
+	margin: 2em 0;
+	padding: 1.25em;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 8px;
+}
+
+.arnsmesu-tk-title {
+	margin: 0 0 0.5em;
+	font-size: 1.4em;
+}
+
+.arnsmesu-tk-when {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 1em;
+	margin: 0 0 1em;
+}
+
+.arnsmesu-tk-date {
+	font-weight: 600;
+}
+
+.arnsmesu-tk-note {
+	margin: 0.75em 0;
+	padding: 0.75em 1em;
+	border-inline-start: 4px solid currentColor;
+	background: rgba(0, 0, 0, 0.04);
+}
+
+.arnsmesu-tk-note.is-cancelled,
+.arnsmesu-tk-note.is-error {
+	border-color: #b32d2e;
+}
+
+.arnsmesu-tk-note.is-sold-out {
+	font-weight: 600;
+}
+
+.arnsmesu-tk-types {
+	margin: 0 0 1em;
+	padding: 0;
+	border: 0;
+}
+
+.arnsmesu-tk-types legend {
+	margin-bottom: 0.5em;
+	font-weight: 600;
+}
+
+.arnsmesu-tk-type {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1em;
+	padding: 0.75em 0;
+	border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.arnsmesu-tk-type.is-off {
+	opacity: 0.65;
+}
+
+.arnsmesu-tk-type-text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15em;
+	min-width: 0;
+}
+
+.arnsmesu-tk-type-name {
+	font-weight: 600;
+}
+
+.arnsmesu-tk-type-desc,
+.arnsmesu-tk-type-left,
+.arnsmesu-tk-hint {
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+.arnsmesu-tk-qty {
+	width: 5em;
+	min-height: 44px;
+	text-align: center;
+}
+
+.arnsmesu-tk-total {
+	margin: 0 0 1em;
+	font-size: 1.15em;
+	font-weight: 600;
+}
+
+.arnsmesu-tk-buyer {
+	display: grid;
+	gap: 0.35em;
+	margin-bottom: 1em;
+}
+
+.arnsmesu-tk-buyer input {
+	min-height: 44px;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.arnsmesu-tk-trap {
+	position: absolute;
+	inset-inline-start: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.arnsmesu-tk-errors:not(:empty) {
+	margin-bottom: 1em;
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+.arnsmesu-tk-submit {
+	min-height: 44px;
+	padding: 0.6em 1.5em;
+	cursor: pointer;
+}
+
+.arnsmesu-tk-submit[aria-busy="true"] {
+	cursor: progress;
+}
+
+.arnsmesu-tk-done {
+	padding: 0.75em 1em;
+	background: rgba(0, 128, 0, 0.08);
+	font-weight: 600;
+}
+
+.arnsmesu-tk-calendar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em 1em;
+	margin: 1em 0 0;
+	font-size: 0.9em;
+}
+
+.arnsmesu-tk-calendar a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+
+/* Event list and month calendar */
+
+.arnsmesu-ev-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 0.75em;
+	margin-bottom: 1.25em;
+}
+
+.arnsmesu-ev-filters label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25em;
+}
+
+.arnsmesu-ev-filters select,
+.arnsmesu-ev-filters input,
+.arnsmesu-ev-filters button {
+	min-height: 44px;
+}
+
+.arnsmesu-ev-items {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-ev-item {
+	display: flex;
+	gap: 1em;
+	padding: 1em 0;
+	border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.arnsmesu-ev-badge {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 4em;
+	height: 4em;
+	border-radius: 6px;
+	background: rgba(0, 0, 0, 0.06);
+	line-height: 1.1;
+}
+
+.arnsmesu-ev-badge-day {
+	font-size: 1.4em;
+	font-weight: 700;
+}
+
+.arnsmesu-ev-badge-month {
+	font-size: 0.8em;
+	text-transform: uppercase;
+}
+
+.arnsmesu-ev-text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2em;
+	min-width: 0;
+}
+
+.arnsmesu-ev-title {
+	font-weight: 600;
+}
+
+.arnsmesu-ev-when,
+.arnsmesu-ev-venue {
+	font-size: 0.9em;
+}
+
+.arnsmesu-ev-status {
+	font-size: 0.85em;
+	font-weight: 600;
+	color: #b32d2e;
+}
+
+.arnsmesu-ev-pages,
+.arnsmesu-ev-month-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1em;
+	margin: 1em 0;
+}
+
+.arnsmesu-ev-month-head h2 {
+	margin: 0;
+	font-size: 1.2em;
+}
+
+.arnsmesu-ev-month {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.arnsmesu-ev-month th,
+.arnsmesu-ev-month td {
+	padding: 0.35em;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	vertical-align: top;
+}
+
+.arnsmesu-ev-month td {
+	height: 5em;
+}
+
+.arnsmesu-ev-month td.is-empty {
+	background: rgba(0, 0, 0, 0.03);
+}
+
+.arnsmesu-ev-month ul {
+	margin: 0.25em 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.85em;
+}
+
+.arnsmesu-ev-month li {
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-ev-day {
+	font-weight: 600;
+}
+
+@media (max-width: 600px) {
+	.arnsmesu-ev-month thead {
+		display: none;
+	}
+
+	.arnsmesu-ev-month,
+	.arnsmesu-ev-month tbody,
+	.arnsmesu-ev-month tr,
+	.arnsmesu-ev-month td {
+		display: block;
+		width: 100%;
+	}
+
+	.arnsmesu-ev-month td {
+		height: auto;
+	}
+
+	.arnsmesu-ev-month td.is-empty,
+	.arnsmesu-ev-month td:not(:has(ul)) {
+		display: none;
+	}
+}
+
+/* The buyer's ticket page (a document of its own) */
+
+.arnsmesu-tk-page {
+	margin: 0;
+	background: #f6f7f7;
+	color: #1d2327;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+	line-height: 1.5;
+}
+
+.arnsmesu-tk-sheet {
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 24px 16px 48px;
+}
+
+.arnsmesu-tk-site {
+	margin: 0 0 8px;
+	font-size: 0.9em;
+	opacity: 0.75;
+}
+
+.arnsmesu-tk-sheet h1 {
+	margin: 0 0 8px;
+	font-size: 1.6em;
+	line-height: 1.25;
+}
+
+.arnsmesu-tk-ticket {
+	margin: 16px 0;
+	padding: 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #ffffff;
+	break-inside: avoid;
+}
+
+.arnsmesu-tk-ticket h2 {
+	margin: 0;
+	font-size: 1.1em;
+}
+
+.arnsmesu-tk-ticket header p {
+	margin: 4px 0 0;
+}
+
+.arnsmesu-tk-ticket.is-cancelled {
+	opacity: 0.6;
+}
+
+.arnsmesu-tk-qr {
+	width: min(280px, 100%);
+	margin: 16px auto;
+}
+
+.arnsmesu-tk-qr svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.arnsmesu-tk-code {
+	margin: 0;
+	text-align: center;
+	font-size: 1.1em;
+}
+
+.arnsmesu-tk-code strong {
+	font-family: ui-monospace, Menlo, Consolas, monospace;
+	letter-spacing: 0.08em;
+}
+
+.arnsmesu-tk-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 24px 0 0;
+}
+
+.arnsmesu-tk-actions form {
+	margin: 0;
+}
+
+.arnsmesu-tk-actions button {
+	min-height: 44px;
+	padding: 8px 20px;
+	border: 1px solid #1d2327;
+	border-radius: 4px;
+	background: #ffffff;
+	color: #1d2327;
+	font: inherit;
+	cursor: pointer;
+}
+
+@media print {
+	.arnsmesu-tk-page {
+		background: #ffffff;
+	}
+
+	.arnsmesu-tk-actions,
+	.arnsmesu-tk-calendar {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.arnsmesu-tk-box *,
+	.arnsmesu-tk-page * {
+		transition: none;
+		animation: none;
+	}
+}

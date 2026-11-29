@@ -1,0 +1,8 @@
+﻿row_type,import_id,parent_import_id,title,slug,description,short_description,status,menu,menu_order,price,sale_price,sizes_label,sizes,tax_class,sku,stock_status,featured_image,gallery,allergens,may_contain,diets,tags,station,language,translation_of,option_group,option_selection,option_required,option_min,option_max,option_name,option_price,option_default
+item,EX-M-001,,Example: Tomato soup,example-tomato-soup,"<p>Slow-cooked tomatoes, basil and olive oil.</p>",Served with bread.,publish,Lunch > Starters|Dinner > Starters,1,6.50,,,,,EX-SOUP-1,instock,https://example.com/images/soup.jpg,,celery,,vegan|gluten-free,,kitchen,en,,,,,,,,,
+item,EX-M-002,,Example: Margherita pizza,,"<p>Tomato, mozzarella and basil.</p>",,publish,Lunch > Mains|Dinner > Mains,2,,,Size,Small:9.00|Large:13.50,,EX-PIZZA-1,instock,https://example.com/images/pizza.jpg,https://example.com/images/pizza-2.jpg|https://example.com/images/pizza-3.jpg,gluten|milk,sesame,vegetarian,,kitchen,en,,,,,,,,,
+option,,EX-M-002,,,,,,,,,,,,,,,,,,,,,,,,Crust,single,1,1,1,Classic,0,1
+option,,EX-M-002,,,,,,,,,,,,,,,,,,,,,,,,Crust,single,1,1,1,Thin,0,0
+option,,EX-M-002,,,,,,,,,,,,,,,,,,,,,,,,Extra toppings,multi,0,0,3,Olives,1.00,0
+option,,EX-M-002,,,,,,,,,,,,,,,,,,,,,,,,Extra toppings,multi,0,0,3,Mushrooms,1.20,0
+item,EX-M-003,,Example: Lemonade,,<p>Fresh lemons and mint.</p>,,publish,Drinks > Soft drinks,1,3.20,2.80,,,,EX-LEM-1,outofstock,,,,,vegan,seasonal,bar,en,,,,,,,,,

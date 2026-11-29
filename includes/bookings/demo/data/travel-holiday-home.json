@@ -1,0 +1,1084 @@
+{
+  "demo": {
+    "id": "travel-holiday-home",
+    "site_type": "travel",
+    "sub_option": "guesthouse",
+    "title": "Travel — Guesthouse and holiday homes",
+    "brand": "Cobblewick Cottages",
+    "tagline": "Three cottages near the lake, rented by their owners",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Cobblewick Cottages",
+    "email": "stay.cobblewick@example.com",
+    "phone": "+1 555 0162",
+    "phones": [
+      {
+        "label": "Owners (calls and texts)",
+        "number": "+1 555 0162"
+      }
+    ],
+    "emails": [
+      {
+        "label": "Bookings",
+        "address": "stay.cobblewick@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "3150 Wickerpine Road",
+      "city": "Traverse City",
+      "region": "MI",
+      "postal_code": "49684",
+      "country": "US"
+    },
+    "map": {
+      "lat": 44.76,
+      "lng": -85.62,
+      "precision": "city centre, 2 decimals; does not point at a building",
+      "embed": "on click (new:tr-map)",
+      "directions_link": true
+    },
+    "hours": [
+      {
+        "days": "Mon-Sun",
+        "open": "09:00",
+        "close": "19:00"
+      }
+    ],
+    "getting_here": [
+      "The cottages share one gravel drive off Wickerpine Road. Each cottage has one parking space next to it.",
+      "We send the key box code and directions the day before you arrive."
+    ]
+  },
+  "booking_settings": {
+    "engine": "4.0.0-d stays on the 4.0.0-c Bookings engine: each cottage is one resource of kind \"unit\" with quantity 1 and one service with unit \"night\". Keys are proposals; Hat 2 sets the real ones.",
+    "module_label": "Stays",
+    "unit": "night",
+    "resource_kind": "unit",
+    "time_zone": "site",
+    "check_in": "16:00",
+    "check_out": "10:00",
+    "min_notice_hours": 48,
+    "max_advance_days": 450,
+    "hold_minutes": 15,
+    "weekend_nights": [
+      "fri",
+      "sat"
+    ],
+    "free": {
+      "mode": "request",
+      "payment": "full_payment after the request is accepted (payment link in the e-mail)",
+      "without_woocommerce": "request; payment arranged by the owner",
+      "instant_mode_available": true,
+      "min_stay_nights": 1,
+      "request_hold_hours": 24
+    },
+    "locations": [
+      {
+        "id": "cottages",
+        "name": "Cobblewick Cottages",
+        "address": "company"
+      }
+    ],
+    "units": [
+      {
+        "id": "orchard-cottage",
+        "record": "home-orchard",
+        "label": "The Orchard Cottage",
+        "quantity": 1,
+        "capacity": {
+          "max_guests": 4,
+          "max_adults": 4,
+          "max_children": 3,
+          "included_guests": 4
+        },
+        "price": {
+          "base": 195,
+          "weekend": 245
+        },
+        "extras": [
+          "early-check-in",
+          "kayak",
+          "dog"
+        ]
+      },
+      {
+        "id": "boathouse-loft",
+        "record": "home-loft",
+        "label": "The Boathouse Loft",
+        "quantity": 1,
+        "capacity": {
+          "max_guests": 2,
+          "max_adults": 2,
+          "max_children": 0,
+          "included_guests": 2
+        },
+        "price": {
+          "base": 165,
+          "weekend": 205
+        },
+        "extras": [
+          "early-check-in",
+          "kayak"
+        ]
+      },
+      {
+        "id": "birch-house",
+        "record": "home-birch",
+        "label": "The Birch House",
+        "quantity": 1,
+        "capacity": {
+          "max_guests": 6,
+          "max_adults": 6,
+          "max_children": 4,
+          "included_guests": 6
+        },
+        "price": {
+          "base": 265,
+          "weekend": 325
+        },
+        "extras": [
+          "early-check-in",
+          "kayak",
+          "firewood"
+        ]
+      }
+    ],
+    "seasons": [],
+    "rules": [],
+    "extras": [],
+    "taxes_fees": {
+      "lodging_tax": [],
+      "cleaning_fee": {
+        "per": "stay",
+        "amounts": {
+          "orchard-cottage": 120,
+          "boathouse-loft": 90,
+          "birch-house": 160
+        },
+        "example_notice": "Example: edit before publishing"
+      }
+    },
+    "deposit": {
+      "enabled": true,
+      "amount": "percent",
+      "percent": 30,
+      "balance_due_days_before": 30,
+      "inside_balance_window": "bookings made less than 30 days before arrival are paid in full",
+      "balance_link": "emails.balance_due, 37 days before arrival, again 31 days before if unpaid",
+      "example_notice": "Example: edit before publishing"
+    },
+    "security_deposit": {
+      "amount": 300,
+      "refundable": true,
+      "collect": "shown in the price and the policies; online collection is a setting, off in the demo",
+      "online_option": "a separate refundable line with the balance, refunded by the owner after check-out (WooCommerce refund); card holds depend on the gateway and are not in 4.0.0-d",
+      "refund_within_days": 7,
+      "example_notice": "Example: edit before publishing"
+    },
+    "coupons": [],
+    "cancellation": {
+      "example_notice": "Example: edit before publishing",
+      "text": "Cancel 30 days or more before arrival and we refund what you paid. Closer to arrival we refund only if we can rent the cottage to someone else for the same nights."
+    },
+    "search": {
+      "fields": [
+        "check_in",
+        "check_out",
+        "adults",
+        "children"
+      ],
+      "defaults": {
+        "adults": 2,
+        "children": 0
+      },
+      "results_page": "cottages"
+    },
+    "calendar": {
+      "months": 3,
+      "states": [
+        "available",
+        "booked",
+        "closed"
+      ]
+    },
+    "ical": "none: dates booked elsewhere are blocked by hand",
+    "admin": [
+      "accept or decline requests (hold 24 hours)",
+      "add and edit a booking by hand",
+      "block dates",
+      "arrivals and departures list"
+    ],
+    "emails": {
+      "confirmation": {
+        "body": "Hello {first_name},\n\nThank you for booking with {site_name}.\n\nBooking: {booking_ref}\nCottage: {unit}\nArrival: {start_date} from 16:00\nDeparture: {end_date} by 10:00\nGuests: {guests}\n\nTotal: {total}\nPaid: {paid}\n\nWe send the key box code and directions the day before you arrive.\n\nTo see or cancel your booking, use this link: {manage_url}\n\nQuestions? Call us on {company_phone}.\n\n{site_name}"
+      },
+      "request_received": {
+        "body": "Hello {first_name},\n\nThank you for your request. Nothing is booked or charged yet.\n\nCottage: {unit}\nArrival: {start_date} from 16:00\nDeparture: {end_date} by 10:00\nGuests: {guests}\n\n\nWe will answer by e-mail within [one working day]. The dates are held for you until {hold_until}.\n\n{site_name}",
+        "example_notice": "Example: edit before publishing"
+      },
+      "request_accepted": {
+        "body": "Hello {first_name},\n\nGood news: your request is accepted and your booking is confirmed.\n\nCottage: {unit}\nArrival: {start_date} from 16:00\nDeparture: {end_date} by 10:00\n\nTotal: {total}\n\n{payment_line}\n\nTo see or cancel your booking: {manage_url}\n\n{site_name}"
+      },
+      "request_declined": {
+        "body": "Hello {first_name},\n\nThank you for asking. We are sorry: we cannot accept this request for these dates.\n\n{staff_message}\n\nYou are welcome to try other dates on our website.\n\n{site_name}"
+      },
+      "cancellation": {
+        "body": "Hello {first_name},\n\nYour booking {booking_ref} is cancelled.\n\n{refund_line}\n\n{site_name}"
+      },
+      "reminder": {
+        "days_before": 7,
+        "body": "Hello {first_name},\n\nThis is a reminder of your booking at {site_name}.\n\nArrival: {start_date} from 16:00\nDeparture: {end_date} by 10:00\n\nWhere: {location_address}\n\nYour key box code and directions follow in a separate e-mail the day before you arrive.\n\nTo see or cancel your booking: {manage_url}\n\n{site_name}"
+      },
+      "balance_due": {
+        "body": "Hello {first_name},\n\nThe balance of {balance} for your booking {booking_ref} is due on {balance_due_date}.\n\nPay it here: {balance_url}\n\n{site_name}"
+      },
+      "reminder_sms": {
+        "item": "VDX-NEW-24",
+        "enabled": false,
+        "text": "{site_name}: reminder of your booking {booking_ref}, arrival {start_date} from 16:00. Details: {manage_url_short}. Reply STOP to opt out.",
+        "opt_in_label": "Send me a text message reminder (optional)"
+      },
+      "owner_new_booking": {
+        "body": "{kind_label}: {booking_ref}\nCottage: {unit}\nArrival: {start_date} from 16:00\nDeparture: {end_date} by 10:00\nGuests: {guests}\n\nGuest: {first_name} {last_name}, {email}, {phone}\nTotal: {total}, paid {paid}\n\nOpen it in the bookings screen: {admin_url}"
+      },
+      "ical_sync_failed": {
+        "to": "site owner",
+        "body": "The calendar feed \"{feed_name}\" for {unit} could not be read twice in a row (last success: {last_sync}). Bookings from that site may be missing, so double bookings are possible. Check the link in the unit's calendar settings.\n\n{admin_url}"
+      }
+    },
+    "notices": {
+      "prices": "Prices are per cottage per night in US dollars.",
+      "reviews_placeholder": {
+        "show": false,
+        "text": "Guests can review their stay after check-out. Reviews appear here once real guests have written them."
+      }
+    }
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#1d5a7a",
+      "accent": "#e2b65c"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#1d5a7a",
+      "design_color_secondary": "#143f56",
+      "design_color_accent": "#e2b65c",
+      "design_color_heading": "#14262f",
+      "design_color_text": "#334a55",
+      "design_color_link": "#1d5a7a",
+      "design_color_link_hover": "#143f56",
+      "design_color_muted": "#566a73",
+      "design_color_border": "#dbe5ea",
+      "design_color_bg_light": "#f2f6f8",
+      "design_color_bg_dark": "#122a36"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "tr_unit",
+        "plural": "Cottages",
+        "singular": "Cottage",
+        "slug": "cottage"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "tr_amenity",
+        "plural": "Cottage features",
+        "singular": "Cottage feature",
+        "slug": "cottage-feature",
+        "types": [
+          "tr_unit"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "tr_cottage_details",
+        "title": "Cottage Details",
+        "types": [
+          "tr_unit"
+        ],
+        "fields": [
+          {
+            "key": "tr_booking_id",
+            "label": "Booking unit",
+            "type": "text",
+            "system": true
+          },
+          {
+            "key": "tr_bedrooms",
+            "label": "Bedrooms",
+            "type": "number"
+          },
+          {
+            "key": "tr_bathrooms",
+            "label": "Bathrooms",
+            "type": "number"
+          },
+          {
+            "key": "tr_sleeps",
+            "label": "Sleeps",
+            "type": "number"
+          },
+          {
+            "key": "tr_beds",
+            "label": "Beds",
+            "type": "text"
+          },
+          {
+            "key": "tr_size",
+            "label": "Size",
+            "type": "number",
+            "unit": "sq ft"
+          },
+          {
+            "key": "tr_view",
+            "label": "View",
+            "type": "choice",
+            "choices": {
+              "lake": "Lake",
+              "orchard": "Orchard",
+              "woods": "Woods"
+            }
+          },
+          {
+            "key": "tr_dogs",
+            "label": "Dogs allowed",
+            "type": "toggle"
+          },
+          {
+            "key": "tr_check_in_method",
+            "label": "Check-in",
+            "type": "choice",
+            "choices": {
+              "key-box": "Key box (code sent the day before)",
+              "meet": "We meet you at the cottage"
+            }
+          },
+          {
+            "key": "tr_price_from",
+            "label": "Price from",
+            "type": "number",
+            "system": true
+          },
+          {
+            "key": "tr_gallery",
+            "label": "Gallery",
+            "type": "gallery"
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "tr_amenity": [
+      {
+        "name": "Full kitchen",
+        "slug": "full-kitchen"
+      },
+      {
+        "name": "Wood stove",
+        "slug": "wood-stove"
+      },
+      {
+        "name": "Washer and dryer",
+        "slug": "washer-dryer"
+      },
+      {
+        "name": "Deck",
+        "slug": "deck"
+      },
+      {
+        "name": "Grill",
+        "slug": "grill"
+      },
+      {
+        "name": "Wi-Fi",
+        "slug": "wifi"
+      },
+      {
+        "name": "Bed linen and towels",
+        "slug": "linen"
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "home-orchard",
+      "type": "tr_unit",
+      "title": "The Orchard Cottage",
+      "slug": "orchard-cottage",
+      "excerpt": "Two bedrooms on one level, a deck over the old orchard. Dogs welcome.",
+      "menu_order": 1,
+      "content": "<p>The Orchard Cottage sits at the top of the drive, next to a row of old cherry trees. It has two bedrooms, a full kitchen and a deck with a grill.</p>\n<p>Everything is on one level. One well-behaved dog is welcome; please ask us before you send your request.</p>",
+      "terms": {
+        "tr_amenity": [
+          "full-kitchen",
+          "washer-dryer",
+          "deck",
+          "grill",
+          "wifi",
+          "linen"
+        ]
+      },
+      "featured_image": "tr-hh-orchard",
+      "fields": {
+        "tr_booking_id": "orchard-cottage",
+        "tr_bedrooms": 2,
+        "tr_bathrooms": 1,
+        "tr_sleeps": 4,
+        "tr_beds": "1 queen bed, 2 single beds",
+        "tr_size": 860,
+        "tr_view": "orchard",
+        "tr_dogs": 1,
+        "tr_check_in_method": "key-box",
+        "tr_price_from": 195,
+        "tr_gallery": [
+          "tr-hh-orchard-2"
+        ]
+      }
+    },
+    {
+      "id": "home-loft",
+      "type": "tr_unit",
+      "title": "The Boathouse Loft",
+      "slug": "boathouse-loft",
+      "excerpt": "A loft for two above the old boathouse, with a view of the water.",
+      "menu_order": 2,
+      "content": "<p>The Boathouse Loft is one open room above an old boathouse, with a queen bed, a small kitchen and windows on three sides. A private deck looks over the water.</p>\n<p>The loft is reached by an outside staircase. It suits two adults; it is not suitable for small children.</p>",
+      "terms": {
+        "tr_amenity": [
+          "deck",
+          "wifi",
+          "linen"
+        ]
+      },
+      "featured_image": "tr-hh-loft",
+      "fields": {
+        "tr_booking_id": "boathouse-loft",
+        "tr_bedrooms": 1,
+        "tr_bathrooms": 1,
+        "tr_sleeps": 2,
+        "tr_beds": "1 queen bed",
+        "tr_size": 480,
+        "tr_view": "lake",
+        "tr_dogs": 0,
+        "tr_check_in_method": "key-box",
+        "tr_price_from": 165,
+        "tr_gallery": [
+          "tr-hh-loft-2"
+        ]
+      }
+    },
+    {
+      "id": "home-birch",
+      "type": "tr_unit",
+      "title": "The Birch House",
+      "slug": "birch-house",
+      "excerpt": "Three bedrooms and a wood stove among the birches, for families and friends.",
+      "menu_order": 3,
+      "content": "<p>The Birch House stands among birch trees at the end of the drive. It has three bedrooms, two bathrooms, a big kitchen table and a wood stove in the living room.</p>\n<p>It sleeps six. Firewood can be added to your booking.</p>",
+      "terms": {
+        "tr_amenity": [
+          "full-kitchen",
+          "wood-stove",
+          "washer-dryer",
+          "deck",
+          "grill",
+          "wifi",
+          "linen"
+        ]
+      },
+      "featured_image": "tr-hh-birch",
+      "fields": {
+        "tr_booking_id": "birch-house",
+        "tr_bedrooms": 3,
+        "tr_bathrooms": 2,
+        "tr_sleeps": 6,
+        "tr_beds": "1 king bed, 1 queen bed, 2 single beds",
+        "tr_size": 1350,
+        "tr_view": "woods",
+        "tr_dogs": 0,
+        "tr_check_in_method": "key-box",
+        "tr_price_from": 265,
+        "tr_gallery": [
+          "tr-hh-birch-2"
+        ]
+      }
+    }
+  ],
+  "forms": [
+    {
+      "id": "tr-hh-contact",
+      "form_name": "General enquiry",
+      "heading": "Send us a message",
+      "description": "Questions before or after your stay. To check dates, use the availability page.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "width": "100",
+          "options": [
+            "A question about a cottage",
+            "A booking I have made",
+            "Longer stays",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Cobblewick Cottages stores these details to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Thank you",
+      "success_message": "We answer messages between 9:00 and 19:00, usually the same day.",
+      "notify": "yes",
+      "email_to": "stay.cobblewick@example.com",
+      "email_subject": "Website message: {topic}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "new:tr-search",
+          "texts": {
+            "eyebrow": "Near Traverse City, Michigan",
+            "heading": "Three cottages near the lake",
+            "description": "The Orchard Cottage, the Boathouse Loft and the Birch House. Choose your dates and send a request.",
+            "button": "Check dates"
+          },
+          "settings": {
+            "fields": [
+              "check_in",
+              "check_out",
+              "adults",
+              "children"
+            ],
+            "results_page": "cottages",
+            "background_image": "tr-hh-hero"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {
+            "heading": "The cottages",
+            "button": "Compare the cottages"
+          },
+          "settings": {
+            "post_type": "tr_unit",
+            "per_page": 3
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Included in every stay",
+            "items": [
+              {
+                "title": "Bed linen and towels",
+                "text": "Beds are made when you arrive; towels for every guest."
+              },
+              {
+                "title": "Kitchen basics",
+                "text": "Coffee, tea, oil, salt and pepper, dish soap."
+              },
+              {
+                "title": "Parking",
+                "text": "One space next to each cottage."
+              },
+              {
+                "title": "Wi-Fi",
+                "text": "In every cottage."
+              },
+              {
+                "title": "Self check-in",
+                "text": "A key box; we send the code the day before."
+              },
+              {
+                "title": "Owners nearby",
+                "text": "We answer calls and messages from 9:00 to 19:00."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "The area",
+            "description": "The cottages share a quiet drive between an old orchard and the shore. Town is a short drive away.",
+            "button": "About the area",
+            "items": [
+              "A path to the water from every cottage",
+              "Orchards and farm stands nearby",
+              "Walking and cycling trails in summer, snowshoe trails in winter"
+            ]
+          },
+          "image": "tr-hh-area"
+        },
+        {
+          "free_source": "new:tr-map",
+          "texts": {
+            "heading": "Where we are",
+            "description": "Wickerpine Road, a short drive from Traverse City. We send exact directions with your key box code.",
+            "button": "Get directions"
+          },
+          "settings": {
+            "markers": [
+              "company"
+            ],
+            "load": "on click (\"Show map\"); OpenStreetMap tiles through the 4.0.0-b map part, declared in the readme External services",
+            "fallback": "directions link only"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "See which dates are free",
+            "description": "The availability page shows the three cottages month by month.",
+            "second_button": "Call the owners",
+            "button": "Availability"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cottages",
+      "slug": "cottages",
+      "title": "Cottages",
+      "sections": [
+        {
+          "free_source": "new:tr-search",
+          "texts": {
+            "heading": "The cottages",
+            "description": "Choose your dates to see which cottages are free and the total for your stay.",
+            "button": "Search"
+          },
+          "settings": {
+            "fields": [
+              "check_in",
+              "check_out",
+              "adults",
+              "children"
+            ],
+            "compact": true
+          }
+        },
+        {
+          "free_source": "new:tr-results",
+          "texts": {
+            "empty": "No cottage is free for all of these nights. Look at the availability page for the nearest free dates.",
+            "price_label": "Total for {nights} nights",
+            "from_label": "From {price} per night",
+            "button": "View and request"
+          },
+          "settings": {
+            "post_type": "tr_unit",
+            "show": [
+              "image",
+              "title",
+              "sleeps",
+              "bedrooms",
+              "dogs allowed",
+              "features",
+              "price"
+            ],
+            "sort": [
+              "price_asc",
+              "sleeps"
+            ],
+            "item_template": "listing-item:tr_unit"
+          }
+        }
+      ]
+    },
+    {
+      "key": "availability",
+      "slug": "availability",
+      "title": "Availability",
+      "sections": [
+        {
+          "free_source": "new:tr-calendar",
+          "texts": {
+            "heading": "Availability",
+            "description": "Pick a cottage's free dates to start a request. Dates shown as booked may include stays made on other sites."
+          },
+          "settings": {
+            "units": "all",
+            "months": 3,
+            "layout": "one calendar per cottage, stacked",
+            "pick_to_book": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "area",
+      "slug": "the-area",
+      "title": "The area",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Around Cobblewick",
+            "heading": "Water, orchards and quiet roads",
+            "description": "What to do near the cottages in every season.",
+            "button": "Check dates"
+          },
+          "image": "tr-hh-shore"
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Through the year",
+            "items": [
+              {
+                "title": "Summer",
+                "text": "Swimming from the shore, kayaks, long evenings on the deck."
+              },
+              {
+                "title": "Fall",
+                "text": "Orchards at harvest time and colorful woods."
+              },
+              {
+                "title": "Winter",
+                "text": "Snowshoe trails and the wood stove in the Birch House."
+              },
+              {
+                "title": "Spring",
+                "text": "Blossom in the orchard and quiet trails."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Our tips"
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "policies",
+      "slug": "house-rules",
+      "title": "House rules and booking terms",
+      "sections": [
+        {
+          "free_source": "new:tr-policy",
+          "texts": {
+            "heading": "House rules and booking terms",
+            "description": "Please read these before you send a request.",
+            "blocks": [
+              {
+                "title": "Arrival and departure",
+                "text": "Arrival from 16:00, departure by 10:00. We send the key box code the day before you arrive."
+              },
+              {
+                "title": "Payment",
+                "text": "When we accept your request we send a link to pay the full amount. [Name the payment methods you accept.]"
+              },
+              {
+                "title": "Security deposit",
+                "text": "[Explain whether you take a security deposit and how.]"
+              },
+              {
+                "title": "Cancellation",
+                "source": "booking_settings.cancellation"
+              },
+              {
+                "title": "Minimum stay",
+                "text": "[Write your minimum stay, if any.]"
+              },
+              {
+                "title": "Dogs",
+                "text": "One dog is welcome in the Orchard Cottage. No pets in the other cottages."
+              },
+              {
+                "title": "Quiet hours and smoking",
+                "text": "Quiet hours from 22:00 to 8:00. No smoking inside the cottages."
+              }
+            ]
+          },
+          "example_notice": true,
+          "settings": {
+            "from": "booking_settings (check_in, check_out, cancellation, deposit, security_deposit, taxes_fees, rules)"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions",
+            "items": [
+              {
+                "q": "Why do you answer requests instead of booking straight away?",
+                "a": "We look after the cottages ourselves and check each stay. You get an answer within a day."
+              },
+              {
+                "q": "Do we need to bring anything?",
+                "a": "Bed linen, towels and kitchen basics are there. Bring beach towels and food."
+              },
+              {
+                "q": "Is there a cot or high chair?",
+                "a": "Yes, in the Orchard Cottage and the Birch House. Ask us before you send your request."
+              },
+              {
+                "q": "Can we check out late?",
+                "a": "Only when no one arrives that day. Ask us a day before."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "eyebrow": "Contact",
+            "heading": "Talk to the owners",
+            "description": "Call or text us between 9:00 and 19:00, or write below."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {
+            "intro": "We answer messages the same day in our hours."
+          },
+          "example_notice": true,
+          "form": "tr-hh-contact"
+        }
+      ]
+    },
+    {
+      "key": "manage-booking",
+      "slug": "manage-booking",
+      "title": "Manage your booking",
+      "noindex": true,
+      "sections": [
+        {
+          "free_source": "new:tr-manage",
+          "texts": {
+            "heading": "Your booking",
+            "description": "Check your dates and details. Cancelling here follows the cancellation rules shown below.",
+            "invalid_link": "This link has expired or is not valid. Please use the link in your latest e-mail, or contact us.",
+            "button": "Cancel this booking",
+            "confirm": "Do you want to cancel this booking? This cannot be undone."
+          },
+          "settings": {
+            "shows": [
+              "unit",
+              "dates and times",
+              "guests or passengers",
+              "price breakdown, paid, balance",
+              "cancellation rule that applies today"
+            ],
+            "no_login": true
+          }
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Cottages",
+        "link": {
+          "page": "cottages"
+        }
+      },
+      {
+        "label": "Availability",
+        "link": {
+          "page": "availability"
+        }
+      },
+      {
+        "label": "The area",
+        "link": {
+          "page": "area"
+        }
+      },
+      {
+        "label": "House rules",
+        "link": {
+          "page": "policies"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Check dates",
+        "link": {
+          "page": "availability"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "The Orchard Cottage",
+        "link": {
+          "record": "home-orchard"
+        }
+      },
+      {
+        "label": "The Boathouse Loft",
+        "link": {
+          "record": "home-loft"
+        }
+      },
+      {
+        "label": "The Birch House",
+        "link": {
+          "record": "home-birch"
+        }
+      },
+      {
+        "label": "House rules and booking terms",
+        "link": {
+          "page": "policies"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "tr-hh-hero",
+      "kind": "hero",
+      "pack_path": "travel-holiday-home/tr-hh-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Three wooden cottages near a lake shore"
+    },
+    {
+      "id": "tr-hh-area",
+      "kind": "split",
+      "pack_path": "travel-holiday-home/tr-hh-area.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A sandy path to a calm lake"
+    },
+    {
+      "id": "tr-hh-shore",
+      "kind": "split",
+      "pack_path": "travel-holiday-home/tr-hh-shore.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A quiet lake shore in the morning"
+    },
+    {
+      "id": "tr-hh-orchard",
+      "kind": "card",
+      "pack_path": "travel-holiday-home/tr-hh-orchard.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "The Orchard Cottage with its deck by cherry trees"
+    },
+    {
+      "id": "tr-hh-orchard-2",
+      "kind": "card",
+      "pack_path": "travel-holiday-home/tr-hh-orchard-2.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Cottage kitchen with a wooden table"
+    },
+    {
+      "id": "tr-hh-loft",
+      "kind": "card",
+      "pack_path": "travel-holiday-home/tr-hh-loft.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "The Boathouse Loft above an old boathouse by the water"
+    },
+    {
+      "id": "tr-hh-loft-2",
+      "kind": "card",
+      "pack_path": "travel-holiday-home/tr-hh-loft-2.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Loft bedroom with a lake view"
+    },
+    {
+      "id": "tr-hh-birch",
+      "kind": "card",
+      "pack_path": "travel-holiday-home/tr-hh-birch.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "The Birch House among birch trees"
+    },
+    {
+      "id": "tr-hh-birch-2",
+      "kind": "card",
+      "pack_path": "travel-holiday-home/tr-hh-birch-2.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Living room with a wood stove"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies (cancellation rules, deposits, fees, taxes, reply times, house and rental rules, sample coupon) stay as editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (marked example_notice in this file)."
+  ]
+}

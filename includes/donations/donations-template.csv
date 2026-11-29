@@ -1,0 +1,4 @@
+donation_id,campaign,campaign_goal,amount,currency,status,date_utc,donor_id,donor_email,donor_first_name,donor_last_name,receipt_no,reference
+D1001,Clean Water (sample),5000,25.00,USD,paid,2026-10-05 09:30:00,P1,jane@example.com,Jane,Sample,BANK-1001,Bank transfer
+D1002,Clean Water (sample),5000,40.50,USD,paid,2026-10-12 14:00:00,P1,jane@example.com,Jane,Sample,,Bank transfer
+D1003,School Books (sample),,10.00,USD,refunded,2026-10-20 08:15:00,P2,john@example.com,John,Sample,,Hosted form

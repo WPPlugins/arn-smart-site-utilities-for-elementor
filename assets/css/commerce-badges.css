@@ -1,0 +1,38 @@
+.arnsmesu-commerce-badge-image,
+.arnsmesu-commerce-badge-gallery {
+    position: relative;
+}
+
+.arnsmesu-commerce-badge-image {
+    display: block;
+    margin-block-end: 1em;
+}
+
+.woocommerce ul.products li.product .arnsmesu-commerce-badge-image > img {
+    margin-block-end: 0;
+}
+
+.arnsmesu-commerce-badges {
+    position: absolute;
+    top: 8px;
+    inset-inline-start: 8px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: calc(100% - 16px);
+    pointer-events: none;
+}
+
+.arnsmesu-commerce-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #18181b;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}

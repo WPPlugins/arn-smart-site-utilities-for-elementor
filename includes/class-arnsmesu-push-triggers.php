@@ -160,6 +160,10 @@ final class ARNSMESU_Push_Triggers {
 		if ( '' !== $post->post_password ) {
 			return 'password';
 		}
+		// Not every subscriber may read a members-only post (ARNSMESU_Meta::content_restricted()).
+		if ( ARNSMESU_Meta::content_restricted( $post->ID ) ) {
+			return 'members';
+		}
 		if ( defined( 'WP_IMPORTING' ) && WP_IMPORTING ) {
 			return 'import';
 		}
@@ -249,7 +253,13 @@ final class ARNSMESU_Push_Triggers {
 
 	/** The excerpt, else the start of the content. */
 	private static function summary( WP_Post $post ) {
-		return has_excerpt( $post ) ? $post->post_excerpt : wp_trim_words( strip_shortcodes( $post->post_content ), 30, '' );
+		if ( has_excerpt( $post ) ) {
+			return $post->post_excerpt;
+		}
+		if ( ARNSMESU_Meta::content_restricted( $post->ID ) ) {
+			return '';
+		}
+		return wp_trim_words( strip_shortcodes( $post->post_content ), 30, '' );
 	}
 
 	/** The featured image (https only: push services and browsers ask for it). */

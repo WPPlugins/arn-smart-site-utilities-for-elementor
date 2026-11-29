@@ -100,6 +100,25 @@
 	aspect-ratio: auto;
 }
 
+/* Read More at Card Bottom: the cards of a row are equally tall, the body fills
+ * its card and the link takes the space left under the text, on the side of the
+ * Content Alignment. A list card is already a grid whose body fills the row. */
+.arnsmesu-content-grid--more-bottom:not(.arnsmesu-content-grid--list) .arnsmesu-content-card {
+	display: flex;
+	flex-direction: column;
+}
+
+.arnsmesu-content-grid--more-bottom .arnsmesu-content-card__body {
+	display: flex;
+	flex: 1 0 auto;
+	flex-direction: column;
+}
+
+.arnsmesu-content-grid--more-bottom .arnsmesu-content-card__more {
+	align-self: var(--arnsmesu-content-card-align, start);
+	margin-block-start: auto;
+}
+
 .arnsmesu-content-grid__empty {
 	margin: 0;
 	padding: 24px;

@@ -60,6 +60,7 @@ trait ARNSMESU_Admin_Navigation {
 				array( 'value' => 'woocommerce-discount-rules', 'panel' => 'arnsmesu-panel-woocommerce-discount-rules', 'label' => __( 'Quantity Discounts', 'arn-smart-site-utilities-for-elementor' ) ),
 				array( 'value' => 'woocommerce-pricing-zones', 'panel' => 'arnsmesu-panel-woocommerce-pricing-zones', 'label' => __( 'Pricing Zones', 'arn-smart-site-utilities-for-elementor' ) ),
 				array( 'value' => 'woocommerce-order-edit', 'panel' => 'arnsmesu-panel-woocommerce-order-edit', 'label' => __( 'Customer Order Changes', 'arn-smart-site-utilities-for-elementor' ) ),
+				array( 'value' => 'woocommerce-order-tools', 'panel' => 'arnsmesu-panel-woocommerce-order-tools', 'label' => __( 'Invoices & Tracking', 'arn-smart-site-utilities-for-elementor' ) ),
 				array( 'value' => 'woocommerce-product-shipping', 'panel' => 'arnsmesu-panel-woocommerce-product-shipping', 'label' => __( 'Shipping on the Product Page', 'arn-smart-site-utilities-for-elementor' ) ),
 				array( 'value' => 'woocommerce-product-interest', 'panel' => 'arnsmesu-panel-woocommerce-product-interest', 'label' => __( 'Product Interest', 'arn-smart-site-utilities-for-elementor' ) ),
 				array( 'value' => 'woocommerce-questions', 'panel' => 'arnsmesu-panel-woocommerce-questions', 'label' => __( 'Product Questions', 'arn-smart-site-utilities-for-elementor' ) ),
@@ -78,6 +79,11 @@ trait ARNSMESU_Admin_Navigation {
 		// Search & Replace writes to the database directly: administrators only, super admins on a multisite.
 		if ( ARNSMESU_Search_Replace::user_allowed() ) {
 			$groups['smart_features'][] = array( 'value' => 'smart-features-search-replace', 'panel' => 'arnsmesu-panel-smart-features-search-replace', 'label' => __( 'Search & Replace', 'arn-smart-site-utilities-for-elementor' ) );
+		}
+		// The site-type modules in this copy (ARNSMESU_Admin::SITE_MODULES): a tab each.
+		foreach ( self::site_modules() as $site_module_key => $site_module_class ) {
+			$site_module_admin          = $site_module_class . '_Admin';
+			$groups['smart_features'][] = array( 'value' => 'smart-features-' . $site_module_key, 'panel' => 'arnsmesu-panel-smart-features-' . $site_module_key, 'label' => $site_module_admin::tab_label() );
 		}
 		if ( empty( $groups[ $view ] ) ) {
 			return;

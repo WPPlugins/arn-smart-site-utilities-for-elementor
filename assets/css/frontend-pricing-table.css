@@ -1,0 +1,254 @@
+/*
+ * ARN Pricing Table. The rules of the designs this edition has, the same as in
+ * ARN Smart Vendix (frontend-pricing-table.css there). Loaded only on pages that
+ * use the widget. The section heading styles and the title wrapping are in
+ * frontend-core.css.
+ */
+
+/* The accent comes from the palette unless "Accent Color" is set. */
+.arnsmesu-pricing {
+	--arnsmesu-price-accent: var(--vendix-color-accent, var(--vt-accent, #d8b25b));
+	min-width: 0;
+	max-width: 100%;
+}
+
+.arnsmesu-pricing * {
+	box-sizing: border-box;
+}
+
+/* The monthly / yearly switch above the plans. */
+.arnsmesu-pricing__toggle {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-block-end: 28px;
+}
+
+/* The root class keeps theme button:hover / [type="button"]:hover fills off the toggle. */
+.arnsmesu-pricing .arnsmesu-pricing__toggle button {
+	min-width: 44px;
+	min-height: 44px;
+	border: 1px solid var(--vendix-color-border, #d9dde5);
+	border-radius: 999px;
+	background: #fff;
+	padding: 9px 16px;
+	color: var(--vendix-color-heading, #111827);
+	font: inherit;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+
+.arnsmesu-pricing .arnsmesu-pricing__toggle button.is-active {
+	background: var(--vendix-color-bg-dark, #111827);
+	color: #fff;
+	border-color: var(--vendix-color-secondary, #111827);
+}
+
+.arnsmesu-pricing__toggle button:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+/*
+ * Columns (per device) is the most plans in a row: a plan column never gets
+ * narrower than 240px, so a narrow page column (block theme content, sidebar)
+ * shows fewer columns whatever the screen width.
+ */
+.arnsmesu-pricing__grid {
+	--arnsmesu-pricing-columns: 3;
+	--arnsmesu-pricing-gap: 24px;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(240px, (100% - (var(--arnsmesu-pricing-columns) - 1) * var(--arnsmesu-pricing-gap)) / var(--arnsmesu-pricing-columns))), 1fr));
+	gap: var(--arnsmesu-pricing-gap);
+}
+
+/*
+ * The card is a size container: on a narrow card the corner badge becomes a tab
+ * (below). Where the widget is sized by its content (a row container, "Inline"
+ * widget width) it reports this width instead of shrinking to its padding.
+ */
+.arnsmesu-price {
+	position: relative;
+	overflow: hidden;
+	min-width: 0;
+	padding: 32px;
+	border: 1px solid var(--vendix-color-border, #d9dde5);
+	border-radius: 18px;
+	background: #fff;
+	container-type: inline-size;
+	contain-intrinsic-inline-size: 18rem;
+}
+
+.arnsmesu-price .arnsmesu-item-title {
+	margin: 0 0 7px;
+	color: inherit;
+}
+
+.arnsmesu-price.is-featured {
+	border-color: var(--vendix-color-accent, var(--vt-accent, #d8b25b));
+	box-shadow: 0 18px 55px rgba(16, 24, 40, 0.14);
+	transform: translateY(-10px);
+}
+
+.arnsmesu-price__badge {
+	position: absolute;
+	top: 16px;
+	inset-inline-end: 16px;
+	border-radius: 999px;
+	background: var(--arnsmesu-price-accent, var(--vendix-color-accent, var(--vt-accent, #d8b25b)));
+	padding: 6px 10px;
+	/*
+	 * Dark text on the accent; on the Vendix theme accent (design system off) the
+	 * theme's text for it. A picked Accent Color sets the dark text again
+	 * (--arnsmesu-price-on-accent).
+	 */
+	color: var(--arnsmesu-price-on-accent, var(--vendix-color-heading, var(--vt-accent-contrast, #111827)));
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+/* On a narrow card the corner badge would cover the title: it becomes a tab centered on the top edge. */
+@container (max-width: 360px) {
+	.arnsmesu-price__badge {
+		top: 0;
+		inset-inline: 0;
+		width: fit-content;
+		margin-inline: auto;
+		border-radius: 0 0 10px 10px;
+	}
+}
+
+.arnsmesu-price__image {
+	display: block;
+	width: 100%;
+	max-height: 180px;
+	margin-block-end: 18px;
+	object-fit: contain;
+}
+
+.arnsmesu-price__icon {
+	display: grid;
+	width: 54px;
+	height: 54px;
+	margin-block-end: 16px;
+	place-items: center;
+	border-radius: 14px;
+	background: rgba(127, 127, 127, 0.12);
+	font-size: 28px;
+}
+
+/* A font icon follows the font size, an SVG icon the same 1em box. */
+.arnsmesu-price__icon svg {
+	width: 1em;
+	height: 1em;
+}
+
+.arnsmesu-price__subtitle {
+	margin-block-end: 9px;
+	opacity: 0.78;
+}
+
+.arnsmesu-price__amount {
+	display: flex;
+	align-items: baseline;
+	gap: 4px;
+	margin: 20px 0;
+}
+
+.arnsmesu-price__amount strong {
+	font-size: 48px;
+	line-height: 1;
+}
+
+.arnsmesu-price ul {
+	display: flex;
+	flex-direction: column;
+	list-style: none;
+	padding: 0;
+	margin: 24px 0;
+}
+
+.arnsmesu-price li {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 8px 0;
+	border-bottom: 1px solid var(--vendix-color-border, #d9dde5);
+}
+
+.arnsmesu-price li::before {
+	content: "✓";
+	flex: 0 0 auto;
+	color: var(--arnsmesu-price-accent);
+}
+
+.arnsmesu-pricing-dividers-yes .arnsmesu-price li + li {
+	border-top: 1px solid rgba(128, 128, 128, 0.22);
+	padding-top: 12px;
+}
+
+.arnsmesu-price__button {
+	display: block;
+	margin-top: auto;
+	padding: 13px 18px;
+	border-radius: 10px;
+	background: var(--vendix-color-bg-dark, #111827);
+	color: #fff;
+	text-align: center;
+	transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+
+.arnsmesu-price__button:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+.arnsmesu-pricing-button-full-yes .arnsmesu-price__button {
+	width: 100%;
+}
+
+/* Clean Split and Featured Plan: a column card, the button at its foot. */
+.arnsmesu-pricing--clean-split .arnsmesu-price,
+.arnsmesu-pricing--featured-plan .arnsmesu-price {
+	display: flex;
+	flex-direction: column;
+}
+
+.arnsmesu-pricing--clean-split .arnsmesu-price ul {
+	border-top: 1px solid var(--vendix-color-border, #d9dde5);
+	padding-top: 24px;
+}
+
+.arnsmesu-pricing--featured-plan .arnsmesu-price.is-featured {
+	transform: translateY(-14px);
+	border-color: var(--arnsmesu-price-accent);
+	box-shadow: 0 24px 60px rgba(15, 23, 42, 0.15);
+}
+
+@media (max-width: 1024px) {
+	.arnsmesu-pricing__grid {
+		--arnsmesu-pricing-columns: 2;
+	}
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-price.is-featured {
+		transform: none;
+	}
+
+	.arnsmesu-pricing__grid {
+		--arnsmesu-pricing-columns: 1;
+	}
+
+	.arnsmesu-price {
+		padding: 20px;
+	}
+}
+
+@media (max-width: 420px) {
+	.arnsmesu-price__amount strong {
+		font-size: 40px;
+	}
+}

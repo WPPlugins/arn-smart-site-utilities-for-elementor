@@ -513,7 +513,7 @@ final class ARNSMESU_Elementor_Logo_Carousel extends ARNSMESU_Elementor_Widget_B
 					fetchpriority="low"
 				<?php endif; ?>
 				decoding="async"
-			>
+			<?php echo ARNSMESU_Image_Loading::size_attributes( $item['logo'], 'full', 'eager' === $loading ? '' : 'lazy' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Whole numbers. ?>>
 
 			<?php if ( $link ) : ?>
 				</a>

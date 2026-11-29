@@ -59,6 +59,44 @@ abstract class ARNSMESU_Elementor_Widget_Base extends \Elementor\Widget_Base {
 	}
 
 	/**
+	 * Dynamic tag settings of a number field: number tags and text tags, since
+	 * site type engines and meta field tags give numbers (a rating, a count) as
+	 * text. number_setting() reads the value.
+	 *
+	 * @return array
+	 */
+	protected static function number_dynamic() {
+		return array(
+			'active'     => true,
+			'categories' => array(
+				\Elementor\Modules\DynamicTags\Module::NUMBER_CATEGORY,
+				\Elementor\Modules\DynamicTags\Module::TEXT_CATEGORY,
+			),
+		);
+	}
+
+	/**
+	 * A number field's value as a finite number. A dynamic tag can fill the field
+	 * with any text (markup, words, "1e999"): the markup is dropped, the leading
+	 * number is kept ("4.5 of 5" is 4.5) and anything else gives $fallback.
+	 *
+	 * @param mixed $value    Field value.
+	 * @param float $fallback Value when the field holds no usable number.
+	 * @return float
+	 */
+	protected static function number_setting( $value, $fallback = 0.0 ) {
+		if ( ! is_scalar( $value ) ) {
+			return $fallback;
+		}
+		$text = trim( wp_strip_all_tags( (string) $value ) );
+		if ( ! preg_match( '/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?/i', $text, $match ) ) {
+			return $fallback;
+		}
+		$number = (float) $match[0];
+		return is_finite( $number ) ? $number : $fallback;
+	}
+
+	/**
 	 * The "Custom Attributes" of an Elementor URL control (key|value pairs, comma
 	 * separated) for a link the widget builds itself, as an attribute string. They
 	 * are read the way Elementor's add_link_attributes() reads them (no event

@@ -1,0 +1,4 @@
+﻿import_id,name,resource_type,quantity,unit_numbers,timezone,unit,adults_max,children_max,persons_max,base_price,weekend_price,check_in_time,check_out_time,status
+EX-U-0001,Example: Garden Double,unit,6,101|102|103|104|105|106,Europe/Rome,night,2,1,3,120,140,14:00,11:00,active
+EX-U-0002,Example: Hillside Villa,unit,1,,Europe/Rome,night,6,2,8,350,420,16:00,10:00,active
+EX-U-0003,Example: Sailing yacht 12 m,boat,1,,Europe/Athens,day,8,0,8,600,600,,,active

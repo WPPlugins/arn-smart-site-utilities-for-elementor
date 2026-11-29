@@ -1,0 +1,507 @@
+/*
+ * Class timetable (templates/bookings/timetable.php). The timetable's frame is a size
+ * container: where it is narrow, the day tabs and the chosen day show (no sideways
+ * scrolling); from 840px on, seven day columns and no tabs. A browser without container
+ * queries keeps the tabs. Colors come from the Vendix Design System (--vendix-color-*)
+ * with fallbacks: the spaces chip is a light tint of the accent with dark text on it,
+ * form fields take the muted color for their border. Logical properties keep the
+ * timetable right in RTL. Without JavaScript ("scripting: none") both weeks are listed,
+ * every day under the other. Loaded only on a page with the widget.
+ */
+
+.arnsmesu-timetable {
+	--arnsmesu-timetable-gap: 12px;
+	--arnsmesu-timetable-radius: 8px;
+	--arnsmesu-timetable-border: var(--vendix-color-border, #d6dae1);
+	--arnsmesu-timetable-text: var(--vendix-color-text, #1f2933);
+	--arnsmesu-timetable-heading: var(--vendix-color-heading, #111827);
+	--arnsmesu-timetable-muted: var(--vendix-color-muted, #5f6b7a);
+	--arnsmesu-timetable-primary: var(--vendix-color-primary, #d71920);
+	--arnsmesu-timetable-accent: var(--vendix-color-accent, #b9e05a);
+	--arnsmesu-timetable-surface: var(--vendix-color-bg-light, #f6f7f9);
+	/* The white of the buttons, fields, sessions and the dialog keeps dark text, also where a dark
+	   Design System palette makes the page's text light. */
+	--arnsmesu-timetable-paper: #fff;
+	--arnsmesu-timetable-ink: #1f2933;
+	--arnsmesu-timetable-ink-heading: #111827;
+	--arnsmesu-timetable-ink-muted: #5f6b7a;
+	color: var(--arnsmesu-timetable-text);
+}
+
+.arnsmesu-timetable__frame {
+	container: arnsmesu-timetable / inline-size;
+}
+
+.arnsmesu-timetable__notice {
+	margin: 0 0 16px;
+	padding: 12px 14px;
+	border: 1px solid var(--arnsmesu-timetable-border);
+	border-radius: var(--arnsmesu-timetable-radius);
+}
+
+/* Screen-reader text of a session and the week titles (the week buttons show them). */
+.arnsmesu-timetable__sr,
+.arnsmesu-timetable__week-title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Week buttons and the class filter ------------------------------------------------------ */
+
+.arnsmesu-timetable__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--arnsmesu-timetable-gap);
+	margin-block-end: 16px;
+}
+
+.arnsmesu-timetable__weeks {
+	display: inline-flex;
+	border: 1px solid var(--arnsmesu-timetable-muted);
+	border-radius: var(--arnsmesu-timetable-radius);
+	overflow: hidden;
+}
+
+.arnsmesu-timetable__week-button {
+	min-height: 44px;
+	padding: 8px 16px;
+	border: 0;
+	background: var(--arnsmesu-timetable-paper);
+	color: var(--arnsmesu-timetable-ink);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* A theme's button colours on hover and focus do not paint the buttons over: their states keep theirs. */
+.arnsmesu-timetable__week-button:is(:hover, :focus),
+.arnsmesu-timetable__tab:is(:hover, :focus),
+.arnsmesu-timetable__session:is(:hover, :focus),
+.arnsmesu-timetable__close:is(:hover, :focus) {
+	background-color: var(--arnsmesu-timetable-paper);
+	color: var(--arnsmesu-timetable-ink);
+}
+
+.arnsmesu-timetable__week-button + .arnsmesu-timetable__week-button {
+	border-inline-start: 1px solid var(--arnsmesu-timetable-muted);
+}
+
+.arnsmesu-timetable__week-button[aria-pressed="true"] {
+	background: var(--arnsmesu-timetable-primary);
+	color: #fff;
+}
+
+.arnsmesu-timetable__filters {
+	display: flex;
+	flex: 1 1 320px;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--arnsmesu-timetable-gap);
+}
+
+.arnsmesu-timetable__filter {
+	flex: 1 1 160px;
+	min-width: 0;
+	max-width: 280px;
+}
+
+.arnsmesu-timetable__label {
+	display: block;
+	margin: 0 0 4px;
+	font-weight: 600;
+	font-size: 0.875em;
+}
+
+.arnsmesu-timetable__select {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	padding: 8px 12px;
+	border: 1px solid var(--arnsmesu-timetable-muted);
+	border-radius: var(--arnsmesu-timetable-radius);
+	background: var(--arnsmesu-timetable-paper);
+	color: var(--arnsmesu-timetable-ink);
+	font: inherit;
+}
+
+/* Weeks, day tabs and days --------------------------------------------------------------- */
+
+.arnsmesu-timetable__week {
+	position: relative;
+}
+
+.arnsmesu-timetable__week[hidden] {
+	display: none;
+}
+
+.arnsmesu-timetable__tabs {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 4px;
+	margin-block-end: 12px;
+}
+
+.arnsmesu-timetable__tab {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	min-width: 0;
+	min-height: 52px;
+	padding: 6px 2px;
+	border: 1px solid var(--arnsmesu-timetable-border);
+	border-radius: var(--arnsmesu-timetable-radius);
+	background: var(--arnsmesu-timetable-paper);
+	color: var(--arnsmesu-timetable-ink);
+	font: inherit;
+	font-size: 0.875em;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.arnsmesu-timetable__tab-date {
+	font-weight: 700;
+	font-size: 1.1em;
+}
+
+.arnsmesu-timetable__tab.is-today {
+	border-color: var(--arnsmesu-timetable-primary);
+}
+
+.arnsmesu-timetable__tab[aria-selected="true"] {
+	border-color: var(--arnsmesu-timetable-primary);
+	background: var(--arnsmesu-timetable-primary);
+	color: #fff;
+}
+
+.arnsmesu-timetable__day:not(.is-selected) {
+	display: none;
+}
+
+.arnsmesu-timetable__day-title {
+	margin: 0 0 8px;
+	font-size: 1em;
+	color: var(--arnsmesu-timetable-heading);
+}
+
+.arnsmesu-timetable__day-date {
+	margin-inline-start: 6px;
+	font-weight: 400;
+	font-size: 0.875em;
+	color: var(--arnsmesu-timetable-muted);
+}
+
+.arnsmesu-timetable__none {
+	margin: 0;
+	font-size: 0.875em;
+	color: var(--arnsmesu-timetable-muted);
+}
+
+.arnsmesu-timetable__none[hidden] {
+	display: none;
+}
+
+.arnsmesu-timetable__empty {
+	margin: 16px 0 0;
+	padding: 12px 14px;
+	border: 1px dashed var(--arnsmesu-timetable-border);
+	border-radius: var(--arnsmesu-timetable-radius);
+	color: var(--arnsmesu-timetable-muted);
+}
+
+.arnsmesu-timetable__empty:empty {
+	display: none;
+}
+
+/* Sessions ------------------------------------------------------------------------------- */
+
+.arnsmesu-timetable__list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-timetable__item {
+	margin: 0;
+}
+
+.arnsmesu-timetable__item[hidden] {
+	display: none;
+}
+
+.arnsmesu-timetable__session {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 12px;
+	border: 1px solid var(--arnsmesu-timetable-border);
+	border-radius: var(--arnsmesu-timetable-radius);
+	background: var(--arnsmesu-timetable-paper);
+	color: var(--arnsmesu-timetable-ink);
+	font: inherit;
+	line-height: 1.35;
+	text-align: start;
+	/* A button's text may wrap here (a theme may keep a button on one line): the class name stays in its column. */
+	white-space: normal;
+	cursor: pointer;
+}
+
+.arnsmesu-timetable__session:hover {
+	border-color: var(--arnsmesu-timetable-primary);
+}
+
+.arnsmesu-timetable__session:focus-visible,
+.arnsmesu-timetable__tab:focus-visible,
+.arnsmesu-timetable__week-button:focus-visible,
+.arnsmesu-timetable__select:focus-visible,
+.arnsmesu-timetable__book:focus-visible,
+.arnsmesu-timetable__close:focus-visible,
+.arnsmesu-timetable__more-link:focus-visible {
+	outline: 2px solid var(--arnsmesu-timetable-primary);
+	outline-offset: 2px;
+}
+
+.arnsmesu-timetable__time {
+	font-weight: 700;
+	font-size: 0.875em;
+}
+
+.arnsmesu-timetable__class {
+	font-weight: 700;
+	color: var(--arnsmesu-timetable-ink-heading);
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-timetable__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-block-start: 4px;
+}
+
+.arnsmesu-timetable__chip {
+	display: inline-block;
+	padding: 2px 8px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	font-weight: 600;
+	font-size: 0.8125em;
+	line-height: 1.4;
+	color: var(--arnsmesu-timetable-ink-heading);
+	background: var(--arnsmesu-timetable-surface);
+	background: color-mix(in srgb, var(--arnsmesu-timetable-accent) 40%, #fff);
+}
+
+.arnsmesu-timetable__chip.is-full {
+	border-color: var(--arnsmesu-timetable-muted);
+	background: var(--arnsmesu-timetable-paper);
+}
+
+.arnsmesu-timetable__chip.is-past {
+	padding-inline: 0;
+	background: none;
+	color: var(--arnsmesu-timetable-muted);
+}
+
+.arnsmesu-timetable__item.is-past .arnsmesu-timetable__session {
+	background: var(--arnsmesu-timetable-surface);
+	color: var(--arnsmesu-timetable-muted);
+}
+
+.arnsmesu-timetable__item.is-past .arnsmesu-timetable__class {
+	color: var(--arnsmesu-timetable-muted);
+}
+
+/* Today view ------------------------------------------------------------------------------ */
+
+.arnsmesu-timetable__more {
+	margin: 16px 0 0;
+}
+
+.arnsmesu-timetable__more-link {
+	font-weight: 600;
+	color: var(--vendix-color-link, var(--arnsmesu-timetable-primary));
+}
+
+/* Dialog ------------------------------------------------------------------------------------ */
+
+.arnsmesu-timetable__dialog {
+	box-sizing: border-box;
+	width: min(480px, calc(100vw - 32px));
+	max-height: calc(100vh - 32px);
+	padding: 0;
+	border: 0;
+	border-radius: 12px;
+	background: var(--arnsmesu-timetable-paper);
+	color: var(--arnsmesu-timetable-ink);
+	box-shadow: 0 20px 48px rgba(17, 24, 39, 0.25);
+}
+
+.arnsmesu-timetable__dialog::backdrop {
+	background: rgba(17, 24, 39, 0.55);
+}
+
+.arnsmesu-timetable__dialog-body {
+	padding: 24px;
+}
+
+/* The dialog's dark text also for its title: a heading color of the Design System or the Elementor Kit is the page's. */
+.arnsmesu-timetable__dialog .arnsmesu-timetable__dialog-title {
+	margin: 0 0 4px;
+	font-size: 1.25em;
+	color: var(--arnsmesu-timetable-ink-heading);
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-timetable__dialog-when {
+	margin: 0 0 16px;
+	color: var(--arnsmesu-timetable-ink-muted);
+}
+
+.arnsmesu-timetable__dialog-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 12px;
+}
+
+.arnsmesu-timetable__dialog-note {
+	margin: 0 0 12px;
+	font-size: 0.9375em;
+}
+
+.arnsmesu-timetable__dialog-note[hidden] {
+	display: none;
+}
+
+.arnsmesu-timetable__dialog-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-block-start: 20px;
+}
+
+.arnsmesu-timetable__book {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 12px 24px;
+	border-radius: var(--arnsmesu-timetable-radius);
+	background: var(--arnsmesu-timetable-primary);
+	color: #fff;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.arnsmesu-timetable__book[hidden] {
+	display: none;
+}
+
+.arnsmesu-timetable__close {
+	min-height: 48px;
+	padding: 12px 20px;
+	border: 1px solid var(--arnsmesu-timetable-muted);
+	border-radius: var(--arnsmesu-timetable-radius);
+	background: var(--arnsmesu-timetable-paper);
+	color: var(--arnsmesu-timetable-ink);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* Wide timetable: seven day columns, the today view in rows -------------------------------- */
+
+@container arnsmesu-timetable (min-width: 840px) {
+	.arnsmesu-timetable__tabs {
+		display: none;
+	}
+
+	.arnsmesu-timetable__days {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	.arnsmesu-timetable__day:not(.is-selected) {
+		display: block;
+	}
+
+	.arnsmesu-timetable__day {
+		min-width: 0;
+		padding-block-start: 8px;
+		border-block-start: 3px solid var(--arnsmesu-timetable-border);
+	}
+
+	.arnsmesu-timetable__day.is-today {
+		border-block-start-color: var(--arnsmesu-timetable-primary);
+	}
+
+	.arnsmesu-timetable__day-date {
+		display: block;
+		margin-inline-start: 0;
+	}
+
+	.arnsmesu-timetable__days .arnsmesu-timetable__session {
+		padding: 8px 10px;
+	}
+
+	.arnsmesu-timetable__list--today .arnsmesu-timetable__session {
+		display: grid;
+		grid-template-columns: 9em minmax(0, 1fr) auto;
+		grid-template-areas: "time class tags";
+		align-items: center;
+		column-gap: 16px;
+	}
+
+	.arnsmesu-timetable__list--today .arnsmesu-timetable__time {
+		grid-area: time;
+	}
+
+	.arnsmesu-timetable__list--today .arnsmesu-timetable__class {
+		grid-area: class;
+	}
+
+	.arnsmesu-timetable__list--today .arnsmesu-timetable__tags {
+		grid-area: tags;
+		margin-block-start: 0;
+	}
+}
+
+/* Without JavaScript: both weeks with their titles, every day under the other; no week buttons or day tabs. */
+
+@media (scripting: none) {
+	.arnsmesu-timetable .arnsmesu-timetable__bar,
+	.arnsmesu-timetable .arnsmesu-timetable__tabs {
+		display: none;
+	}
+
+	.arnsmesu-timetable .arnsmesu-timetable__week[hidden],
+	.arnsmesu-timetable .arnsmesu-timetable__days .arnsmesu-timetable__day {
+		display: block;
+	}
+
+	.arnsmesu-timetable .arnsmesu-timetable__frame .arnsmesu-timetable__week-title {
+		position: static;
+		width: auto;
+		height: auto;
+		clip-path: none;
+	}
+}

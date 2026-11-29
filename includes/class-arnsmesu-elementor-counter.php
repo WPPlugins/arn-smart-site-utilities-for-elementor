@@ -22,7 +22,8 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 	/**
 	 * The output depends only on the widget's own settings (the numbers count up
 	 * in the browser; no visitor, time, query or request data), so Elementor's
-	 * Element Cache may keep it.
+	 * Element Cache may keep it. A field filled by a dynamic tag makes Elementor
+	 * render the widget each time.
 	 */
 	protected function is_dynamic_content(): bool {
 		return false;
@@ -86,6 +87,7 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 				'label'   => __( 'Start Value', 'arn-smart-site-utilities-for-elementor' ),
 				'type'    => \Elementor\Controls_Manager::NUMBER,
 				'default' => 0,
+				'dynamic' => self::number_dynamic(),
 				'condition' => array(
 					'display_type' => 'animated',
 				),
@@ -98,6 +100,7 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 				'label'   => __( 'End Value', 'arn-smart-site-utilities-for-elementor' ),
 				'type'    => \Elementor\Controls_Manager::NUMBER,
 				'default' => 25,
+				'dynamic' => self::number_dynamic(),
 				'condition' => array(
 					'display_type' => 'animated',
 				),
@@ -111,6 +114,7 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'label_block' => true,
 				'placeholder' => __( 'Since 2001 or Hundreds Delivered', 'arn-smart-site-utilities-for-elementor' ),
+				'dynamic'     => array( 'active' => true ),
 				'condition'   => array(
 					'display_type' => array( 'static', 'text' ),
 				),
@@ -137,6 +141,7 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 				'label'       => __( 'Prefix', 'arn-smart-site-utilities-for-elementor' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'placeholder' => '+',
+				'dynamic'     => array( 'active' => true ),
 				'condition'   => array(
 					'display_type' => 'animated',
 				),
@@ -149,6 +154,7 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 				'label'       => __( 'Suffix', 'arn-smart-site-utilities-for-elementor' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'placeholder' => '+',
+				'dynamic'     => array( 'active' => true ),
 				'condition'   => array(
 					'display_type' => 'animated',
 				),
@@ -163,6 +169,7 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 				'rows'        => 2,
 				'label_block' => true,
 				'placeholder' => __( 'Years or Since', 'arn-smart-site-utilities-for-elementor' ),
+				'dynamic'     => array( 'active' => true ),
 			)
 		);
 
@@ -192,6 +199,7 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 				'type'        => \Elementor\Controls_Manager::TEXTAREA,
 				'rows'        => 3,
 				'label_block' => true,
+				'dynamic'     => array( 'active' => true ),
 			)
 		);
 
@@ -415,6 +423,20 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 				),
 				'selectors' => array(
 					'{{WRAPPER}} .arnsmesu-counter' => 'align-items: {{VALUE}};',
+				),
+			)
+		);
+
+		// The order of the markup, so screen readers read the parts in the order shown.
+		$this->add_control(
+			'title_position',
+			array(
+				'label'   => __( 'Label position', 'arn-smart-site-utilities-for-elementor' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => 'above',
+				'options' => array(
+					'above' => __( 'Above the main value', 'arn-smart-site-utilities-for-elementor' ),
+					'below' => __( 'Below the main value', 'arn-smart-site-utilities-for-elementor' ),
 				),
 			)
 		);
@@ -756,6 +778,9 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 			'thousandsSeparator' => isset( $s['thousands_separator'] ) && in_array( $s['thousands_separator'], array( ',', '.', ' ' ), true ) ? $s['thousands_separator'] : ',',
 		);
 
+		// Counters saved before the setting keep the label above the main value.
+		$title_below = isset( $s['title_position'] ) && 'below' === $s['title_position'];
+
 		$this->add_render_attribute( 'wrapper', 'class', 'arnsmesu-counter' );
 		$this->add_render_attribute( 'wrapper', 'data-counter-config', wp_json_encode( $config ) );
 		?>
@@ -763,8 +788,8 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 			<?php foreach ( $s['items'] as $item ) : ?>
 				<?php
 				$display_type = isset( $item['display_type'] ) && in_array( $item['display_type'], array( 'animated', 'static', 'text' ), true ) ? $item['display_type'] : 'animated';
-				$start    = isset( $item['start_value'] ) ? (float) $item['start_value'] : 0;
-				$end      = isset( $item['end_value'] ) ? (float) $item['end_value'] : 0;
+				$start    = self::number_setting( $item['start_value'] ?? 0 );
+				$end      = self::number_setting( $item['end_value'] ?? 0 );
 				$decimals = isset( $item['decimals'] ) ? min( 4, max( 0, absint( $item['decimals'] ) ) ) : 0;
 				$manual_value = isset( $item['manual_value'] ) ? trim( $item['manual_value'] ) : '';
 				$has_main_value = 'animated' === $display_type ? isset( $item['end_value'] ) : '' !== $manual_value;
@@ -773,6 +798,10 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 					continue;
 				}
 				$title_tag = isset( $item['title_tag'] ) && in_array( $item['title_tag'], array( 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'p', 'span' ), true ) ? $item['title_tag'] : 'div';
+				$title_markup = '';
+				if ( ! empty( $item['title'] ) ) {
+					$title_markup = '<' . tag_escape( $title_tag ) . ' class="arnsmesu-counter__title">' . esc_html( $item['title'] ) . '</' . tag_escape( $title_tag ) . '>';
+				}
 				$final_number = number_format( $end, $decimals, $config['decimalSeparator'], $config['useGrouping'] ? $config['thousandsSeparator'] : '' );
 				$initial_number = 'none' === $config['trigger'] ? $final_number : number_format( $start, $decimals, $config['decimalSeparator'], $config['useGrouping'] ? $config['thousandsSeparator'] : '' );
 				$accessible_value = 'animated' === $display_type
@@ -786,8 +815,8 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 						</div>
 					<?php endif; ?>
 
-					<?php if ( ! empty( $item['title'] ) ) : ?>
-						<<?php echo tag_escape( $title_tag ); ?> class="arnsmesu-counter__title"><?php echo esc_html( $item['title'] ); ?></<?php echo tag_escape( $title_tag ); ?>>
+					<?php if ( ! $title_below ) : ?>
+						<?php echo $title_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Tag and text escaped above. ?>
 					<?php endif; ?>
 
 					<?php if ( 'animated' === $display_type ) : ?>
@@ -813,6 +842,10 @@ final class ARNSMESU_Elementor_Counter extends ARNSMESU_Elementor_Widget_Base {
 					<?php endif; ?>
 					<?php if ( '' !== $accessible_value ) : ?>
 						<span class="arnsmesu-screen-reader-text"><?php echo esc_html( $accessible_value ); ?></span>
+					<?php endif; ?>
+
+					<?php if ( $title_below ) : ?>
+						<?php echo $title_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Tag and text escaped above. ?>
 					<?php endif; ?>
 
 					<?php if ( ! empty( $item['description'] ) ) : ?>

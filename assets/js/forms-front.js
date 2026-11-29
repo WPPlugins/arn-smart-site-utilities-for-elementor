@@ -6,12 +6,16 @@
  *   message ("elapsed", seconds): the server's shortest fill time.
  * - Every control named fields[name] or fields[name][] is a field; every other
  *   named control (the honeypot) goes as it is.
- * - Before sending, required fields and e-mail addresses are checked with the
- *   server's texts; the server checks everything again. A wrong field gets its
+ * - Before sending, required fields, e-mail and web addresses are checked with
+ *   the server's texts; the server checks everything again. A wrong field gets its
  *   message in the line under it (aria-describedby), aria-invalid, and the first
  *   one gets the focus.
  * - A sent message replaces the form with the thank-you text (focused, role
  *   status), or opens the redirect address.
+ * - A select, radio or check box field with "Choose from the address"
+ *   (data-preselect, VDX-P-268) chooses the options whose value is a value of
+ *   that parameter of the page address. Done here, not on the server, so a
+ *   cached page stays the same for every visitor.
  *
  * Texts: window.arnsmesuForms (ARNSMESU_Forms::register_assets()).
  */
@@ -20,6 +24,7 @@
 
 	var texts = window.arnsmesuForms || {};
 	var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	var WEB = /^https?:\/\/[^\s\/?#]+\S*$/i;
 
 	function fieldOf( element ) {
 		return element && element.closest ? element.closest( '.arnsmesu-form__field' ) : null;
@@ -73,7 +78,7 @@
 		}
 	}
 
-	/** The browser-side check: required fields and e-mail addresses. */
+	/** The browser-side check: required fields, e-mail and web addresses. */
 	function check( form ) {
 		var valid = true;
 		Array.prototype.forEach.call( form.querySelectorAll( '.arnsmesu-form__field' ), function ( field ) {
@@ -81,6 +86,7 @@
 			var controls = controlsOf( field );
 			var filled = false;
 			var email = '';
+			var web = '';
 			Array.prototype.forEach.call( controls, function ( control ) {
 				if ( 'checkbox' === control.type || 'radio' === control.type ) {
 					filled = filled || control.checked;
@@ -88,6 +94,8 @@
 					filled = filled || '' !== control.value.trim();
 					if ( 'email' === control.type ) {
 						email = control.value.trim();
+					} else if ( 'url' === control.type ) {
+						web = control.value.trim();
 					}
 				}
 			} );
@@ -96,6 +104,9 @@
 				valid = false;
 			} else if ( '' !== email && ! EMAIL.test( email ) ) {
 				setError( field, texts.email );
+				valid = false;
+			} else if ( '' !== web && ! WEB.test( web ) ) {
+				setError( field, texts.url );
 				valid = false;
 			}
 		} );
@@ -203,6 +214,49 @@
 		} );
 	}
 
+	/**
+	 * The values of an address parameter: ?name=a&name=b and ?name[]=a, trimmed.
+	 * Only compared with the field's own option values, never written to the page.
+	 */
+	function addressValues( name ) {
+		var query = new window.URLSearchParams( window.location.search );
+		return query.getAll( name ).concat( query.getAll( name + '[]' ) ).map( function ( value ) {
+			return value.trim();
+		} );
+	}
+
+	/** Chooses the options named by the address in the fields with data-preselect. */
+	function preselect( form ) {
+		if ( ! window.URLSearchParams ) {
+			return;
+		}
+		Array.prototype.forEach.call( form.querySelectorAll( '.arnsmesu-form__field[data-preselect]' ), function ( field ) {
+			var wanted = addressValues( field.getAttribute( 'data-preselect' ) );
+			if ( ! wanted.length ) {
+				return;
+			}
+			var select = field.querySelector( 'select' );
+			if ( select ) {
+				Array.prototype.some.call( select.options, function ( option ) {
+					if ( '' !== option.value && -1 !== wanted.indexOf( option.value ) ) {
+						select.value = option.value;
+						return true;
+					}
+					return false;
+				} );
+				return;
+			}
+			var chosen = false;
+			Array.prototype.forEach.call( field.querySelectorAll( 'input[type="radio"], input[type="checkbox"]' ), function ( input ) {
+				// A radio group takes its first match; check boxes take every match.
+				if ( ( 'checkbox' === input.type || ! chosen ) && -1 !== wanted.indexOf( input.value ) ) {
+					input.checked = true;
+					chosen = true;
+				}
+			} );
+		} );
+	}
+
 	function start( form ) {
 		if ( form.getAttribute( 'data-arnsmesu-ready' ) ) {
 			return;
@@ -213,6 +267,7 @@
 		if ( referrer ) {
 			referrer.value = document.referrer;
 		}
+		preselect( form );
 		form.addEventListener( 'submit', function ( event ) {
 			event.preventDefault();
 			send( form, shown );

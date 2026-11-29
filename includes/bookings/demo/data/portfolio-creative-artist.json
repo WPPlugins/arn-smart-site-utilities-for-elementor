@@ -1,0 +1,533 @@
+{
+  "demo": {
+    "id": "portfolio-creative-artist",
+    "site_type": "portfolio-creative",
+    "sub_option": "artist",
+    "title": "Ceramic artist",
+    "brand": "Kilnmark Studio",
+    "tagline": "Thrown and glazed by hand, fired in a small kiln",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Kilnmark Studio",
+    "email": "ada.kilnmark@example.com",
+    "phone": "+1 555 0197",
+    "whatsapp": "",
+    "address": {
+      "street": "The Old Dairy, 70 Fennimore Lane",
+      "city": "Asheville",
+      "region": "NC",
+      "postal_code": "28801",
+      "country": "US"
+    },
+    "map": {
+      "lat": 35.6,
+      "lng": -82.55,
+      "precision": "city centre, 2 decimals; does not point at a building"
+    },
+    "hours": [
+      {
+        "days": "First Saturday of the month",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "days": "Other days",
+        "open": "",
+        "close": ""
+      }
+    ],
+    "access": "Ground floor with one low step at the door. Tell us if you need the ramp."
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#8A3B1A",
+      "accent": "#4F6E5E"
+    },
+    "font_pair": "playfair",
+    "design_tokens": {
+      "design_color_primary": "#8A3B1A",
+      "design_color_secondary": "#2B2420",
+      "design_color_accent": "#4F6E5E",
+      "design_color_heading": "#2B2420",
+      "design_color_text": "#4A403A",
+      "design_color_link": "",
+      "design_color_link_hover": "#2B2420",
+      "design_color_muted": "#6B5F57",
+      "design_color_border": "#E3DAD0",
+      "design_color_bg_light": "#F7F3EE",
+      "design_color_bg_dark": "#2B2420"
+    }
+  },
+  "content_model": {
+    "types": [],
+    "taxonomies": []
+  },
+  "terms": {},
+  "profiles": [],
+  "records": [],
+  "forms": [
+    {
+      "id": "commission",
+      "form_name": "Commission inquiry",
+      "heading": "Commission a piece",
+      "description": "Tableware, a vase for a particular place or tiles for a wall. Tell me what you have in mind.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "What would you like?",
+          "name": "piece",
+          "required": true,
+          "options": [
+            "Tableware set",
+            "A vase or jar",
+            "Wall tiles",
+            "Something else"
+          ]
+        },
+        {
+          "type": "text",
+          "label": "Size or number of pieces",
+          "name": "size",
+          "required": false
+        },
+        {
+          "type": "date",
+          "label": "Needed by (most pieces take 8 to 12 weeks)",
+          "name": "needed_by",
+          "required": false
+        },
+        {
+          "type": "textarea",
+          "label": "Colors, use, where it will live",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Kilnmark Studio keeps this message to reply to me, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "success_heading": "Thank you",
+      "success_message": "I will reply within a week, often sooner.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "example_notice": true
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Kilnmark Studio · ceramics",
+            "heading": "Thrown and glazed by hand, fired in a small kiln",
+            "description": "Vases, tableware and wall pieces by Ada M., made in a converted dairy. Open studio on the first Saturday of the month.",
+            "button": "See the works",
+            "second_button": "Commission a piece"
+          },
+          "image": "pc-ar-hero"
+        },
+        {
+          "free_source": "new:portfolio-grid",
+          "texts": {
+            "heading": "Recent works",
+            "button": "All works",
+            "projects": [
+              {
+                "title": "Moon jar, ash glaze",
+                "text": "Thrown in two halves and joined; the glaze pooled green where the ash was thickest.",
+                "image": "pc-ar-moon-1",
+                "details": "Vases and jars"
+              },
+              {
+                "title": "Tall bottle, iron red",
+                "text": "A narrow-necked bottle with a glaze that breaks to black at the rim.",
+                "image": "pc-ar-bottle",
+                "details": "Vases and jars"
+              },
+              {
+                "title": "Three bud vases",
+                "text": "Small vases for a single stem, sold as a set of three.",
+                "image": "pc-ar-bud",
+                "details": "Vases and jars"
+              },
+              {
+                "title": "Breakfast bowls, set of four",
+                "text": "Everyday bowls, made to order in sets of four.",
+                "image": "pc-ar-bowls",
+                "details": "Tableware"
+              },
+              {
+                "title": "Wide serving dish, cobalt rim",
+                "text": "A shallow dish for salads and bread.",
+                "image": "pc-ar-dish",
+                "details": "Tableware"
+              },
+              {
+                "title": "Pair of tea bowls",
+                "text": "Two tea bowls with a thumb-sized foot, glazed dark brown.",
+                "image": "pc-ar-tea",
+                "details": "Tableware"
+              },
+              {
+                "title": "Shoreline tiles, set of six",
+                "text": "Six tiles that hang together as one wall piece, with lines drawn into the slip.",
+                "image": "pc-ar-tiles",
+                "details": "Wall pieces"
+              },
+              {
+                "title": "Lidded jar, celadon",
+                "text": "A jar with a fitted lid and a small knot handle.",
+                "image": "pc-ar-lidded",
+                "details": "Vases and jars"
+              }
+            ]
+          },
+          "settings": {
+            "columns": 3
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "In the studio",
+            "description": "Every piece starts on the wheel and goes through the kiln twice. Most glazes are mixed here, some with wood ash from the stove.",
+            "button": "About Ada"
+          },
+          "image": "pc-ar-wheel"
+        },
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Visit the studio",
+            "description": "Other days by appointment."
+          }
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "slug": "work",
+      "title": "Works",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Works",
+            "description": "Vases, tableware and wall pieces. Ask about any piece through the commission form."
+          }
+        },
+        {
+          "free_source": "new:portfolio-grid",
+          "texts": {
+            "projects": [
+              {
+                "title": "Moon jar, ash glaze",
+                "text": "Thrown in two halves and joined; the glaze pooled green where the ash was thickest.",
+                "image": "pc-ar-moon-1",
+                "details": "Vases and jars"
+              },
+              {
+                "title": "Tall bottle, iron red",
+                "text": "A narrow-necked bottle with a glaze that breaks to black at the rim.",
+                "image": "pc-ar-bottle",
+                "details": "Vases and jars"
+              },
+              {
+                "title": "Three bud vases",
+                "text": "Small vases for a single stem, sold as a set of three.",
+                "image": "pc-ar-bud",
+                "details": "Vases and jars"
+              },
+              {
+                "title": "Breakfast bowls, set of four",
+                "text": "Everyday bowls, made to order in sets of four.",
+                "image": "pc-ar-bowls",
+                "details": "Tableware"
+              },
+              {
+                "title": "Wide serving dish, cobalt rim",
+                "text": "A shallow dish for salads and bread.",
+                "image": "pc-ar-dish",
+                "details": "Tableware"
+              },
+              {
+                "title": "Pair of tea bowls",
+                "text": "Two tea bowls with a thumb-sized foot, glazed dark brown.",
+                "image": "pc-ar-tea",
+                "details": "Tableware"
+              },
+              {
+                "title": "Shoreline tiles, set of six",
+                "text": "Six tiles that hang together as one wall piece, with lines drawn into the slip.",
+                "image": "pc-ar-tiles",
+                "details": "Wall pieces"
+              },
+              {
+                "title": "Lidded jar, celadon",
+                "text": "A jar with a fitted lid and a small knot handle.",
+                "image": "pc-ar-lidded",
+                "details": "Vases and jars"
+              }
+            ]
+          },
+          "settings": {
+            "columns": 3
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Looking for something particular?",
+            "button": "Commission a piece"
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Ada M.",
+            "description": "Ada makes stoneware and porcelain in a converted dairy at the edge of town. She throws every piece on the wheel, mixes most of her glazes and fires a small kiln about twice a month."
+          },
+          "image": "pc-portrait-ada"
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "I make pots to be used every day and a few to be looked at for a long time. Each one goes through the kiln twice; some come out differently from what I planned, and those are often my favorites."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "How I work",
+            "items": [
+              "Most glazes are mixed in the studio and tested on tiles first.",
+              "Each tableware listing says how to use and wash the piece.",
+              "Every piece is signed with the studio stamp on the base."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Visit the studio",
+            "button": "Opening times"
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Commissions and Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Commissions and contact",
+            "description": "Tableware sets, a vase for a particular place or tiles for a wall. Commissions start from $450 for four place settings and usually take 8 to 12 weeks. Ground floor with one low step at the door. Tell us if you need the ramp."
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "commission"
+        }
+      ]
+    },
+    {
+      "key": "privacy",
+      "slug": "privacy-policy",
+      "title": "Privacy and Image Use",
+      "sections": [
+        {
+          "free_source": "new:text-blocks",
+          "texts": {
+            "blocks": [
+              {
+                "heading": "Who we are",
+                "text": "Kilnmark Studio, [legal name and address]. Contact: ada.kilnmark@example.com."
+              },
+              {
+                "heading": "What we keep and why",
+                "items": [
+                  "Inquiries and briefs: what you send through the contact form, to reply and to prepare a quote."
+                ]
+              },
+              {
+                "heading": "How long we keep it",
+                "items": [
+                  "Inquiries that do not become a project: [number] months.",
+                  "Bookings, orders and invoices: [number] years, for our accounts."
+                ]
+              },
+              {
+                "heading": "Using our pictures and designs",
+                "text": "Buying a piece does not include the right to reproduce its image commercially. Photographs of the work on this site belong to the studio. Right-click saving is turned off on some pages to discourage copying; it does not stop screenshots, so please ask before using our images."
+              },
+              {
+                "heading": "Your rights",
+                "text": "You can ask for a copy of your data, ask us to correct it or delete it. Use the request form [link to the WordPress personal data request page] or write to us. We reply within [number] days."
+              },
+              {
+                "heading": "Changes",
+                "text": "Last updated: [date]."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Works",
+        "link": {
+          "page": "work"
+        }
+      },
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Commissions",
+        "link": {
+          "page": "contact"
+        }
+      }
+    ],
+    "footer": [
+      {
+        "label": "Commissions",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy and Image Use",
+        "link": {
+          "page": "privacy"
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "pc-ar-hero",
+      "kind": "hero",
+      "pack_path": "portfolio-creative-artist/pc-ar-hero.webp",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "id": "pc-ar-moon-1",
+      "kind": "artwork",
+      "pack_path": "portfolio-creative-artist/pc-ar-moon-1.webp",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "pc-ar-bottle",
+      "kind": "artwork",
+      "pack_path": "portfolio-creative-artist/pc-ar-bottle.webp",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "pc-ar-bud",
+      "kind": "artwork",
+      "pack_path": "portfolio-creative-artist/pc-ar-bud.webp",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "pc-ar-bowls",
+      "kind": "artwork",
+      "pack_path": "portfolio-creative-artist/pc-ar-bowls.webp",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "pc-ar-dish",
+      "kind": "artwork",
+      "pack_path": "portfolio-creative-artist/pc-ar-dish.webp",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "pc-ar-tea",
+      "kind": "artwork",
+      "pack_path": "portfolio-creative-artist/pc-ar-tea.webp",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "pc-ar-tiles",
+      "kind": "artwork",
+      "pack_path": "portfolio-creative-artist/pc-ar-tiles.webp",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "pc-ar-lidded",
+      "kind": "artwork",
+      "pack_path": "portfolio-creative-artist/pc-ar-lidded.webp",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "pc-ar-wheel",
+      "kind": "board",
+      "pack_path": "portfolio-creative-artist/pc-ar-wheel.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "id": "pc-portrait-ada",
+      "kind": "portrait",
+      "pack_path": "portfolio-creative-artist/pc-portrait-ada.webp",
+      "width": 400,
+      "height": 400
+    }
+  ],
+  "user_decisions": [
+    "Example texts (reply times, booking, deposit, delivery and return rules, license terms, commission times) stay. The wizard inserts it as an editable sample with an \"Example: edit before publishing\" notice; sections, forms and products that carry it have \"example_notice\": true. It is not a promise of the product."
+  ]
+}

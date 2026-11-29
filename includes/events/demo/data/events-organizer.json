@@ -1,0 +1,534 @@
+{
+  "demo": {
+    "id": "events-organizer",
+    "title": "Events — Event organizer",
+    "site_type": "events",
+    "site_type_label": "Events",
+    "sub_option": "",
+    "sub_option_label": "Event organizer (concerts, workshops, talks)",
+    "stage": "4.0.0-e",
+    "items": [
+      "VDX-NEW-20",
+      "VDX-P-225",
+      "VDX-P-241"
+    ],
+    "edition": "free",
+    "levels": {
+      "simple": "the whole data (made from the Pro data's free tier)"
+    },
+    "brand": "Lanternhouse Events",
+    "tagline": "Concerts, workshops and talks in a converted harbour warehouse",
+    "site_description": "Lanternhouse Events runs small concerts, hands-on workshops and morning talks for the neighborhood, with tickets online and at the door.",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Lanternhouse Events",
+    "email": "hello.lanternhouse@example.com",
+    "phone": "+1 555 0142",
+    "address": {
+      "street": "8 Quayside Row",
+      "city": "Portland",
+      "region": "ME",
+      "postal_code": "04101",
+      "country": "US"
+    },
+    "hours": [
+      {
+        "days": "Tue-Fri",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "days": "Sat",
+        "open": "10:00",
+        "close": "14:00"
+      }
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#23395b",
+      "accent": "#f4a259"
+    },
+    "font_pair": "poppins",
+    "design_tokens": {
+      "design_color_primary": "#23395b",
+      "design_color_secondary": "#172740",
+      "design_color_accent": "#f4a259",
+      "design_color_heading": "#151c26",
+      "design_color_text": "#2f3540",
+      "design_color_link": "#23395b",
+      "design_color_link_hover": "#172740",
+      "design_color_muted": "#5a6270",
+      "design_color_border": "#dfe3ea",
+      "design_color_bg_light": "#f4f6fa",
+      "design_color_bg_dark": "#141a24"
+    }
+  },
+  "module_terms": {
+    "arnsmesu_event_cat": [
+      {
+        "slug": "concerts",
+        "name": "Concerts"
+      },
+      {
+        "slug": "workshops",
+        "name": "Workshops"
+      },
+      {
+        "slug": "talks",
+        "name": "Talks"
+      }
+    ],
+    "arnsmesu_event_venue": [
+      {
+        "slug": "lanternhouse-hall",
+        "name": "Lanternhouse Hall",
+        "meta": {
+          "_arnvx_tk_address": "8 Quayside Row",
+          "_arnvx_tk_city": "Portland",
+          "_arnvx_tk_country": "US"
+        }
+      },
+      {
+        "slug": "lanternhouse-studio",
+        "name": "The Studio at Lanternhouse",
+        "meta": {
+          "_arnvx_tk_address": "8 Quayside Row, first floor",
+          "_arnvx_tk_city": "Portland",
+          "_arnvx_tk_country": "US"
+        }
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "ev-harbour-songs",
+      "title": "Harbour Songs: An Evening of Folk Music",
+      "slug": "harbour-songs",
+      "image": "ev-org-concert",
+      "excerpt": "Three local folk groups share the stage for an evening of sea songs, ballads and new music.",
+      "content": "Three local folk groups share the hall for an evening of sea songs, old ballads and a few new pieces written this year. The bar opens at 7 pm and the music starts at 7:30.\n\nSeats are unreserved: come early for the front rows. The balcony is reached by stairs only; the hall floor is step-free.\n\nYour ticket comes by e-mail with a QR code. Show it on your phone or on paper at the door.",
+      "terms": {
+        "arnsmesu_event_cat": [
+          "concerts"
+        ],
+        "arnsmesu_event_venue": [
+          "lanternhouse-hall"
+        ]
+      },
+      "when": {
+        "in_days": 24,
+        "start": "19:30",
+        "end": "22:00"
+      },
+      "mode": "offline",
+      "organizer": "Lanternhouse Events",
+      "tickets": true,
+      "capacity": 200,
+      "types": [
+        {
+          "key": "hall",
+          "name": "Hall",
+          "desc": "Unreserved seat on the hall floor.",
+          "price": 28,
+          "cap": 160,
+          "max": 6,
+          "sale_end_days": 0
+        }
+      ]
+    },
+    {
+      "id": "ev-photo-walk",
+      "title": "Harbour Photography Walk",
+      "slug": "harbour-photography-walk",
+      "image": "ev-org-photo-walk",
+      "excerpt": "A free two-hour walk along the waterfront for anyone with a camera or a phone.",
+      "content": "A relaxed walk along the waterfront with a local photographer, for anyone with a camera or a phone. We stop at five places and talk about light, framing and waiting for the right moment.\n\nThe walk is free, but places are limited to twenty so everyone can hear. Please register so we know you are coming; if you cannot make it, cancel with the link in your e-mail so someone else can take your place.\n\nWe meet in front of the hall. The route is flat and about 2 km long.",
+      "terms": {
+        "arnsmesu_event_cat": [
+          "workshops"
+        ],
+        "arnsmesu_event_venue": [
+          "lanternhouse-hall"
+        ]
+      },
+      "when": {
+        "in_days": 10,
+        "start": "10:00",
+        "end": "12:30"
+      },
+      "mode": "offline",
+      "organizer": "Lanternhouse Events",
+      "tickets": true,
+      "capacity": 20,
+      "types": [
+        {
+          "key": "free",
+          "name": "Free place",
+          "desc": "Registration only, no payment.",
+          "price": 0,
+          "cap": 20,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "ev-selling-online",
+      "title": "Small Business Morning: Selling Online",
+      "slug": "small-business-morning-selling-online",
+      "image": "ev-org-talk",
+      "excerpt": "A practical morning talk on starting an online shop, in the studio or online.",
+      "content": "A practical talk for small shops and makers who want to start selling online: what to set up first, how to take payments and how to handle delivery and returns. There is time for questions at the end.\n\nCome to the studio for coffee and the talk. To follow it online, write to us and we send you the link.",
+      "terms": {
+        "arnsmesu_event_cat": [
+          "talks"
+        ],
+        "arnsmesu_event_venue": [
+          "lanternhouse-studio"
+        ]
+      },
+      "when": {
+        "in_days": 38,
+        "start": "08:30",
+        "end": "10:30"
+      },
+      "mode": "mixed",
+      "online_url": "https://example.com/lanternhouse-live",
+      "organizer": "Lanternhouse Events",
+      "tickets": true,
+      "capacity": 260,
+      "types": [
+        {
+          "key": "studio",
+          "name": "In the studio",
+          "desc": "Coffee and pastries included.",
+          "price": 15,
+          "cap": 60,
+          "max": 4
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "ev-org-contact",
+      "template": "contact",
+      "form_name": "Contact Lanternhouse Events",
+      "placement": "Contact page",
+      "heading": "Send us a message",
+      "description": "Questions about an event, accessibility or hiring the hall: we answer within two working days.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Your message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Lanternhouse Events keeps my message to answer it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "success_heading": "Thank you",
+      "success_message": "We have your message and will answer within two working days.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "no",
+      "example_notice": true
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Lanternhouse Events · Portland",
+            "heading": "Small concerts, hands-on workshops and morning talks by the harbour",
+            "description": "Buy your ticket online and get it by e-mail with a QR code. Free events need a quick registration so we can keep the room comfortable.",
+            "button": "See what's on",
+            "second_button": "About us"
+          },
+          "links": {
+            "button": {
+              "page": "whats-on"
+            },
+            "second_button": {
+              "page": "about"
+            }
+          },
+          "image": "ev-org-hero"
+        },
+        {
+          "free_source": "new:ev-list",
+          "texts": {
+            "heading": "Coming up",
+            "description": "The next events at the hall and in the studio."
+          },
+          "settings": {
+            "view": "list",
+            "limit": 4,
+            "filters": false
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "What we run",
+            "cards": [
+              {
+                "title": "Concerts",
+                "text": "Folk, jazz and chamber music in a hall for 200, with a bar and a balcony.",
+                "button": "What's on"
+              },
+              {
+                "title": "Workshops",
+                "text": "Small groups with a teacher: photography, pottery, printing and more.",
+                "button": "What's on"
+              },
+              {
+                "title": "Talks",
+                "text": "Morning talks for small businesses and makers, in the studio or online.",
+                "button": "What's on"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How tickets work",
+            "steps": [
+              {
+                "title": "Choose",
+                "text": "Pick the event, the date and how many tickets you need."
+              },
+              {
+                "title": "Pay or register",
+                "text": "Paid tickets are held for you while you pay. Free events only need your name and e-mail."
+              },
+              {
+                "title": "Get your ticket",
+                "text": "Your ticket comes by e-mail with a QR code and a link to add the event to your calendar."
+              },
+              {
+                "title": "At the door",
+                "text": "We scan the code on your phone or on paper. Each ticket lets one person in once."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "badge": "Hire the hall",
+            "heading": "Planning your own event?",
+            "description": "The hall and the studio can be hired for concerts, talks and private parties. Tell us the date and the number of guests.",
+            "button": "Contact us"
+          },
+          "links": {
+            "button": {
+              "page": "contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "whats-on",
+      "slug": "whats-on",
+      "title": "What's on",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "What's on",
+            "description": "Every upcoming event at Lanternhouse. Filter by category or switch to the month view."
+          },
+          "settings": {
+            "breadcrumbs": true
+          }
+        },
+        {
+          "free_source": "new:ev-list",
+          "settings": {
+            "view": "list",
+            "limit": 10,
+            "filters": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About us",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "A warehouse that became a venue",
+            "description": "Lanternhouse is a former net loft on the quay. We run it as a small, independent venue: a hall for 200 people, a studio upstairs for workshops and talks, and a bar run by volunteers on concert nights.",
+            "items": [
+              "Step-free hall floor and an accessible restroom",
+              "Hearing loop in the hall",
+              "Tickets online, by phone and at the door while places are left"
+            ]
+          },
+          "image": "ev-org-venue"
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Questions before you come?",
+            "description": "Write to us about access, parking or group bookings.",
+            "button": "Contact us"
+          },
+          "links": {
+            "button": {
+              "page": "contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Find us",
+            "description": "The hall is on the quay, five minutes' walk from the ferry terminal. Paid parking on Commercial Street."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "ev-org-contact"
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "What's on",
+        "link": {
+          "page": "whats-on"
+        }
+      },
+      {
+        "label": "About us",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Buy tickets",
+        "link": {
+          "page": "whats-on"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "All events",
+        "link": {
+          "archive": "arnsmesu_event"
+        }
+      },
+      {
+        "label": "About us",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "ev-org-hero",
+      "kind": "hero",
+      "use": "Home hero (LCP)",
+      "alt": "A folk trio on a small stage in a warehouse hall with warm lights",
+      "lcp": true
+    },
+    {
+      "id": "ev-org-venue",
+      "kind": "wide",
+      "use": "About page",
+      "alt": "The brick front of a converted harbour warehouse at dusk",
+      "lcp": false
+    },
+    {
+      "id": "ev-org-concert",
+      "kind": "card",
+      "use": "Event: Harbour Songs (featured image)",
+      "alt": "Musicians with a fiddle and a guitar playing to a seated audience",
+      "lcp": false
+    },
+    {
+      "id": "ev-org-photo-walk",
+      "kind": "card",
+      "use": "Event: Harbour Photography Walk (featured image)",
+      "alt": "A small group with cameras on a waterfront path in morning light",
+      "lcp": false
+    },
+    {
+      "id": "ev-org-talk",
+      "kind": "card",
+      "use": "Event: Small Business Morning (featured image)",
+      "alt": "A speaker beside a screen in a small studio with coffee cups on the tables",
+      "lcp": false
+    }
+  ],
+  "user_decisions": [
+    "Example texts, dates, prices and policies stay editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (user decision 2026-11-23 for b, applied to every stage).",
+    "No testimonials, stats, logos or ratings (b decision, applied to every stage).",
+    "Demo images are not part of the plugin; they come with the demo media pack (user decision 2026-11-23 10:1x)."
+  ]
+}

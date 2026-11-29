@@ -1,0 +1,148 @@
+/*
+ * Menu & Orders (VDX-F-080 f2a): Products → Menu orders, a card per order (oldest first). The
+ * printed receipt of a card has its own stylesheet (dining-receipt.css).
+ */
+
+.arnsmesu-dn-orders-tools {
+	margin-block: 12px;
+}
+
+.arnsmesu-dn-orders-error {
+	margin-block: 12px;
+	padding: 8px 12px;
+	border-inline-start: 4px solid #d63638;
+	background: #ffffff;
+}
+
+.arnsmesu-dn-orders-notice {
+	margin-block: 0;
+	font-weight: 600;
+}
+
+.arnsmesu-dn-tickets {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	align-items: start;
+	gap: 16px;
+	margin-block-start: 16px;
+}
+
+.arnsmesu-dn-ticket {
+	padding: 16px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #ffffff;
+}
+
+.arnsmesu-dn-ticket-site {
+	display: none;
+}
+
+.arnsmesu-dn-ticket-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.arnsmesu-dn-ticket-title {
+	margin: 0;
+	font-size: 1.3em;
+}
+
+.arnsmesu-dn-ticket-status {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #c6e1c6;
+	color: #2c4700;
+	font-size: 12px;
+}
+
+.arnsmesu-dn-ticket-status-on-hold {
+	background: #f8dda7;
+	color: #573b00;
+}
+
+.arnsmesu-dn-ticket-time,
+.arnsmesu-dn-ticket-mode,
+.arnsmesu-dn-ticket-customer,
+.arnsmesu-dn-ticket-note,
+.arnsmesu-dn-ticket-payment {
+	margin: 4px 0;
+}
+
+.arnsmesu-dn-ticket-time,
+.arnsmesu-dn-ticket-payment {
+	color: #50575e;
+}
+
+.arnsmesu-dn-ticket-mode {
+	font-weight: 600;
+}
+
+.arnsmesu-dn-ticket-note {
+	white-space: pre-line;
+}
+
+.arnsmesu-dn-ticket-items {
+	margin: 12px 0;
+	padding: 4px 0;
+	border-block: 1px dashed #c3c4c7;
+	list-style: none;
+}
+
+.arnsmesu-dn-ticket-item {
+	margin: 0;
+	padding-block: 6px;
+}
+
+.arnsmesu-dn-ticket-line {
+	display: flex;
+	gap: 8px;
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.arnsmesu-dn-ticket-name {
+	flex: 1;
+}
+
+.arnsmesu-dn-ticket-extras {
+	margin: 2px 0 0;
+	padding-inline-start: 24px;
+	list-style: none;
+}
+
+.arnsmesu-dn-ticket-extras li {
+	margin: 0;
+}
+
+.arnsmesu-dn-ticket-extra-label {
+	color: #50575e;
+}
+
+.arnsmesu-dn-ticket-total {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 8px 0 0;
+	font-weight: 600;
+}
+
+.arnsmesu-dn-ticket-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 12px 0 0;
+}
+
+/* The frame a receipt is printed from (dining-orders.js). */
+.arnsmesu-dn-print-frame {
+	position: absolute;
+	width: 0;
+	height: 0;
+	border: 0;
+	visibility: hidden;
+}

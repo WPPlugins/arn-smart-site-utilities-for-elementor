@@ -1,0 +1,1575 @@
+{
+  "demo": {
+    "id": "travel-hotel",
+    "site_type": "travel",
+    "sub_option": "hotel",
+    "title": "Travel — Hotel",
+    "brand": "Tallowbrook Hotel",
+    "tagline": "A small hotel in Savannah's historic district",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Tallowbrook Hotel",
+    "email": "stay.tallowbrook@example.com",
+    "phone": "+1 555 0161",
+    "phones": [
+      {
+        "label": "Front desk",
+        "number": "+1 555 0161"
+      }
+    ],
+    "emails": [
+      {
+        "label": "Reservations",
+        "address": "stay.tallowbrook@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "112 Thistlecombe Street",
+      "city": "Savannah",
+      "region": "GA",
+      "postal_code": "31401",
+      "country": "US"
+    },
+    "map": {
+      "lat": 32.08,
+      "lng": -81.09,
+      "precision": "city centre, 2 decimals; does not point at a building",
+      "embed": "on click (new:tr-map)",
+      "directions_link": true
+    },
+    "hours": [
+      {
+        "days": "Mon-Sun",
+        "open": "07:00",
+        "close": "23:00"
+      }
+    ],
+    "getting_here": [
+      "The entrance is on Thistlecombe Street, in the middle of the row. Ring the bell after 23:00."
+    ]
+  },
+  "booking_settings": {
+    "engine": "4.0.0-d stays on the 4.0.0-c Bookings engine (one module, one set of tables; randevu-c PLAN 16: resource kind and service unit). Every unit below becomes one resource (kind, quantity, capacity) and one service bound to it (unit night, price). Keys are proposals; Hat 2 sets the real ones.",
+    "module_label": "Stays",
+    "unit": "night",
+    "resource_kind": "unit",
+    "time_zone": "site",
+    "check_in": "15:00",
+    "check_out": "11:00",
+    "min_notice_hours": 6,
+    "max_advance_days": 365,
+    "hold_minutes": 15,
+    "weekend_nights": [
+      "fri",
+      "sat"
+    ],
+    "free": {
+      "mode": "instant",
+      "payment": "full_payment",
+      "without_woocommerce": "request",
+      "request_mode_available": true,
+      "min_stay_nights": 1
+    },
+    "locations": [
+      {
+        "id": "hotel",
+        "name": "Tallowbrook Hotel",
+        "address": "company"
+      }
+    ],
+    "units": [
+      {
+        "id": "classic-queen",
+        "record": "room-classic-queen",
+        "label": "Classic Queen Room",
+        "quantity": 8,
+        "capacity": {
+          "max_guests": 2,
+          "max_adults": 2,
+          "max_children": 1,
+          "included_guests": 2
+        },
+        "price": {
+          "base": 189,
+          "weekend": 229
+        },
+        "extras": [
+          "breakfast",
+          "parking",
+          "early-check-in",
+          "late-check-out"
+        ]
+      },
+      {
+        "id": "courtyard-king",
+        "record": "room-courtyard-king",
+        "label": "Courtyard King Room",
+        "quantity": 6,
+        "capacity": {
+          "max_guests": 3,
+          "max_adults": 3,
+          "max_children": 1,
+          "included_guests": 2
+        },
+        "price": {
+          "base": 219,
+          "weekend": 259
+        },
+        "extras": [
+          "breakfast",
+          "parking",
+          "early-check-in",
+          "late-check-out",
+          "crib"
+        ]
+      },
+      {
+        "id": "family-room",
+        "record": "room-family",
+        "label": "Family Room",
+        "quantity": 4,
+        "capacity": {
+          "max_guests": 4,
+          "max_adults": 4,
+          "max_children": 2,
+          "included_guests": 2
+        },
+        "price": {
+          "base": 249,
+          "weekend": 289
+        },
+        "extras": [
+          "breakfast",
+          "parking",
+          "early-check-in",
+          "late-check-out",
+          "crib"
+        ]
+      },
+      {
+        "id": "garden-suite",
+        "record": "room-garden-suite",
+        "label": "Garden Suite",
+        "quantity": 2,
+        "capacity": {
+          "max_guests": 4,
+          "max_adults": 4,
+          "max_children": 2,
+          "included_guests": 2
+        },
+        "price": {
+          "base": 309,
+          "weekend": 359
+        },
+        "extras": [
+          "breakfast",
+          "parking",
+          "early-check-in",
+          "late-check-out",
+          "crib"
+        ]
+      }
+    ],
+    "seasons": [],
+    "rules": [],
+    "extras": [],
+    "taxes_fees": {
+      "lodging_tax": [],
+      "cleaning_fee": null
+    },
+    "deposit": {
+      "enabled": true,
+      "amount": "first_night",
+      "balance": "paid at the hotel on arrival, or online with the balance link sent 7 days before arrival",
+      "balance_link_days_before": 7,
+      "example_notice": "Example: edit before publishing"
+    },
+    "security_deposit": null,
+    "coupons": [],
+    "cancellation": {
+      "example_notice": "Example: edit before publishing",
+      "text": "Free cancellation until 7 days before arrival. After that, the first night is charged. If you do not arrive, the first night is charged."
+    },
+    "search": {
+      "fields": [
+        "check_in",
+        "check_out",
+        "adults",
+        "children"
+      ],
+      "defaults": {
+        "adults": 2,
+        "children": 0
+      },
+      "results": "rooms with a free room for every night and enough capacity, with the total for the stay; without dates every room with its \"from\" price",
+      "results_page": "rooms"
+    },
+    "calendar": {
+      "months": 2,
+      "states": [
+        "available",
+        "few left",
+        "sold out",
+        "closed"
+      ],
+      "few_left_at": 2
+    },
+    "ical": "none: rooms are blocked by hand in the bookings screen",
+    "admin": [
+      "add and edit a booking by hand (phone and walk-in guests)",
+      "block rooms for dates",
+      "list of arrivals and departures",
+      "accept or decline requests"
+    ],
+    "emails": {
+      "confirmation": {
+        "body": "Hello {first_name},\n\nThank you for booking with {site_name}.\n\nBooking: {booking_ref}\nRoom: {unit}\nCheck-in: {start_date} from 15:00\nCheck-out: {end_date} by 11:00\nGuests: {guests}\n\nTotal: {total}\nPaid: {paid}\n\nCheck-in is at the front desk on Thistlecombe Street.\n\nTo see or cancel your booking, use this link: {manage_url}\n\nQuestions? Call us on {company_phone}.\n\n{site_name}"
+      },
+      "request_received": {
+        "body": "Hello {first_name},\n\nThank you for your request. Nothing is booked or charged yet.\n\nRoom: {unit}\nCheck-in: {start_date} from 15:00\nCheck-out: {end_date} by 11:00\nGuests: {guests}\n\n\nWe will answer by e-mail within [one working day]. The dates are held for you until {hold_until}.\n\n{site_name}",
+        "example_notice": "Example: edit before publishing"
+      },
+      "request_accepted": {
+        "body": "Hello {first_name},\n\nGood news: your request is accepted and your booking is confirmed.\n\nRoom: {unit}\nCheck-in: {start_date} from 15:00\nCheck-out: {end_date} by 11:00\n\nTotal: {total}\n\n{payment_line}\n\nTo see or cancel your booking: {manage_url}\n\n{site_name}"
+      },
+      "request_declined": {
+        "body": "Hello {first_name},\n\nThank you for asking. We are sorry: we cannot accept this request for these dates.\n\n{staff_message}\n\nYou are welcome to try other dates on our website.\n\n{site_name}"
+      },
+      "cancellation": {
+        "body": "Hello {first_name},\n\nYour booking {booking_ref} is cancelled.\n\n{refund_line}\n\n{site_name}"
+      },
+      "reminder": {
+        "days_before": 3,
+        "body": "Hello {first_name},\n\nThis is a reminder of your booking at {site_name}.\n\nCheck-in: {start_date} from 15:00\nCheck-out: {end_date} by 11:00\n\nWhere: {location_address}\n\nParking: add a space in your booking or ask us. The front desk is open 7:00-23:00.\n\nTo see or cancel your booking: {manage_url}\n\n{site_name}"
+      },
+      "balance_due": {
+        "body": "Hello {first_name},\n\nThe balance of {balance} for your booking {booking_ref} is due on {balance_due_date}.\n\nPay it here: {balance_url}\n\n{site_name}"
+      },
+      "reminder_sms": {
+        "item": "VDX-NEW-24",
+        "enabled": false,
+        "text": "{site_name}: reminder of your booking {booking_ref}, check-in {start_date} from 15:00. Details: {manage_url_short}. Reply STOP to opt out.",
+        "opt_in_label": "Send me a text message reminder (optional)"
+      },
+      "owner_new_booking": {
+        "body": "{kind_label}: {booking_ref}\nRoom: {unit}\nCheck-in: {start_date} from 15:00\nCheck-out: {end_date} by 11:00\nGuests: {guests}\n\nGuest: {first_name} {last_name}, {email}, {phone}\nTotal: {total}, paid {paid}\n\nOpen it in the bookings screen: {admin_url}"
+      },
+      "ical_sync_failed": {
+        "to": "site owner",
+        "body": "The calendar feed \"{feed_name}\" for {unit} could not be read twice in a row (last success: {last_sync}). Bookings from that site may be missing, so double bookings are possible. Check the link in the unit's calendar settings.\n\n{admin_url}"
+      }
+    },
+    "notices": {
+      "prices": "Prices are per room per night in US dollars.",
+      "reviews_placeholder": {
+        "show": false,
+        "text": "Guests can review their stay after check-out. Reviews appear here once real guests have written them."
+      },
+      "room_service": "Ordering to the room by QR comes with 4.0.0-f (VDX-NEW-15); the demo installs nothing for it."
+    }
+  },
+  "dining": {
+    "settings": {
+      "engine": "Dining module of 4.0.0-f (servis-f/PLAN.md). Key names are proposals.",
+      "menu_page": "in-room-dining",
+      "modes": {
+        "room": {
+          "label": "In-room dining"
+        },
+        "pickup": null,
+        "delivery": null,
+        "table": null
+      },
+      "ordering_hours": [
+        {
+          "days": "Mon-Sun",
+          "from": "07:00",
+          "to": "22:00"
+        }
+      ],
+      "payment": {
+        "pay_now": {
+          "where": [
+            "room"
+          ]
+        },
+        "gateways": "not touched"
+      },
+      "stations": [
+        {
+          "id": "kitchen",
+          "label": "Kitchen"
+        }
+      ],
+      "qr": {},
+      "sold_out": {
+        "reset_time": "04:00"
+      },
+      "allergen_notice": "Please tell us about any allergy when you order. Our kitchen uses all 14 major allergens, so we cannot rule out traces in any dish.",
+      "diet_notice": "Diet marks describe the dish as listed; extras can change them.",
+      "example_notice": true
+    },
+    "terms": {
+      "arnvx_menu": [
+        {
+          "name": "In-room dining",
+          "slug": "in-room-dining",
+          "order": 1,
+          "description": "7:00-22:00."
+        },
+        {
+          "name": "Breakfast in your room",
+          "slug": "ird-breakfast",
+          "parent": "in-room-dining",
+          "order": 1,
+          "description": "7:00-10:30."
+        },
+        {
+          "name": "All day",
+          "slug": "ird-all-day",
+          "parent": "in-room-dining",
+          "order": 2,
+          "description": "11:00-22:00."
+        },
+        {
+          "name": "Drinks",
+          "slug": "ird-drinks",
+          "parent": "in-room-dining",
+          "order": 3,
+          "description": "7:00-22:00."
+        }
+      ]
+    },
+    "products": [
+      {
+        "id": "hr-continental",
+        "name": "Continental breakfast tray",
+        "price": "16.00",
+        "short_description": "A butter croissant, toast with butter and jam, yogurt with berries, and orange juice.",
+        "menu": [
+          "ird-breakfast"
+        ],
+        "allergens": [
+          "gluten",
+          "milk",
+          "eggs"
+        ],
+        "diets": [
+          "vegetarian"
+        ],
+        "station": "kitchen",
+        "options": [
+          {
+            "name": "Hot drink",
+            "type": "single",
+            "required": true,
+            "choices": [
+              {
+                "label": "Coffee",
+                "price": "0.00"
+              },
+              {
+                "label": "Tea",
+                "price": "0.00"
+              },
+              {
+                "label": "Hot chocolate (contains milk and soy)",
+                "price": "0.00",
+                "allergens_proposal": [
+                  "milk",
+                  "soy"
+                ]
+              }
+            ]
+          }
+        ],
+        "image": "dn-hr-breakfast"
+      },
+      {
+        "id": "hr-eggs",
+        "name": "Eggs your way with toast",
+        "price": "14.00",
+        "short_description": "Two eggs with buttered toast.",
+        "menu": [
+          "ird-breakfast"
+        ],
+        "allergens": [
+          "gluten",
+          "eggs",
+          "milk"
+        ],
+        "diets": [
+          "vegetarian"
+        ],
+        "station": "kitchen",
+        "options": [
+          {
+            "name": "Eggs",
+            "type": "single",
+            "required": true,
+            "choices": [
+              {
+                "label": "Scrambled",
+                "price": "0.00"
+              },
+              {
+                "label": "Fried",
+                "price": "0.00"
+              },
+              {
+                "label": "Poached",
+                "price": "0.00"
+              }
+            ]
+          },
+          {
+            "name": "Add",
+            "type": "multi",
+            "required": false,
+            "choices": [
+              {
+                "label": "Bacon",
+                "price": "3.50"
+              },
+              {
+                "label": "Roasted tomatoes",
+                "price": "2.00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hr-oats",
+        "name": "Warm oats with apple and cinnamon",
+        "price": "9.00",
+        "short_description": "Oats cooked in milk, with baked apple and cinnamon.",
+        "menu": [
+          "ird-breakfast"
+        ],
+        "allergens": [
+          "gluten",
+          "milk"
+        ],
+        "diets": [
+          "vegetarian"
+        ],
+        "station": "kitchen"
+      },
+      {
+        "id": "hr-club",
+        "name": "Turkey club sandwich",
+        "price": "17.00",
+        "short_description": "Turkey, bacon, lettuce, tomato and a mustard mayonnaise on toasted bread, with fries.",
+        "menu": [
+          "ird-all-day"
+        ],
+        "allergens": [
+          "gluten",
+          "eggs",
+          "mustard"
+        ],
+        "diets": [],
+        "station": "kitchen",
+        "image": "dn-hr-club"
+      },
+      {
+        "id": "hr-soup",
+        "name": "Tomato soup and grilled cheese",
+        "price": "13.00",
+        "short_description": "Tomato soup made with vegetable stock and a small grilled cheese sandwich.",
+        "menu": [
+          "ird-all-day"
+        ],
+        "allergens": [
+          "gluten",
+          "milk",
+          "celery"
+        ],
+        "diets": [
+          "vegetarian"
+        ],
+        "station": "kitchen"
+      },
+      {
+        "id": "hr-salad",
+        "name": "Garden salad",
+        "price": "11.00",
+        "short_description": "Leaves, cucumber, radish and herbs with a lemon and olive oil dressing.",
+        "menu": [
+          "ird-all-day"
+        ],
+        "allergens": [],
+        "diets": [
+          "vegan",
+          "vegetarian",
+          "gluten-free"
+        ],
+        "station": "kitchen",
+        "options": [
+          {
+            "name": "Add",
+            "type": "single",
+            "required": false,
+            "choices": [
+              {
+                "label": "Grilled chicken",
+                "price": "5.00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hr-brownie",
+        "name": "Chocolate brownie",
+        "price": "7.00",
+        "short_description": "Dark chocolate brownie.",
+        "menu": [
+          "ird-all-day"
+        ],
+        "allergens": [
+          "gluten",
+          "eggs",
+          "milk",
+          "soy"
+        ],
+        "diets": [
+          "vegetarian"
+        ],
+        "station": "kitchen"
+      },
+      {
+        "id": "hr-coffee",
+        "name": "Pot of coffee",
+        "price": "6.00",
+        "short_description": "Filter coffee for one or two.",
+        "menu": [
+          "ird-drinks"
+        ],
+        "allergens": [],
+        "diets": [
+          "vegan",
+          "vegetarian",
+          "gluten-free"
+        ],
+        "station": "kitchen",
+        "options": [
+          {
+            "name": "Milk on the side",
+            "type": "single",
+            "required": true,
+            "choices": [
+              {
+                "label": "No milk",
+                "price": "0.00"
+              },
+              {
+                "label": "Whole milk (contains milk)",
+                "price": "0.00",
+                "allergens_proposal": [
+                  "milk"
+                ]
+              },
+              {
+                "label": "Oat drink (contains oats, a gluten cereal)",
+                "price": "0.00",
+                "allergens_proposal": [
+                  "gluten"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hr-juice",
+        "name": "Fresh orange juice",
+        "price": "5.00",
+        "short_description": "Squeezed to order.",
+        "menu": [
+          "ird-drinks"
+        ],
+        "allergens": [],
+        "diets": [
+          "vegan",
+          "vegetarian",
+          "gluten-free"
+        ],
+        "station": "kitchen"
+      }
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#2f5d50",
+      "accent": "#c8a15a"
+    },
+    "font_pair": "playfair",
+    "design_tokens": {
+      "design_color_primary": "#2f5d50",
+      "design_color_secondary": "#1f3f36",
+      "design_color_accent": "#c8a15a",
+      "design_color_heading": "#1b2a26",
+      "design_color_text": "#36433f",
+      "design_color_link": "#2f5d50",
+      "design_color_link_hover": "#1f3f36",
+      "design_color_muted": "#5a6662",
+      "design_color_border": "#dfe5e2",
+      "design_color_bg_light": "#f5f2ec",
+      "design_color_bg_dark": "#1c2b27"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "tr_unit",
+        "plural": "Rooms",
+        "singular": "Room",
+        "slug": "room"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "tr_amenity",
+        "plural": "Room features",
+        "singular": "Room feature",
+        "slug": "room-feature",
+        "types": [
+          "tr_unit"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "tr_room_details",
+        "title": "Room Details",
+        "types": [
+          "tr_unit"
+        ],
+        "fields": [
+          {
+            "key": "tr_booking_id",
+            "label": "Booking unit",
+            "type": "text",
+            "system": true
+          },
+          {
+            "key": "tr_room_size",
+            "label": "Size",
+            "type": "number",
+            "unit": "sq ft"
+          },
+          {
+            "key": "tr_beds",
+            "label": "Beds",
+            "type": "text"
+          },
+          {
+            "key": "tr_max_guests",
+            "label": "Sleeps",
+            "type": "number"
+          },
+          {
+            "key": "tr_view",
+            "label": "View",
+            "type": "choice",
+            "choices": {
+              "street": "Street",
+              "courtyard": "Courtyard",
+              "garden": "Garden"
+            }
+          },
+          {
+            "key": "tr_floor",
+            "label": "Floor",
+            "type": "text"
+          },
+          {
+            "key": "tr_step_free",
+            "label": "Step-free room available",
+            "type": "toggle"
+          },
+          {
+            "key": "tr_rooms_of_type",
+            "label": "Rooms of this type",
+            "type": "number",
+            "system": true
+          },
+          {
+            "key": "tr_price_from",
+            "label": "Price from",
+            "type": "number",
+            "system": true
+          },
+          {
+            "key": "tr_gallery",
+            "label": "Gallery",
+            "type": "gallery"
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "tr_amenity": [
+      {
+        "name": "Wi-Fi",
+        "slug": "wifi"
+      },
+      {
+        "name": "Air conditioning",
+        "slug": "air-conditioning"
+      },
+      {
+        "name": "Walk-in shower",
+        "slug": "walk-in-shower"
+      },
+      {
+        "name": "Bathtub",
+        "slug": "bathtub"
+      },
+      {
+        "name": "Coffee maker",
+        "slug": "coffee-maker"
+      },
+      {
+        "name": "Desk",
+        "slug": "desk"
+      },
+      {
+        "name": "Sofa bed",
+        "slug": "sofa-bed"
+      },
+      {
+        "name": "Sitting room",
+        "slug": "sitting-room"
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "room-classic-queen",
+      "type": "tr_unit",
+      "title": "Classic Queen Room",
+      "slug": "classic-queen-room",
+      "excerpt": "A quiet room with one queen bed, for one or two guests.",
+      "menu_order": 1,
+      "content": "<p>Our Classic Queen rooms are on the upper floors of the townhouses, with tall windows over the street or the courtyard. Each has one queen bed, a small desk and a shower room.</p>\n<p>The rooms are reached by stairs; there is no lift to the upper floors.</p>",
+      "terms": {
+        "tr_amenity": [
+          "wifi",
+          "air-conditioning",
+          "walk-in-shower",
+          "coffee-maker",
+          "desk"
+        ]
+      },
+      "featured_image": "tr-ht-queen",
+      "fields": {
+        "tr_booking_id": "classic-queen",
+        "tr_room_size": 220,
+        "tr_beds": "1 queen bed",
+        "tr_max_guests": 2,
+        "tr_view": "street",
+        "tr_floor": "Second and third floor",
+        "tr_step_free": 0,
+        "tr_rooms_of_type": 8,
+        "tr_price_from": 169,
+        "tr_gallery": [
+          "tr-ht-queen-2"
+        ]
+      }
+    },
+    {
+      "id": "room-courtyard-king",
+      "type": "tr_unit",
+      "title": "Courtyard King Room",
+      "slug": "courtyard-king-room",
+      "excerpt": "A king bed and windows over the courtyard; room for a third guest.",
+      "menu_order": 2,
+      "content": "<p>The Courtyard King rooms look over the shared courtyard at the back of the row. There is a king bed, a reading chair and a bathroom with a bathtub and shower.</p>\n<p>One of these rooms is on the ground floor with step-free access and a walk-in shower. Ask us before you book if you need it.</p>",
+      "terms": {
+        "tr_amenity": [
+          "wifi",
+          "air-conditioning",
+          "bathtub",
+          "coffee-maker",
+          "desk"
+        ]
+      },
+      "featured_image": "tr-ht-king",
+      "fields": {
+        "tr_booking_id": "courtyard-king",
+        "tr_room_size": 280,
+        "tr_beds": "1 king bed",
+        "tr_max_guests": 3,
+        "tr_view": "courtyard",
+        "tr_floor": "Ground, first and second floor",
+        "tr_step_free": 1,
+        "tr_rooms_of_type": 6,
+        "tr_price_from": 199,
+        "tr_gallery": [
+          "tr-ht-king-2"
+        ]
+      }
+    },
+    {
+      "id": "room-family",
+      "type": "tr_unit",
+      "title": "Family Room",
+      "slug": "family-room",
+      "excerpt": "Two queen beds for families and friends travelling together.",
+      "menu_order": 3,
+      "content": "<p>The Family Rooms have two queen beds and space for a crib. The bathroom has a bathtub with a shower.</p>\n<p>Children aged 11 and under stay free when they use the existing beds.</p>",
+      "terms": {
+        "tr_amenity": [
+          "wifi",
+          "air-conditioning",
+          "bathtub",
+          "coffee-maker"
+        ]
+      },
+      "featured_image": "tr-ht-family",
+      "fields": {
+        "tr_booking_id": "family-room",
+        "tr_room_size": 340,
+        "tr_beds": "2 queen beds",
+        "tr_max_guests": 4,
+        "tr_view": "street",
+        "tr_floor": "First floor",
+        "tr_step_free": 0,
+        "tr_rooms_of_type": 4,
+        "tr_price_from": 229,
+        "tr_gallery": [
+          "tr-ht-family-2"
+        ]
+      }
+    },
+    {
+      "id": "room-garden-suite",
+      "type": "tr_unit",
+      "title": "Garden Suite",
+      "slug": "garden-suite",
+      "excerpt": "A bedroom and a separate sitting room that opens onto the garden.",
+      "menu_order": 4,
+      "content": "<p>Our two Garden Suites are on the ground floor at the back of the row. The bedroom has a king bed; the sitting room has a sofa bed and doors to a small private patio in the garden.</p>\n<p>The suites suit longer stays and families who want a second room.</p>",
+      "terms": {
+        "tr_amenity": [
+          "wifi",
+          "air-conditioning",
+          "walk-in-shower",
+          "bathtub",
+          "sofa-bed",
+          "sitting-room"
+        ]
+      },
+      "featured_image": "tr-ht-suite",
+      "fields": {
+        "tr_booking_id": "garden-suite",
+        "tr_room_size": 420,
+        "tr_beds": "1 king bed and 1 sofa bed",
+        "tr_max_guests": 4,
+        "tr_view": "garden",
+        "tr_floor": "Ground floor",
+        "tr_step_free": 0,
+        "tr_rooms_of_type": 2,
+        "tr_price_from": 289,
+        "tr_gallery": [
+          "tr-ht-suite-2"
+        ]
+      }
+    }
+  ],
+  "forms": [
+    {
+      "id": "tr-ht-contact",
+      "form_name": "General enquiry",
+      "heading": "Send us a message",
+      "description": "For questions before or after your stay. To book a room, use the room pages or call the front desk.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "width": "100",
+          "options": [
+            "A question about a booking",
+            "Groups and events",
+            "Lost property",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Tallowbrook Hotel stores these details to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Thank you",
+      "success_message": "We usually reply within one day. For anything urgent, please call the front desk.",
+      "notify": "yes",
+      "email_to": "stay.tallowbrook@example.com",
+      "email_subject": "Website message: {topic}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "new:tr-search",
+          "texts": {
+            "eyebrow": "Savannah historic district",
+            "heading": "Stay on Thistlecombe Street",
+            "description": "Twenty rooms in a row of restored townhouses, a short walk from the squares and the river.",
+            "button": "Check availability"
+          },
+          "settings": {
+            "fields": [
+              "check_in",
+              "check_out",
+              "adults",
+              "children"
+            ],
+            "results_page": "rooms",
+            "background_image": "tr-ht-hero"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {
+            "heading": "Rooms and suites",
+            "button": "See all rooms"
+          },
+          "settings": {
+            "post_type": "tr_unit",
+            "per_page": 4
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "At the hotel",
+            "items": [
+              {
+                "title": "Courtyard",
+                "text": "A shared courtyard with seating at the back of the row."
+              },
+              {
+                "title": "Breakfast",
+                "text": "Breakfast in the parlor from 7:00 to 10:00. Ask us about it."
+              },
+              {
+                "title": "Parking",
+                "text": "A few on-site spaces. Ask the front desk; they are limited."
+              },
+              {
+                "title": "Front desk",
+                "text": "Open from 7:00 to 23:00, with a night phone line for guests."
+              },
+              {
+                "title": "Luggage",
+                "text": "We keep your bags before check-in and after check-out."
+              },
+              {
+                "title": "Wi-Fi",
+                "text": "Free Wi-Fi in every room and in the courtyard."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "A row of townhouses, one hotel",
+            "description": "Tallowbrook Hotel joins five townhouses on Thistlecombe Street. The rooms keep their tall windows and wooden floors; the courtyard at the back is shared by all guests.",
+            "button": "About the hotel",
+            "items": [
+              "Twenty rooms in four room types",
+              "Shared courtyard and a breakfast parlor",
+              "A short walk to the squares and the riverfront"
+            ]
+          },
+          "image": "tr-ht-courtyard"
+        },
+        {
+          "free_source": "new:tr-map",
+          "texts": {
+            "heading": "Where we are",
+            "description": "In the historic district. Most squares and the riverfront are within a 15-minute walk.",
+            "button": "Get directions"
+          },
+          "settings": {
+            "markers": [
+              "company"
+            ],
+            "load": "on click (\"Show map\"); OpenStreetMap tiles through the 4.0.0-b map part, declared in the readme External services",
+            "fallback": "directions link only"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Book direct",
+            "description": "Choose your dates and pay securely online. Your confirmation e-mail has a link to see or cancel your booking.",
+            "second_button": "Call the front desk",
+            "button": "Check availability"
+          }
+        }
+      ]
+    },
+    {
+      "key": "rooms",
+      "slug": "rooms",
+      "title": "Rooms",
+      "sections": [
+        {
+          "free_source": "new:tr-search",
+          "texts": {
+            "heading": "Rooms and suites",
+            "description": "Choose your dates to see the rooms that are free and the total for your stay.",
+            "button": "Search"
+          },
+          "settings": {
+            "fields": [
+              "check_in",
+              "check_out",
+              "adults",
+              "children"
+            ],
+            "compact": true
+          }
+        },
+        {
+          "free_source": "new:tr-results",
+          "texts": {
+            "empty": "No room is free for all of these nights. Try other dates or call us: we may be able to help.",
+            "price_label": "Total for {nights} nights",
+            "from_label": "From {price} per night",
+            "button": "View and book",
+            "button_request": "View and request"
+          },
+          "settings": {
+            "post_type": "tr_unit",
+            "show": [
+              "image",
+              "title",
+              "sleeps",
+              "beds",
+              "size",
+              "features",
+              "price",
+              "few left"
+            ],
+            "sort": [
+              "price_asc",
+              "price_desc",
+              "size"
+            ],
+            "item_template": "listing-item:tr_unit"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Room questions",
+            "items": [
+              {
+                "q": "Can I choose a particular room?",
+                "a": "You book a room type. Write to us after booking and we will try to give you that room."
+              },
+              {
+                "q": "Do you have a crib?",
+                "a": "Yes, we have a few cribs for the Courtyard King, Family and Garden Suite rooms. Ask us for one after you book."
+              },
+              {
+                "q": "Is there a step-free room?",
+                "a": "One Courtyard King room on the ground floor has step-free access and a walk-in shower. Please call us before you book it."
+              },
+              {
+                "q": "Is smoking allowed?",
+                "a": "All rooms are non-smoking. [Write your smoking rule and any cleaning charge here.]"
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About the hotel",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Tallowbrook Hotel",
+            "heading": "A small hotel in five townhouses",
+            "description": "Tall windows, wooden floors and a courtyard shared by every guest.",
+            "button": "See the rooms"
+          },
+          "image": "tr-ht-parlor"
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "The house"
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Around the hotel",
+            "description": "Things within walking distance. Add your own favourites.",
+            "items": [
+              {
+                "title": "The squares",
+                "text": "Shaded squares with benches are a few minutes away on foot."
+              },
+              {
+                "title": "The riverfront",
+                "text": "About 15 minutes on foot, along quiet streets."
+              },
+              {
+                "title": "Cafes and restaurants",
+                "text": "[Add the places you recommend to guests.]"
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Plan your stay",
+            "description": "Choose your dates to see the rooms that are free.",
+            "button": "Check availability"
+          }
+        }
+      ]
+    },
+    {
+      "key": "policies",
+      "slug": "hotel-policies",
+      "title": "Hotel policies",
+      "sections": [
+        {
+          "free_source": "new:tr-policy",
+          "texts": {
+            "heading": "Hotel policies",
+            "description": "Please read these before you book.",
+            "blocks": [
+              {
+                "title": "Check-in and check-out",
+                "text": "Check-in from 15:00, check-out by 11:00. Please bring a photo ID; the name must match the booking."
+              },
+              {
+                "title": "Payment",
+                "text": "You pay the full amount when you book online. [Name the payment methods you accept.]"
+              },
+              {
+                "title": "Cancellation",
+                "source": "booking_settings.cancellation"
+              },
+              {
+                "title": "Children",
+                "text": "Children are welcome. Children aged 11 and under stay free when they use the existing beds."
+              },
+              {
+                "title": "Pets",
+                "text": "[Write your pet rule here.]"
+              },
+              {
+                "title": "Smoking",
+                "text": "All rooms and indoor areas are non-smoking. [Add any cleaning charge you apply.]"
+              }
+            ]
+          },
+          "example_notice": true,
+          "settings": {
+            "from": "booking_settings (check_in, check_out, cancellation, deposit, taxes_fees)"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Before you arrive",
+            "button": "Contact us",
+            "items": [
+              {
+                "q": "Can I arrive late?",
+                "a": "Yes. Let us know your arrival time after you book. After 23:00 ring the bell; the night phone line opens the door."
+              },
+              {
+                "q": "Can you keep my bags?",
+                "a": "Yes, before check-in and after check-out, at the front desk."
+              },
+              {
+                "q": "How do I change my dates?",
+                "a": "Use the link in your confirmation e-mail to cancel within the rules and book again, or call the front desk and we will change it for you."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "eyebrow": "Contact",
+            "heading": "Front desk",
+            "description": "Call us or write to us. For a new booking, the room pages show what is free."
+          }
+        },
+        {
+          "free_source": "new:tr-map",
+          "texts": {
+            "heading": "Getting here",
+            "description": "The entrance is on Thistlecombe Street, in the middle of the row.",
+            "button": "Get directions"
+          },
+          "settings": {
+            "markers": [
+              "company"
+            ],
+            "load": "on click",
+            "getting_here": "company.getting_here"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {
+            "intro": "We usually reply within one day."
+          },
+          "example_notice": true,
+          "form": "tr-ht-contact"
+        }
+      ]
+    },
+    {
+      "key": "manage-booking",
+      "slug": "manage-booking",
+      "title": "Manage your booking",
+      "noindex": true,
+      "sections": [
+        {
+          "free_source": "new:tr-manage",
+          "texts": {
+            "heading": "Your booking",
+            "description": "Check your dates and details. Cancelling here follows the cancellation rules shown below.",
+            "invalid_link": "This link has expired or is not valid. Please use the link in your latest e-mail, or contact us.",
+            "button": "Cancel this booking",
+            "confirm": "Do you want to cancel this booking? This cannot be undone."
+          },
+          "settings": {
+            "shows": [
+              "unit",
+              "dates and times",
+              "guests or passengers",
+              "price breakdown, paid, balance",
+              "cancellation rule that applies today"
+            ],
+            "no_login": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "in-room-dining",
+      "slug": "in-room-dining",
+      "title": "In-room dining",
+      "requires": [
+        "dining",
+        "woocommerce"
+      ],
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "In-room dining",
+            "heading": "Breakfast and meals in your room",
+            "description": "From 7:00 to 22:00. Call the front desk to order."
+          },
+          "image": "dn-hr-tray"
+        },
+        {
+          "free_source": "new:dn-menu",
+          "texts": {
+            "heading": "In-room dining menu",
+            "description": "Breakfast 7:00-10:30, all-day menu 11:00-22:00. Allergens are marked on every dish."
+          },
+          "settings": {
+            "menus": [
+              "in-room-dining"
+            ],
+            "layout": "full",
+            "tabs": true,
+            "filter": {
+              "allergens": true,
+              "diets": true
+            },
+            "ordering": {
+              "pickup": false
+            }
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "In-room dining questions",
+            "items": [
+              {
+                "q": "Is there a tray charge?",
+                "a": "No. You pay the prices on the menu."
+              },
+              {
+                "q": "How long does it take?",
+                "a": "Usually about 30 minutes. We call your room if it will take longer."
+              },
+              {
+                "q": "Can I order breakfast the night before?",
+                "a": "[Write whether guests can order breakfast for a set time.]"
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Rooms",
+        "link": {
+          "page": "rooms"
+        }
+      },
+      {
+        "label": "About the hotel",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Hotel policies",
+        "link": {
+          "page": "policies"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Book a room",
+        "link": {
+          "page": "rooms"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Rooms",
+        "link": {
+          "page": "rooms"
+        }
+      },
+      {
+        "label": "Classic Queen Room",
+        "link": {
+          "record": "room-classic-queen"
+        }
+      },
+      {
+        "label": "Garden Suite",
+        "link": {
+          "record": "room-garden-suite"
+        }
+      },
+      {
+        "label": "Hotel policies",
+        "link": {
+          "page": "policies"
+        }
+      },
+      {
+        "label": "In-room dining",
+        "link": {
+          "page": "in-room-dining"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "tr-ht-hero",
+      "kind": "hero",
+      "pack_path": "travel-hotel/tr-ht-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "A row of brick townhouses on a tree-lined street"
+    },
+    {
+      "id": "tr-ht-courtyard",
+      "kind": "split",
+      "pack_path": "travel-hotel/tr-ht-courtyard.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A brick courtyard with iron chairs and plants"
+    },
+    {
+      "id": "tr-ht-parlor",
+      "kind": "split",
+      "pack_path": "travel-hotel/tr-ht-parlor.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A breakfast parlor with small tables by a tall window"
+    },
+    {
+      "id": "tr-ht-queen",
+      "kind": "card",
+      "pack_path": "travel-hotel/tr-ht-queen.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Classic Queen Room with a queen bed and a tall window"
+    },
+    {
+      "id": "tr-ht-queen-2",
+      "kind": "card",
+      "pack_path": "travel-hotel/tr-ht-queen-2.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Shower room with a walk-in shower"
+    },
+    {
+      "id": "tr-ht-king",
+      "kind": "card",
+      "pack_path": "travel-hotel/tr-ht-king.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Courtyard King Room with a king bed and a courtyard window"
+    },
+    {
+      "id": "tr-ht-king-2",
+      "kind": "card",
+      "pack_path": "travel-hotel/tr-ht-king-2.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Bathroom with a bathtub"
+    },
+    {
+      "id": "tr-ht-family",
+      "kind": "card",
+      "pack_path": "travel-hotel/tr-ht-family.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Family Room with two queen beds"
+    },
+    {
+      "id": "tr-ht-family-2",
+      "kind": "card",
+      "pack_path": "travel-hotel/tr-ht-family-2.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "A baby crib next to a bed"
+    },
+    {
+      "id": "tr-ht-suite",
+      "kind": "card",
+      "pack_path": "travel-hotel/tr-ht-suite.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Garden Suite sitting room with doors to a patio"
+    },
+    {
+      "id": "tr-ht-suite-2",
+      "kind": "card",
+      "pack_path": "travel-hotel/tr-ht-suite-2.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Garden Suite bedroom with a king bed"
+    },
+    {
+      "id": "dn-hr-tray",
+      "kind": "split",
+      "pack_path": "travel-hotel/dn-hr-tray.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A room-service tray with coffee and juice on a hotel bed"
+    },
+    {
+      "id": "dn-hr-breakfast",
+      "kind": "dish",
+      "pack_path": "travel-hotel/dn-hr-breakfast.webp",
+      "alt": "A continental breakfast tray"
+    },
+    {
+      "id": "dn-hr-club",
+      "kind": "dish",
+      "pack_path": "travel-hotel/dn-hr-club.webp",
+      "alt": "A club sandwich with fries"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies (cancellation rules, deposits, fees, taxes, reply times, house and rental rules, sample coupon) stay as editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (marked example_notice in this file)."
+  ]
+}

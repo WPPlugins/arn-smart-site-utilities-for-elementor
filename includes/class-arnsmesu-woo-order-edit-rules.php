@@ -98,14 +98,19 @@ final class ARNSMESU_Woo_Order_Edit_Rules {
 	}
 
 	/**
-	 * Whether the order has shipped: WooCommerce Shipment Tracking or Advanced
-	 * Shipment Tracking keep a tracking number on it.
+	 * Whether the order has shipped: Invoices & Tracking keeps a shipment of it
+	 * (also while its tracking is off), or WooCommerce Shipment Tracking or
+	 * Advanced Shipment Tracking keep a tracking number on it.
 	 *
 	 * @param WC_Order $order Order.
 	 * @return bool
 	 */
 	private static function shipped( $order ) {
-		return ! empty( $order->get_meta( self::WC_TRACKING_META, true ) );
+		if ( ! empty( $order->get_meta( self::WC_TRACKING_META, true ) ) ) {
+			return true;
+		}
+		ARNSMESU_Woo_Order_Tools::load( 'tracking' );
+		return null !== ARNSMESU_Woo_Order_Tools_Tracking::get( $order );
 	}
 
 	/**

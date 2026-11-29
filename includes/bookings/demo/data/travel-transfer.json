@@ -1,0 +1,1030 @@
+{
+  "demo": {
+    "id": "travel-transfer",
+    "site_type": "travel",
+    "sub_option": "transfer",
+    "title": "Travel — Airport transfer",
+    "brand": "Wendlow Airport Transfers",
+    "tagline": "Fixed-price rides between the airport, the city and the coast",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Wendlow Airport Transfers",
+    "email": "rides.wendlow@example.com",
+    "phone": "+1 555 0166",
+    "phones": [
+      {
+        "label": "Bookings and drivers' office",
+        "number": "+1 555 0166"
+      }
+    ],
+    "emails": [
+      {
+        "label": "Bookings",
+        "address": "rides.wendlow@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "7800 Palmetto Reach Drive",
+      "city": "Orlando",
+      "region": "FL",
+      "postal_code": "32801",
+      "country": "US"
+    },
+    "map": {
+      "lat": 28.54,
+      "lng": -81.38,
+      "precision": "city centre, 2 decimals; does not point at a building",
+      "embed": "on click (new:tr-map)",
+      "directions_link": false
+    },
+    "hours": [
+      {
+        "days": "Mon-Sun",
+        "open": "05:00",
+        "close": "23:00"
+      }
+    ],
+    "getting_here": [
+      "The office does not receive customers; every ride starts at your pickup address or at the airport."
+    ]
+  },
+  "booking_settings": {
+    "engine": "4.0.0-d transfers on the 4.0.0-c Bookings engine: the price comes from the route (from where to where), not from dates. Each vehicle class is one resource of kind \"vehicle\" with a quantity; a trip is a service with unit \"trip\" that blocks one vehicle for the drive time plus a buffer, from the pickup time. Keys are proposals; Hat 2 sets the real ones.",
+    "module_label": "Transfers",
+    "unit": "trip",
+    "resource_kind": "vehicle",
+    "time_zone": "site",
+    "pickup_time_step_minutes": 15,
+    "min_notice_hours": 12,
+    "max_advance_days": 365,
+    "hold_minutes": 15,
+    "weekend_nights": [],
+    "free": {
+      "mode": "instant",
+      "payment": "full_payment",
+      "without_woocommerce": "request",
+      "pricing": "fixed routes: one price per trip for up to 3 passengers in a sedan",
+      "groups": "more than 3 passengers: the widget switches to request mode; the office replies with the vehicle and the price",
+      "return_trip": "booked as a second trip"
+    },
+    "zones": [
+      {
+        "id": "airport",
+        "label": "Orlando airport (all terminals)",
+        "pickup_point": "arrivals level, the curb we name in your confirmation",
+        "is_airport": true
+      },
+      {
+        "id": "downtown",
+        "label": "Downtown Orlando"
+      },
+      {
+        "id": "convention",
+        "label": "Convention district"
+      },
+      {
+        "id": "parks",
+        "label": "Theme park resort area"
+      },
+      {
+        "id": "winter-park",
+        "label": "Winter Park"
+      },
+      {
+        "id": "cruise-port",
+        "label": "Cruise port (Atlantic coast)"
+      }
+    ],
+    "routes": [
+      {
+        "id": "airport-downtown",
+        "from": "airport",
+        "to": "downtown",
+        "both_ways": true,
+        "drive_minutes": 35,
+        "buffer_minutes": 25,
+        "price": 65
+      },
+      {
+        "id": "airport-convention",
+        "from": "airport",
+        "to": "convention",
+        "both_ways": true,
+        "drive_minutes": 30,
+        "buffer_minutes": 25,
+        "price": 70
+      },
+      {
+        "id": "airport-parks",
+        "from": "airport",
+        "to": "parks",
+        "both_ways": true,
+        "drive_minutes": 40,
+        "buffer_minutes": 25,
+        "price": 80
+      },
+      {
+        "id": "airport-winter-park",
+        "from": "airport",
+        "to": "winter-park",
+        "both_ways": true,
+        "drive_minutes": 40,
+        "buffer_minutes": 25,
+        "price": 75
+      },
+      {
+        "id": "airport-cruise-port",
+        "from": "airport",
+        "to": "cruise-port",
+        "both_ways": true,
+        "drive_minutes": 60,
+        "buffer_minutes": 25,
+        "price": 175
+      }
+    ],
+    "units": [
+      {
+        "id": "sedan",
+        "record": "vehicle-sedan",
+        "label": "Sedan",
+        "quantity": 3,
+        "capacity": {
+          "passengers": 3,
+          "bags": 3
+        },
+        "extras": [
+          "child-seat",
+          "meet-greet",
+          "extra-stop",
+          "large-item"
+        ]
+      },
+      {
+        "id": "van",
+        "record": "vehicle-van",
+        "label": "Van",
+        "quantity": 3,
+        "capacity": {
+          "passengers": 7,
+          "bags": 7
+        },
+        "extras": [
+          "child-seat",
+          "meet-greet",
+          "extra-stop",
+          "large-item"
+        ]
+      },
+      {
+        "id": "minibus",
+        "record": "vehicle-minibus",
+        "label": "Minibus",
+        "quantity": 1,
+        "capacity": {
+          "passengers": 14,
+          "bags": 14
+        },
+        "extras": [
+          "meet-greet",
+          "extra-stop",
+          "large-item"
+        ]
+      }
+    ],
+    "seasons": [],
+    "rules": [
+      {
+        "id": "airport-wait",
+        "kind": "waiting_time",
+        "airport_free_minutes": 60,
+        "other_free_minutes": 15,
+        "after": "$30 for every started 30 minutes, charged after the ride",
+        "example_notice": "Example: edit before publishing"
+      }
+    ],
+    "extras": [],
+    "taxes_fees": {
+      "lodging_tax": [],
+      "cleaning_fee": null
+    },
+    "deposit": null,
+    "security_deposit": null,
+    "coupons": [],
+    "cancellation": {
+      "example_notice": "Example: edit before publishing",
+      "flight_delay": "With a flight number we check the arrival time and wait for a delayed flight at no charge.",
+      "text": "Cancel up to 24 hours before pickup and we refund you in full. Later cancellations and no-shows are not refunded. If your flight is delayed, we wait for it at no charge."
+    },
+    "search": {
+      "widget": "new:tr-transfer",
+      "fields": [
+        "from_zone",
+        "to_zone",
+        "date",
+        "time",
+        "passengers"
+      ]
+    },
+    "calendar": {},
+    "ical": "none",
+    "admin": {
+      "free": [
+        "trips of the day in pickup order (printable trip sheet)",
+        "add and edit a trip by hand (phone bookings)",
+        "accept group requests with a price"
+      ],
+      "not_included": "No driver app, live vehicle tracking or dispatch screen (VDX-NEW-13: \"yapılmaz\")."
+    },
+    "emails": {
+      "confirmation": {
+        "body": "Hello {first_name},\n\nThank you for booking with {site_name}.\n\nBooking: {booking_ref}\nRoute: {unit}\nPickup: {start_date} at {start_time}\nFrom: {pickup_address}\nTo: {dropoff_address}\nPassengers: {guests}\nVehicle: {vehicle_class}\nFlight: {flight_number}\n\nTotal: {total}\nPaid: {paid}\n\nFor airport pickups, your driver waits at the curb we name below. Turn on your phone when you land.\n\nTo see or cancel your booking, use this link: {manage_url}\n\nQuestions? Call us on {company_phone}.\n\n{site_name}"
+      },
+      "request_received": {
+        "body": "Hello {first_name},\n\nThank you for your request. Nothing is booked or charged yet.\n\nRoute: {unit}\nPickup: {start_date} at {start_time}\nFrom: {pickup_address}\nTo: {dropoff_address}\nPassengers: {guests}\nVehicle: {vehicle_class}\nFlight: {flight_number}\n\n\nWe will answer by e-mail within [one working day]. The dates are held for you until {hold_until}.\n\n{site_name}",
+        "example_notice": "Example: edit before publishing"
+      },
+      "request_accepted": {
+        "body": "Hello {first_name},\n\nGood news: your request is accepted and your booking is confirmed.\n\nRoute: {unit}\nPickup: {start_date} at {start_time}\n\nTotal: {total}\n\n{payment_line}\n\nTo see or cancel your booking: {manage_url}\n\n{site_name}"
+      },
+      "request_declined": {
+        "body": "Hello {first_name},\n\nThank you for asking. We are sorry: we cannot accept this request for these dates.\n\n{staff_message}\n\nYou are welcome to try other dates on our website.\n\n{site_name}"
+      },
+      "cancellation": {
+        "body": "Hello {first_name},\n\nYour booking {booking_ref} is cancelled.\n\n{refund_line}\n\n{site_name}"
+      },
+      "reminder": {
+        "days_before": 1,
+        "body": "Hello {first_name},\n\nThis is a reminder of your booking at {site_name}.\n\nPickup: {start_date} at {start_time}\n\nWhere: {location_address}\n\nYour driver will call or text the phone number in your booking. Airport pickups: we check your flight and wait for it.\n\nTo see or cancel your booking: {manage_url}\n\n{site_name}"
+      },
+      "balance_due": {
+        "body": "Hello {first_name},\n\nThe balance of {balance} for your booking {booking_ref} is due on {balance_due_date}.\n\nPay it here: {balance_url}\n\n{site_name}"
+      },
+      "reminder_sms": {
+        "item": "VDX-NEW-24",
+        "enabled": false,
+        "text": "{site_name}: reminder of your booking {booking_ref}, pickup {start_date} at {start_time}. Details: {manage_url_short}. Reply STOP to opt out.",
+        "opt_in_label": "Send me a text message reminder (optional)"
+      },
+      "owner_new_booking": {
+        "body": "{kind_label}: {booking_ref}\nRoute: {unit}\nPickup: {start_date} at {start_time}\nFrom: {pickup_address}\nTo: {dropoff_address}\nPassengers: {guests}\nVehicle: {vehicle_class}\nFlight: {flight_number}\n\nGuest: {first_name} {last_name}, {email}, {phone}\nTotal: {total}, paid {paid}\n\nOpen it in the bookings screen: {admin_url}"
+      },
+      "ical_sync_failed": {
+        "to": "site owner",
+        "body": "The calendar feed \"{feed_name}\" for {unit} could not be read twice in a row (last success: {last_sync}). Bookings from that site may be missing, so double bookings are possible. Check the link in the unit's calendar settings.\n\n{admin_url}"
+      }
+    },
+    "notices": {
+      "prices": "Prices are per vehicle per trip in US dollars, not per person.",
+      "tolls": "[Write whether road tolls are included.]",
+      "reviews_placeholder": {
+        "show": false,
+        "text": "Customers can review a ride after it. Reviews appear here once real customers have written them."
+      }
+    }
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#2443b8",
+      "accent": "#f5b020"
+    },
+    "font_pair": "poppins",
+    "design_tokens": {
+      "design_color_primary": "#2443b8",
+      "design_color_secondary": "#1a3087",
+      "design_color_accent": "#f5b020",
+      "design_color_heading": "#131a33",
+      "design_color_text": "#363e57",
+      "design_color_link": "#2443b8",
+      "design_color_link_hover": "#1a3087",
+      "design_color_muted": "#59617a",
+      "design_color_border": "#dde1ee",
+      "design_color_bg_light": "#f3f5fb",
+      "design_color_bg_dark": "#111833"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "tr_unit",
+        "plural": "Vehicles",
+        "singular": "Vehicle",
+        "slug": "vehicle"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "tr_amenity",
+        "plural": "Vehicle features",
+        "singular": "Vehicle feature",
+        "slug": "vehicle-feature",
+        "types": [
+          "tr_unit"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "tr_vehicle_details",
+        "title": "Vehicle Details",
+        "types": [
+          "tr_unit"
+        ],
+        "fields": [
+          {
+            "key": "tr_booking_id",
+            "label": "Booking unit",
+            "type": "text",
+            "system": true
+          },
+          {
+            "key": "tr_passengers",
+            "label": "Passengers",
+            "type": "number"
+          },
+          {
+            "key": "tr_bags",
+            "label": "Suitcases",
+            "type": "number"
+          },
+          {
+            "key": "tr_child_seats",
+            "label": "Child seats possible",
+            "type": "number"
+          },
+          {
+            "key": "tr_vehicle_note",
+            "label": "Vehicle note",
+            "type": "text"
+          },
+          {
+            "key": "tr_price_from",
+            "label": "Price from",
+            "type": "number",
+            "system": true
+          },
+          {
+            "key": "tr_gallery",
+            "label": "Gallery",
+            "type": "gallery"
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "tr_amenity": [
+      {
+        "name": "Air conditioning",
+        "slug": "air-conditioning"
+      },
+      {
+        "name": "Phone charging",
+        "slug": "charging"
+      },
+      {
+        "name": "Bottled water",
+        "slug": "water"
+      },
+      {
+        "name": "Large luggage space",
+        "slug": "luggage-space"
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "vehicle-sedan",
+      "type": "tr_unit",
+      "title": "Sedan",
+      "slug": "sedan",
+      "excerpt": "Up to 3 passengers with 3 suitcases.",
+      "menu_order": 1,
+      "content": "<p>A comfortable sedan for up to three passengers and three medium suitcases. The usual choice for a couple or a small family.</p>",
+      "terms": {
+        "tr_amenity": [
+          "air-conditioning",
+          "charging",
+          "water"
+        ]
+      },
+      "featured_image": "tr-tf-sedan",
+      "fields": {
+        "tr_booking_id": "sedan",
+        "tr_passengers": 3,
+        "tr_bags": 3,
+        "tr_child_seats": 2,
+        "tr_vehicle_note": "You book a vehicle class; the vehicle may vary within it.",
+        "tr_price_from": 65,
+        "tr_gallery": []
+      }
+    },
+    {
+      "id": "vehicle-van",
+      "type": "tr_unit",
+      "title": "Van",
+      "slug": "van",
+      "excerpt": "Up to 7 passengers with 7 suitcases.",
+      "menu_order": 2,
+      "content": "<p>A passenger van with seven seats and room for a suitcase for everyone. For families and small groups, or fewer people with a lot of luggage.</p>",
+      "terms": {
+        "tr_amenity": [
+          "air-conditioning",
+          "charging",
+          "water",
+          "luggage-space"
+        ]
+      },
+      "featured_image": "tr-tf-van",
+      "fields": {
+        "tr_booking_id": "van",
+        "tr_passengers": 7,
+        "tr_bags": 7,
+        "tr_child_seats": 3,
+        "tr_vehicle_note": "You book a vehicle class; the vehicle may vary within it.",
+        "tr_price_from": 95,
+        "tr_gallery": []
+      }
+    },
+    {
+      "id": "vehicle-minibus",
+      "type": "tr_unit",
+      "title": "Minibus",
+      "slug": "minibus",
+      "excerpt": "Up to 14 passengers for groups, with a luggage area.",
+      "menu_order": 3,
+      "content": "<p>A minibus with fourteen seats and a separate luggage area, for groups, teams and wedding guests.</p>",
+      "terms": {
+        "tr_amenity": [
+          "air-conditioning",
+          "luggage-space"
+        ]
+      },
+      "featured_image": "tr-tf-minibus",
+      "fields": {
+        "tr_booking_id": "minibus",
+        "tr_passengers": 14,
+        "tr_bags": 14,
+        "tr_child_seats": 0,
+        "tr_vehicle_note": "You book a vehicle class; the vehicle may vary within it.",
+        "tr_price_from": 185,
+        "tr_gallery": []
+      }
+    }
+  ],
+  "forms": [
+    {
+      "id": "tr-tf-contact",
+      "form_name": "General enquiry",
+      "heading": "Send us a message",
+      "description": "General questions. To book a ride, use the booking page.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "width": "100",
+          "options": [
+            "A question before I book",
+            "A ride I have booked",
+            "Groups and events",
+            "Lost property",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Wendlow Airport Transfers stores these details to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Thank you",
+      "success_message": "We reply within office hours (5:00-23:00).",
+      "notify": "yes",
+      "email_to": "rides.wendlow@example.com",
+      "email_subject": "Website message: {topic}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "new:tr-transfer",
+          "texts": {
+            "eyebrow": "Orlando, Florida",
+            "heading": "Airport rides at a fixed price",
+            "description": "Between the airport, the city, the parks and the cruise port. The price is for the vehicle, not per person.",
+            "button": "See the price"
+          },
+          "settings": {
+            "fields": [
+              "from_zone",
+              "to_zone",
+              "date",
+              "time",
+              "passengers"
+            ],
+            "continue_on": "book",
+            "background_image": "tr-tf-hero"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Every ride",
+            "items": [
+              {
+                "title": "Fixed price",
+                "text": "The price you see is the price for the vehicle, waiting for delayed flights included."
+              },
+              {
+                "title": "Flight check",
+                "text": "Give us your flight number and we check the arrival time."
+              },
+              {
+                "title": "Child seats",
+                "text": "Ask us for child or booster seats after you book."
+              },
+              {
+                "title": "Pickup at the curb",
+                "text": "Your driver waits at the arrivals curb named in your confirmation."
+              },
+              {
+                "title": "Any hour",
+                "text": "Early flights and late arrivals."
+              },
+              {
+                "title": "Groups",
+                "text": "Vans and a minibus for groups: send a request."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "new:tr-rates",
+          "texts": {
+            "heading": "Airport routes",
+            "description": "Price per sedan for up to 3 passengers, each way. Groups: send a request.",
+            "button": "All prices"
+          },
+          "example_notice": true,
+          "settings": {
+            "routes": "airport routes",
+            "columns": [
+              "route",
+              "sedan"
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How it works",
+            "steps": [
+              {
+                "title": "Book",
+                "text": "Choose the route, the time and the number of passengers, and pay online."
+              },
+              {
+                "title": "Confirmation",
+                "text": "You get an e-mail with the pickup point and a link to manage your ride."
+              },
+              {
+                "title": "Pickup",
+                "text": "Your driver calls or texts you and meets you at the pickup point."
+              },
+              {
+                "title": "Arrive",
+                "text": "Straight to your address, without shared stops."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "A group or an event?",
+            "description": "Tell us your dates and numbers and we send a price.",
+            "second_button": "Call us",
+            "button": "Contact us"
+          }
+        }
+      ]
+    },
+    {
+      "key": "book",
+      "slug": "book-a-ride",
+      "title": "Book a ride",
+      "sections": [
+        {
+          "free_source": "new:tr-transfer",
+          "texts": {
+            "heading": "Book a ride",
+            "description": "Prices are per vehicle and include waiting for a delayed flight.",
+            "button": "Continue",
+            "group_request": "For more than 3 passengers we confirm the vehicle and the price by e-mail. Send your request below."
+          },
+          "settings": {
+            "fields": [
+              "from_zone",
+              "to_zone",
+              "pickup_address",
+              "dropoff_address",
+              "date",
+              "time",
+              "passengers"
+            ],
+            "form": "tr-tf-booking",
+            "nearest_times": true
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Before you book",
+            "items": [
+              {
+                "q": "Is the price per person?",
+                "a": "No. The price is for the vehicle and the route, for everyone in it."
+              },
+              {
+                "q": "My address is not in a zone. Can you still take me?",
+                "a": "Yes, call us or send a message with the address and we send a price."
+              },
+              {
+                "q": "How early should I book?",
+                "a": "At least 12 hours before pickup online. For a ride sooner, call us."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "prices",
+      "slug": "prices",
+      "title": "Prices",
+      "sections": [
+        {
+          "free_source": "new:tr-rates",
+          "texts": {
+            "heading": "Prices",
+            "description": "Per vehicle, each way, in US dollars.",
+            "notes": [
+              "Waiting for a delayed flight is included when you give us your flight number.",
+              "[Write whether road tolls are included.]"
+            ]
+          },
+          "example_notice": true,
+          "settings": {
+            "routes": "all",
+            "columns": [
+              "route",
+              "sedan"
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {
+            "heading": "Our vehicles"
+          },
+          "settings": {
+            "post_type": "tr_unit",
+            "per_page": 3
+          }
+        }
+      ]
+    },
+    {
+      "key": "airport-pickup",
+      "slug": "airport-pickup",
+      "title": "Airport pickup",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Airport pickup",
+            "heading": "Your driver is waiting",
+            "description": "We check your flight, and your driver calls or texts you when you land.",
+            "button": "Book a ride"
+          },
+          "image": "tr-tf-meet"
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "When you land",
+            "steps": [
+              {
+                "title": "Turn on your phone",
+                "text": "Your driver calls or texts the number in your booking."
+              },
+              {
+                "title": "Collect your bags",
+                "text": "There is no rush: we wait up to 60 minutes after landing at no charge."
+              },
+              {
+                "title": "Go to the curb",
+                "text": "Follow the signs to the arrivals curb named in your confirmation."
+              },
+              {
+                "title": "Meet your driver",
+                "text": "Ask us if you would like your driver to meet you inside with a name sign."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions",
+            "items": [
+              {
+                "q": "My flight is late. What happens?",
+                "a": "With your flight number we see the new arrival time and the driver comes later. No extra charge."
+              },
+              {
+                "q": "I cannot find my driver.",
+                "a": "Call the number in your confirmation. The office is open from 5:00 to 23:00 and drivers carry a phone at night."
+              },
+              {
+                "q": "Waiting longer than 60 minutes?",
+                "a": "After 60 minutes, waiting costs $30 for every started 30 minutes."
+              },
+              {
+                "q": "Can I bring a stroller?",
+                "a": "Yes. Count it as a suitcase when you book."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "policies",
+      "slug": "booking-terms",
+      "title": "Booking terms",
+      "sections": [
+        {
+          "free_source": "new:tr-policy",
+          "texts": {
+            "heading": "Booking terms",
+            "description": "Please read these before you book.",
+            "blocks": [
+              {
+                "title": "Payment",
+                "text": "You pay the full price when you book. [Name the payment methods you accept.]"
+              },
+              {
+                "title": "Cancellation",
+                "source": "booking_settings.cancellation"
+              },
+              {
+                "title": "Waiting time",
+                "text": "Airport pickups: 60 minutes after landing at no charge. Other pickups: 15 minutes. After that, $30 for every started 30 minutes."
+              },
+              {
+                "title": "Luggage",
+                "text": "Tell us the number of suitcases. If the luggage does not fit the vehicle you booked, we may need to send a larger one at its price."
+              },
+              {
+                "title": "Children",
+                "text": "Children ride in a child or booster seat that fits their age. [Write how parents ask for one.]"
+              }
+            ]
+          },
+          "example_notice": true,
+          "settings": {
+            "from": "booking_settings (cancellation, rules, extras)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "eyebrow": "Contact",
+            "heading": "Talk to the office",
+            "description": "Call us between 5:00 and 23:00 or write below. For a ride today, please call."
+          }
+        },
+        {
+          "free_source": "new:tr-map",
+          "texts": {
+            "heading": "Where we drive",
+            "description": "The zones of our fixed prices."
+          },
+          "settings": {
+            "markers": [
+              "zones (approximate centres, 2 decimals)"
+            ],
+            "load": "on click"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {
+            "intro": "We reply within office hours."
+          },
+          "example_notice": true,
+          "form": "tr-tf-contact"
+        }
+      ]
+    },
+    {
+      "key": "manage-booking",
+      "slug": "manage-booking",
+      "title": "Manage your booking",
+      "noindex": true,
+      "sections": [
+        {
+          "free_source": "new:tr-manage",
+          "texts": {
+            "heading": "Your booking",
+            "description": "Check your dates and details. Cancelling here follows the cancellation rules shown below.",
+            "invalid_link": "This link has expired or is not valid. Please use the link in your latest e-mail, or contact us.",
+            "button": "Cancel this booking",
+            "confirm": "Do you want to cancel this booking? This cannot be undone."
+          },
+          "settings": {
+            "shows": [
+              "unit",
+              "dates and times",
+              "guests or passengers",
+              "price breakdown, paid, balance",
+              "cancellation rule that applies today"
+            ],
+            "no_login": true
+          }
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Book a ride",
+        "link": {
+          "page": "book"
+        }
+      },
+      {
+        "label": "Prices",
+        "link": {
+          "page": "prices"
+        }
+      },
+      {
+        "label": "Airport pickup",
+        "link": {
+          "page": "airport-pickup"
+        }
+      },
+      {
+        "label": "Booking terms",
+        "link": {
+          "page": "policies"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Book now",
+        "link": {
+          "page": "book"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Prices",
+        "link": {
+          "page": "prices"
+        }
+      },
+      {
+        "label": "Van",
+        "link": {
+          "record": "vehicle-van"
+        }
+      },
+      {
+        "label": "Airport pickup",
+        "link": {
+          "page": "airport-pickup"
+        }
+      },
+      {
+        "label": "Booking terms",
+        "link": {
+          "page": "policies"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "tr-tf-hero",
+      "kind": "hero",
+      "pack_path": "travel-transfer/tr-tf-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "A van waiting at an airport arrivals curb at dusk"
+    },
+    {
+      "id": "tr-tf-meet",
+      "kind": "split",
+      "pack_path": "travel-transfer/tr-tf-meet.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A driver holding a blank name sign in an arrivals hall"
+    },
+    {
+      "id": "tr-tf-sedan",
+      "kind": "card",
+      "pack_path": "travel-transfer/tr-tf-sedan.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "A black sedan at a hotel entrance"
+    },
+    {
+      "id": "tr-tf-van",
+      "kind": "card",
+      "pack_path": "travel-transfer/tr-tf-van.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "A passenger van with its sliding door open"
+    },
+    {
+      "id": "tr-tf-minibus",
+      "kind": "card",
+      "pack_path": "travel-transfer/tr-tf-minibus.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "A white minibus in front of a palm-lined venue"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies (cancellation rules, deposits, fees, taxes, reply times, house and rental rules, sample coupon) stay as editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (marked example_notice in this file)."
+  ]
+}

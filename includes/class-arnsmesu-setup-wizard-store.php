@@ -7,8 +7,9 @@
  *   arnsmesu_setup_backup  (not autoloaded) what the last apply changed, for Undo
  *                          setup (ARNSMESU_Setup_Wizard_Apply)
  *
- * Every step's input is cleaned here against fixed lists (ARNSMESU_Setup_Wizard_Profiles)
- * before it is kept.
+ * Every step's input is cleaned here against the site type registry and its lists
+ * (ARNSMESU_Setup_Wizard_Types, ARNSMESU_Setup_Wizard_Profiles) before it is
+ * kept.
  *
  * @package ARN_Smart_Elementor_Site_Utilities
  */
@@ -24,17 +25,24 @@ final class ARNSMESU_Setup_Wizard_Store {
 	const REDIRECT_OPTION = 'arnsmesu_setup_redirect';
 	const NOTICE_META     = 'arnsmesu_setup_notice_dismissed';
 
-	/** Version of the stored state. */
-	const VERSION = 1;
+	/** Version of the stored state (2: the variant of the site type; a version 1 state reads with none). */
+	const VERSION = 2;
 
 	/** Steps of the wizard, in their order (the Done screen is not a step). */
 	const STEPS = array( 'welcome', 'type', 'plugins', 'features', 'look', 'company', 'apply' );
 
-	/** Company fields of the company step. */
-	const COMPANY_FIELDS = array( 'name', 'logo', 'phone', 'whatsapp', 'email', 'address' );
+	/**
+	 * Company fields of the company step: the Company Data details, the working hours and
+	 * social profiles (social_<network>, ARNSMESU_Setup_Wizard_Profiles::SOCIAL), and the
+	 * site title, tagline and site icon (an attachment ID) of WordPress.
+	 */
+	const COMPANY_FIELDS = array( 'name', 'logo', 'phone', 'whatsapp', 'email', 'address', 'hours', 'social_facebook', 'social_instagram', 'social_linkedin', 'social_x', 'social_youtube', 'social_tiktok', 'site_title', 'tagline', 'site_icon' );
 
 	/** Longest text kept from a company field. */
 	const MAX_TEXT = 200;
+
+	/** The parts of a site type's demo content the Apply screen can leave out (PZ-TF-02): its pages and menus, and its sample records. */
+	const DEMO_PARTS = array( 'pages', 'records' );
 
 	/**
 	 * The state of a new run.
@@ -47,6 +55,7 @@ final class ARNSMESU_Setup_Wizard_Store {
 			'step'         => 'welcome',
 			'done'         => array(),
 			'type'         => '',
+			'variant'      => '',
 			'level'        => '',
 			'features'     => array(),
 			'store_mode'   => 'mixed',
@@ -58,6 +67,7 @@ final class ARNSMESU_Setup_Wizard_Store {
 			),
 			'company'      => array_fill_keys( self::COMPANY_FIELDS, '' ),
 			'sample_pages' => 0,
+			'demo_scope'   => array_fill_keys( self::DEMO_PARTS, 1 ),
 			'progress'     => array(),
 			'result'       => array(),
 			'completed'    => 0,
@@ -92,10 +102,11 @@ final class ARNSMESU_Setup_Wizard_Store {
 		$state = self::state();
 		$clean = self::sanitize_step( $step, $raw, $state );
 
-		// A new site type or level starts its feature list again.
-		if ( 'type' === $step && ( $clean['type'] !== $state['type'] || $clean['level'] !== $state['level'] ) ) {
+		// A new site type, variant or level starts its feature list and its demo content again.
+		if ( 'type' === $step && ( $clean['type'] !== $state['type'] || $clean['variant'] !== $state['variant'] || $clean['level'] !== $state['level'] ) ) {
 			$clean['features']   = array();
 			$clean['store_mode'] = 'mixed';
+			$clean['demo_scope'] = self::defaults()['demo_scope'];
 		}
 
 		// A choice changed after an apply stopped half way: the next apply starts again from its
@@ -118,7 +129,7 @@ final class ARNSMESU_Setup_Wizard_Store {
 	 *
 	 * @param string $step  Step from STEPS.
 	 * @param array  $raw   Input of the step.
-	 * @param array  $state The state now (the site type and level the lists depend on).
+	 * @param array  $state The state now (the site type, variant and level the lists depend on).
 	 * @return array
 	 */
 	public static function sanitize_step( $step, array $raw, array $state ) {
@@ -128,17 +139,18 @@ final class ARNSMESU_Setup_Wizard_Store {
 				$type   = self::choice( $raw, 'type', array_keys( $types ) );
 				$levels = '' !== $type ? ARNSMESU_Setup_Wizard_Profiles::free_levels( $type ) : array();
 				return array(
-					'type'  => $type,
-					'level' => self::choice( $raw, 'level', $levels ),
+					'type'    => $type,
+					'variant' => '' !== $type ? self::choice( $raw, 'variant', array_keys( $types[ $type ]['variants'] ) ) : '',
+					'level'   => self::choice( $raw, 'level', $levels ),
 				);
 			case 'features':
 				return array(
-					'features'   => self::clean_features( self::part( $raw, 'features' ), $state['type'], $state['level'] ),
+					'features'   => self::clean_features( self::part( $raw, 'features' ), $state['type'], $state['level'], $state['variant'] ),
 					'store_mode' => self::clean_store_mode( $raw ),
 				);
 			case 'look':
 				return array(
-					'look' => self::clean_look( self::part( $raw, 'look' ) ),
+					'look' => self::clean_look( self::part( $raw, 'look' ), $state['type'], $state['variant'] ),
 				);
 			case 'company':
 				return array(
@@ -147,6 +159,8 @@ final class ARNSMESU_Setup_Wizard_Store {
 			case 'apply':
 				return array(
 					'sample_pages' => self::flag( $raw, 'sample_pages' ),
+					// Without the demo boxes on the screen (a site type without a demo) every part stays chosen.
+					'demo_scope'   => isset( $raw['demo_scope'] ) && is_array( $raw['demo_scope'] ) ? self::clean_scope( $raw['demo_scope'] ) : self::defaults()['demo_scope'],
 				);
 		}
 		// welcome and plugins keep nothing.
@@ -205,16 +219,16 @@ final class ARNSMESU_Setup_Wizard_Store {
 	}
 
 	/**
-	 * The features of a site type and level that are on: the profile's choice,
-	 * changed by the features step. The store type is on when the store sells
-	 * physical or digital products only ("Both" changes nothing).
+	 * The features of a site type, variant and level that are on: the profile's
+	 * choice, changed by the features step. The store type is on when the store
+	 * sells physical or digital products only ("Both" changes nothing).
 	 *
 	 * @param array $state State.
 	 * @return string[] Feature IDs.
 	 */
 	public static function features_on( array $state ) {
 		$on = array();
-		foreach ( ARNSMESU_Setup_Wizard_Profiles::features( $state['type'], $state['level'] ) as $id => $feature ) {
+		foreach ( ARNSMESU_Setup_Wizard_Profiles::features( $state['type'], $state['level'], $state['variant'] ) as $id => $feature ) {
 			if ( 'choice' === $feature['kind'] ) {
 				$value = 'mixed' !== $state['store_mode'];
 			} else {
@@ -263,15 +277,21 @@ final class ARNSMESU_Setup_Wizard_Store {
 		if ( ! is_string( $state['type'] ) || ! isset( $types[ $state['type'] ] ) ) {
 			$state['type'] = '';
 		}
+		// A version 1 state has no variant: the type itself.
+		if ( '' === $state['type'] || ! is_string( $state['variant'] ) || ! isset( $types[ $state['type'] ]['variants'][ $state['variant'] ] ) ) {
+			$state['variant'] = '';
+		}
 		if ( '' === $state['type'] || ! is_string( $state['level'] ) || ! in_array( $state['level'], ARNSMESU_Setup_Wizard_Profiles::free_levels( $state['type'] ), true ) ) {
 			$state['level'] = '';
 		}
 
-		$state['features']     = self::clean_features( is_array( $state['features'] ) ? $state['features'] : array(), $state['type'], $state['level'] );
+		$state['features']     = self::clean_features( is_array( $state['features'] ) ? $state['features'] : array(), $state['type'], $state['level'], $state['variant'] );
 		$state['store_mode']   = self::clean_store_mode( array( 'store_mode' => $state['store_mode'] ) );
-		$state['look']         = self::clean_look( is_array( $state['look'] ) ? $state['look'] : array() );
+		$state['look']         = self::clean_look( is_array( $state['look'] ) ? $state['look'] : array(), $state['type'], $state['variant'] );
 		$state['company']      = self::clean_company( is_array( $state['company'] ) ? $state['company'] : array() );
 		$state['sample_pages'] = empty( $state['sample_pages'] ) ? 0 : 1;
+		// A state kept before the demo choice has every part (the defaults).
+		$state['demo_scope']   = self::clean_scope( is_array( $state['demo_scope'] ) ? $state['demo_scope'] : $defaults['demo_scope'] );
 
 		$progress = array();
 		foreach ( is_array( $state['progress'] ) ? $state['progress'] : array() as $key => $value ) {
@@ -287,17 +307,18 @@ final class ARNSMESU_Setup_Wizard_Store {
 	}
 
 	/**
-	 * The on/off choice of every switch the site type and level list (the store
-	 * type is a choice of its own, store_mode).
+	 * The on/off choice of every switch the site type, variant and level list (the
+	 * store type is a choice of its own, store_mode).
 	 *
-	 * @param array  $raw   Feature ID => 0/1.
-	 * @param string $type  Site type.
-	 * @param string $level Level.
+	 * @param array  $raw     Feature ID => 0/1.
+	 * @param string $type    Site type.
+	 * @param string $level   Level.
+	 * @param string $variant Variant.
 	 * @return array<string,int>
 	 */
-	private static function clean_features( array $raw, $type, $level ) {
+	private static function clean_features( array $raw, $type, $level, $variant ) {
 		$clean = array();
-		foreach ( ARNSMESU_Setup_Wizard_Profiles::features( $type, $level ) as $id => $feature ) {
+		foreach ( ARNSMESU_Setup_Wizard_Profiles::features( $type, $level, $variant ) as $id => $feature ) {
 			if ( 'switch' !== $feature['kind'] || ! array_key_exists( $id, $raw ) ) {
 				continue;
 			}
@@ -318,14 +339,17 @@ final class ARNSMESU_Setup_Wizard_Store {
 	}
 
 	/**
-	 * The look choices: a known palette and font pair (the first of each list
-	 * when the choice is unknown) and whether the simple header and footer are added.
+	 * The look choices: a known palette and font pair of the site type and variant
+	 * (the first of each list when the choice is unknown) and whether the simple
+	 * header and footer are added.
 	 *
-	 * @param array $raw Look input.
+	 * @param array  $raw     Look input.
+	 * @param string $type    Site type (its demo's colors are a palette).
+	 * @param string $variant Variant.
 	 * @return array
 	 */
-	private static function clean_look( array $raw ) {
-		$look  = ARNSMESU_Setup_Wizard_Profiles::look();
+	private static function clean_look( array $raw, $type, $variant ) {
+		$look  = ARNSMESU_Setup_Wizard_Profiles::look( $type, $variant );
 		$clean = array(
 			'skip'    => self::flag( $raw, 'skip' ),
 			'palette' => self::choice( $raw, 'palette', wp_list_pluck( $look['palettes'], 'id' ) ),
@@ -341,26 +365,51 @@ final class ARNSMESU_Setup_Wizard_Store {
 	}
 
 	/**
-	 * Company details as Company Data keeps them: texts, an address of the logo
-	 * and an e-mail address. The input is unslashed already (the screen unslashes
-	 * the request; the stored state is cleaned again on every read), so a
+	 * Company details as Company Data keeps them: texts, an address of the logo,
+	 * an e-mail address, the working hours and the addresses of the social
+	 * profiles; and the site title, tagline and the attachment ID of an image for
+	 * the site icon ('' for none). The input is unslashed already (the screen
+	 * unslashes the request; the stored state is cleaned again on every read), so a
 	 * backslash in a name or address stays.
 	 *
 	 * @param array $raw Company input.
 	 * @return array<string,string>
 	 */
 	private static function clean_company( array $raw ) {
-		$text = static function ( $field ) use ( $raw ) {
+		$text  = static function ( $field ) use ( $raw ) {
 			return isset( $raw[ $field ] ) && is_scalar( $raw[ $field ] ) ? (string) $raw[ $field ] : '';
 		};
-		return array(
-			'name'     => self::shorten( sanitize_text_field( $text( 'name' ) ) ),
-			'logo'     => esc_url_raw( $text( 'logo' ), array( 'http', 'https' ) ),
-			'phone'    => self::shorten( sanitize_text_field( $text( 'phone' ) ) ),
-			'whatsapp' => self::shorten( sanitize_text_field( $text( 'whatsapp' ) ) ),
-			'email'    => sanitize_email( $text( 'email' ) ),
-			'address'  => self::shorten( sanitize_textarea_field( $text( 'address' ) ) ),
+		$icon  = absint( $text( 'site_icon' ) );
+		$clean = array(
+			'name'       => self::shorten( sanitize_text_field( $text( 'name' ) ) ),
+			'logo'       => esc_url_raw( $text( 'logo' ), array( 'http', 'https' ) ),
+			'phone'      => self::shorten( sanitize_text_field( $text( 'phone' ) ) ),
+			'whatsapp'   => self::shorten( sanitize_text_field( $text( 'whatsapp' ) ) ),
+			'email'      => sanitize_email( $text( 'email' ) ),
+			'address'    => self::shorten( sanitize_textarea_field( $text( 'address' ) ) ),
+			'hours'      => self::shorten( sanitize_textarea_field( $text( 'hours' ) ) ),
+			'site_title' => self::shorten( sanitize_text_field( $text( 'site_title' ) ) ),
+			'tagline'    => self::shorten( sanitize_text_field( $text( 'tagline' ) ) ),
+			'site_icon'  => $icon && wp_attachment_is_image( $icon ) ? (string) $icon : '',
 		);
+		foreach ( ARNSMESU_Setup_Wizard_Profiles::SOCIAL as $network ) {
+			$clean[ 'social_' . $network ] = esc_url_raw( $text( 'social_' . $network ), array( 'http', 'https' ) );
+		}
+		return array_merge( array_fill_keys( self::COMPANY_FIELDS, '' ), $clean );
+	}
+
+	/**
+	 * The demo choice of the Apply screen: 1 for each part of DEMO_PARTS that is ticked.
+	 *
+	 * @param array $raw Part => checkbox value.
+	 * @return array<string,int>
+	 */
+	private static function clean_scope( array $raw ) {
+		$clean = array();
+		foreach ( self::DEMO_PARTS as $part ) {
+			$clean[ $part ] = self::flag( $raw, $part );
+		}
+		return $clean;
 	}
 
 	/** A nested part of a step's input (features, look, company), empty when it is not an array. */

@@ -15,8 +15,8 @@
  * deactivated, or it stopped running) the filter stays empty and this plugin
  * does all of its work again, so the pages never lose their widgets.
  *
- * Nothing here checks a licence or loads code of the other edition: the filter
- * is the only contact.
+ * Nothing here checks a licence or loads code of the other edition: the filters
+ * and the offer of payment kinds (offer_kinds()) are the only contact.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -33,6 +33,21 @@ final class ARNSMESU_Pro_Handover {
 	 * footer) on this page. Asked only while Vendix names "header_footer".
 	 */
 	const DRAWS_FILTER = 'arnsmesu_pro_draws_header_footer';
+
+	/**
+	 * Action on which a module of this plugin that keeps running while ARN Smart
+	 * Vendix runs the sale service ("payments") offers its payment kinds to Vendix
+	 * (offer_kinds()): kind => the arguments of ARNSMESU_Payments::register_kind(),
+	 * with the callbacks of the kind's paid, cancelled and refunded events ("paid",
+	 * "cancelled", "refunded"; the arguments of the events of that service).
+	 */
+	const OFFER_ACTION = 'arnsmesu_pro_sell_kinds';
+
+	/** Filter on which ARN Smart Vendix says whether it sells an offered kind (sells()). */
+	const SELLS_FILTER = 'arnsmesu_pro_sells';
+
+	/** Filter on which ARN Smart Vendix gives the purchase link of an object of a kind it sells (purchase_url()). */
+	const PURCHASE_FILTER = 'arnsmesu_pro_purchase_url';
 
 	/**
 	 * Parts that can be taken over:
@@ -59,11 +74,28 @@ final class ARNSMESU_Pro_Handover {
 	 *   ARN Utilities → Forms, the cleanup event and the personal data tools); Vendix
 	 *   draws the widget and keeps the entries in the same table;
 	 * - push: the push notifications do not start (subscribers, messages, the service
-	 *   worker and the jobs); Vendix keeps them in the same tables.
-	 * Vendix names its parts on init priority 0, so the last six are asked on init
-	 * priority 1 (ARNSMESU_Plugin::init_conditional_modules()) and later.
+	 *   worker and the jobs); Vendix keeps them in the same tables;
+	 * - payments: the single-price sale service (4.0.0) does not start; Vendix runs its
+	 *   own with the same carrier products and order data. A module that keeps running
+	 *   here (the bookings or the listings while the Vendix module of the same name is
+	 *   off) offers its kinds to Vendix, which sells them (offer_kinds(), sells(),
+	 *   purchase_url());
+	 * - widgets_400: the widgets that came with 4.0.0 are not registered; Vendix 4.0.0
+	 *   draws them under the same names (an older Vendix names only "widgets", so this
+	 *   plugin keeps drawing them there);
+	 * - order_tools: Invoices & Tracking (4.0.0) does not start (numbering, the order box,
+	 *   the invoice page, the shipment on the customer's pages and e-mails) and the ARN
+	 *   Checkout Steps widget is not registered; Vendix names it once it reads the
+	 *   invoices of this plugin and draws that widget (the shipments are already kept in
+	 *   the order meta of its Shipment Tracking).
+	 * The key of every site-type module (ARNSMESU_Admin::SITE_MODULES) is an area too:
+	 * Vendix names it while its own module of that key runs, and the module's boot()
+	 * then starts nothing of it.
+	 * Vendix names its parts on init priority 0, so the last seven and the site-type
+	 * modules are asked on init priority 1 (ARNSMESU_Plugin::init_conditional_modules())
+	 * and later.
 	 */
-	const AREAS = array( 'widgets', 'news', 'seo', 'header_footer', 'design', 'company', 'features', 'woocommerce', 'media', 'forms', 'push' );
+	const AREAS = array( 'widgets', 'news', 'seo', 'header_footer', 'design', 'company', 'features', 'woocommerce', 'media', 'forms', 'push', 'payments', 'widgets_400', 'order_tools' );
 
 	/** Option: the parts taken over when an administrator last opened wp-admin. */
 	const SEEN = 'arnsmesu_handover_seen';
@@ -125,6 +157,50 @@ final class ARNSMESU_Pro_Handover {
 	}
 
 	/**
+	 * Offers payment kinds of a module of this plugin to ARN Smart Vendix, while
+	 * Vendix runs the sale service ("payments") and the sale service of this plugin
+	 * therefore does not start. Nothing is offered otherwise.
+	 *
+	 * @param array $kinds Kind => arguments (OFFER_ACTION).
+	 * @return void
+	 */
+	public static function offer_kinds( array $kinds ) {
+		if ( ! self::handles( 'payments' ) ) {
+			return;
+		}
+		do_action( self::OFFER_ACTION, $kinds ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- self::OFFER_ACTION is the prefixed arnsmesu_pro_sell_kinds.
+	}
+
+	/**
+	 * Whether ARN Smart Vendix sells a kind offered to it (offer_kinds()) in its
+	 * sale service. No without asking while Vendix has not named "payments".
+	 *
+	 * @param string $kind Kind.
+	 * @return bool
+	 */
+	public static function sells( $kind ) {
+		if ( ! self::handles( 'payments' ) ) {
+			return false;
+		}
+		return (bool) apply_filters( self::SELLS_FILTER, false, $kind ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- self::SELLS_FILTER is the prefixed arnsmesu_pro_sells.
+	}
+
+	/**
+	 * The purchase link of an object of a kind ARN Smart Vendix sells (sells()).
+	 *
+	 * @param string $kind      Kind.
+	 * @param int    $object_id Object.
+	 * @return string '' when Vendix does not sell the kind or gives no link.
+	 */
+	public static function purchase_url( $kind, $object_id ) {
+		if ( ! self::sells( $kind ) ) {
+			return '';
+		}
+		$url = apply_filters( self::PURCHASE_FILTER, '', $kind, absint( $object_id ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- self::PURCHASE_FILTER is the prefixed arnsmesu_pro_purchase_url.
+		return is_string( $url ) ? $url : '';
+	}
+
+	/**
 	 * The parts taken over in this request.
 	 *
 	 * @return string[]
@@ -135,7 +211,7 @@ final class ARNSMESU_Pro_Handover {
 		}
 
 		$areas = apply_filters( self::FILTER, array() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- self::FILTER is the prefixed arnsmesu_pro_takes_over.
-		$areas = is_array( $areas ) ? array_values( array_intersect( self::AREAS, array_map( 'strval', $areas ) ) ) : array();
+		$areas = is_array( $areas ) ? array_values( array_intersect( array_merge( self::AREAS, array_keys( ARNSMESU_Admin::SITE_MODULES ) ), array_map( 'strval', $areas ) ) ) : array();
 
 		// Plugins that load after this one add the filter while they load; an answer
 		// given before all plugins have loaded is not kept.

@@ -1,0 +1,1311 @@
+{
+  "demo": {
+    "id": "travel-tours",
+    "site_type": "travel",
+    "sub_option": "tours",
+    "title": "Travel — Tours and travel agency",
+    "brand": "Quillridge Tours",
+    "tagline": "Small-group walks, hikes and day trips from Santa Fe",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Quillridge Tours",
+    "email": "tours.quillridge@example.com",
+    "phone": "+1 555 0163",
+    "phones": [
+      {
+        "label": "Office",
+        "number": "+1 555 0163"
+      }
+    ],
+    "emails": [
+      {
+        "label": "Bookings",
+        "address": "tours.quillridge@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "57 Sagebrook Lane",
+      "city": "Santa Fe",
+      "region": "NM",
+      "postal_code": "87501",
+      "country": "US"
+    },
+    "map": {
+      "lat": 35.69,
+      "lng": -105.94,
+      "precision": "city centre, 2 decimals; does not point at a building",
+      "embed": "on click (new:tr-map)",
+      "directions_link": true
+    },
+    "hours": [
+      {
+        "days": "Mon-Sat",
+        "open": "08:00",
+        "close": "18:00"
+      },
+      {
+        "days": "Sun",
+        "open": "08:00",
+        "close": "12:00"
+      }
+    ],
+    "getting_here": [
+      "Walking tours start outside the office. Day trips leave from the same place; there is paid parking on nearby streets."
+    ]
+  },
+  "booking_settings": {
+    "engine": "4.0.0-d tours on the 4.0.0-c Bookings engine: a tour is a service with unit \"departure\"; each departure is a session with seats (seats_capacity), opened by weekly program rows eight weeks ahead (randevu-c PLAN 11) or on fixed dates (two-day trip). Keys are proposals; Hat 2 sets the real ones.",
+    "module_label": "Tours",
+    "unit": "departure",
+    "resource_kind": "tour",
+    "time_zone": "site",
+    "min_notice_hours": 12,
+    "max_advance_days": 270,
+    "hold_minutes": 15,
+    "weekend_nights": [],
+    "free": {
+      "mode": "instant",
+      "payment": "full_payment",
+      "without_woocommerce": "request",
+      "price": "one price per seat",
+      "private_tours": "request form (tr-tu-private), no online price"
+    },
+    "locations": [
+      {
+        "id": "office",
+        "name": "Quillridge Tours office (meeting point)",
+        "address": "company"
+      }
+    ],
+    "units": [
+      {
+        "id": "walking-tour",
+        "record": "tour-walking",
+        "label": "Old Town Walking Tour",
+        "duration_minutes": 120,
+        "seats": 14,
+        "program": [
+          {
+            "days": "Mon-Sun",
+            "start": "10:00"
+          },
+          {
+            "days": "Mon-Sun",
+            "start": "15:00"
+          }
+        ],
+        "price": {
+          "per_seat": 39
+        },
+        "extras": []
+      },
+      {
+        "id": "sunset-hike",
+        "record": "tour-sunset-hike",
+        "label": "High Desert Sunset Hike",
+        "duration_minutes": 180,
+        "seats": 10,
+        "min_age": 10,
+        "program": [
+          {
+            "days": "Tue, Thu, Sat",
+            "start": "17:00"
+          }
+        ],
+        "price": {
+          "per_seat": 65
+        },
+        "extras": [
+          "poles"
+        ]
+      },
+      {
+        "id": "canyon-day",
+        "record": "tour-canyon-day",
+        "label": "Canyon Country Day Trip",
+        "duration_minutes": 540,
+        "seats": 12,
+        "program": [
+          {
+            "days": "Mon, Wed, Fri",
+            "start": "08:00"
+          }
+        ],
+        "price": {
+          "per_seat": 149
+        },
+        "extras": [
+          "lunch",
+          "poles"
+        ]
+      },
+      {
+        "id": "villages-drive",
+        "record": "tour-villages",
+        "label": "Mountain Villages Scenic Drive",
+        "duration_minutes": 360,
+        "seats": 12,
+        "program": [
+          {
+            "days": "Sun",
+            "start": "09:00"
+          }
+        ],
+        "price": {
+          "per_seat": 119
+        },
+        "extras": [
+          "lunch"
+        ]
+      },
+      {
+        "id": "two-day-trip",
+        "record": "tour-two-day",
+        "label": "Two-Day Canyon and Mesa Trip",
+        "duration_minutes": 2040,
+        "seats": 8,
+        "min_age": 12,
+        "fixed_departures": [
+          {
+            "days_from_install": 21,
+            "start": "07:30"
+          },
+          {
+            "days_from_install": 35,
+            "start": "07:30"
+          },
+          {
+            "days_from_install": 49,
+            "start": "07:30"
+          },
+          {
+            "days_from_install": 63,
+            "start": "07:30"
+          }
+        ],
+        "price": {
+          "per_seat": 595
+        },
+        "extras": [
+          "single-room"
+        ]
+      }
+    ],
+    "seasons": [],
+    "rules": [
+      {
+        "id": "min-age",
+        "kind": "min_age",
+        "units": [
+          "sunset-hike",
+          "two-day-trip"
+        ]
+      }
+    ],
+    "extras": [],
+    "taxes_fees": {
+      "lodging_tax": [],
+      "cleaning_fee": null
+    },
+    "deposit": {
+      "enabled": true,
+      "units": [
+        "two-day-trip"
+      ],
+      "amount": "percent",
+      "percent": 25,
+      "balance_due_days_before": 21,
+      "inside_balance_window": "bookings made less than 21 days before departure are paid in full",
+      "example_notice": "Example: edit before publishing"
+    },
+    "security_deposit": null,
+    "coupons": [],
+    "cancellation": {
+      "example_notice": "Example: edit before publishing",
+      "operator_cancel": "Weather, safety or too few guests: another date or a full refund, always.",
+      "text": "Cancel up to 48 hours before the start and we refund you in full. Later cancellations and no-shows are not refunded. If we cancel because of weather or safety, you choose another date or a full refund."
+    },
+    "search": {
+      "fields": [
+        "date",
+        "participants",
+        "tour_type"
+      ],
+      "defaults": {
+        "participants": 2
+      },
+      "results": "tours with a departure on the date (or the next 7 days) and enough free seats, with times and seats left",
+      "results_page": "tours"
+    },
+    "calendar": {
+      "view": "departures list and month calendar",
+      "states": [
+        "seats free",
+        "few seats left",
+        "cancelled"
+      ],
+      "few_left_at": 3
+    },
+    "ical": "none",
+    "admin": [
+      "departure list with seats sold",
+      "add a booking by hand (phone, walk-in)",
+      "cancel a departure (guests e-mailed)",
+      "printable guest list for the guide"
+    ],
+    "emails": {
+      "confirmation": {
+        "body": "Hello {first_name},\n\nThank you for booking with {site_name}.\n\nBooking: {booking_ref}\nTour: {unit}\nDate: {start_date} start {start_time}\nSeats: {guests}\nMeeting point: {meeting_point}\n\nTotal: {total}\nPaid: {paid}\n\nPlease be at the meeting point 15 minutes before the start.\n\nTo see or cancel your booking, use this link: {manage_url}\n\nQuestions? Call us on {company_phone}.\n\n{site_name}"
+      },
+      "request_received": {
+        "body": "Hello {first_name},\n\nThank you for your request. Nothing is booked or charged yet.\n\nTour: {unit}\nDate: {start_date} start {start_time}\nSeats: {guests}\nMeeting point: {meeting_point}\n\n\nWe will answer by e-mail within [one working day]. The dates are held for you until {hold_until}.\n\n{site_name}",
+        "example_notice": "Example: edit before publishing"
+      },
+      "request_accepted": {
+        "body": "Hello {first_name},\n\nGood news: your request is accepted and your booking is confirmed.\n\nTour: {unit}\nDate: {start_date} start {start_time}\n\nTotal: {total}\n\n{payment_line}\n\nTo see or cancel your booking: {manage_url}\n\n{site_name}"
+      },
+      "request_declined": {
+        "body": "Hello {first_name},\n\nThank you for asking. We are sorry: we cannot accept this request for these dates.\n\n{staff_message}\n\nYou are welcome to try other dates on our website.\n\n{site_name}"
+      },
+      "cancellation": {
+        "body": "Hello {first_name},\n\nYour booking {booking_ref} is cancelled.\n\n{refund_line}\n\n{site_name}"
+      },
+      "reminder": {
+        "days_before": 1,
+        "body": "Hello {first_name},\n\nThis is a reminder of your booking at {site_name}.\n\nDate: {start_date} start {start_time}\n\nWhere: {location_address}\n\nMeeting point: {meeting_point}. Bring water, sun protection and good shoes.\n\nTo see or cancel your booking: {manage_url}\n\n{site_name}"
+      },
+      "balance_due": {
+        "body": "Hello {first_name},\n\nThe balance of {balance} for your booking {booking_ref} is due on {balance_due_date}.\n\nPay it here: {balance_url}\n\n{site_name}"
+      },
+      "reminder_sms": {
+        "item": "VDX-NEW-24",
+        "enabled": false,
+        "text": "{site_name}: reminder of your booking {booking_ref}, {start_date} at {start_time}, meeting point {meeting_point}. Details: {manage_url_short}. Reply STOP to opt out.",
+        "opt_in_label": "Send me a text message reminder (optional)"
+      },
+      "owner_new_booking": {
+        "body": "{kind_label}: {booking_ref}\nTour: {unit}\nDate: {start_date} start {start_time}\nSeats: {guests}\nMeeting point: {meeting_point}\n\nGuest: {first_name} {last_name}, {email}, {phone}\nTotal: {total}, paid {paid}\n\nOpen it in the bookings screen: {admin_url}"
+      },
+      "ical_sync_failed": {
+        "to": "site owner",
+        "body": "The calendar feed \"{feed_name}\" for {unit} could not be read twice in a row (last success: {last_sync}). Bookings from that site may be missing, so double bookings are possible. Check the link in the unit's calendar settings.\n\n{admin_url}"
+      }
+    },
+    "notices": {
+      "prices": "Prices are per person in US dollars.",
+      "fitness": "Hikes are on unpaved desert trails at high altitude. Please read the difficulty on each tour.",
+      "reviews_placeholder": {
+        "show": false,
+        "text": "Guests can review a tour after they have taken it. Reviews appear here once real guests have written them."
+      }
+    }
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#9a3d1c",
+      "accent": "#5fb8bd"
+    },
+    "font_pair": "poppins",
+    "design_tokens": {
+      "design_color_primary": "#9a3d1c",
+      "design_color_secondary": "#6e2a12",
+      "design_color_accent": "#5fb8bd",
+      "design_color_heading": "#2b1a14",
+      "design_color_text": "#4a3a33",
+      "design_color_link": "#9a3d1c",
+      "design_color_link_hover": "#6e2a12",
+      "design_color_muted": "#6b5a52",
+      "design_color_border": "#eadfd8",
+      "design_color_bg_light": "#faf4ef",
+      "design_color_bg_dark": "#2a1912"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "tr_tour",
+        "plural": "Tours",
+        "singular": "Tour",
+        "slug": "tour"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "tr_tour_type",
+        "plural": "Tour types",
+        "singular": "Tour type",
+        "slug": "tour-type",
+        "types": [
+          "tr_tour"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "tr_tour_details",
+        "title": "Tour Details",
+        "types": [
+          "tr_tour"
+        ],
+        "fields": [
+          {
+            "key": "tr_booking_id",
+            "label": "Booking unit",
+            "type": "text",
+            "system": true
+          },
+          {
+            "key": "tr_duration_text",
+            "label": "Duration",
+            "type": "text"
+          },
+          {
+            "key": "tr_duration_hours",
+            "label": "Duration in hours",
+            "type": "number"
+          },
+          {
+            "key": "tr_group_max",
+            "label": "Group size up to",
+            "type": "number"
+          },
+          {
+            "key": "tr_min_age",
+            "label": "Minimum age",
+            "type": "number"
+          },
+          {
+            "key": "tr_difficulty",
+            "label": "Difficulty",
+            "type": "choice",
+            "choices": {
+              "easy": "Easy",
+              "moderate": "Moderate",
+              "challenging": "Challenging"
+            }
+          },
+          {
+            "key": "tr_meeting_point",
+            "label": "Meeting point",
+            "type": "text"
+          },
+          {
+            "key": "tr_meeting_lat",
+            "label": "Meeting point latitude",
+            "type": "number"
+          },
+          {
+            "key": "tr_meeting_lng",
+            "label": "Meeting point longitude",
+            "type": "number"
+          },
+          {
+            "key": "tr_includes",
+            "label": "Included",
+            "type": "lines"
+          },
+          {
+            "key": "tr_bring",
+            "label": "What to bring",
+            "type": "lines"
+          },
+          {
+            "key": "tr_itinerary",
+            "label": "Itinerary",
+            "type": "textarea"
+          },
+          {
+            "key": "tr_languages",
+            "label": "Languages",
+            "type": "lines"
+          },
+          {
+            "key": "tr_private_available",
+            "label": "Private tour on request",
+            "type": "toggle"
+          },
+          {
+            "key": "tr_price_from",
+            "label": "Price from",
+            "type": "number",
+            "system": true
+          },
+          {
+            "key": "tr_gallery",
+            "label": "Gallery",
+            "type": "gallery"
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "tr_tour_type": [
+      {
+        "name": "Walking tours",
+        "slug": "walking-tours",
+        "parent": ""
+      },
+      {
+        "name": "Hikes",
+        "slug": "hikes",
+        "parent": ""
+      },
+      {
+        "name": "Day trips",
+        "slug": "day-trips",
+        "parent": ""
+      },
+      {
+        "name": "Multi-day trips",
+        "slug": "multi-day-trips",
+        "parent": ""
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "tour-walking",
+      "type": "tr_tour",
+      "title": "Old Town Walking Tour",
+      "slug": "old-town-walking-tour",
+      "excerpt": "Two hours on foot through the old streets, plazas and courtyards.",
+      "menu_order": 1,
+      "content": "<p>A relaxed walk through the oldest streets of the city, with stops in plazas and quiet courtyards. Your guide talks about the buildings, the trade routes and daily life, and answers your questions along the way.</p>\n<p>The walk is about 1.5 miles on sidewalks, with some steps.</p>",
+      "terms": {
+        "tr_tour_type": [
+          "walking-tours"
+        ]
+      },
+      "featured_image": "tr-tu-walking",
+      "fields": {
+        "tr_booking_id": "walking-tour",
+        "tr_duration_text": "2 hours",
+        "tr_duration_hours": 2,
+        "tr_group_max": 14,
+        "tr_min_age": 0,
+        "tr_difficulty": "easy",
+        "tr_meeting_point": "Outside our office, 57 Sagebrook Lane",
+        "tr_meeting_lat": 35.69,
+        "tr_meeting_lng": -105.94,
+        "tr_includes": "Guide\nBottle of water",
+        "tr_bring": "Comfortable shoes\nSun hat",
+        "tr_itinerary": "Start outside the office.\nOld streets and two plazas.\nA courtyard garden.\nEnd back near the office.",
+        "tr_languages": "English\nSpanish",
+        "tr_private_available": 1,
+        "tr_price_from": 35,
+        "tr_gallery": []
+      }
+    },
+    {
+      "id": "tour-sunset-hike",
+      "type": "tr_tour",
+      "title": "High Desert Sunset Hike",
+      "slug": "high-desert-sunset-hike",
+      "excerpt": "A three-hour hike in the foothills, timed for the evening light.",
+      "menu_order": 2,
+      "content": "<p>We drive a short way into the foothills and walk a loop of about 3 miles with some climbing. We stop on a ridge for the sunset and walk back with headlamps.</p>\n<p>The hike is at high altitude on uneven trails. Minimum age 10.</p>",
+      "terms": {
+        "tr_tour_type": [
+          "hikes"
+        ]
+      },
+      "featured_image": "tr-tu-sunset",
+      "fields": {
+        "tr_booking_id": "sunset-hike",
+        "tr_duration_text": "3 hours",
+        "tr_duration_hours": 3,
+        "tr_group_max": 10,
+        "tr_min_age": 10,
+        "tr_difficulty": "moderate",
+        "tr_meeting_point": "Outside our office; we drive to the trailhead",
+        "tr_meeting_lat": 35.69,
+        "tr_meeting_lng": -105.94,
+        "tr_includes": "Guide\nTransport to the trailhead\nHeadlamp\nWater and a snack",
+        "tr_bring": "Hiking shoes\nA warm layer\nSun protection",
+        "tr_itinerary": "Meet at the office and drive to the trailhead.\nLoop walk of about 3 miles.\nSunset from the ridge.\nReturn to the office after dark.",
+        "tr_languages": "English\nSpanish",
+        "tr_private_available": 1,
+        "tr_price_from": 45,
+        "tr_gallery": []
+      }
+    },
+    {
+      "id": "tour-canyon-day",
+      "type": "tr_tour",
+      "title": "Canyon Country Day Trip",
+      "slug": "canyon-country-day-trip",
+      "excerpt": "A full day in canyon country with short walks and a picnic stop.",
+      "menu_order": 3,
+      "content": "<p>A full day by van to the canyons north of the city, with three short walks to viewpoints and a long picnic stop by the river. The longest walk is about 2 miles.</p>\n<p>The trip runs with at least four guests; we tell you three days before if it does not.</p>",
+      "terms": {
+        "tr_tour_type": [
+          "day-trips"
+        ]
+      },
+      "featured_image": "tr-tu-canyon",
+      "fields": {
+        "tr_booking_id": "canyon-day",
+        "tr_duration_text": "9 hours",
+        "tr_duration_hours": 9,
+        "tr_group_max": 12,
+        "tr_min_age": 0,
+        "tr_difficulty": "easy",
+        "tr_meeting_point": "Outside our office, 57 Sagebrook Lane",
+        "tr_meeting_lat": 35.69,
+        "tr_meeting_lng": -105.94,
+        "tr_includes": "Guide and driver\nTransport by van\nWater and snacks",
+        "tr_bring": "Lunch, or ask us for a picnic lunch\nWalking shoes\nSun protection",
+        "tr_itinerary": "08:00 leave from the office.\nMorning viewpoints and a short canyon walk.\nPicnic by the river.\nAfternoon walk to an overlook.\nAbout 17:00 back at the office.",
+        "tr_languages": "English\nSpanish",
+        "tr_private_available": 1,
+        "tr_price_from": 99,
+        "tr_gallery": [
+          "tr-tu-canyon-2"
+        ]
+      }
+    },
+    {
+      "id": "tour-villages",
+      "type": "tr_tour",
+      "title": "Mountain Villages Scenic Drive",
+      "slug": "mountain-villages-scenic-drive",
+      "excerpt": "A Sunday drive through small mountain villages, with time to walk in each.",
+      "menu_order": 4,
+      "content": "<p>A slow drive on a mountain road through small villages, with stops for short walks, local craft shops and a long lunch break (lunch not included unless you add it).</p>\n<p>Most of the day is spent in the van; walks are short and easy.</p>",
+      "terms": {
+        "tr_tour_type": [
+          "day-trips"
+        ]
+      },
+      "featured_image": "tr-tu-villages",
+      "fields": {
+        "tr_booking_id": "villages-drive",
+        "tr_duration_text": "6 hours",
+        "tr_duration_hours": 6,
+        "tr_group_max": 12,
+        "tr_min_age": 0,
+        "tr_difficulty": "easy",
+        "tr_meeting_point": "Outside our office, 57 Sagebrook Lane",
+        "tr_meeting_lat": 35.69,
+        "tr_meeting_lng": -105.94,
+        "tr_includes": "Guide and driver\nTransport by van\nWater",
+        "tr_bring": "A warm layer (it is cooler in the mountains)\nMoney for lunch and shopping",
+        "tr_itinerary": "09:00 leave from the office.\nThree villages with short walks.\nLunch break.\nAbout 15:00 back at the office.",
+        "tr_languages": "English\nSpanish",
+        "tr_private_available": 1,
+        "tr_price_from": 69,
+        "tr_gallery": []
+      }
+    },
+    {
+      "id": "tour-two-day",
+      "type": "tr_tour",
+      "title": "Two-Day Canyon and Mesa Trip",
+      "slug": "two-day-canyon-and-mesa-trip",
+      "excerpt": "Two days, one night at a lodge, canyons and mesas with a small group.",
+      "menu_order": 5,
+      "content": "<p>Two days in canyon and mesa country with a group of up to eight. We walk to viewpoints and rock art sites on public land, and stay one night at a small lodge (twin rooms, shared by two guests unless you add a single room).</p>\n<p>The price includes transport, the night at the lodge, dinner and breakfast. Minimum age 12.</p>",
+      "terms": {
+        "tr_tour_type": [
+          "multi-day-trips"
+        ]
+      },
+      "featured_image": "tr-tu-twoday",
+      "fields": {
+        "tr_booking_id": "two-day-trip",
+        "tr_duration_text": "2 days, 1 night",
+        "tr_duration_hours": 34,
+        "tr_group_max": 8,
+        "tr_min_age": 12,
+        "tr_difficulty": "moderate",
+        "tr_meeting_point": "Outside our office, 57 Sagebrook Lane",
+        "tr_meeting_lat": 35.69,
+        "tr_meeting_lng": -105.94,
+        "tr_includes": "Guide and driver\nTransport by van\nOne night at a lodge, twin room\nDinner and breakfast",
+        "tr_bring": "Overnight bag\nHiking shoes\nWarm layers for the evening",
+        "tr_itinerary": "Day 1: 07:30 leave from the office; canyon walks; evening at the lodge.\nDay 2: mesa viewpoints and a rock art site; about 17:30 back at the office.",
+        "tr_languages": "English\nSpanish",
+        "tr_private_available": 0,
+        "tr_price_from": 595,
+        "tr_gallery": [
+          "tr-tu-twoday-2"
+        ]
+      }
+    }
+  ],
+  "forms": [
+    {
+      "id": "tr-tu-private",
+      "form_name": "Private tour request",
+      "heading": "Ask for a private tour",
+      "description": "Any of our day tours can run just for your group. Tell us the date and group size and we send a price.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "tel",
+          "label": "Phone (optional)",
+          "name": "phone",
+          "required": false,
+          "width": "50"
+        },
+        {
+          "type": "number",
+          "label": "Group size",
+          "name": "group_size",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Tour",
+          "name": "tour",
+          "required": true,
+          "width": "100",
+          "options": [
+            "Old Town Walking Tour",
+            "High Desert Sunset Hike",
+            "Canyon Country Day Trip",
+            "Mountain Villages Scenic Drive",
+            "Something else"
+          ]
+        },
+        {
+          "type": "date",
+          "label": "Preferred date",
+          "name": "date",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "date",
+          "label": "Other possible date (optional)",
+          "name": "date_2",
+          "required": false,
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Tell us about your group (optional)",
+          "name": "message",
+          "required": false,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Quillridge Tours stores these details to answer my request, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send request",
+      "success_heading": "Thank you",
+      "success_message": "We will reply with a price and the free dates within one working day.",
+      "notify": "yes",
+      "email_to": "tours.quillridge@example.com",
+      "email_subject": "Private tour request: {tour}, {date}",
+      "example_notice": "Example: edit before publishing"
+    },
+    {
+      "id": "tr-tu-contact",
+      "form_name": "General enquiry",
+      "heading": "Send us a message",
+      "description": "General questions. To book seats, choose a tour and a date.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "width": "100",
+          "options": [
+            "A question about a tour",
+            "A booking I have made",
+            "Groups and schools",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Quillridge Tours stores these details to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Thank you",
+      "success_message": "We reply within office hours, usually the same day.",
+      "notify": "yes",
+      "email_to": "tours.quillridge@example.com",
+      "email_subject": "Website message: {topic}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "new:tr-search",
+          "texts": {
+            "eyebrow": "Santa Fe, New Mexico",
+            "heading": "Walks, hikes and day trips in small groups",
+            "description": "Choose a date and how many you are. We show the tours with free seats.",
+            "button": "Find a tour"
+          },
+          "settings": {
+            "fields": [
+              "date",
+              "participants",
+              "tour_type"
+            ],
+            "results_page": "tours",
+            "background_image": "tr-tu-hero"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {
+            "heading": "Our tours",
+            "button": "All tours"
+          },
+          "settings": {
+            "post_type": "tr_tour",
+            "per_page": 6
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How it works",
+            "steps": [
+              {
+                "title": "Choose a date",
+                "text": "See the departures and how many seats are left."
+              },
+              {
+                "title": "Book your seats",
+                "text": "Pay online. You get an e-mail with the meeting point."
+              },
+              {
+                "title": "Meet your guide",
+                "text": "Be at the meeting point 15 minutes before the start."
+              },
+              {
+                "title": "Change of plans?",
+                "text": "Cancel with the link in your e-mail, up to 48 hours before."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Small groups, unhurried days",
+            "description": "Walking tours take up to 14 guests, hikes up to 10 and day trips up to 12. There is time to stop, look and ask.",
+            "button": "About us",
+            "items": [
+              "Tours in English and Spanish",
+              "Private tours for your own group",
+              "Meeting point in the old town"
+            ]
+          },
+          "image": "tr-tu-about"
+        },
+        {
+          "free_source": "new:tr-map",
+          "texts": {
+            "heading": "Meeting point",
+            "description": "Outside our office on Sagebrook Lane. Day trips leave from the same place.",
+            "button": "Get directions"
+          },
+          "settings": {
+            "markers": [
+              "company"
+            ],
+            "load": "on click (\"Show map\"); OpenStreetMap tiles through the 4.0.0-b map part, declared in the readme External services",
+            "fallback": "directions link only"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Travelling as a group?",
+            "description": "Any day tour can run just for your family, friends or class.",
+            "second_button": "Call the office",
+            "button": "Ask for a private tour"
+          }
+        }
+      ]
+    },
+    {
+      "key": "tours",
+      "slug": "tours",
+      "title": "Tours",
+      "sections": [
+        {
+          "free_source": "new:tr-search",
+          "texts": {
+            "heading": "Tours",
+            "description": "Choose a date and the number of guests.",
+            "button": "Search"
+          },
+          "settings": {
+            "fields": [
+              "date",
+              "participants",
+              "tour_type"
+            ],
+            "compact": true
+          }
+        },
+        {
+          "free_source": "new:tr-results",
+          "texts": {
+            "empty": "No tour has free seats on this date. Try the next days or ask for a private tour.",
+            "price_label": "{price} per person",
+            "next_label": "Next departure: {date} at {time}",
+            "seats_label": "{seats} seats left",
+            "button": "Choose a time"
+          },
+          "settings": {
+            "post_type": "tr_tour",
+            "show": [
+              "image",
+              "title",
+              "duration",
+              "difficulty",
+              "times on the date",
+              "seats left",
+              "price"
+            ],
+            "filters": [
+              "tr_tour_type",
+              "tr_difficulty",
+              "tr_duration_hours"
+            ],
+            "item_template": "listing-item:tr_tour"
+          }
+        }
+      ]
+    },
+    {
+      "key": "departures",
+      "slug": "departures",
+      "title": "Departures",
+      "sections": [
+        {
+          "free_source": "new:tr-departures",
+          "texts": {
+            "heading": "Departures",
+            "description": "All tours, by date. Choose a departure to book seats.",
+            "full_label": "Full",
+            "button": "Book"
+          },
+          "settings": {
+            "weeks": 8,
+            "views": [
+              "list",
+              "month"
+            ],
+            "filter_by_tour": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "private-tours",
+      "slug": "private-tours",
+      "title": "Private tours",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Private tours",
+            "heading": "A tour just for your group",
+            "description": "Your date, your pace. Families, friends, school groups and teams.",
+            "button": "Send a request"
+          },
+          "image": "tr-tu-private"
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {
+            "intro": "We reply with a price within one working day."
+          },
+          "example_notice": true,
+          "form": "tr-tu-private"
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About us",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "About Quillridge Tours"
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "On every tour",
+            "button": "See the tours",
+            "items": [
+              {
+                "title": "Small groups",
+                "text": "Up to 14 on foot, up to 12 in the van."
+              },
+              {
+                "title": "Water and first aid",
+                "text": "Your guide carries water and a first aid kit."
+              },
+              {
+                "title": "Public land",
+                "text": "We stay on marked trails and follow the land rules."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "policies",
+      "slug": "booking-terms",
+      "title": "Booking terms",
+      "sections": [
+        {
+          "free_source": "new:tr-policy",
+          "texts": {
+            "heading": "Booking terms",
+            "description": "Please read these before you book.",
+            "blocks": [
+              {
+                "title": "Payment",
+                "text": "You pay for your seats when you book. [Name the payment methods you accept.]"
+              },
+              {
+                "title": "Cancellation",
+                "source": "booking_settings.cancellation"
+              },
+              {
+                "title": "Weather and safety",
+                "text": "We may change or cancel a tour for weather or safety. You then choose another date or a full refund."
+              },
+              {
+                "title": "Minimum number of guests",
+                "text": "[Write here if a tour needs a minimum number of guests.]"
+              },
+              {
+                "title": "Age and fitness",
+                "text": "The sunset hike is for ages 10 and up, the two-day trip for ages 12 and up. Hikes are at high altitude; read the difficulty on each tour."
+              }
+            ]
+          },
+          "example_notice": true,
+          "settings": {
+            "from": "booking_settings (cancellation, deposit, rules)"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions",
+            "items": [
+              {
+                "q": "Do children pay?",
+                "a": "Every seat has one price. [Write your child prices here.]"
+              },
+              {
+                "q": "Can I move my booking to another day?",
+                "a": "Call us up to 48 hours before the start and we move it if there are free seats."
+              },
+              {
+                "q": "What if I am late?",
+                "a": "Walking tours wait 10 minutes. Day trips leave on time; call us if you are delayed."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "eyebrow": "Contact",
+            "heading": "Talk to us",
+            "description": "Call the office or write to us."
+          }
+        },
+        {
+          "free_source": "new:tr-map",
+          "texts": {
+            "heading": "Meeting point and office",
+            "button": "Get directions"
+          },
+          "settings": {
+            "markers": [
+              "company"
+            ],
+            "load": "on click"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {
+            "intro": "We reply within office hours."
+          },
+          "example_notice": true,
+          "form": "tr-tu-contact"
+        }
+      ]
+    },
+    {
+      "key": "manage-booking",
+      "slug": "manage-booking",
+      "title": "Manage your booking",
+      "noindex": true,
+      "sections": [
+        {
+          "free_source": "new:tr-manage",
+          "texts": {
+            "heading": "Your booking",
+            "description": "Check your dates and details. Cancelling here follows the cancellation rules shown below.",
+            "invalid_link": "This link has expired or is not valid. Please use the link in your latest e-mail, or contact us.",
+            "button": "Cancel this booking",
+            "confirm": "Do you want to cancel this booking? This cannot be undone."
+          },
+          "settings": {
+            "shows": [
+              "unit",
+              "dates and times",
+              "guests or passengers",
+              "price breakdown, paid, balance",
+              "cancellation rule that applies today"
+            ],
+            "no_login": true
+          }
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Tours",
+        "link": {
+          "page": "tours"
+        }
+      },
+      {
+        "label": "Departures",
+        "link": {
+          "page": "departures"
+        }
+      },
+      {
+        "label": "Private tours",
+        "link": {
+          "page": "private-tours"
+        }
+      },
+      {
+        "label": "About us",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Find a tour",
+        "link": {
+          "page": "tours"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Old Town Walking Tour",
+        "link": {
+          "record": "tour-walking"
+        }
+      },
+      {
+        "label": "Canyon Country Day Trip",
+        "link": {
+          "record": "tour-canyon-day"
+        }
+      },
+      {
+        "label": "Two-Day Canyon and Mesa Trip",
+        "link": {
+          "record": "tour-two-day"
+        }
+      },
+      {
+        "label": "Booking terms",
+        "link": {
+          "page": "policies"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "tr-tu-hero",
+      "kind": "hero",
+      "pack_path": "travel-tours/tr-tu-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "High desert hills and distant mountains at golden hour"
+    },
+    {
+      "id": "tr-tu-walking",
+      "kind": "card",
+      "pack_path": "travel-tours/tr-tu-walking.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "An old adobe-style street in the morning"
+    },
+    {
+      "id": "tr-tu-sunset",
+      "kind": "card",
+      "pack_path": "travel-tours/tr-tu-sunset.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Two hikers on a desert ridge at sunset"
+    },
+    {
+      "id": "tr-tu-canyon",
+      "kind": "card",
+      "pack_path": "travel-tours/tr-tu-canyon.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "A sandstone canyon with a river below"
+    },
+    {
+      "id": "tr-tu-canyon-2",
+      "kind": "card",
+      "pack_path": "travel-tours/tr-tu-canyon-2.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Picnic spot under cottonwood trees by a river"
+    },
+    {
+      "id": "tr-tu-villages",
+      "kind": "card",
+      "pack_path": "travel-tours/tr-tu-villages.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "A small mountain village below pine forest"
+    },
+    {
+      "id": "tr-tu-twoday",
+      "kind": "card",
+      "pack_path": "travel-tours/tr-tu-twoday.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Flat-topped mesas in a wide desert valley"
+    },
+    {
+      "id": "tr-tu-twoday-2",
+      "kind": "card",
+      "pack_path": "travel-tours/tr-tu-twoday-2.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Twin room at a small lodge"
+    },
+    {
+      "id": "tr-tu-about",
+      "kind": "split",
+      "pack_path": "travel-tours/tr-tu-about.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A small group walking a desert trail"
+    },
+    {
+      "id": "tr-tu-private",
+      "kind": "split",
+      "pack_path": "travel-tours/tr-tu-private.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A family and a guide at a canyon viewpoint"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies (cancellation rules, deposits, fees, taxes, reply times, house and rental rules, sample coupon) stay as editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (marked example_notice in this file)."
+  ]
+}

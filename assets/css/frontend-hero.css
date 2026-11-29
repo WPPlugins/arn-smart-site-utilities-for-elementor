@@ -315,6 +315,55 @@
 	background: #fff;
 }
 
+/*
+ * Play / pause button of the autoplay, in the bottom corner at the end of the
+ * line (the left corner on RTL pages), level with the dots. The root class
+ * keeps theme button:hover fills off it; the runtime sets data-state, and the
+ * icon shows the action the button takes.
+ */
+.arnsmesu-hero .arnsmesu-hero__toggle {
+	position: absolute;
+	inset-inline-end: 20px;
+	bottom: 13px;
+	z-index: 6;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	border-radius: 50%;
+	background-color: rgba(0, 0, 0, 0.42);
+	color: #fff;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+.arnsmesu-hero .arnsmesu-hero__toggle:hover {
+	border-color: #fff;
+	background-color: rgba(0, 0, 0, 0.62);
+	color: #fff;
+}
+
+/* A white ring with a dark halo stays visible on light and dark slides. */
+.arnsmesu-hero .arnsmesu-hero__toggle:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.6);
+}
+
+.arnsmesu-hero__toggle svg {
+	display: block;
+	width: 14px;
+	height: 14px;
+}
+
+.arnsmesu-hero__toggle[data-state="playing"] .arnsmesu-hero__toggle-play,
+.arnsmesu-hero__toggle[data-state="paused"] .arnsmesu-hero__toggle-pause {
+	display: none;
+}
+
 @media (max-width: 1024px) {
 	.arnsmesu-hero__navigation {
 		display: none;
@@ -420,25 +469,21 @@
 
 /*
  * First load animation, timed like the Vendix hero widgets: the first slide's
- * background fades in and its text rises, 0.8s each, from 0.18s with 90ms
- * steps. The stylesheet plays it as soon as the hero is drawn, on the page and
- * in the editor (each new render), so nothing waits for the script or flickers.
+ * text rises, 0.8s each, from 0.18s with 90ms steps. The first slide's
+ * background is in view from the first paint: it is the largest element of the
+ * first screen (LCP), which waits while it is transparent. The stylesheet plays
+ * the animation as soon as the hero is drawn, on the page and in the editor
+ * (each new render), so nothing waits for the script or flickers.
  * frontend-sliders.js holds a hero that starts below the screen
- * (is-intro-waiting: the hold keeps it hidden) until it comes into view, then
- * the animation starts from the beginning, and ends it (is-intro-done) once it
- * has run and on the first slide change. Without the script the animation plays
- * once at load and the hero stays; reduced motion shows it at once. The
- * background animates the picture box. The motion is vertical, the same in both
- * reading directions.
+ * (is-intro-waiting: the hold keeps the text hidden) until it comes into view,
+ * then the animation starts from the beginning, and ends it (is-intro-done) once
+ * it has run and on the first slide change. Without the script the animation
+ * plays once at load and the hero stays; reduced motion shows it at once. The
+ * motion is vertical, the same in both reading directions.
  */
 @media (prefers-reduced-motion: no-preference) {
 	.arnsmesu-hero.is-intro-waiting {
 		--arnsmesu-slider-intro-name: arnsmesuSliderIntroHold;
-		--arnsmesu-hero-intro-media: arnsmesuSliderIntroHold;
-	}
-
-	.arnsmesu-hero:not(.is-intro-done) .arnsmesu-hero__slide:first-child .arnsmesu-hero__media {
-		animation: var(--arnsmesu-hero-intro-media, arnsmesuSliderIntroFade) 0.9s cubic-bezier(0.22, 0.7, 0.18, 1) both;
 	}
 
 	.arnsmesu-hero:not(.is-intro-done) .arnsmesu-hero__slide:first-child .arnsmesu-hero__animate {
@@ -451,12 +496,6 @@
 	from {
 		opacity: 0;
 		translate: 0 22px;
-	}
-}
-
-@keyframes arnsmesuSliderIntroFade {
-	from {
-		opacity: 0;
 	}
 }
 

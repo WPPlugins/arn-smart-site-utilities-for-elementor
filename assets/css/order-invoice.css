@@ -1,0 +1,166 @@
+/*
+ * Invoices & Tracking: the printable invoice page (ARNSMESU_Woo_Order_Tools_Invoice::page()).
+ * A page of its own without the theme; logical properties keep right-to-left invoices in order.
+ */
+
+.arnsmesu-invoice-page {
+	margin: 0;
+	padding: 24px 16px;
+	background: #f3f4f6;
+	color: #111827;
+	font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.arnsmesu-invoice-tools {
+	max-inline-size: 800px;
+	margin: 0 auto 16px;
+	text-align: end;
+}
+
+.arnsmesu-invoice-tools__print {
+	padding: 8px 20px;
+	border: 1px solid #111827;
+	border-radius: 4px;
+	background: #111827;
+	color: #fff;
+	font: inherit;
+	cursor: pointer;
+}
+
+.arnsmesu-invoice-tools__print:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+}
+
+.arnsmesu-invoice {
+	box-sizing: border-box;
+	max-inline-size: 800px;
+	margin: 0 auto;
+	padding: 32px;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.arnsmesu-invoice__header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding-block-end: 16px;
+	border-block-end: 2px solid #111827;
+}
+
+.arnsmesu-invoice__title {
+	margin: 0;
+	font-size: 28px;
+	line-height: 1.2;
+}
+
+.arnsmesu-invoice__details {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 12px 24px;
+	margin: 24px 0;
+}
+
+.arnsmesu-invoice__details dt {
+	color: #4b5563;
+	font-size: 12px;
+}
+
+.arnsmesu-invoice__details dd {
+	margin: 0;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-invoice__addresses {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 24px;
+	margin-block-end: 24px;
+}
+
+.arnsmesu-invoice__addresses h2 {
+	margin: 0 0 4px;
+	font-size: 14px;
+}
+
+.arnsmesu-invoice__addresses p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-invoice__items {
+	inline-size: 100%;
+	border-collapse: collapse;
+}
+
+.arnsmesu-invoice__items th,
+.arnsmesu-invoice__items td {
+	padding: 8px;
+	border-block-end: 1px solid #e5e7eb;
+	text-align: start;
+	vertical-align: top;
+}
+
+.arnsmesu-invoice__items thead th {
+	border-block-end-color: #111827;
+}
+
+.arnsmesu-invoice__items .arnsmesu-invoice__number {
+	text-align: end;
+	white-space: nowrap;
+}
+
+.arnsmesu-invoice__items tfoot th {
+	text-align: end;
+	font-weight: 400;
+}
+
+.arnsmesu-invoice__items tfoot tr:last-child th,
+.arnsmesu-invoice__items tfoot tr:last-child td {
+	border-block-end: 0;
+	font-weight: 700;
+}
+
+.arnsmesu-invoice__items .wc-item-meta {
+	margin: 4px 0 0;
+	padding: 0;
+	list-style: none;
+	color: #4b5563;
+	font-size: 12px;
+}
+
+.arnsmesu-invoice__items .wc-item-meta p {
+	display: inline;
+	margin: 0;
+}
+
+@media (max-width: 600px) {
+	.arnsmesu-invoice {
+		padding: 16px;
+	}
+
+	.arnsmesu-invoice__items .arnsmesu-invoice__number {
+		white-space: normal;
+	}
+}
+
+@media print {
+	.arnsmesu-invoice-page {
+		padding: 0;
+		background: #fff;
+	}
+
+	.arnsmesu-invoice-tools {
+		display: none;
+	}
+
+	.arnsmesu-invoice {
+		max-inline-size: none;
+		padding: 0;
+		box-shadow: none;
+	}
+}

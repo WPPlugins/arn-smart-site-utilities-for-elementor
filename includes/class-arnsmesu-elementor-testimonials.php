@@ -408,14 +408,14 @@ final class ARNSMESU_Elementor_Testimonials extends ARNSMESU_Elementor_Widget_Ba
 							<?php endif; ?>
 							<?php if ( $rating > 0 ) : ?>
 								<?php /* translators: %d: testimonial rating from 1 to 5. */ ?>
-								<div class="arnsmesu-testimonial__rating" aria-label="<?php echo esc_attr( sprintf( __( '%d out of 5 stars', 'arn-smart-site-utilities-for-elementor' ), $rating ) ); ?>">
+								<div class="arnsmesu-testimonial__rating" role="img" aria-label="<?php echo esc_attr( sprintf( __( '%d out of 5 stars', 'arn-smart-site-utilities-for-elementor' ), $stars ) ); ?>">
 									<span aria-hidden="true"><?php echo esc_html( str_repeat( '★', $stars ) . str_repeat( '☆', 5 - $stars ) ); ?></span>
 								</div>
 							<?php endif; ?>
 							<blockquote class="arnsmesu-testimonial__quote"><?php echo esc_html( $quote ); ?></blockquote>
 							<footer class="arnsmesu-testimonial__footer">
 								<?php if ( ! empty( $item['photo']['url'] ) ) : ?>
-									<img class="arnsmesu-testimonial__photo" src="<?php echo esc_url( $item['photo']['url'] ); ?>" alt="" loading="lazy" decoding="async">
+									<img class="arnsmesu-testimonial__photo" src="<?php echo esc_url( $item['photo']['url'] ); ?>"<?php echo ARNSMESU_Image_Loading::size_attributes( $item['photo'], 'full', 'lazy' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Whole numbers. ?> alt="" loading="lazy" decoding="async">
 								<?php endif; ?>
 								<div class="arnsmesu-testimonial__person">
 									<div class="arnsmesu-testimonial__name"><?php echo esc_html( $name ); ?></div>
@@ -424,7 +424,7 @@ final class ARNSMESU_Elementor_Testimonials extends ARNSMESU_Elementor_Widget_Ba
 									<?php endif; ?>
 								</div>
 								<?php if ( ! empty( $item['logo']['url'] ) ) : ?>
-									<img class="arnsmesu-testimonial__logo" src="<?php echo esc_url( $item['logo']['url'] ); ?>" alt="" loading="lazy" decoding="async">
+									<img class="arnsmesu-testimonial__logo" src="<?php echo esc_url( $item['logo']['url'] ); ?>"<?php echo ARNSMESU_Image_Loading::size_attributes( $item['logo'], 'full', 'lazy' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Whole numbers. ?> alt="" loading="lazy" decoding="async">
 								<?php endif; ?>
 							</footer>
 							<?php

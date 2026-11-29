@@ -16,7 +16,7 @@
  * the order page. The server checks every request again: the nonce, that the
  * order belongs to the logged-in customer, the switch, the time limit, the
  * status, that the order is not completed and has no tracking number of
- * WooCommerce Shipment Tracking or Advanced Shipment Tracking
+ * Invoices & Tracking, WooCommerce Shipment Tracking or Advanced Shipment Tracking
  * (ARNSMESU_Woo_Order_Edit_Rules). Guest orders are left out.
  *
  * The store hears of a change by e-mail: a new address through the "Delivery
@@ -232,7 +232,7 @@ final class ARNSMESU_Woo_Order_Edit {
 			)
 		);
 		echo '<p class="description">' . esc_html__( 'Unpaid orders (pending payment, on hold) and cash on delivery need no refund. The stock goes back with WooCommerce\'s own cancellation.', 'arn-smart-site-utilities-for-elementor' ) . '</p>';
-		echo '<div class="arnsmesu-notice"><p>' . esc_html__( 'Completed orders and orders with a tracking number of WooCommerce Shipment Tracking or Advanced Shipment Tracking cannot be changed by the customer. Only logged-in customers change their own orders; guest orders are left out.', 'arn-smart-site-utilities-for-elementor' ) . '</p></div>';
+		echo '<div class="arnsmesu-notice"><p>' . esc_html__( 'Completed orders and orders with a tracking number of Invoices & Tracking, WooCommerce Shipment Tracking or Advanced Shipment Tracking cannot be changed by the customer. Only logged-in customers change their own orders; guest orders are left out.', 'arn-smart-site-utilities-for-elementor' ) . '</p></div>';
 		echo '<div class="arnsmesu-notice"><p>' . esc_html__( 'Each change is written to the order notes. A new address is e-mailed to the store with the "Delivery address changed" e-mail (WooCommerce → Settings → Emails; by default to the recipients of the "New order" e-mail). A cancellation is e-mailed with WooCommerce\'s own "Cancelled order" e-mail, which then also says what happened to the payment.', 'arn-smart-site-utilities-for-elementor' ) . '</p></div>';
 
 		ARNSMESU_Tool_UI::panel_close();

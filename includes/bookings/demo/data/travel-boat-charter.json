@@ -1,0 +1,1095 @@
+{
+  "demo": {
+    "id": "travel-boat-charter",
+    "site_type": "travel",
+    "sub_option": "boat-charter",
+    "title": "Travel — Boat and yacht charter",
+    "brand": "Kelpwright Charters",
+    "tagline": "Sailing yachts, a trawler and a day boat in the San Juan Islands",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Kelpwright Charters",
+    "email": "charters.kelpwright@example.com",
+    "phone": "+1 555 0165",
+    "phones": [
+      {
+        "label": "Charter office",
+        "number": "+1 555 0165"
+      }
+    ],
+    "emails": [
+      {
+        "label": "Charters",
+        "address": "charters.kelpwright@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "Dock C office, 400 Gullwater Way",
+      "city": "Anacortes",
+      "region": "WA",
+      "postal_code": "98221",
+      "country": "US"
+    },
+    "map": {
+      "lat": 48.51,
+      "lng": -122.61,
+      "precision": "town centre, 2 decimals; does not point at a building or a berth",
+      "embed": "on click (new:tr-map)",
+      "directions_link": true
+    },
+    "hours": [
+      {
+        "days": "Mon-Sun",
+        "open": "09:00",
+        "close": "17:00"
+      }
+    ],
+    "getting_here": [
+      "The charter office is at the head of Dock C in Gullwater Marina. Charter guests can leave one car in the marina car park."
+    ]
+  },
+  "booking_settings": {
+    "module_label": "Charters",
+    "unit": "night",
+    "resource_kind": "boat",
+    "time_zone": "site",
+    "check_in": "16:00",
+    "check_out": "12:00",
+    "check_in_label": "Boarding",
+    "check_out_label": "Return",
+    "min_notice_hours": 72,
+    "max_advance_days": 500,
+    "hold_minutes": 15,
+    "weekend_nights": [
+      "fri",
+      "sat"
+    ],
+    "free": {
+      "mode": "request",
+      "payment": "full_payment after the request is accepted (payment link in the e-mail)",
+      "without_woocommerce": "request; payment arranged by the office",
+      "min_stay_nights": 1,
+      "request_hold_hours": 48
+    },
+    "locations": [
+      {
+        "id": "marina",
+        "name": "Gullwater Marina, Dock C",
+        "address": "company"
+      }
+    ],
+    "units": [
+      {
+        "id": "saltlark",
+        "record": "boat-saltlark",
+        "label": "Saltlark, 38 ft sailing yacht",
+        "quantity": 1,
+        "capacity": {
+          "max_guests": 6,
+          "cabins": 3
+        },
+        "price": {
+          "base": 490,
+          "weekend": 560
+        },
+        "charter": [
+          "bareboat",
+          "skippered"
+        ],
+        "extras": [
+          "skipper",
+          "provisioning",
+          "paddle-board",
+          "early-boarding"
+        ]
+      },
+      {
+        "id": "wrenna",
+        "record": "boat-wrenna",
+        "label": "Wrenna, 34 ft sailing yacht",
+        "quantity": 1,
+        "capacity": {
+          "max_guests": 4,
+          "cabins": 2
+        },
+        "price": {
+          "base": 390,
+          "weekend": 450
+        },
+        "charter": [
+          "bareboat",
+          "skippered"
+        ],
+        "extras": [
+          "skipper",
+          "provisioning",
+          "paddle-board",
+          "early-boarding"
+        ]
+      },
+      {
+        "id": "fernwake",
+        "record": "boat-fernwake",
+        "label": "Fernwake, 40 ft trawler",
+        "quantity": 1,
+        "capacity": {
+          "max_guests": 5,
+          "cabins": 2
+        },
+        "price": {
+          "base": 620,
+          "weekend": 690
+        },
+        "charter": [
+          "bareboat",
+          "skippered"
+        ],
+        "extras": [
+          "skipper",
+          "provisioning",
+          "paddle-board",
+          "early-boarding"
+        ]
+      },
+      {
+        "id": "pebblet",
+        "record": "boat-pebblet",
+        "label": "Pebblet, 21 ft day boat",
+        "unit": "day",
+        "day_hours": {
+          "start": "09:00",
+          "end": "17:00"
+        },
+        "quantity": 1,
+        "capacity": {
+          "max_guests": 6
+        },
+        "price": {
+          "base": 340,
+          "weekend": 390
+        },
+        "charter": [
+          "self-drive"
+        ],
+        "extras": [
+          "paddle-board"
+        ]
+      }
+    ],
+    "seasons": [],
+    "rules": [
+      {
+        "id": "bareboat-check",
+        "kind": "request_review"
+      }
+    ],
+    "extras": [],
+    "taxes_fees": {
+      "lodging_tax": [],
+      "cleaning_fee": {
+        "per": "stay",
+        "amounts": {
+          "saltlark": 150,
+          "wrenna": 120,
+          "fernwake": 175
+        },
+        "example_notice": "Example: edit before publishing"
+      }
+    },
+    "deposit": {
+      "enabled": true,
+      "amount": "percent",
+      "percent": 50,
+      "balance_due_days_before": 30,
+      "inside_balance_window": "charters booked less than 30 days before boarding are paid in full; the day boat is always paid in full",
+      "example_notice": "Example: edit before publishing"
+    },
+    "security_deposit": {
+      "amounts": {
+        "saltlark": 2500,
+        "wrenna": 2000,
+        "fernwake": 3500,
+        "pebblet": 500
+      },
+      "refundable": true,
+      "collect": "at boarding, as a hold on a credit card at the office (outside the site)",
+      "online_option": "setting, off in the demo (see the holiday home demo)",
+      "example_notice": "Example: edit before publishing"
+    },
+    "coupons": [],
+    "cancellation": {
+      "example_notice": "Example: edit before publishing",
+      "weather": "If the office decides that conditions are not safe to leave, boarding moves to the next safe day; a day boat trip is moved or refunded.",
+      "text": "Cancel 60 days or more before boarding and we refund what you paid. Closer to boarding we refund only if we charter the boat to someone else for the same dates. Day boat: free cancellation up to 48 hours before."
+    },
+    "search": {
+      "fields": [
+        "check_in",
+        "check_out",
+        "guests",
+        "boat_type"
+      ],
+      "defaults": {
+        "guests": 4
+      },
+      "results_page": "boats"
+    },
+    "calendar": {
+      "months": 3,
+      "states": [
+        "available",
+        "booked",
+        "closed"
+      ]
+    },
+    "ical": "none",
+    "admin": [
+      "accept or decline requests (hold 48 hours)",
+      "add and edit a charter by hand",
+      "block boats (maintenance, owner use)"
+    ],
+    "emails": {
+      "confirmation": {
+        "body": "Hello {first_name},\n\nThank you for booking with {site_name}.\n\nBooking: {booking_ref}\nBoat: {unit}\nBoarding: {start_date} from 16:00\nReturn: {end_date} by 12:00\nGuests: {guests}\nCharter: {charter_kind}\n\nTotal: {total}\nPaid: {paid}\n\nBoarding is at Dock C, Gullwater Marina. Allow an hour for the boat briefing.\n\nTo see or cancel your booking, use this link: {manage_url}\n\nQuestions? Call us on {company_phone}.\n\n{site_name}"
+      },
+      "request_received": {
+        "body": "Hello {first_name},\n\nThank you for your request. Nothing is booked or charged yet.\n\nBoat: {unit}\nBoarding: {start_date} from 16:00\nReturn: {end_date} by 12:00\nGuests: {guests}\nCharter: {charter_kind}\n\n\nWe will answer by e-mail within [one working day]. The dates are held for you until {hold_until}.\n\n{site_name}",
+        "example_notice": "Example: edit before publishing"
+      },
+      "request_accepted": {
+        "body": "Hello {first_name},\n\nGood news: your request is accepted and your booking is confirmed.\n\nBoat: {unit}\nBoarding: {start_date} from 16:00\nReturn: {end_date} by 12:00\n\nTotal: {total}\n\n{payment_line}\n\nTo see or cancel your booking: {manage_url}\n\n{site_name}"
+      },
+      "request_declined": {
+        "body": "Hello {first_name},\n\nThank you for asking. We are sorry: we cannot accept this request for these dates.\n\n{staff_message}\n\nYou are welcome to try other dates on our website.\n\n{site_name}"
+      },
+      "cancellation": {
+        "body": "Hello {first_name},\n\nYour booking {booking_ref} is cancelled.\n\n{refund_line}\n\n{site_name}"
+      },
+      "reminder": {
+        "days_before": 7,
+        "body": "Hello {first_name},\n\nThis is a reminder of your booking at {site_name}.\n\nBoarding: {start_date} from 16:00\nReturn: {end_date} by 12:00\n\nWhere: {location_address}\n\nBring soft bags rather than hard suitcases, warm layers and rain gear. The security deposit is held on a card at boarding.\n\nTo see or cancel your booking: {manage_url}\n\n{site_name}"
+      },
+      "balance_due": {
+        "body": "Hello {first_name},\n\nThe balance of {balance} for your booking {booking_ref} is due on {balance_due_date}.\n\nPay it here: {balance_url}\n\n{site_name}"
+      },
+      "reminder_sms": {
+        "item": "VDX-NEW-24",
+        "enabled": false,
+        "text": "{site_name}: reminder of your booking {booking_ref}, boarding {start_date} from 16:00, Dock C. Details: {manage_url_short}. Reply STOP to opt out.",
+        "opt_in_label": "Send me a text message reminder (optional)"
+      },
+      "owner_new_booking": {
+        "body": "{kind_label}: {booking_ref}\nBoat: {unit}\nBoarding: {start_date} from 16:00\nReturn: {end_date} by 12:00\nGuests: {guests}\nCharter: {charter_kind}\n\nGuest: {first_name} {last_name}, {email}, {phone}\nTotal: {total}, paid {paid}\n\nOpen it in the bookings screen: {admin_url}"
+      },
+      "ical_sync_failed": {
+        "to": "site owner",
+        "body": "The calendar feed \"{feed_name}\" for {unit} could not be read twice in a row (last success: {last_sync}). Bookings from that site may be missing, so double bookings are possible. Check the link in the unit's calendar settings.\n\n{admin_url}"
+      }
+    },
+    "notices": {
+      "prices": "Prices are per boat in US dollars.",
+      "safety": "The skipper is responsible for the boat and the crew. The office may refuse a bareboat charter or require a skipper.",
+      "reviews_placeholder": {
+        "show": false,
+        "text": "Guests can review a charter after it ends. Reviews appear here once real guests have written them."
+      }
+    }
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#0f4c6b",
+      "accent": "#f0c24b"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#0f4c6b",
+      "design_color_secondary": "#0a3550",
+      "design_color_accent": "#f0c24b",
+      "design_color_heading": "#0f2230",
+      "design_color_text": "#30434f",
+      "design_color_link": "#0f4c6b",
+      "design_color_link_hover": "#0a3550",
+      "design_color_muted": "#53656f",
+      "design_color_border": "#d8e3e9",
+      "design_color_bg_light": "#f1f5f7",
+      "design_color_bg_dark": "#0b2232"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "tr_unit",
+        "plural": "Boats",
+        "singular": "Boat",
+        "slug": "boat"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "tr_amenity",
+        "plural": "Boat equipment",
+        "singular": "Boat equipment",
+        "slug": "boat-equipment",
+        "types": [
+          "tr_unit"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "tr_boat_details",
+        "title": "Boat Details",
+        "types": [
+          "tr_unit"
+        ],
+        "fields": [
+          {
+            "key": "tr_booking_id",
+            "label": "Booking unit",
+            "type": "text",
+            "system": true
+          },
+          {
+            "key": "tr_boat_type",
+            "label": "Type",
+            "type": "choice",
+            "choices": {
+              "sail": "Sailing yacht",
+              "motor": "Motor yacht (trawler)",
+              "day": "Day boat"
+            }
+          },
+          {
+            "key": "tr_length_ft",
+            "label": "Length",
+            "type": "number",
+            "unit": "ft"
+          },
+          {
+            "key": "tr_cabins",
+            "label": "Cabins",
+            "type": "number"
+          },
+          {
+            "key": "tr_berths",
+            "label": "Sleeps",
+            "type": "number"
+          },
+          {
+            "key": "tr_heads",
+            "label": "Heads (toilets)",
+            "type": "number"
+          },
+          {
+            "key": "tr_day_guests",
+            "label": "Guests on a day trip",
+            "type": "number"
+          },
+          {
+            "key": "tr_skipper",
+            "label": "Charter",
+            "type": "choice",
+            "choices": {
+              "both": "Bareboat or skippered",
+              "skippered": "Skippered only",
+              "self-drive": "Self-drive day boat"
+            }
+          },
+          {
+            "key": "tr_engine",
+            "label": "Engine",
+            "type": "text"
+          },
+          {
+            "key": "tr_marina",
+            "label": "Marina",
+            "type": "text"
+          },
+          {
+            "key": "tr_price_from",
+            "label": "Price from",
+            "type": "number",
+            "system": true
+          },
+          {
+            "key": "tr_gallery",
+            "label": "Gallery",
+            "type": "gallery"
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "tr_amenity": [
+      {
+        "name": "Dinghy with outboard",
+        "slug": "dinghy"
+      },
+      {
+        "name": "Diesel heater",
+        "slug": "heater"
+      },
+      {
+        "name": "Chart plotter",
+        "slug": "chart-plotter"
+      },
+      {
+        "name": "Galley with stove and fridge",
+        "slug": "galley"
+      },
+      {
+        "name": "Hot water shower",
+        "slug": "shower"
+      },
+      {
+        "name": "Bimini and cockpit cover",
+        "slug": "bimini"
+      },
+      {
+        "name": "Life jackets for every guest",
+        "slug": "life-jackets"
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "boat-saltlark",
+      "type": "tr_unit",
+      "title": "Saltlark, 38 ft sailing yacht",
+      "slug": "saltlark",
+      "excerpt": "Three cabins and two heads: room for six on a week among the islands.",
+      "menu_order": 1,
+      "content": "<p>Saltlark is a 38-foot sailing yacht with three double cabins, two heads with showers and a saloon with a heater for cool evenings. She is easy to handle for a crew of two experienced sailors.</p>\n<p>Charter her bareboat if you have the experience, or add a skipper.</p>",
+      "terms": {
+        "tr_amenity": [
+          "dinghy",
+          "heater",
+          "chart-plotter",
+          "galley",
+          "shower",
+          "bimini",
+          "life-jackets"
+        ]
+      },
+      "featured_image": "tr-bt-saltlark",
+      "fields": {
+        "tr_booking_id": "saltlark",
+        "tr_boat_type": "sail",
+        "tr_length_ft": 38,
+        "tr_cabins": 3,
+        "tr_berths": 6,
+        "tr_heads": 2,
+        "tr_day_guests": 8,
+        "tr_skipper": "both",
+        "tr_engine": "Diesel inboard",
+        "tr_marina": "Gullwater Marina, Dock C",
+        "tr_price_from": 490,
+        "tr_gallery": [
+          "tr-bt-saltlark-2"
+        ]
+      }
+    },
+    {
+      "id": "boat-wrenna",
+      "type": "tr_unit",
+      "title": "Wrenna, 34 ft sailing yacht",
+      "slug": "wrenna",
+      "excerpt": "Two cabins, simple and quick under sail; for a couple or a small family.",
+      "menu_order": 2,
+      "content": "<p>Wrenna is a 34-foot sailing yacht with two cabins and one head with a shower. She sails well in light winds and is a good size for two to four people.</p>\n<p>With a skipper on board, one cabin is used by the skipper.</p>",
+      "terms": {
+        "tr_amenity": [
+          "dinghy",
+          "chart-plotter",
+          "galley",
+          "shower",
+          "life-jackets"
+        ]
+      },
+      "featured_image": "tr-bt-wrenna",
+      "fields": {
+        "tr_booking_id": "wrenna",
+        "tr_boat_type": "sail",
+        "tr_length_ft": 34,
+        "tr_cabins": 2,
+        "tr_berths": 4,
+        "tr_heads": 1,
+        "tr_day_guests": 6,
+        "tr_skipper": "both",
+        "tr_engine": "Diesel inboard",
+        "tr_marina": "Gullwater Marina, Dock C",
+        "tr_price_from": 390,
+        "tr_gallery": []
+      }
+    },
+    {
+      "id": "boat-fernwake",
+      "type": "tr_unit",
+      "title": "Fernwake, 40 ft trawler",
+      "slug": "fernwake",
+      "excerpt": "A motor yacht with a warm saloon and a flybridge, for relaxed island hopping.",
+      "menu_order": 3,
+      "content": "<p>Fernwake is a 40-foot trawler with two cabins, two heads and a saloon with big windows. From the flybridge you see the islands all around.</p>\n<p>She moves at an easy pace and suits crews who prefer motoring to sailing. Fuel is charged by engine hours at return.</p>",
+      "terms": {
+        "tr_amenity": [
+          "dinghy",
+          "heater",
+          "chart-plotter",
+          "galley",
+          "shower",
+          "life-jackets"
+        ]
+      },
+      "featured_image": "tr-bt-fernwake",
+      "fields": {
+        "tr_booking_id": "fernwake",
+        "tr_boat_type": "motor",
+        "tr_length_ft": 40,
+        "tr_cabins": 2,
+        "tr_berths": 5,
+        "tr_heads": 2,
+        "tr_day_guests": 8,
+        "tr_skipper": "both",
+        "tr_engine": "Single diesel",
+        "tr_marina": "Gullwater Marina, Dock C",
+        "tr_price_from": 620,
+        "tr_gallery": []
+      }
+    },
+    {
+      "id": "boat-pebblet",
+      "type": "tr_unit",
+      "title": "Pebblet, 21 ft day boat",
+      "slug": "pebblet",
+      "excerpt": "A small open boat for a day around the nearby islands, after a short briefing.",
+      "menu_order": 4,
+      "content": "<p>Pebblet is a 21-foot open boat with an outboard engine and a small canopy. Take her out from 9:00 to 17:00 for a day around the nearby islands.</p>\n<p>We give every crew a briefing and a chart of the area before you leave. [Write the boater education card or license your state requires.]</p>",
+      "terms": {
+        "tr_amenity": [
+          "bimini",
+          "life-jackets"
+        ]
+      },
+      "featured_image": "tr-bt-pebblet",
+      "fields": {
+        "tr_booking_id": "pebblet",
+        "tr_boat_type": "day",
+        "tr_length_ft": 21,
+        "tr_cabins": 0,
+        "tr_berths": 0,
+        "tr_heads": 0,
+        "tr_day_guests": 6,
+        "tr_skipper": "self-drive",
+        "tr_engine": "Outboard",
+        "tr_marina": "Gullwater Marina, Dock C",
+        "tr_price_from": 290,
+        "tr_gallery": []
+      }
+    }
+  ],
+  "forms": [
+    {
+      "id": "tr-bt-contact",
+      "form_name": "General enquiry",
+      "heading": "Send us a message",
+      "description": "General questions. To check a boat's dates, use the boats page.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "width": "100",
+          "options": [
+            "A question about a boat",
+            "A charter I have booked",
+            "Skippers and sailing experience",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Kelpwright Charters stores these details to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Thank you",
+      "success_message": "We answer within office hours. In winter it may take a few days.",
+      "notify": "yes",
+      "email_to": "charters.kelpwright@example.com",
+      "email_subject": "Website message: {topic}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "new:tr-search",
+          "texts": {
+            "eyebrow": "Anacortes, Washington",
+            "heading": "Sail the San Juan Islands",
+            "description": "Two sailing yachts, a trawler and a day boat. Choose your dates and send a request.",
+            "button": "Check dates"
+          },
+          "settings": {
+            "fields": [
+              "check_in",
+              "check_out",
+              "guests",
+              "boat_type"
+            ],
+            "results_page": "boats",
+            "background_image": "tr-bt-hero"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {
+            "heading": "Our boats",
+            "button": "All boats"
+          },
+          "settings": {
+            "post_type": "tr_unit",
+            "per_page": 4
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Three ways to charter",
+            "items": [
+              {
+                "title": "Bareboat",
+                "text": "You skipper the boat yourselves. Tell us about your experience when you ask.",
+                "button": "Charter information"
+              },
+              {
+                "title": "Skippered",
+                "text": "A local skipper sails with you and knows the anchorages.",
+                "button": "Charter information"
+              },
+              {
+                "title": "Day boat",
+                "text": "Pebblet, from 9:00 to 17:00, after a short briefing.",
+                "button": "Pebblet, 21 ft day boat"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "From Dock C",
+            "description": "Every charter starts and ends at Dock C in Gullwater Marina. We brief your crew on the boat before you leave.",
+            "button": "Charter information",
+            "items": [
+              "Boat briefing of about an hour",
+              "Charts and an anchorage guide on board",
+              "One car can stay in the marina car park"
+            ]
+          },
+          "example_notice": true,
+          "image": "tr-bt-marina"
+        },
+        {
+          "free_source": "new:tr-map",
+          "texts": {
+            "heading": "The marina",
+            "description": "Gullwater Marina in Anacortes. The office is at the head of Dock C.",
+            "button": "Get directions"
+          },
+          "settings": {
+            "markers": [
+              "company"
+            ],
+            "load": "on click (\"Show map\"); OpenStreetMap tiles through the 4.0.0-b map part, declared in the readme External services",
+            "fallback": "directions link only"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "A week among the islands",
+            "description": "Ask us about a week among the islands.",
+            "second_button": "Call the office",
+            "button": "See the boats"
+          }
+        }
+      ]
+    },
+    {
+      "key": "boats",
+      "slug": "boats",
+      "title": "Boats",
+      "sections": [
+        {
+          "free_source": "new:tr-search",
+          "texts": {
+            "heading": "Boats",
+            "description": "Choose boarding and return dates and the number of guests.",
+            "button": "Search"
+          },
+          "settings": {
+            "fields": [
+              "check_in",
+              "check_out",
+              "guests",
+              "boat_type"
+            ],
+            "compact": true
+          }
+        },
+        {
+          "free_source": "new:tr-results",
+          "texts": {
+            "empty": "No boat is free for these dates. Try other dates or call the office.",
+            "price_label": "Total for {nights} nights",
+            "from_label": "From {price} per night",
+            "button": "View and request"
+          },
+          "settings": {
+            "post_type": "tr_unit",
+            "show": [
+              "image",
+              "title",
+              "type",
+              "length",
+              "cabins",
+              "sleeps",
+              "price"
+            ],
+            "filters": [
+              "tr_boat_type",
+              "tr_berths"
+            ],
+            "item_template": "listing-item:tr_unit"
+          }
+        }
+      ]
+    },
+    {
+      "key": "charter-info",
+      "slug": "charter-information",
+      "title": "Charter information",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "Before you sail",
+            "steps": [
+              {
+                "title": "Request",
+                "text": "Choose a boat and dates, tell us about your crew and experience."
+              },
+              {
+                "title": "Confirmation",
+                "text": "We answer within two days and send a link to pay."
+              },
+              {
+                "title": "Boarding day",
+                "text": "Come to the office at Dock C from 16:00. The briefing takes about an hour."
+              },
+              {
+                "title": "Return",
+                "text": "Back at the dock by 12:00 with full diesel. We check the boat with you."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "new:tr-policy",
+          "texts": {
+            "heading": "Charter terms",
+            "blocks": [
+              {
+                "title": "Payment",
+                "text": "When we accept your request we send a link to pay the full amount. [Name the payment methods you accept.]"
+              },
+              {
+                "title": "Security deposit",
+                "text": "[Write the security deposit you hold at boarding.]"
+              },
+              {
+                "title": "Fuel",
+                "text": "Return the yachts with full diesel. Fernwake's fuel is charged by engine hours at return."
+              },
+              {
+                "title": "Skipper and crew",
+                "text": "For a bareboat charter the skipper needs experience on a boat of similar size. We may ask for a check-out sail or a skipper for the first day."
+              },
+              {
+                "title": "Cover and damage",
+                "text": "[Explain what insurance the charter includes and the crew's share in case of damage.]"
+              },
+              {
+                "title": "Cancellation",
+                "source": "booking_settings.cancellation"
+              },
+              {
+                "title": "Weather",
+                "text": "If conditions are not safe to leave, boarding moves to the next safe day. A day boat trip is moved or refunded."
+              }
+            ]
+          },
+          "example_notice": true,
+          "settings": {
+            "from": "booking_settings (check_in, check_out, cancellation, deposit, security_deposit, taxes_fees)"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions",
+            "items": [
+              {
+                "q": "What should we bring?",
+                "a": "Soft bags, warm layers, rain gear and shoes with light soles. Bedding and towels are on board."
+              },
+              {
+                "q": "Can we bring a dog?",
+                "a": "[Write your pet rule here.]"
+              },
+              {
+                "q": "Is there Wi-Fi on board?",
+                "a": "No. Phone coverage is good near the islands but not everywhere."
+              },
+              {
+                "q": "Where can we anchor?",
+                "a": "The anchorage guide on board lists sheltered coves and harbors with moorings."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "eyebrow": "Contact",
+            "heading": "Charter office",
+            "description": "Call or write to us. From November to March we answer by appointment."
+          }
+        },
+        {
+          "free_source": "new:tr-map",
+          "texts": {
+            "heading": "Finding Dock C",
+            "button": "Get directions"
+          },
+          "settings": {
+            "markers": [
+              "company"
+            ],
+            "load": "on click",
+            "getting_here": "company.getting_here"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {
+            "intro": "We answer within office hours."
+          },
+          "example_notice": true,
+          "form": "tr-bt-contact"
+        }
+      ]
+    },
+    {
+      "key": "manage-booking",
+      "slug": "manage-booking",
+      "title": "Manage your booking",
+      "noindex": true,
+      "sections": [
+        {
+          "free_source": "new:tr-manage",
+          "texts": {
+            "heading": "Your booking",
+            "description": "Check your dates and details. Cancelling here follows the cancellation rules shown below.",
+            "invalid_link": "This link has expired or is not valid. Please use the link in your latest e-mail, or contact us.",
+            "button": "Cancel this booking",
+            "confirm": "Do you want to cancel this booking? This cannot be undone."
+          },
+          "settings": {
+            "shows": [
+              "unit",
+              "dates and times",
+              "guests or passengers",
+              "price breakdown, paid, balance",
+              "cancellation rule that applies today"
+            ],
+            "no_login": true
+          }
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Boats",
+        "link": {
+          "page": "boats"
+        }
+      },
+      {
+        "label": "Charter information",
+        "link": {
+          "page": "charter-info"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Check dates",
+        "link": {
+          "page": "boats"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Saltlark",
+        "link": {
+          "record": "boat-saltlark"
+        }
+      },
+      {
+        "label": "Fernwake",
+        "link": {
+          "record": "boat-fernwake"
+        }
+      },
+      {
+        "label": "Pebblet day boat",
+        "link": {
+          "record": "boat-pebblet"
+        }
+      },
+      {
+        "label": "Charter information",
+        "link": {
+          "page": "charter-info"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "tr-bt-hero",
+      "kind": "hero",
+      "pack_path": "travel-boat-charter/tr-bt-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "A sailing yacht between forested islands"
+    },
+    {
+      "id": "tr-bt-marina",
+      "kind": "split",
+      "pack_path": "travel-boat-charter/tr-bt-marina.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A marina dock with yachts in the morning"
+    },
+    {
+      "id": "tr-bt-saltlark",
+      "kind": "card",
+      "pack_path": "travel-boat-charter/tr-bt-saltlark.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Saltlark, a 38-foot sailing yacht at the dock"
+    },
+    {
+      "id": "tr-bt-saltlark-2",
+      "kind": "card",
+      "pack_path": "travel-boat-charter/tr-bt-saltlark-2.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Saloon of a sailing yacht"
+    },
+    {
+      "id": "tr-bt-wrenna",
+      "kind": "card",
+      "pack_path": "travel-boat-charter/tr-bt-wrenna.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Wrenna, a 34-foot sailing yacht under sail"
+    },
+    {
+      "id": "tr-bt-fernwake",
+      "kind": "card",
+      "pack_path": "travel-boat-charter/tr-bt-fernwake.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Fernwake, a 40-foot trawler on calm water"
+    },
+    {
+      "id": "tr-bt-pebblet",
+      "kind": "card",
+      "pack_path": "travel-boat-charter/tr-bt-pebblet.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Pebblet, a small open day boat at the dock"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies (cancellation rules, deposits, fees, taxes, reply times, house and rental rules, sample coupon) stay as editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (marked example_notice in this file)."
+  ]
+}

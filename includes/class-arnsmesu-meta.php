@@ -281,7 +281,8 @@ final class ARNSMESU_Meta {
 	public static function default_title( $post_id ) {
 		$template = (string) ARNSMESU_Admin::get_settings()['default_meta_title'];
 		if ( '' !== $template ) {
-			return self::plain_text( strtr( $template, array( '%title%' => get_the_title( $post_id ), '%sitename%' => get_bloginfo( 'name' ) ) ) );
+			$excerpt = false !== strpos( $template, '%excerpt%' ) ? self::description( $post_id, 28 ) : '';
+			return self::fill_template( $template, get_the_title( $post_id ), $excerpt );
 		}
 		$front = 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === (int) $post_id;
 		$parts = $front ? array( 'title' => get_bloginfo( 'name', 'display' ), 'tagline' => get_bloginfo( 'description', 'display' ) ) : array( 'title' => get_the_title( $post_id ), 'site' => get_bloginfo( 'name', 'display' ) );
@@ -290,11 +291,52 @@ final class ARNSMESU_Meta {
 		return self::plain_text( implode( " $sep ", array_filter( (array) $parts ) ) );
 	}
 
-	/** The meta description the page prints: its own, else the default description, else its excerpt. */
+	/**
+	 * The meta description the page prints: its own, else its excerpt, else the default
+	 * description. The default of the site is the last fallback, so it is not printed as
+	 * the same description on every page. A default description that places %excerpt% is
+	 * the template of every page without a description of its own (fill_template()).
+	 */
 	public static function page_description( $post_id ) {
-		$description = get_post_meta( $post_id, '_arnsmesu_meta_description', true ) ?: ARNSMESU_Admin::get_settings()['default_meta_description'];
-		if ( ! $description ) { $description = self::description( $post_id, 28 ); }
-		return self::plain_text( $description );
+		$own = get_post_meta( $post_id, '_arnsmesu_meta_description', true );
+		if ( $own ) {
+			return self::plain_text( $own );
+		}
+		$default = (string) ARNSMESU_Admin::get_settings()['default_meta_description'];
+		$excerpt = self::description( $post_id, 28 );
+		if ( '' !== $excerpt && false === strpos( $default, '%excerpt%' ) ) {
+			return $excerpt;
+		}
+		return self::fill_template( $default, get_the_title( $post_id ), $excerpt );
+	}
+
+	/**
+	 * A title or description template of the SEO settings filled in as plain text: %title% is
+	 * the title of the page, %sitename% the name of the site and %excerpt% the text made from
+	 * the page (description(): its excerpt, else its text without shortcodes and HTML, nothing
+	 * of a members-only text). A separator left at either end by an empty token
+	 * ("%excerpt% | %sitename%" of a page without text) is dropped; a template without tokens
+	 * is the text as it is written.
+	 *
+	 * @param string $template Title or description template of the SEO settings.
+	 * @param string $title    Title of the page.
+	 * @param string $excerpt  Text made from the page.
+	 * @return string
+	 */
+	private static function fill_template( $template, $title, $excerpt ) {
+		$template = (string) $template;
+		$filled   = strtr(
+			$template,
+			array(
+				'%title%'    => (string) $title,
+				'%sitename%' => get_bloginfo( 'name' ),
+				'%excerpt%'  => (string) $excerpt,
+			)
+		);
+		if ( $filled === $template ) {
+			return self::plain_text( $template );
+		}
+		return (string) preg_replace( '/^[\s|:,·•\-–—]+|[\s|:,·•\-–—]+$/u', '', self::plain_text( $filled ) );
 	}
 
 	public static function output_meta() {
@@ -409,11 +451,35 @@ final class ARNSMESU_Meta {
 		return $canonical ?: get_permalink( $post_id );
 	}
 
+	/**
+	 * Whether a post is kept for members, so nothing is made from its text: no
+	 * meta or JSON-LD description, no notification. Its written excerpt and the
+	 * SEO description typed in its box still show.
+	 *
+	 * Filter arnsmesu/content/is_restricted( bool $restricted, int $post_id ): a
+	 * membership gate answers true for the posts it keeps. The Free edition keeps
+	 * no post for members, so the default is false; while ARN Smart Vendix runs, its
+	 * answer (ARNMRTVNDX_Meta::content_restricted(), with its own filter).
+	 *
+	 * @param int $post_id Post ID.
+	 * @return bool
+	 */
+	public static function content_restricted( $post_id ) {
+		$post_id    = (int) $post_id;
+		$restricted = defined( 'ARNMRTVNDX_VERSION' ) && is_callable( array( 'ARNMRTVNDX_Meta', 'content_restricted' ) ) && ARNMRTVNDX_Meta::content_restricted( $post_id );
+		return (bool) apply_filters( 'arnsmesu/content/is_restricted', $restricted, $post_id );
+	}
+
 	/** Safe plain-text description fallback that does not expose protected content. */
 	public static function description( $post_id, $words = 35 ) {
 		if ( ! $post_id || post_password_required( $post_id ) ) { return ''; }
 		$excerpt = get_post_field( 'post_excerpt', $post_id );
-		$source = $excerpt ?: self::strip_structural_markup( get_post_field( 'post_content', $post_id ) );
+		// A members-only post gives only its own excerpt, never one made from its text.
+		if ( $excerpt || self::content_restricted( $post_id ) ) {
+			$source = $excerpt;
+		} else {
+			$source = self::strip_structural_markup( get_post_field( 'post_content', $post_id ) );
+		}
 		$source = strip_shortcodes( (string) $source );
 		// A space after every block end, so the last word of a heading never glues to the first word of the next paragraph.
 		$source = preg_replace( '#</(?:p|h[1-6]|li|div|section|article|blockquote|figcaption|td|th|tr|dd|dt)>|<br\s*/?>#i', '$0 ', $source );
@@ -465,12 +531,34 @@ final class ARNSMESU_Meta {
 	private static function render_analysis_summary( $result ) {
 		$score = absint( $result['score'] );
 		echo '<section class="arnsmesu-analysis" data-arnsmesu-analysis><div class="arnsmesu-analysis__summary"><div class="arnsmesu-analysis__score" style="--score:' . esc_attr( $score ) . '"><span>' . esc_html( $score ) . '</span></div><div><h3>' . esc_html__( 'Visibility Readiness', 'arn-smart-site-utilities-for-elementor' ) . '</h3><p>' . esc_html__( 'A page-specific quality check for search relevance, technical discoverability and content experience. It is guidance, not a ranking guarantee.', 'arn-smart-site-utilities-for-elementor' ) . '</p></div></div><div class="arnsmesu-analysis__categories">';
-		foreach ( $result['categories'] as $category ) { echo '<div class="arnsmesu-analysis__category"><strong>' . esc_html( $category['score'] ) . '/' . esc_html( $category['max'] ) . '</strong><small>' . esc_html( $category['label'] ) . '</small></div>'; }
+		foreach ( $result['categories'] as $category ) { echo '<div class="arnsmesu-analysis__category"><strong>' . esc_html( self::category_points( $category ) ) . '</strong><small>' . esc_html( $category['label'] ) . '</small></div>'; }
 		echo '</div><div class="arnsmesu-analysis__status"><span>' . esc_html__( 'Last analyzed:', 'arn-smart-site-utilities-for-elementor' ) . ' ' . esc_html( isset( $result['updated'] ) ? $result['updated'] : '—' ) . '</span><span>' . esc_html( ! empty( $result['cache_hit'] ) ? __( 'Cached result', 'arn-smart-site-utilities-for-elementor' ) : __( 'Fresh analysis', 'arn-smart-site-utilities-for-elementor' ) ) . '</span><button type="button" class="button" data-arnsmesu-reanalyze>' . esc_html__( 'Reanalyze', 'arn-smart-site-utilities-for-elementor' ) . '</button></div></section>';
 	}
 	private static function render_analysis_details( $result ) {
-		echo '<div class="arnsmesu-analysis-details"><header class="arnsmesu-meta-section__header"><h3>' . esc_html__( 'Recommendations by category', 'arn-smart-site-utilities-for-elementor' ) . '</h3><p class="description">' . esc_html__( 'Open a category to review what is ready and what should be improved before publication.', 'arn-smart-site-utilities-for-elementor' ) . '</p></header>';
-		foreach ( $result['categories'] as $category ) { echo '<details><summary>' . esc_html( $category['label'] ) . ' — ' . esc_html( $category['score'] ) . '/' . esc_html( $category['max'] ) . '</summary><ul>'; foreach ( $category['checks'] as $check ) { echo '<li class="arnsmesu-check--' . esc_attr( $check['status'] ) . '">' . esc_html( $check['message'] ) . '</li>'; } echo '</ul></details>'; }
+		echo '<div class="arnsmesu-analysis-details"><header class="arnsmesu-meta-section__header"><h3>' . esc_html__( 'Recommendations by category', 'arn-smart-site-utilities-for-elementor' ) . '</h3><p class="description">' . esc_html__( 'Open a category to review what is ready and what should be improved before publication.', 'arn-smart-site-utilities-for-elementor' ) . '</p>';
+		// The page profile the score is judged by; a result stored before it has none.
+		$profiles = array(
+			'article' => __( 'Article', 'arn-smart-site-utilities-for-elementor' ),
+			'listing' => __( 'Product or listing', 'arn-smart-site-utilities-for-elementor' ),
+			'contact' => __( 'Contact or utility page', 'arn-smart-site-utilities-for-elementor' ),
+		);
+		if ( isset( $result['profile'], $profiles[ $result['profile'] ] ) ) {
+			/* translators: %s: page type, such as "Product or listing". */
+			echo '<p class="description">' . esc_html( sprintf( __( 'Judged as: %s. Checks that do not fit this page type are left out of the score.', 'arn-smart-site-utilities-for-elementor' ), $profiles[ $result['profile'] ] ) ) . '</p>';
+		}
+		echo '</header>';
+		/* translators: %s: what the check looks at. */
+		$not_applicable = __( 'Not applicable to this page type: %s', 'arn-smart-site-utilities-for-elementor' );
+		/* translators: %s: what the check looks at. */
+		$unmeasured = __( 'Could not be measured on this page: %s', 'arn-smart-site-utilities-for-elementor' );
+		foreach ( $result['categories'] as $category ) {
+			echo '<details><summary>' . esc_html( $category['label'] ) . ' — ' . esc_html( self::category_points( $category ) ) . '</summary><ul>';
+			foreach ( $category['checks'] as $check ) {
+				$message = 'na' === $check['status'] ? sprintf( $not_applicable, $check['message'] ) : ( 'unmeasured' === $check['status'] ? sprintf( $unmeasured, $check['message'] ) : $check['message'] );
+				echo '<li class="arnsmesu-check--' . esc_attr( $check['status'] ) . '">' . esc_html( $message ) . '</li>';
+			}
+			echo '</ul></details>';
+		}
 		echo '</div>';
 	}
 	private static function render_diagnostics( $result ) {
@@ -514,7 +602,15 @@ final class ARNSMESU_Meta {
 		}
 		echo '</ol></details>';
 	}
-	private static function category_score( $categories, $key ) { return isset( $categories[ $key ] ) ? $categories[ $key ]['score'] . '/' . $categories[ $key ]['max'] : ''; }
+	private static function category_score( $categories, $key ) { return isset( $categories[ $key ] ) ? self::category_points( $categories[ $key ] ) : ''; }
+	/**
+	 * "score/max" of a category in whole points, as the site's language writes numbers (VDX-P-281).
+	 * The analysis keeps one decimal; once a check that does not apply leaves the category, its
+	 * maximum has one too (25.4/31.5). Only the screen rounds: the stored result is unchanged.
+	 */
+	private static function category_points( $category ) {
+		return number_format_i18n( round( (float) $category['score'] ) ) . '/' . number_format_i18n( round( (float) $category['max'] ) );
+	}
 	private static function panel_start( $panel_id ) {
 		$is_active = 'overview' === $panel_id;
 		echo '<section class="arnsmesu-visibility__panel' . ( $is_active ? ' is-active' : '' ) . '" id="arnsmesu-visibility-panel-' . esc_attr( $panel_id ) . '" role="tabpanel" aria-labelledby="arnsmesu-visibility-tab-' . esc_attr( $panel_id ) . '" tabindex="0" data-arnsmesu-panel="' . esc_attr( $panel_id ) . '"' . ( $is_active ? '' : ' hidden' ) . '>';

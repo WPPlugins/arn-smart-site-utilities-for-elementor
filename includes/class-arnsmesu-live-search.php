@@ -579,7 +579,7 @@ final class ARNSMESU_Live_Search {
 			$results[ $count ] = _n( '%d result', '%d results', $count, 'arn-smart-site-utilities-for-elementor' );
 		}
 
-		return array(
+		$config = array(
 			'endpoint' => ARNSMESU_Multilingual::request_url( $endpoint ),
 			'minChars' => $settings['min_chars'],
 			'limit'    => $limit >= self::MIN_LIMIT && $limit <= self::MAX_LIMIT ? $limit : $settings['limit'],
@@ -592,5 +592,7 @@ final class ARNSMESU_Live_Search {
 				'allResults'  => __( 'All results', 'arn-smart-site-utilities-for-elementor' ),
 			),
 		);
+		$filtered = apply_filters( 'arnsmesu/live_search/form_config', $config, $widget_settings );
+		return is_array( $filtered ) ? $filtered : $config;
 	}
 }

@@ -1,0 +1,717 @@
+{
+  "demo": {
+    "id": "portfolio-creative-agency",
+    "site_type": "portfolio-creative",
+    "sub_option": "agency",
+    "title": "Digital agency",
+    "brand": "Tessary Agency",
+    "tagline": "Websites, shops and launches, planned with you and built to last",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Tessary Agency",
+    "email": "hello.tessary@example.com",
+    "phone": "+1 555 0195",
+    "whatsapp": "",
+    "address": {
+      "street": "Floor 2, 455 Corrowan Street",
+      "city": "Austin",
+      "region": "TX",
+      "postal_code": "78701",
+      "country": "US"
+    },
+    "map": {
+      "lat": 30.27,
+      "lng": -97.74,
+      "precision": "city centre, 2 decimals; does not point at a building"
+    },
+    "hours": [
+      {
+        "days": "Mon-Thu",
+        "open": "09:00",
+        "close": "18:00"
+      },
+      {
+        "days": "Fri",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "days": "Sat-Sun",
+        "open": "",
+        "close": ""
+      }
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#B3264F",
+      "accent": "#0F5E6E"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#B3264F",
+      "design_color_secondary": "#1B1A22",
+      "design_color_accent": "#0F5E6E",
+      "design_color_heading": "#1B1A22",
+      "design_color_text": "#3E3D47",
+      "design_color_link": "",
+      "design_color_link_hover": "#1B1A22",
+      "design_color_muted": "#61606B",
+      "design_color_border": "#DEDDE3",
+      "design_color_bg_light": "#F5F4F7",
+      "design_color_bg_dark": "#1B1A22"
+    }
+  },
+  "content_model": {
+    "types": [],
+    "taxonomies": []
+  },
+  "terms": {},
+  "profiles": [],
+  "records": [],
+  "forms": [
+    {
+      "id": "brief",
+      "form_name": "Project inquiry",
+      "heading": "Tell us what you are planning",
+      "description": "We reply with questions or a time for a short call, usually within two working days.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "text",
+          "label": "Organization",
+          "name": "organization",
+          "required": false,
+          "width": "50"
+        },
+        {
+          "type": "text",
+          "label": "Current website, if any",
+          "name": "website",
+          "required": false,
+          "width": "50"
+        },
+        {
+          "type": "radio",
+          "label": "What is it?",
+          "name": "project",
+          "required": true,
+          "options": [
+            "A new website",
+            "An online shop",
+            "A campaign or launch",
+            "An app",
+            "Care for an existing site",
+            "Something else"
+          ]
+        },
+        {
+          "type": "select",
+          "label": "Budget",
+          "name": "budget",
+          "required": false,
+          "width": "50",
+          "options": [
+            "Under $9,000",
+            "$9,000 to $20,000",
+            "Over $20,000",
+            "Not sure yet"
+          ]
+        },
+        {
+          "type": "date",
+          "label": "Ideal launch date",
+          "name": "launch",
+          "required": false,
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "What should it do for you?",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Tessary Agency keeps this message to reply to me, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "success_heading": "Thank you",
+      "success_message": "Hana will reply within two working days.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "example_notice": true
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Tessary Agency",
+            "heading": "Websites, shops and launches, planned with you and built to last",
+            "description": "A small team for strategy, design and WordPress. You always know who is working on your project and what happens next.",
+            "button": "See our work",
+            "second_button": "Plan a project"
+          },
+          "image": "pc-ag-hero"
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "What we do",
+            "items": [
+              {
+                "title": "Websites",
+                "text": "Plan, design and build a website you can update yourself, with pages that load fast and work with a keyboard and a screen reader."
+              },
+              {
+                "title": "Online shops",
+                "text": "WooCommerce shops set up around how you really sell: products, delivery rules, payments and the e-mails your customers get."
+              },
+              {
+                "title": "Campaigns and launches",
+                "text": "A clear message, the pages and posts to carry it and a plan for the weeks around a launch."
+              },
+              {
+                "title": "Apps and web apps",
+                "text": "Small apps for one job done well: a visitor guide, a booking flow, a members' area."
+              },
+              {
+                "title": "Care and support",
+                "text": "Monthly updates, backups and small changes for the sites we build, with a named person to write to."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:portfolio-grid",
+          "texts": {
+            "heading": "Recent projects",
+            "button": "All work",
+            "projects": [
+              {
+                "title": "Booking site for a climbing gym",
+                "text": "A site where climbers book sessions and courses from their phones in under a minute.",
+                "image": "pc-ag-climb-1",
+                "details": "Websites"
+              },
+              {
+                "title": "Online shop rebuild for a tea merchant",
+                "text": "A WooCommerce shop with 80 teas, sample sizes and delivery rules for three regions.",
+                "image": "pc-ag-tea-1",
+                "details": "Online shops"
+              },
+              {
+                "title": "Visitor guide for a botanical garden",
+                "text": "A web app with a map, short audio texts and walking routes, opened from signs in the garden.",
+                "image": "pc-ag-garden-1",
+                "details": "Apps"
+              }
+            ]
+          },
+          "settings": {
+            "columns": 1
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How a project runs",
+            "steps": [
+              {
+                "title": "Discovery",
+                "text": "A workshop to agree goals, users and what success looks like for you."
+              },
+              {
+                "title": "Design",
+                "text": "Page plans and designs, tested with a few real users."
+              },
+              {
+                "title": "Build",
+                "text": "WordPress and WooCommerce, with your content and with keyboard and screen-reader checks."
+              },
+              {
+                "title": "Launch and care",
+                "text": "Training, a month of fixes, then an optional care plan."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "heading": "The team",
+            "members": [
+              {
+                "name": "Hana O.",
+                "role": "Strategy and projects",
+                "photo": "pc-portrait-hana"
+              },
+              {
+                "name": "Marco E.",
+                "role": "Design lead",
+                "photo": "pc-portrait-marco"
+              },
+              {
+                "name": "Sam W.",
+                "role": "Developer",
+                "photo": "pc-portrait-sam"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Planning something?",
+            "description": "Tell us what you are planning and when. We reply with questions or a time for a short call.",
+            "button": "Plan a project"
+          }
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "slug": "work",
+      "title": "Work",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Work",
+            "description": "Websites, shops, campaigns and apps."
+          }
+        },
+        {
+          "free_source": "new:portfolio-grid",
+          "texts": {
+            "projects": [
+              {
+                "title": "Booking site for a climbing gym",
+                "text": "A site where climbers book sessions and courses from their phones in under a minute.",
+                "image": "pc-ag-climb-1",
+                "details": "Websites"
+              },
+              {
+                "title": "Launch campaign for a cycling café",
+                "text": "Posters, a short launch page and a month of posts for the opening of a café on a cycle route.",
+                "image": "pc-ag-cafe-1",
+                "details": "Campaigns"
+              },
+              {
+                "title": "Online shop rebuild for a tea merchant",
+                "text": "A WooCommerce shop with 80 teas, sample sizes and delivery rules for three regions.",
+                "image": "pc-ag-tea-1",
+                "details": "Online shops"
+              },
+              {
+                "title": "Visitor guide for a botanical garden",
+                "text": "A web app with a map, short audio texts and walking routes, opened from signs in the garden.",
+                "image": "pc-ag-garden-1",
+                "details": "Apps"
+              }
+            ]
+          },
+          "settings": {
+            "columns": 1
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Planning something similar?",
+            "button": "Plan a project"
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "A small team, on purpose",
+            "description": "Tessary is three people. We take on a few projects at a time, so each one gets the same people from the first workshop to the day after launch."
+          },
+          "image": "pc-ag-workshop"
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "heading": "The team",
+            "members": [
+              {
+                "name": "Hana O.",
+                "role": "Strategy and projects",
+                "bio": "Hana runs the first workshop of every project and keeps the plan, the budget and the calendar in one place you can see.",
+                "photo": "pc-portrait-hana"
+              },
+              {
+                "name": "Marco E.",
+                "role": "Design lead",
+                "bio": "Marco designs the pages and screens, and tests them with people who will use them before anything is built.",
+                "photo": "pc-portrait-marco"
+              },
+              {
+                "name": "Sam W.",
+                "role": "Developer",
+                "bio": "Sam builds the sites and shops in WordPress and WooCommerce, and writes down how they work for whoever looks after them next.",
+                "photo": "pc-portrait-sam"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "How we work",
+            "items": [
+              "One plan, one calendar and one budget you can see at any time.",
+              "We test with real users before we build.",
+              "Sites that are fast, accessible and easy for you to update."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Planning something?",
+            "button": "Plan a project"
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "slug": "services",
+      "title": "Services",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Services",
+            "description": "What we do and what it usually costs. We send a fixed quote after the discovery call."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "items": [
+              {
+                "title": "Websites",
+                "text": "Plan, design and build a website you can update yourself, with pages that load fast and work with a keyboard and a screen reader.",
+                "button": "See examples"
+              },
+              {
+                "title": "Online shops",
+                "text": "WooCommerce shops set up around how you really sell: products, delivery rules, payments and the e-mails your customers get.",
+                "button": "See examples"
+              },
+              {
+                "title": "Campaigns and launches",
+                "text": "A clear message, the pages and posts to carry it and a plan for the weeks around a launch.",
+                "button": "See examples"
+              },
+              {
+                "title": "Apps and web apps",
+                "text": "Small apps for one job done well: a visitor guide, a booking flow, a members' area.",
+                "button": "See examples"
+              },
+              {
+                "title": "Care and support",
+                "text": "Monthly updates, backups and small changes for the sites we build, with a named person to write to."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "heading": "Starting prices",
+            "description": "Prices in USD. Prices are starting points; your quote is fixed before work begins.",
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "Website",
+                    "text": "Up to 12 page templates, built in WordPress. Discovery workshop Page plan and designs Build, content entry and training A month of fixes after launch",
+                    "details": "From $9,000",
+                    "button": "Ask for a quote"
+                  },
+                  {
+                    "title": "Online shop",
+                    "text": "A WooCommerce shop with your products, delivery rules and payments. Discovery workshop Shop structure and designs Product import and payment set-up Training and a month of fixes after launch",
+                    "details": "From $14,000",
+                    "button": "Ask for a quote"
+                  },
+                  {
+                    "title": "Care plan",
+                    "text": "Updates, backups and up to two hours of small changes a month.",
+                    "details": "$450 a month",
+                    "button": "Ask for a quote"
+                  }
+                ]
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions",
+            "items": [
+              {
+                "q": "Do you build with page builders?",
+                "a": "We build with WordPress and Elementor, so you can edit pages yourself."
+              },
+              {
+                "q": "Can you take over a site someone else built?",
+                "a": "Often yes. We start with a short paid audit of the site."
+              },
+              {
+                "q": "What happens after launch?",
+                "a": "A month of fixes is included. After that, a care plan is optional."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Have a project in mind?",
+            "button": "Plan a project"
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Plan a project",
+            "description": "Tell us what you are planning and when. Hana replies within two working days."
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "brief"
+        }
+      ]
+    },
+    {
+      "key": "privacy",
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "free_source": "new:text-blocks",
+          "texts": {
+            "blocks": [
+              {
+                "heading": "Who we are",
+                "text": "Tessary Agency, [legal name and address]. Contact: hello.tessary@example.com."
+              },
+              {
+                "heading": "What we keep and why",
+                "items": [
+                  "Inquiries and briefs: what you send through the contact form, to reply and to prepare a quote."
+                ]
+              },
+              {
+                "heading": "How long we keep it",
+                "items": [
+                  "Inquiries that do not become a project: [number] months.",
+                  "Bookings, orders and invoices: [number] years, for our accounts."
+                ]
+              },
+              {
+                "heading": "Using our pictures and designs",
+                "text": "You own the final site and its content once the project is paid. We show the work in our portfolio only with your permission. Right-click saving is turned off on some pages to discourage copying; it does not stop screenshots, so please ask before using our images."
+              },
+              {
+                "heading": "Your rights",
+                "text": "You can ask for a copy of your data, ask us to correct it or delete it. Use the request form [link to the WordPress personal data request page] or write to us. We reply within [number] days."
+              },
+              {
+                "heading": "Changes",
+                "text": "Last updated: [date]."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Work",
+        "link": {
+          "page": "work"
+        }
+      },
+      {
+        "label": "Services",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Plan a Project",
+        "link": {
+          "page": "contact"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Websites",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Online Shops",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Care Plans",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Work",
+        "link": {
+          "page": "work"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "page": "privacy"
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "pc-ag-hero",
+      "kind": "hero_wide",
+      "pack_path": "portfolio-creative-agency/pc-ag-hero.webp",
+      "width": 1600,
+      "height": 686
+    },
+    {
+      "id": "pc-ag-climb-1",
+      "kind": "screen",
+      "pack_path": "portfolio-creative-agency/pc-ag-climb-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "pc-ag-cafe-1",
+      "kind": "screen",
+      "pack_path": "portfolio-creative-agency/pc-ag-cafe-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "pc-ag-tea-1",
+      "kind": "screen",
+      "pack_path": "portfolio-creative-agency/pc-ag-tea-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "pc-ag-garden-1",
+      "kind": "screen",
+      "pack_path": "portfolio-creative-agency/pc-ag-garden-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "pc-ag-workshop",
+      "kind": "wide",
+      "pack_path": "portfolio-creative-agency/pc-ag-workshop.webp",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "pc-portrait-hana",
+      "kind": "portrait",
+      "pack_path": "portfolio-creative-agency/pc-portrait-hana.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "pc-portrait-marco",
+      "kind": "portrait",
+      "pack_path": "portfolio-creative-agency/pc-portrait-marco.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "pc-portrait-sam",
+      "kind": "portrait",
+      "pack_path": "portfolio-creative-agency/pc-portrait-sam.webp",
+      "width": 400,
+      "height": 400
+    }
+  ],
+  "user_decisions": [
+    "Example texts (reply times, booking, deposit, delivery and return rules, license terms, commission times) stay. The wizard inserts it as an editable sample with an \"Example: edit before publishing\" notice; sections, forms and products that carry it have \"example_notice\": true. It is not a promise of the product."
+  ]
+}

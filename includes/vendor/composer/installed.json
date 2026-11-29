@@ -1,0 +1,18 @@
+{
+    "packages": [
+        {
+            "name": "bacon/bacon-qr-code",
+            "version": "2.0.8",
+            "license": [
+                "BSD-2-Clause"
+            ]
+        },
+        {
+            "name": "dasprid/enum",
+            "version": "1.0.7",
+            "license": [
+                "BSD-2-Clause"
+            ]
+        }
+    ]
+}

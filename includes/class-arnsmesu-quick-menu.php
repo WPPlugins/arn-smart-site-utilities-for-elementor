@@ -10,7 +10,7 @@ final class ARNSMESU_Quick_Menu {
 
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'register_menus' ), 20 );
-		add_action( 'admin_footer', array( __CLASS__, 'print_new_tab_script' ) );
+		add_action( 'admin_footer', array( __CLASS__, 'enqueue_new_tab_script' ) );
 	}
 
 	/**
@@ -99,8 +99,11 @@ final class ARNSMESU_Quick_Menu {
 		);
 	}
 
-	/** Items marked "open in new tab" get a target="_blank" added client-side, matched by href. */
-	public static function print_new_tab_script() {
+	/**
+	 * admin_footer (before the footer scripts are printed): items marked "open in new tab"
+	 * get a target="_blank" added client-side, matched by href.
+	 */
+	public static function enqueue_new_tab_script() {
 		$hrefs = array();
 		foreach ( self::grouped_items() as $group ) {
 			foreach ( $group['items'] as $item ) {
@@ -110,18 +113,7 @@ final class ARNSMESU_Quick_Menu {
 			}
 		}
 		if ( ! $hrefs ) { return; }
-		?>
-		<script>
-		( function() {
-			var links = <?php echo wp_json_encode( array_values( $hrefs ) ); ?>;
-			links.forEach( function( href ) {
-				document.querySelectorAll( '#adminmenu a[href="' + href.replace( /"/g, '\\"' ) + '"]' ).forEach( function( a ) {
-					a.target = '_blank';
-					a.rel = 'noopener';
-				} );
-			} );
-		}() );
-		</script>
-		<?php
+		wp_enqueue_script( 'arnsmesu-quick-menu', ARNSMESU_URL . 'assets/js/quick-menu.js', array(), ARNSMESU_VERSION, true );
+		wp_add_inline_script( 'arnsmesu-quick-menu', 'window.arnsmesuQuickMenuNewTab = ' . wp_json_encode( array_values( $hrefs ) ) . ';', 'before' );
 	}
 }

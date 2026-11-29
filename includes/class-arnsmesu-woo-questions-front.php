@@ -340,7 +340,7 @@ final class ARNSMESU_Woo_Questions_Front {
 	 */
 	public static function started_token( $time ) {
 		$time = (int) $time;
-		return $time . '-' . substr( hash_hmac( 'sha256', 'arnsmesu-question-started|' . $time, wp_salt( 'nonce' ) ), 0, 16 );
+		return $time . '-' . substr( ARNSMESU_Site_Key::hash( 'question-started', (string) $time ), 0, 16 );
 	}
 
 	/**
@@ -460,7 +460,7 @@ final class ARNSMESU_Woo_Questions_Front {
 	 */
 	private static function rate_ok() {
 		$address = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$hash    = substr( hash_hmac( 'sha256', ARNSMESU_Forms::rate_network( $address ), wp_salt( 'nonce' ) ), 0, 32 );
+		$hash    = substr( ARNSMESU_Site_Key::hash( 'question-address', ARNSMESU_Forms::rate_network( $address ) ), 0, 32 );
 		$key     = 'arnsmesu_qa_rate_' . $hash;
 		$lock    = 'arnsmesu_qa_rate_lock_' . $hash;
 		if ( ! ARNSMESU_Admin::wait_row_lock( $lock, 30 ) ) {

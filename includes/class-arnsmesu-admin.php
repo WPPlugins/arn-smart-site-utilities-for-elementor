@@ -24,6 +24,49 @@ final class ARNSMESU_Admin {
 	const UNINSTALL_OPTION_KEY = 'arnsmesu_delete_data_on_uninstall';
 
 	/**
+	 * Modules of the 4.0.0 site types, each in its own folder includes/<key>/: settings key => main class.
+	 * The same keys and folder files as ARNMRTVNDX_Settings::SITE_MODULES of ARN Smart Vendix:
+	 * - class-files.php returns its class map (class => file under includes/, inside its own folder);
+	 * - the main class has default_settings() and boot( $settings ), called on every request from
+	 *   ARNSMESU_Plugin::init_conditional_modules(); boot() asks ARNSMESU_Pro_Handover::handles( <key> )
+	 *   itself (the key is a handover area too) and, with the module off, registers only what must stay;
+	 *   optional register_widgets( $widgets_manager ) and widget_count() for its Elementor widgets;
+	 * - the class <main class>_Admin has sanitize( $raw, $previous ) (the submitted value of its key or
+	 *   null when the save did not carry it, and the stored value) and tab_label() (its tab under
+	 *   Smart Features, "smart-features-<key>");
+	 * - views/panel.php draws that tab's panel (ARNSMESU_Tool_UI::panel_open( 'smart-features-<key>', ... ));
+	 * - uninstall-list.php lists its jobs (stopped on deactivation too) and what uninstall removes.
+	 * A module whose folder is missing is left out everywhere.
+	 * In stage order: 4.0.0-b listings, -c bookings, -e events, donations, memberships and education,
+	 * -f dining, -g commerce.
+	 */
+	const SITE_MODULES = array(
+		'listings'    => 'ARNSMESU_Listings',
+		'bookings'    => 'ARNSMESU_Bookings',
+		'events'      => 'ARNSMESU_Events',
+		'donations'   => 'ARNSMESU_Donations',
+		'memberships' => 'ARNSMESU_Memberships',
+		'education'   => 'ARNSMESU_Education',
+		'dining'      => 'ARNSMESU_Dining',
+		'commerce'    => 'ARNSMESU_Commerce',
+	);
+
+	/**
+	 * Shared folders under includes/ that are not site-type modules but bring their classes the same way
+	 * (includes/<folder>/class-files.php, class => file under includes/<folder>/): the demo installer of
+	 * the setup wizard, which the site types share (4.0.0-b), and the QR tickets, scanner and entry log
+	 * (gate, 4.0.0-e). A folder has no settings key and no tab; its uninstall-list.php (same format as a
+	 * module's) is read on deactivation (its jobs) and on uninstall. A missing folder adds nothing.
+	 */
+	const CLASS_FOLDERS = array( 'setup-demo', 'gate' );
+
+	/** @var array|null The site-type modules found in this copy (see site_modules()). */
+	private static $site_modules = null;
+
+	/** @var array|null The class map of those modules (see site_module_class_files()). */
+	private static $site_module_files = null;
+
+	/**
 	 * Initialize admin hooks.
 	 *
 	 * @return void
@@ -400,6 +443,12 @@ final class ARNSMESU_Admin {
 				'default' => array(),
 				'module'  => 'ARNSMESU_Woo_Questions',
 			),
+			// Invoices & Tracking (4.0.0): a key of this edition only.
+			'woo_order_tools'                         => array(
+				'type'    => 'custom',
+				'default' => array(),
+				'module'  => 'ARNSMESU_Woo_Order_Tools',
+			),
 			'default_meta_title'                    => array( 'type' => 'text', 'default' => '' ),
 			'default_meta_description'                => array( 'type' => 'textarea', 'default' => '' ),
 			'default_robots'                          => array( 'type' => 'text', 'default' => 'index,follow' ),
@@ -462,7 +511,106 @@ final class ARNSMESU_Admin {
 				'default' => array(),
 				'module'  => 'ARNSMESU_Push',
 			),
+		) + self::site_module_schema();
+	}
+
+	/**
+	 * The settings rows of the site-type modules in this copy: one "custom" key each (scope
+	 * "smart_features"), its defaults from the module's main class.
+	 *
+	 * @return array<string,array>
+	 */
+	private static function site_module_schema() {
+		$rows = array();
+		foreach ( self::site_modules() as $key => $module_class ) {
+			$rows[ $key ] = array(
+				'type'    => 'custom',
+				'default' => array(),
+				'module'  => $module_class,
+			);
+		}
+		return $rows;
+	}
+
+	/**
+	 * The site-type modules (SITE_MODULES) whose folder is in this copy of the plugin.
+	 *
+	 * @return array<string,string> Settings key => main class.
+	 */
+	public static function site_modules() {
+		if ( null === self::$site_modules ) {
+			self::$site_modules = array();
+			foreach ( self::SITE_MODULES as $key => $module_class ) {
+				if ( is_file( __DIR__ . '/' . $key . '/class-files.php' ) ) {
+					self::$site_modules[ $key ] = $module_class;
+				}
+			}
+		}
+		return self::$site_modules;
+	}
+
+	/**
+	 * The shared class folders (CLASS_FOLDERS) in this copy.
+	 *
+	 * @return string[]
+	 */
+	public static function class_folders() {
+		return array_values(
+			array_filter(
+				self::CLASS_FOLDERS,
+				static function ( $folder ) {
+					return is_file( __DIR__ . '/' . $folder . '/class-files.php' );
+				}
+			)
 		);
+	}
+
+	/**
+	 * Autoloader of the classes of the site-type modules and of the shared class folders (registered by
+	 * the main plugin file while one is in this copy). Their class maps are read once per request; a
+	 * row that points outside its folder is left out.
+	 *
+	 * @param string $class_name Requested class or trait.
+	 * @return void
+	 */
+	public static function autoload_site_module( $class_name ) {
+		if ( 0 !== strpos( $class_name, 'ARNSMESU_' ) ) {
+			return;
+		}
+		if ( null === self::$site_module_files ) {
+			self::$site_module_files = array();
+			foreach ( array_merge( array_keys( self::site_modules() ), self::class_folders() ) as $key ) {
+				$files = include __DIR__ . '/' . $key . '/class-files.php';
+				foreach ( is_array( $files ) ? $files : array() as $module_class => $file ) {
+					if ( is_string( $module_class ) && 0 === strpos( $module_class, 'ARNSMESU_' ) && is_string( $file ) && 1 === preg_match( '#^' . $key . '/[a-z0-9\-/]+\.php$#', $file ) ) {
+						self::$site_module_files[ $module_class ] = $file;
+					}
+				}
+			}
+		}
+		if ( isset( self::$site_module_files[ $class_name ] ) ) {
+			require_once __DIR__ . '/' . self::$site_module_files[ $class_name ];
+		}
+	}
+
+	/**
+	 * The jobs of the site-type modules and of the shared class folders in this copy (the "cron" list
+	 * of their uninstall-list.php), stopped on deactivation and on uninstall.
+	 *
+	 * @return string[]
+	 */
+	public static function site_module_jobs() {
+		$jobs = array();
+		foreach ( array_merge( array_keys( self::site_modules() ), self::class_folders() ) as $key ) {
+			$list_file = __DIR__ . '/' . $key . '/uninstall-list.php';
+			$list      = is_file( $list_file ) ? include $list_file : array();
+			foreach ( isset( $list['cron'] ) && is_array( $list['cron'] ) ? $list['cron'] : array() as $hook ) {
+				if ( is_string( $hook ) && 1 === preg_match( '/^(?:arnsmesu|arnvx)_[a-z0-9_]+$/', $hook ) ) {
+					$jobs[] = $hook;
+				}
+			}
+		}
+		return $jobs;
 	}
 
 	/**

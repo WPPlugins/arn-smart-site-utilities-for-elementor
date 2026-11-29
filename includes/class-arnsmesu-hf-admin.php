@@ -59,7 +59,8 @@ final class ARNSMESU_HF_Admin {
 		// phpcs:enable
 		if ( $id ) {
 			$post = get_post( $id );
-			if ( ! $post || ARNSMESU_HF::POST_TYPE !== $post->post_type ) {
+			// A layout in the Trash is not edited (saving it would publish it): its address shows the list.
+			if ( ! $post || ARNSMESU_HF::POST_TYPE !== $post->post_type || 'trash' === $post->post_status ) {
 				return null;
 			}
 			$type  = ARNSMESU_HF::type( $id );
@@ -144,6 +145,8 @@ final class ARNSMESU_HF_Admin {
 			),
 			'mobileHidden' => ARNSMESU_HF_Model::MOBILE_HIDDEN,
 			'menus'      => $menus,
+			// Appearance → Menus, for the link under the menu field (VDX-P-273).
+			'menusUrl'   => admin_url( 'nav-menus.php' ),
 			'locations'  => $locations,
 			'ruleChoices' => ARNSMESU_HF_Rules::choices(),
 			// Names of the pages and terms the rules name (post:<ID>, term:<ID>): rule => label, context, missing.
@@ -201,6 +204,9 @@ final class ARNSMESU_HF_Admin {
 				'drag'         => __( 'Drag to move', 'arn-smart-site-utilities-for-elementor' ),
 				'custom'       => __( 'Custom', 'arn-smart-site-utilities-for-elementor' ),
 				'previewPage'  => __( 'Preview page', 'arn-smart-site-utilities-for-elementor' ),
+				'editMenu'     => __( 'Edit this menu', 'arn-smart-site-utilities-for-elementor' ),
+				'manageMenus'  => __( 'Manage menu locations', 'arn-smart-site-utilities-for-elementor' ),
+				'newTab'       => __( '(opens in a new tab)', 'arn-smart-site-utilities-for-elementor' ),
 			),
 		);
 		if ( $languages ) {
@@ -376,8 +382,11 @@ final class ARNSMESU_HF_Admin {
 	}
 
 	private static function render_list() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only notice after a redirect.
-		$done = isset( $_GET['done'] ) ? sanitize_key( wp_unslash( $_GET['done'] ) ) : '';
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only notice and view after a redirect.
+		$done  = isset( $_GET['done'] ) ? sanitize_key( wp_unslash( $_GET['done'] ) ) : '';
+		$trash = isset( $_GET['arnsmesu_status'] ) && 'trash' === sanitize_key( wp_unslash( $_GET['arnsmesu_status'] ) );
+		// phpcs:enable
+		$in_trash = count( ARNSMESU_HF::layouts( '', 'trash' ) );
 		?>
 		<div class="wrap arnsmesu-hf-list">
 			<h1><?php esc_html_e( 'Header & Footer', 'arn-smart-site-utilities-for-elementor' ); ?></h1>
@@ -385,24 +394,53 @@ final class ARNSMESU_HF_Admin {
 			<?php if ( current_theme_supports( 'vendix-header-footer' ) ) : ?>
 				<p class="description"><?php esc_html_e( 'Vendix theme: a plain checkout (Customizer → Vendix → Store) keeps the theme\'s plain header and footer there, unless a layout is set for "WooCommerce: Checkout" or for the checkout page. While the theme draws no header and footer of its own ("Draw the theme header and footer" off), a layout of a broad rule shows there in a plain form: the header with its logo, the footer with its copyright line.', 'arn-smart-site-utilities-for-elementor' ); ?></p>
 			<?php endif; ?>
-			<?php if ( 'deleted' === $done ) : ?>
-				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Deleted.', 'arn-smart-site-utilities-for-elementor' ); ?></p></div>
+			<?php if ( 'trashed' === $done ) : ?>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Moved to the Trash. You can restore it from the Trash.', 'arn-smart-site-utilities-for-elementor' ); ?></p></div>
+			<?php elseif ( 'restored' === $done ) : ?>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Restored as a draft. Publish it again to show it on the site.', 'arn-smart-site-utilities-for-elementor' ); ?></p></div>
+			<?php elseif ( 'deleted' === $done ) : ?>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Deleted permanently.', 'arn-smart-site-utilities-for-elementor' ); ?></p></div>
 			<?php elseif ( 'duplicated' === $done ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Duplicated as a draft.', 'arn-smart-site-utilities-for-elementor' ); ?></p></div>
 			<?php endif; ?>
 			<?php self::conflict_notice(); ?>
+			<?php if ( $trash || $in_trash ) : ?>
+				<?php // The Trash view (VDX-P-231 #5): deleted layouts, also those Undo setup moved there, can be restored or deleted for good. ?>
+				<ul class="subsubsub">
+					<li>
+						<a href="<?php echo esc_url( ARNSMESU_HF::list_url() ); ?>"<?php echo $trash ? '' : ' class="current" aria-current="page"'; ?>><?php esc_html_e( 'All', 'arn-smart-site-utilities-for-elementor' ); ?></a> |
+					</li>
+					<li>
+						<a href="<?php echo esc_url( add_query_arg( 'arnsmesu_status', 'trash', ARNSMESU_HF::list_url() ) ); ?>"<?php echo $trash ? ' class="current" aria-current="page"' : ''; ?>><?php esc_html_e( 'Trash', 'arn-smart-site-utilities-for-elementor' ); ?> <span class="count">(<?php echo esc_html( number_format_i18n( $in_trash ) ); ?>)</span></a>
+					</li>
+				</ul>
+				<div class="clear"></div>
+			<?php endif; ?>
 			<?php foreach ( array( 'header' => __( 'Headers', 'arn-smart-site-utilities-for-elementor' ), 'footer' => __( 'Footers', 'arn-smart-site-utilities-for-elementor' ) ) as $type => $label ) : ?>
 				<div class="arnsmesu-hf-list__head">
 					<h2><?php echo esc_html( $label ); ?></h2>
-					<a class="button button-primary" href="<?php echo esc_url( add_query_arg( 'new', $type, ARNSMESU_HF::list_url() ) ); ?>"><?php echo 'footer' === $type ? esc_html__( 'Add footer', 'arn-smart-site-utilities-for-elementor' ) : esc_html__( 'Add header', 'arn-smart-site-utilities-for-elementor' ); ?></a>
+					<?php if ( ! $trash ) : ?>
+						<a class="button button-primary" href="<?php echo esc_url( add_query_arg( 'new', $type, ARNSMESU_HF::list_url() ) ); ?>"><?php echo 'footer' === $type ? esc_html__( 'Add footer', 'arn-smart-site-utilities-for-elementor' ) : esc_html__( 'Add header', 'arn-smart-site-utilities-for-elementor' ); ?></a>
+					<?php endif; ?>
 				</div>
-				<?php self::render_table( $type ); ?>
+				<?php self::render_table( $type, $trash ); ?>
 			<?php endforeach; ?>
 		</div>
 		<?php
 	}
 
-	private static function render_table( $type ) {
+	/**
+	 * The layouts of a type: published and drafts with their actions, or in the
+	 * Trash view those in the Trash with Restore (as a draft) and Delete permanently.
+	 *
+	 * @param string $type  header or footer.
+	 * @param bool   $trash Whether the Trash view is shown.
+	 */
+	private static function render_table( $type, $trash = false ) {
+		if ( $trash ) {
+			self::render_trash_table( $type );
+			return;
+		}
 		$posts = ARNSMESU_HF::layouts( $type );
 		if ( ! $posts ) {
 			echo '<p class="arnsmesu-hf-list__empty">' . esc_html__( 'None yet. Until one is published, the theme shows its own.', 'arn-smart-site-utilities-for-elementor' ) . '</p>';
@@ -430,7 +468,38 @@ final class ARNSMESU_HF_Admin {
 					<td class="arnsmesu-hf-list__actions">
 						<a href="<?php echo esc_url( ARNSMESU_HF::edit_url( $post->ID ) ); ?>"><?php esc_html_e( 'Edit', 'arn-smart-site-utilities-for-elementor' ); ?></a>
 						· <a href="<?php echo esc_url( self::action_url( 'duplicate', $post->ID ) ); ?>"><?php esc_html_e( 'Duplicate', 'arn-smart-site-utilities-for-elementor' ); ?></a>
-						· <a class="arnsmesu-hf-list__delete" href="<?php echo esc_url( self::action_url( 'delete', $post->ID ) ); ?>" onclick="return window.confirm('<?php echo esc_js( __( 'Delete this layout? It goes to the trash.', 'arn-smart-site-utilities-for-elementor' ) ); ?>');"><?php esc_html_e( 'Delete', 'arn-smart-site-utilities-for-elementor' ); ?></a>
+						· <a class="arnsmesu-hf-list__delete" href="<?php echo esc_url( self::action_url( 'trash', $post->ID ) ); ?>" onclick="return window.confirm('<?php echo esc_js( __( 'Move this layout to the Trash? You can restore it from the Trash.', 'arn-smart-site-utilities-for-elementor' ) ); ?>');"><?php esc_html_e( 'Move to Trash', 'arn-smart-site-utilities-for-elementor' ); ?></a>
+					</td>
+				</tr>
+			<?php endforeach; ?>
+			</tbody>
+		</table>
+		<?php
+	}
+
+	/**
+	 * The layouts of a type in the Trash: Restore brings one back as a draft (it
+	 * shows again once it is published), Delete permanently removes it.
+	 *
+	 * @param string $type header or footer.
+	 */
+	private static function render_trash_table( $type ) {
+		$posts = ARNSMESU_HF::layouts( $type, 'trash' );
+		if ( ! $posts ) {
+			echo '<p class="arnsmesu-hf-list__empty">' . esc_html__( 'The Trash is empty.', 'arn-smart-site-utilities-for-elementor' ) . '</p>';
+			return;
+		}
+		?>
+		<table class="widefat striped arnsmesu-hf-list__table">
+			<thead><tr><th><?php esc_html_e( 'Name', 'arn-smart-site-utilities-for-elementor' ); ?></th><th><?php esc_html_e( 'Moved to the Trash', 'arn-smart-site-utilities-for-elementor' ); ?></th><th></th></tr></thead>
+			<tbody>
+			<?php foreach ( $posts as $post ) : ?>
+				<tr>
+					<td><strong><?php echo esc_html( '' !== $post->post_title ? $post->post_title : __( '(no title)', 'arn-smart-site-utilities-for-elementor' ) ); ?></strong></td>
+					<td><?php echo esc_html( get_the_modified_date( '', $post ) ); ?></td>
+					<td class="arnsmesu-hf-list__actions">
+						<a href="<?php echo esc_url( self::action_url( 'restore', $post->ID ) ); ?>"><?php esc_html_e( 'Restore', 'arn-smart-site-utilities-for-elementor' ); ?></a>
+						· <a class="arnsmesu-hf-list__delete" href="<?php echo esc_url( self::action_url( 'delete', $post->ID ) ); ?>" onclick="return window.confirm('<?php echo esc_js( __( 'Delete this layout permanently? This cannot be undone.', 'arn-smart-site-utilities-for-elementor' ) ); ?>');"><?php esc_html_e( 'Delete permanently', 'arn-smart-site-utilities-for-elementor' ); ?></a>
 					</td>
 				</tr>
 			<?php endforeach; ?>
@@ -463,7 +532,11 @@ final class ARNSMESU_HF_Admin {
 		return wp_nonce_url( admin_url( 'admin-post.php?action=arnsmesu_hf_action&do=' . $action . '&layout=' . (int) $post_id ), 'arnsmesu_hf_' . $action . '_' . (int) $post_id );
 	}
 
-	/** Duplicate and delete from the list. */
+	/**
+	 * Duplicate and move to the Trash from the list; restore (as a draft) and
+	 * delete permanently from the Trash view. The front-end index follows the
+	 * status change (ARNSMESU_HF::status_changed()).
+	 */
 	public static function list_action() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Checked below with check_admin_referer().
 		$action  = isset( $_GET['do'] ) ? sanitize_key( wp_unslash( $_GET['do'] ) ) : '';
@@ -474,13 +547,26 @@ final class ARNSMESU_HF_Admin {
 		if ( ! self::allowed() || ! $post || ARNSMESU_HF::POST_TYPE !== $post->post_type ) {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'arn-smart-site-utilities-for-elementor' ), 403 );
 		}
-		if ( 'delete' === $action ) {
+		$trash_view = add_query_arg( 'arnsmesu_status', 'trash', ARNSMESU_HF::list_url() );
+		if ( 'trash' === $action ) {
 			wp_trash_post( $post_id );
 			// Pages cached with a published layout would keep showing it (as after ajax_save()).
 			if ( 'publish' === $post->post_status && class_exists( 'ARNSMESU_Search_Replace' ) ) {
 				ARNSMESU_Search_Replace::purge_page_caches();
 			}
-			wp_safe_redirect( add_query_arg( 'done', 'deleted', ARNSMESU_HF::list_url() ) );
+			wp_safe_redirect( add_query_arg( 'done', 'trashed', ARNSMESU_HF::list_url() ) );
+			exit;
+		}
+		// WordPress brings a post back from the Trash as a draft: the layout shows again once it is published.
+		if ( 'restore' === $action && 'trash' === $post->post_status ) {
+			wp_untrash_post( $post_id );
+			wp_safe_redirect( add_query_arg( 'done', 'restored', $trash_view ) );
+			exit;
+		}
+		// Only a layout in the Trash is deleted for good, as in the lists of WordPress.
+		if ( 'delete' === $action && 'trash' === $post->post_status ) {
+			wp_delete_post( $post_id, true );
+			wp_safe_redirect( add_query_arg( 'done', 'deleted', $trash_view ) );
 			exit;
 		}
 		if ( 'duplicate' === $action && ARNSMESU_HF::model( $post_id ) ) {
@@ -779,7 +865,8 @@ final class ARNSMESU_HF_Admin {
 		$was_published = false;
 		if ( $post_id ) {
 			$post = get_post( $post_id );
-			if ( ! $post || ARNSMESU_HF::POST_TYPE !== $post->post_type ) {
+			// A layout moved to the Trash meanwhile is not saved (it would come back published).
+			if ( ! $post || ARNSMESU_HF::POST_TYPE !== $post->post_type || 'trash' === $post->post_status ) {
 				wp_send_json_error( array( 'message' => __( 'This layout no longer exists.', 'arn-smart-site-utilities-for-elementor' ) ), 404 );
 			}
 			$type          = ARNSMESU_HF::type( $post_id );

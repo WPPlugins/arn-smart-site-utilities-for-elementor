@@ -87,6 +87,7 @@ ARNSMESU_Woo_Order_Limits::render_panel();
 ARNSMESU_Woo_Discount_Rules::render_panel();
 ARNSMESU_Woo_Zones::render_panel();
 ARNSMESU_Woo_Order_Edit::render_panel();
+ARNSMESU_Woo_Order_Tools::render_panel();
 ARNSMESU_Woo_Product_Shipping::render_panel();
 ARNSMESU_Shop_Interest::render_panel();
 ARNSMESU_Woo_Questions::render_panel();

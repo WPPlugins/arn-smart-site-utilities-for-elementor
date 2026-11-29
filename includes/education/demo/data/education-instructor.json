@@ -1,0 +1,441 @@
+{
+  "demo": {
+    "id": "education-instructor",
+    "title": "Education — Independent instructor",
+    "site_type": "education",
+    "site_type_label": "Education",
+    "sub_option": "instructor",
+    "sub_option_label": "Independent instructor (a teacher with their own courses and workshops)",
+    "stage": "4.0.0-e",
+    "items": [
+      "VDX-NEW-16",
+      "VDX-P-225",
+      "VDX-P-241"
+    ],
+    "edition": "free",
+    "levels": {
+      "simple": "the whole data (made from the Pro data's free tier)"
+    },
+    "brand": "Clara Whitfield Watercolour",
+    "tagline": "Watercolour courses and weekend workshops with Clara Whitfield",
+    "site_description": "Clara Whitfield teaches watercolour painting to adults in small groups, in her studio and online.",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Clara Whitfield Watercolour",
+    "email": "clara.whitfield@example.com",
+    "phone": "+1 555 0119",
+    "address": {
+      "street": "6 Millbrook Yard",
+      "city": "Santa Fe",
+      "region": "NM",
+      "postal_code": "87501",
+      "country": "US"
+    },
+    "hours": []
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#2a5f7d",
+      "accent": "#e8a3a1"
+    },
+    "font_pair": "playfair",
+    "design_tokens": {
+      "design_color_primary": "#2a5f7d",
+      "design_color_secondary": "#1c4257",
+      "design_color_accent": "#e8a3a1",
+      "design_color_heading": "#18212a",
+      "design_color_text": "#303842",
+      "design_color_link": "#2a5f7d",
+      "design_color_link_hover": "#1c4257",
+      "design_color_muted": "#5b636c",
+      "design_color_border": "#e0e5ea",
+      "design_color_bg_light": "#f7f8fa",
+      "design_color_bg_dark": "#161d24"
+    }
+  },
+  "module_terms": {
+    "arnsmesu_course_subject": [
+      {
+        "slug": "watercolour",
+        "name": "Watercolour"
+      }
+    ],
+    "arnsmesu_course_level": [
+      {
+        "slug": "beginner",
+        "name": "Beginner"
+      },
+      {
+        "slug": "improver",
+        "name": "Improver"
+      }
+    ],
+    "arnsmesu_course_format": [
+      {
+        "slug": "studio",
+        "name": "In the studio"
+      },
+      {
+        "slug": "online",
+        "name": "Online"
+      }
+    ]
+  },
+  "instructors": [
+    {
+      "id": "ed-i-clara",
+      "title": "Clara Whitfield",
+      "slug": "clara-whitfield",
+      "image": "ed-i-portrait-clara",
+      "job_title": "Watercolour painter and teacher",
+      "expertise": "Watercolour landscapes, botanical painting",
+      "content": "I paint landscapes and plants in watercolour and have taught adults for years, first at a community college and now in my own studio. My courses are small, so I can sit with each of you at your table."
+    }
+  ],
+  "courses": [
+    {
+      "id": "ed-i-basics",
+      "title": "Watercolour Basics",
+      "slug": "watercolour-basics",
+      "image": "ed-i-basics",
+      "excerpt": "Five evenings in the studio for complete beginners: washes, colour mixing and a first landscape.",
+      "content": "We start with brushes, paper and how water moves on the page, then mix colours, paint skies and finish with a small landscape of your own.\n\nPaper, paints and brushes are provided for the course; you take home a list of what to buy if you want to go on.",
+      "terms": {
+        "arnsmesu_course_subject": [
+          "watercolour"
+        ],
+        "arnsmesu_course_level": [
+          "beginner"
+        ],
+        "arnsmesu_course_format": [
+          "studio"
+        ]
+      },
+      "duration": "5 evenings",
+      "language": "English",
+      "location": "Clara's studio, 6 Millbrook Yard",
+      "price": 210,
+      "age_min": 18,
+      "instructors": [
+        "ed-i-clara"
+      ],
+      "intakes": [
+        {
+          "label": "Tuesday evenings",
+          "start_days": 16,
+          "end_days": 44,
+          "schedule": "Tuesdays, 18:30–20:30"
+        }
+      ]
+    },
+    {
+      "id": "ed-i-online-weekend",
+      "title": "Online Weekend: Painting Flowers",
+      "slug": "online-weekend-painting-flowers",
+      "image": "ed-i-flowers",
+      "excerpt": "Two online mornings painting flowers from life, for beginners and improvers.",
+      "content": "Two mornings on a video call: I paint with you step by step, then you paint while I answer questions and look at your work on camera.\n\nYou get the list of materials when you book.",
+      "terms": {
+        "arnsmesu_course_subject": [
+          "watercolour"
+        ],
+        "arnsmesu_course_level": [
+          "beginner"
+        ],
+        "arnsmesu_course_format": [
+          "online"
+        ]
+      },
+      "duration": "2 mornings",
+      "language": "English",
+      "location": "Online (video call)",
+      "price": 85,
+      "age_min": 16,
+      "instructors": [
+        "ed-i-clara"
+      ],
+      "intakes": [
+        {
+          "label": "Weekend",
+          "start_days": 25,
+          "end_days": 26,
+          "schedule": "Saturday and Sunday, 10:00–12:30 (online)"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "ed-i-contact",
+      "template": "contact",
+      "form_name": "Contact Clara Whitfield",
+      "placement": "Contact page",
+      "heading": "Write to me",
+      "description": "Questions about a course or a private lesson: I answer within two days.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Your message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Clara Whitfield keeps my message to answer it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "success_heading": "Thank you",
+      "success_message": "I will answer within two days.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "no",
+      "example_notice": true
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Clara Whitfield · Watercolour",
+            "heading": "Learn watercolour in a small group, in my studio or online",
+            "description": "Courses for beginners and improvers, with no more than eight people. Book your place online.",
+            "button": "Courses",
+            "second_button": "About me"
+          },
+          "links": {
+            "button": {
+              "page": "courses"
+            },
+            "second_button": {
+              "page": "about"
+            }
+          },
+          "image": "ed-i-hero"
+        },
+        {
+          "free_source": "new:ed-catalog",
+          "texts": {
+            "heading": "Next courses",
+            "description": "Dates, times and places left."
+          },
+          "settings": {
+            "limit": 3,
+            "filters": false
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Rather have a private lesson?",
+            "description": "Write to me with what you would like to paint and when you are free.",
+            "button": "Contact"
+          },
+          "links": {
+            "button": {
+              "page": "contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "courses",
+      "slug": "my-courses",
+      "title": "Courses",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Courses",
+            "description": "In the studio and online. Every course shows its dates and the places left."
+          },
+          "settings": {
+            "breadcrumbs": true
+          }
+        },
+        {
+          "free_source": "new:ed-catalog",
+          "settings": {
+            "limit": 12,
+            "filters": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About me",
+      "sections": [
+        {
+          "free_source": "new:ed-instructors",
+          "texts": {
+            "heading": "About me"
+          },
+          "settings": {
+            "limit": 1
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "The studio",
+            "description": "A bright room in an old mill yard with six painting tables, north light and plenty of water. Paper, paints and brushes are there for every course.",
+            "items": [
+              "Six places at the tables",
+              "Step-free entrance from the yard",
+              "Tea and coffee in the break"
+            ],
+            "button": "Courses"
+          },
+          "links": {
+            "button": {
+              "page": "courses"
+            }
+          },
+          "image": "ed-i-studio"
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Contact",
+            "description": "The studio is in Millbrook Yard; parking in the yard on course days."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "ed-i-contact"
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Courses",
+        "link": {
+          "page": "courses"
+        }
+      },
+      {
+        "label": "About me",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Book a course",
+        "link": {
+          "page": "courses"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Courses",
+        "link": {
+          "page": "courses"
+        }
+      },
+      {
+        "label": "About me",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "ed-i-hero",
+      "kind": "hero",
+      "use": "Home hero (LCP)",
+      "alt": "A watercolour landscape in progress with brushes and a palette beside it",
+      "lcp": true
+    },
+    {
+      "id": "ed-i-studio",
+      "kind": "wide",
+      "use": "About page",
+      "alt": "A bright studio with painting tables by a large window",
+      "lcp": false
+    },
+    {
+      "id": "ed-i-basics",
+      "kind": "card",
+      "use": "Course: Watercolour Basics (featured image)",
+      "alt": "Colour swatches and washes on a sheet of watercolour paper",
+      "lcp": false
+    },
+    {
+      "id": "ed-i-flowers",
+      "kind": "card",
+      "use": "Course: Online Weekend: Painting Flowers (featured image)",
+      "alt": "A painted study of poppies next to a small vase of flowers",
+      "lcp": false
+    },
+    {
+      "id": "ed-i-portrait-clara",
+      "kind": "portrait",
+      "use": "Instructor: Clara Whitfield (About page)",
+      "alt": "Portrait of Clara Whitfield in her studio",
+      "lcp": false
+    }
+  ],
+  "user_decisions": [
+    "Example texts, dates, prices and policies stay editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (user decision 2026-11-23 for b, applied to every stage).",
+    "No testimonials, stats, logos or ratings; no sample enrollment is made (b decision, applied to every stage).",
+    "Demo images are not part of the plugin; they come with the demo media pack (user decision 2026-11-23 10:1x)."
+  ]
+}

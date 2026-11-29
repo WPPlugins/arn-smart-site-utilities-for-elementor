@@ -3,7 +3,7 @@
  * Plugin Name: ARN Smart AI-Powered Site Utilities for Elementor
  * Plugin URI: https://arnsmart.com/vendix/
  * Description: Essential Elementor site utilities, centralized company data, SEO visibility tools and AI-assisted media workflows.
- * Version: 3.1.1
+ * Version: 4.0.0
  * Author: ARN Smart
  * Author URI: https://arnsmart.com/
  * Text Domain: arn-smart-site-utilities-for-elementor
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ARNSMESU_VERSION', '3.1.1' );
+define( 'ARNSMESU_VERSION', '4.0.0' );
 define( 'ARNSMESU_FILE', __FILE__ );
 define( 'ARNSMESU_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ARNSMESU_URL', plugin_dir_url( __FILE__ ) );
@@ -35,7 +35,28 @@ function arnsmesu_load_textdomain() {
 }
 add_action( 'init', 'arnsmesu_load_textdomain', 0 );
 
+/**
+ * Tells WooCommerce that the plugin works with its order tables (HPOS) and with
+ * the Cart and Checkout blocks: it reads and writes orders only through the
+ * WooCommerce order API and extends the blocks through the Store API.
+ * WooCommerce asks before the plugins finish loading.
+ */
+function arnsmesu_declare_woocommerce_compatibility() {
+	if ( ! class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+		return;
+	}
+	\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', ARNSMESU_FILE, true );
+	\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', ARNSMESU_FILE, true );
+}
+add_action( 'before_woocommerce_init', 'arnsmesu_declare_woocommerce_compatibility' );
+
 require_once ARNSMESU_PATH . 'includes/class-arnsmesu-admin.php';
+// The classes of the site-type modules and of the shared class folders come from their own folders
+// (ARNSMESU_Admin::SITE_MODULES, ARNSMESU_Admin::CLASS_FOLDERS).
+if ( ARNSMESU_Admin::site_modules() || ARNSMESU_Admin::class_folders() ) {
+	spl_autoload_register( array( 'ARNSMESU_Admin', 'autoload_site_module' ) );
+}
+require_once ARNSMESU_PATH . 'includes/class-arnsmesu-site-key.php';
 // ARN Free AI: the AI connection shared by ARN Free plugins (Settings → ARN Free AI); the highest bundled copy runs.
 require_once ARNSMESU_PATH . 'includes/arn-free-ai/loader.php';
 
@@ -60,6 +81,12 @@ final class ARNSMESU_Plugin {
 			'class-arnsmesu-media-transaction.php',
 			'class-arnsmesu-media-intelligence.php',
 			'class-arnsmesu-frontend.php',
+			// The width and height of the images the widgets print (4.0.0); it hooks nothing while it loads.
+			'class-arnsmesu-image-loading.php',
+			// The first image of an ARN Hero Slider that opens the page (4.0.0); it hooks nothing while it loads.
+			'class-arnsmesu-hero-preload.php',
+			// QR codes of the plugin's pages (4.0.0); it hooks nothing, and its bundled encoder (includes/vendor) loads only with the first QR code.
+			'class-arnsmesu-qr-code.php',
 			'class-arnsmesu-meta.php',
 			'class-arnsmesu-structured-data.php',
 			'class-arnsmesu-breadcrumb-trail.php',
@@ -84,6 +111,8 @@ final class ARNSMESU_Plugin {
 			'class-arnsmesu-woo-order-edit.php',
 			'class-arnsmesu-woo-product-shipping.php',
 			'class-arnsmesu-woo-questions.php',
+			// Invoices & Tracking (4.0.0): settings and boot; its invoice and tracking parts load with init() (ARNSMESU_Woo_Order_Tools::load()).
+			'class-arnsmesu-woo-order-tools.php',
 			'class-arnsmesu-shop-interest.php',
 			'class-arnsmesu-tool-ui.php',
 			'class-arnsmesu-admin-notes.php',
@@ -100,14 +129,19 @@ final class ARNSMESU_Plugin {
 			'class-arnsmesu-push.php',
 			// Live results of ARN Header Search (VDX-F-067): its REST route; the script and style load with the widget.
 			'class-arnsmesu-live-search.php',
+			// The site types of the setup wizard (VDX-F-072 a): the theme asks for the kept variant on every page.
+			'class-arnsmesu-setup-wizard-types.php',
+			// Single-price sale (4.0.0): registry and boot; the cart, order and carrier files load only while it runs (ARNSMESU_Payments::autoload()).
+			'class-arnsmesu-payments.php',
 		);
-		// Search & Replace, the Header & Footer screens, the setup wizard and the move of the old AI settings only answer wp-admin requests (screens, admin-ajax, admin-post).
+		// Search & Replace, the Header & Footer screens, the setup wizard, the Starter Sections and the move of the old AI settings only answer wp-admin requests (screens, admin-ajax, admin-post).
 		if ( is_admin() ) {
 			$files[] = 'class-arnsmesu-replace-engine.php';
 			$files[] = 'class-arnsmesu-search-replace.php';
 			$files[] = 'class-arnsmesu-hf-admin.php';
 			$files[] = 'class-arnsmesu-condition-picker.php';
 			$files[] = 'class-arnsmesu-setup-wizard.php';
+			$files[] = 'class-arnsmesu-starter-sections.php';
 			$files[] = 'class-arnsmesu-ai-migration.php';
 		}
 
@@ -125,6 +159,11 @@ final class ARNSMESU_Plugin {
 	 */
 	public static function init() {
 		self::load_runtime_files();
+		// Private uploads: keep the self-test off visitor requests.
+		if ( is_admin() || wp_doing_cron() ) {
+			require_once ARNSMESU_PATH . 'includes/class-arnsmesu-protected-files-check.php';
+			ARNSMESU_Protected_Files_Check::init();
+		}
 		ARNSMESU_Admin::init();
 		ARNSMESU_Frontend::init();
 
@@ -149,14 +188,50 @@ final class ARNSMESU_Plugin {
 				ARNSMESU_Condition_Picker::register_routes();
 			}
 		);
+		// Page caches keep a REST answer of the plugin only as its own Cache-Control allows: LiteSpeed Cache does not
+		// read that header (PZ-WK-48). The class loads with a served REST answer.
+		add_filter(
+			'rest_pre_serve_request',
+			static function ( $served, $result, $request ) {
+				require_once ARNSMESU_PATH . 'includes/class-arnsmesu-rest-page-cache.php';
+				return ARNSMESU_Rest_Page_Cache::serve( $served, $result, $request );
+			},
+			10,
+			3
+		);
 		if ( is_admin() ) {
 			ARNSMESU_HF_Admin::init();
 			// ARN Utilities → Setup; its engine loads only for its own requests.
 			ARNSMESU_Setup_Wizard::init();
+			// ARN Utilities → Starter Sections: the wizard's sections as Elementor templates (VDX-F-092).
+			ARNSMESU_Starter_Sections::init();
 		}
+		// Undo setup keeps what the site owner saved of the setup's posts: the editor, Elementor and the block editor
+		// (REST) save in requests of their own.
+		add_action( 'post_updated', array( __CLASS__, 'setup_post_saved' ), 10, 3 );
+		add_action( 'attachment_updated', array( __CLASS__, 'setup_post_saved' ), 10, 3 );
 
 		add_action( 'elementor/elements/categories_registered', array( __CLASS__, 'register_elementor_category' ) );
 		add_action( 'elementor/widgets/register', array( __CLASS__, 'register_elementor_widgets' ) );
+	}
+
+	/**
+	 * post_updated and attachment_updated: a signed-in user's save of a post the setup made
+	 * (ARNSMESU_Setup_Wizard_Apply::owner_saved()); the setup's engine file loads only then.
+	 *
+	 * @param int     $post_id     Post ID.
+	 * @param WP_Post $post_after  The post as saved.
+	 * @param WP_Post $post_before The post before.
+	 * @return void
+	 */
+	public static function setup_post_saved( $post_id, $post_after, $post_before ) {
+		if ( get_current_user_id() < 1 ) {
+			return;
+		}
+		if ( ! class_exists( 'ARNSMESU_Setup_Wizard_Apply', false ) ) {
+			require_once ARNSMESU_PATH . 'includes/class-arnsmesu-setup-wizard-apply.php';
+		}
+		ARNSMESU_Setup_Wizard_Apply::owner_saved( $post_id, $post_after, $post_before );
 	}
 
 	/**
@@ -174,6 +249,7 @@ final class ARNSMESU_Plugin {
 	public static function register_ai() {
 		$args = array(
 			'label'        => 'ARN Smart Site Utilities for Elementor',
+			'abilities_namespace' => 'arnsmesu',
 			'version'      => ARNSMESU_VERSION,
 			'features'     => array(
 				'media' => __( 'Media suggestions', 'arn-smart-site-utilities-for-elementor' ),
@@ -215,6 +291,11 @@ final class ARNSMESU_Plugin {
 			ARNSMESU_Content_Analyzer::init();
 			ARNSMESU_Social_Preview::init();
 		}
+		// The first image of an ARN Hero Slider that opens an Elementor page: the high priority and its preload
+		// for each device; ARN Smart Vendix does it for the slider while it draws this plugin's widgets.
+		if ( ! ARNSMESU_Pro_Handover::handles( 'widgets' ) ) {
+			add_action( 'template_redirect', array( 'ARNSMESU_Hero_Preload', 'prepare' ), 30 );
+		}
 		// While ARN Smart Vendix runs the company data, the tools, the WooCommerce tools or
 		// Media Intelligence with the settings it copied from this plugin, this plugin starts
 		// none of that part, so nothing runs twice.
@@ -241,6 +322,18 @@ final class ARNSMESU_Plugin {
 		ARNSMESU_Forms::init();
 		// Push Notifications (VDX-F-056): off by default; while ARN Smart Vendix runs them ("push"), init() starts nothing.
 		ARNSMESU_Push::init();
+		// Site-type modules (ARNSMESU_Admin::SITE_MODULES): each boot() reads its own settings and asks the handover
+		// for its own key; with the module off it registers only what must stay (its personal data tools, its post statuses).
+		foreach ( ARNSMESU_Admin::site_modules() as $site_module_class ) {
+			$site_module_class::boot( $settings );
+		}
+		// The Vendix theme marks the variant of the site type the setup kept (vt-variant-<variant>). ARN Smart Vendix 4.0.0
+		// answers after this (priority 10) with the variant it kept and passes this one on while it kept none; a Vendix 3.x,
+		// or a Vendix whose licence is not active, does not answer, so the variant is never left without an answer.
+		add_filter( 'vendix_theme/site_variant', array( 'ARNSMESU_Setup_Wizard_Types', 'theme_site_variant' ), 5 );
+		// Single-price sale (4.0.0): no switch; init() starts it only with WooCommerce active and while ARN Smart Vendix
+		// does not run its own ("payments"), and then adds nothing until a feature registers a kind or a carrier exists.
+		ARNSMESU_Payments::init();
 		if ( ! empty( $settings['media_intelligence_enabled'] ) && ! ARNSMESU_Pro_Handover::handles( 'media' ) ) {
 			ARNSMESU_Media_Intelligence::init();
 		}
@@ -262,6 +355,13 @@ final class ARNSMESU_Plugin {
 			ARNSMESU_Woo_Discount_Rules::init();
 			// Pricing Zones (VDX-D-04) checks its switch, WooCommerce and the handover itself.
 			ARNSMESU_Woo_Zones::init();
+			// Zero total guard (PZ-CC-03): while Quantity Discounts or Pricing Zones changes prices, the classic checkout and
+			// the Store API refuse a cart these price changes take from a positive amount to zero.
+			$quantity_discounts = ARNSMESU_Woo_Discount_Rules::settings();
+			if ( class_exists( 'WooCommerce', false ) && ( ! empty( $quantity_discounts['_active'] ) || ARNSMESU_Woo_Zones::configured() ) ) {
+				require_once ARNSMESU_PATH . 'includes/class-arnsmesu-woo-zero-total.php';
+				ARNSMESU_Woo_Zero_Total::init();
+			}
 			$order_edit = isset( $settings['woo_order_edit'] ) ? (array) $settings['woo_order_edit'] : array();
 			if ( ! empty( $order_edit['_active'] ) && class_exists( 'WooCommerce', false ) ) {
 				ARNSMESU_Woo_Order_Edit::init();
@@ -281,6 +381,9 @@ final class ARNSMESU_Plugin {
 				add_filter( 'woocommerce_kses_notice_allowed_tags', array( 'ARNSMESU_Text_Support', 'notice_allowed_tags' ) );
 			}
 		}
+		// Invoices & Tracking (4.0.0) checks WooCommerce and its own handover area ("order_tools") itself: ARN Smart Vendix
+		// takes it over apart from the other WooCommerce tools, once it reads its invoices and shipments.
+		ARNSMESU_Woo_Order_Tools::init();
 		// News: the reads and the corrections of posts while the News Widgets switch is on and ARN Smart Vendix does not run its newspaper module.
 		if ( ARNSMESU_News::enabled() && ! ARNSMESU_Pro_Handover::handles( 'news' ) ) {
 			ARNSMESU_News::init();
@@ -324,6 +427,8 @@ final class ARNSMESU_Plugin {
 		'class-arnsmesu-elementor-rating-badge.php',
 		'class-arnsmesu-elementor-announcement-bar.php',
 		'class-arnsmesu-elementor-release-notes.php',
+		'class-arnsmesu-elementor-app-buttons.php',
+		'class-arnsmesu-elementor-plan-comparison.php',
 	);
 
 	/**
@@ -334,6 +439,7 @@ final class ARNSMESU_Plugin {
 	const ELEMENTOR_WIDGETS = array(
 		'ARNSMESU_Elementor_Advanced_Heading',
 		'ARNSMESU_Elementor_Announcement_Bar',
+		'ARNSMESU_Elementor_App_Buttons',
 		'ARNSMESU_Elementor_Breadcrumbs',
 		'ARNSMESU_Elementor_Business_Hours',
 		'ARNSMESU_Elementor_Button',
@@ -352,6 +458,7 @@ final class ARNSMESU_Plugin {
 		'ARNSMESU_Elementor_Navigation_Menu',
 		'ARNSMESU_Elementor_Header_Search',
 		'ARNSMESU_Elementor_Header_Tools',
+		'ARNSMESU_Elementor_Plan_Comparison',
 		'ARNSMESU_Elementor_Pricing_Table',
 		'ARNSMESU_Elementor_Process_Timeline',
 		'ARNSMESU_Elementor_Rating_Badge',
@@ -364,12 +471,27 @@ final class ARNSMESU_Plugin {
 	);
 
 	/**
+	 * The widgets of ELEMENTOR_WIDGETS that came with 4.0.0. They go with the
+	 * handover area "widgets_400", the others with "widgets": an older ARN Smart
+	 * Vendix names only "widgets" and has no copy of them, so they stay here until
+	 * Vendix names "widgets_400" too. A later stage that adds a widget lists it here.
+	 */
+	const ELEMENTOR_WIDGETS_400 = array(
+		'ARNSMESU_Elementor_App_Buttons',
+		'ARNSMESU_Elementor_Plan_Comparison',
+	);
+
+	/**
 	 * Register Elementor widgets only when Elementor is active, and only while ARN
-	 * Smart Vendix does not draw them itself (ARNSMESU_Pro_Handover). The news
-	 * widgets need their switch (ARNSMESU_News); Vendix draws them only while its
-	 * newspaper module runs ("news"), so they can stay here when it takes the others.
+	 * Smart Vendix does not draw them itself (ARNSMESU_Pro_Handover): the widgets of
+	 * 4.0.0 while it does not name "widgets_400", the others while it does not name
+	 * "widgets". The news widgets need their switch (ARNSMESU_News); Vendix draws
+	 * them only while its newspaper module runs ("news"), so they can stay here when
+	 * it takes the others.
 	 * The ARN Form widget comes with the forms module (ARNSMESU_Forms), which Vendix
 	 * takes over on its own ("forms"); its file loads through the module's autoload.
+	 * ARN Checkout Steps comes with Invoices & Tracking: with WooCommerce, while Vendix
+	 * does not name "order_tools" (ARNSMESU_Woo_Order_Tools::registers_widget()).
 	 *
 	 * @param \Elementor\Widgets_Manager $widgets_manager Widgets manager.
 	 * @return void
@@ -378,16 +500,29 @@ final class ARNSMESU_Plugin {
 		if ( ! did_action( 'elementor/loaded' ) ) {
 			return;
 		}
-		$base  = ! ARNSMESU_Pro_Handover::handles( 'widgets' );
-		$news  = ARNSMESU_News::enabled() && ! ARNSMESU_Pro_Handover::handles( 'news' );
-		$forms = ! ARNSMESU_Pro_Handover::handles( 'forms' );
-		if ( ! $base && ! $news && ! $forms ) {
+		$base     = ! ARNSMESU_Pro_Handover::handles( 'widgets' );
+		$base_400 = ! ARNSMESU_Pro_Handover::handles( 'widgets_400' );
+		$news     = ARNSMESU_News::enabled() && ! ARNSMESU_Pro_Handover::handles( 'news' );
+		$forms    = ! ARNSMESU_Pro_Handover::handles( 'forms' );
+		$steps    = ARNSMESU_Woo_Order_Tools::registers_widget();
+		// Site-type modules with widgets register them themselves (ARNSMESU_Admin::SITE_MODULES).
+		$site_modules = array_filter(
+			ARNSMESU_Admin::site_modules(),
+			static function ( $site_module_class ) {
+				return method_exists( $site_module_class, 'register_widgets' );
+			}
+		);
+		if ( ! $base && ! $base_400 && ! $news && ! $forms && ! $steps && ! $site_modules ) {
 			return;
 		}
 
-		$files = $base ? self::ELEMENTOR_WIDGET_FILES : array( 'class-arnsmesu-elementor-widget-base.php' );
+		// The widgets of 4.0.0 build on the widget files of the others (the corporate base).
+		$files = $base || $base_400 ? self::ELEMENTOR_WIDGET_FILES : array( 'class-arnsmesu-elementor-widget-base.php' );
 		if ( $news ) {
 			$files = array_merge( $files, ARNSMESU_News::FILES );
+		}
+		if ( $steps ) {
+			$files[] = 'class-arnsmesu-elementor-checkout-steps.php';
 		}
 		foreach ( $files as $file ) {
 			require_once ARNSMESU_PATH . 'includes/' . $file;
@@ -395,13 +530,23 @@ final class ARNSMESU_Plugin {
 		// The ARN Form widget's class loads through the module's autoload, registered only while the module runs.
 		$forms = $forms && class_exists( 'ARNSMESU_Forms_Widget' );
 
+		$own = array();
+		foreach ( self::ELEMENTOR_WIDGETS as $class ) {
+			if ( in_array( $class, self::ELEMENTOR_WIDGETS_400, true ) ? $base_400 : $base ) {
+				$own[] = $class;
+			}
+		}
 		$classes = array_merge(
-			$base ? self::ELEMENTOR_WIDGETS : array(),
+			$own,
 			$news ? ARNSMESU_News::WIDGETS : array(),
-			$forms ? array( 'ARNSMESU_Forms_Widget' ) : array()
+			$forms ? array( 'ARNSMESU_Forms_Widget' ) : array(),
+			$steps ? array( 'ARNSMESU_Elementor_Checkout_Steps' ) : array()
 		);
 		foreach ( $classes as $class ) {
 			$widgets_manager->register( new $class() );
+		}
+		foreach ( $site_modules as $site_module_class ) {
+			$site_module_class::register_widgets( $widgets_manager );
 		}
 	}
 
@@ -409,7 +554,9 @@ final class ARNSMESU_Plugin {
 	 * Number of Elementor widgets register_elementor_widgets() registers in this
 	 * request, without loading Elementor or a widget class (the dashboard). 0
 	 * without Elementor; with ARN Smart Vendix drawing them, the same widgets.
-	 * The news widgets count while their switch is on; the ARN Form widget always.
+	 * The news widgets count while their switch is on; the ARN Form widget always;
+	 * ARN Checkout Steps with WooCommerce; a site-type module's widgets as its
+	 * widget_count() says.
 	 *
 	 * @return int
 	 */
@@ -418,7 +565,13 @@ final class ARNSMESU_Plugin {
 			return 0;
 		}
 
-		return count( self::ELEMENTOR_WIDGETS ) + 1 + ( ARNSMESU_News::enabled() ? count( ARNSMESU_News::WIDGETS ) : 0 );
+		$count = count( self::ELEMENTOR_WIDGETS ) + 1 + ( ARNSMESU_News::enabled() ? count( ARNSMESU_News::WIDGETS ) : 0 ) + ( class_exists( 'WooCommerce', false ) ? 1 : 0 );
+		foreach ( ARNSMESU_Admin::site_modules() as $site_module_class ) {
+			if ( method_exists( $site_module_class, 'widget_count' ) ) {
+				$count += (int) $site_module_class::widget_count();
+			}
+		}
+		return $count;
 	}
 }
 
@@ -447,6 +600,10 @@ function arnsmesu_deactivate_plugin() {
 		foreach ( $hooks['arnsmesu_media_auto_alt'] as $event ) {
 			wp_unschedule_event( (int) $timestamp, 'arnsmesu_media_auto_alt', (array) ( $event['args'] ?? array() ) );
 		}
+	}
+	// The jobs of the site-type modules and of the shared class folders (ARNSMESU_Admin::SITE_MODULES, CLASS_FOLDERS).
+	foreach ( ARNSMESU_Admin::site_module_jobs() as $site_module_job ) {
+		wp_clear_scheduled_hook( $site_module_job );
 	}
 }
 register_deactivation_hook( ARNSMESU_FILE, 'arnsmesu_deactivate_plugin' );

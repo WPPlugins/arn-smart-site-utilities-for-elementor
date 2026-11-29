@@ -22,6 +22,107 @@ final class ARNSMESU_Setup_Wizard_Plugins {
 		'woocommerce' => 'WooCommerce',
 	);
 
+	/** Least PHP memory the demo content is tested with (256 MB, WordPress's own limit for wp-admin). */
+	const MIN_MEMORY = 268435456;
+
+	/** Least time a request may run, in seconds: below it a long Apply step may stop half way. */
+	const MIN_TIME = 60;
+
+	/** Oldest Elementor the setup's pages are built for (its containers). */
+	const MIN_ELEMENTOR = '3.16.0';
+
+	/** Oldest WooCommerce the store features are built for. */
+	const MIN_WOOCOMMERCE = '8.0.0';
+
+	/**
+	 * What the server and the plugins bring for an apply (PZ-TF-02), for the "Before you
+	 * apply" box: id => label, the value found, status (ok or warn) and the note of a
+	 * warning. Only warnings, never a stop: the Plugins step already needs Elementor and the
+	 * plugins of the site type. The memory limit is this request's (Apply raises its own to
+	 * WordPress's wp-admin limit too); WooCommerce has a row only for a site type that needs
+	 * it, ZIP only when the server cannot open the demo image packs.
+	 *
+	 * @param string $type    Site type.
+	 * @param string $variant Variant ('' for the type itself).
+	 * @return array<string,array{label:string,value:string,status:string,note:string}>
+	 */
+	public static function system_check( $type, $variant = '' ) {
+		$memory  = wp_convert_hr_to_bytes( (string) ini_get( 'memory_limit' ) );
+		$time    = (int) ini_get( 'max_execution_time' );
+		$uploads = wp_upload_dir( null, false );
+		$rows    = array(
+			'php'    => self::check_row( __( 'PHP', 'arn-smart-site-utilities-for-elementor' ), PHP_VERSION, true, '' ),
+			'memory' => self::check_row(
+				__( 'Memory limit', 'arn-smart-site-utilities-for-elementor' ),
+				$memory < 0 ? __( 'No limit', 'arn-smart-site-utilities-for-elementor' ) : size_format( $memory ),
+				$memory < 0 || $memory >= self::MIN_MEMORY,
+				/* translators: %s: memory size, for example "256 MB". */
+				sprintf( __( 'Below %s a large demo may stop half way. Ask your host for more memory, or apply again: nothing is added twice.', 'arn-smart-site-utilities-for-elementor' ), size_format( self::MIN_MEMORY ) )
+			),
+			'time'   => self::check_row(
+				__( 'Time limit of a request', 'arn-smart-site-utilities-for-elementor' ),
+				/* translators: %d: seconds. */
+				$time > 0 ? sprintf( _n( '%d second', '%d seconds', $time, 'arn-smart-site-utilities-for-elementor' ), $time ) : __( 'No limit', 'arn-smart-site-utilities-for-elementor' ),
+				$time <= 0 || $time >= self::MIN_TIME,
+				/* translators: %d: seconds. */
+				sprintf( __( 'Below %d seconds a long step may stop half way; the setup then tries it again.', 'arn-smart-site-utilities-for-elementor' ), self::MIN_TIME )
+			),
+		);
+		$elementor = defined( 'ELEMENTOR_VERSION' ) ? (string) ELEMENTOR_VERSION : '';
+		$rows['elementor'] = self::check_row(
+			'Elementor',
+			'' !== $elementor ? $elementor : __( 'Not active', 'arn-smart-site-utilities-for-elementor' ),
+			'' !== $elementor && version_compare( $elementor, self::MIN_ELEMENTOR, '>=' ),
+			/* translators: %s: version number. */
+			sprintf( __( 'The pages are built for Elementor %s or later: update Elementor first.', 'arn-smart-site-utilities-for-elementor' ), self::MIN_ELEMENTOR )
+		);
+		if ( isset( ARNSMESU_Setup_Wizard_Profiles::required_plugins( $type, $variant )['woocommerce'] ) ) {
+			$woocommerce         = defined( 'WC_VERSION' ) ? (string) WC_VERSION : '';
+			$rows['woocommerce'] = self::check_row(
+				'WooCommerce',
+				'' !== $woocommerce ? $woocommerce : __( 'Not active', 'arn-smart-site-utilities-for-elementor' ),
+				'' !== $woocommerce && version_compare( $woocommerce, self::MIN_WOOCOMMERCE, '>=' ),
+				/* translators: %s: version number. */
+				sprintf( __( 'The store features are built for WooCommerce %s or later: update WooCommerce first.', 'arn-smart-site-utilities-for-elementor' ), self::MIN_WOOCOMMERCE )
+			);
+		}
+		$writable        = empty( $uploads['error'] ) && wp_is_writable( $uploads['basedir'] );
+		$rows['uploads'] = self::check_row(
+			__( 'Uploads folder', 'arn-smart-site-utilities-for-elementor' ),
+			$writable ? __( 'Writable', 'arn-smart-site-utilities-for-elementor' ) : __( 'Not writable', 'arn-smart-site-utilities-for-elementor' ),
+			$writable,
+			__( 'Images cannot be added: the demo shows placeholders and the logo stays as it is.', 'arn-smart-site-utilities-for-elementor' )
+		);
+		if ( ! class_exists( 'ZipArchive' ) ) {
+			$rows['zip'] = self::check_row(
+				__( 'ZIP files', 'arn-smart-site-utilities-for-elementor' ),
+				__( 'Not supported', 'arn-smart-site-utilities-for-elementor' ),
+				false,
+				__( 'The server cannot open a demo image pack: the demo keeps its placeholders.', 'arn-smart-site-utilities-for-elementor' )
+			);
+		}
+
+		return $rows;
+	}
+
+	/**
+	 * One row of system_check().
+	 *
+	 * @param string $label Label.
+	 * @param string $value The value found.
+	 * @param bool   $ok    Whether it is enough.
+	 * @param string $note  What a warning means (left out when it is enough).
+	 * @return array{label:string,value:string,status:string,note:string}
+	 */
+	private static function check_row( $label, $value, $ok, $note ) {
+		return array(
+			'label'  => (string) $label,
+			'value'  => (string) $value,
+			'status' => $ok ? 'ok' : 'warn',
+			'note'   => $ok ? '' : (string) $note,
+		);
+	}
+
 	/**
 	 * Whether a plugin is active, installed but inactive, or not installed.
 	 *

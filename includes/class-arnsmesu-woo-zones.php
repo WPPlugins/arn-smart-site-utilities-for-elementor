@@ -29,7 +29,9 @@
  * (selector, refresh of cached pages, the note, the order's zone) are in
  * class-arnsmesu-woo-zones-front.php, the panel in -admin.php; both load only
  * where they are used (load()). Quantity Discounts takes its base price from
- * base_price(), so its tiers start from the zone's price.
+ * base_price(), so its tiers start from the zone's price. The checkout refuses a
+ * cart that the zone prices take to 0 (ARNSMESU_Woo_Zero_Total, PZ-CC-03);
+ * saving a zone that takes the cheapest product to 0 shows a warning.
  *
  * @package ARN_Smart_Elementor_Site_Utilities
  */
@@ -99,8 +101,10 @@ final class ARNSMESU_Woo_Zones {
 	 * takes the ID of a removed one (last_id). Without WooCommerce the countries
 	 * cannot be checked, so the saved zones stay as they are. After a save the
 	 * settings screen warns of a country left out of a zone because an earlier
-	 * zone has it, and of a named zone left without a country of its own (not
-	 * saved); a row without a name is a removed zone and needs no warning.
+	 * zone has it, of a named zone left without a country of its own (not
+	 * saved), and, while the zones are on, of a zone whose price change and
+	 * rounding take the cheapest product to 0 (warn_zero_zones()); a row without
+	 * a name is a removed zone and needs no warning.
 	 *
 	 * @param mixed $raw Submitted or saved settings of the key ("zones" in them).
 	 * @return array
@@ -189,6 +193,10 @@ final class ARNSMESU_Woo_Zones {
 
 		$clean['last_id'] = $highest;
 
+		if ( $clean['enabled'] ) {
+			self::warn_zero_zones( $clean['list'] );
+		}
+
 		return array(
 			'zones' => $clean,
 		);
@@ -207,6 +215,69 @@ final class ARNSMESU_Woo_Zones {
 			++$count;
 			add_settings_error( ARNSMESU_Admin::OPTION_KEY, 'arnsmesu_zones_' . $count, esc_html( $text ), 'warning' );
 		}
+	}
+
+	/**
+	 * After a save of the panel, a warning for each zone whose price change and
+	 * rounding take the cheapest product of the store to 0: the checkout refuses a
+	 * cart that the zone prices take to 0 (ARNSMESU_Woo_Zero_Total, PZ-CC-03). A
+	 * zone price never falls as the store price rises, so the cheapest product is
+	 * the first to reach 0. Once per zone in a request (WordPress may sanitize a
+	 * save twice).
+	 *
+	 * @param array[] $zones Cleaned zones.
+	 */
+	private static function warn_zero_zones( array $zones ) {
+		static $warned = array();
+
+		if ( ! $zones || ! function_exists( 'add_settings_error' ) ) {
+			return;
+		}
+
+		$cheapest = self::cheapest_product();
+		if ( ! $cheapest ) {
+			return;
+		}
+
+		$product = wc_get_product( $cheapest['id'] );
+		$name    = $product instanceof WC_Product ? wp_strip_all_tags( $product->get_name() ) : '#' . $cheapest['id'];
+
+		foreach ( $zones as $zone ) {
+			if ( isset( $warned[ $zone['id'] ] ) || 0.0 !== (float) self::adjust( $cheapest['price'], $zone ) ) {
+				continue;
+			}
+
+			$warned[ $zone['id'] ] = true;
+			/* translators: 1: Zone name. 2: Product name. */
+			self::warn( sprintf( __( 'In the zone %1$s, the price change and rounding take the price of %2$s to 0, and maybe of other cheap products too. The checkout refuses a cart that the zone prices take to 0.', 'arn-smart-site-utilities-for-elementor' ), $zone['name'], $name ) );
+		}
+	}
+
+	/**
+	 * The cheapest published product priced above zero (store prices), from
+	 * WooCommerce's product lookup table: a variable product counts with its
+	 * cheapest variation.
+	 *
+	 * @return array{id:int,price:float}|null
+	 */
+	private static function cheapest_product() {
+		global $wpdb;
+
+		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One read when the zones are saved; WooCommerce has no API for the lowest price of the store.
+			$wpdb->prepare(
+				'SELECT l.product_id, l.min_price FROM %i l INNER JOIN %i p ON p.ID = l.product_id WHERE p.post_type = %s AND p.post_status = %s AND l.min_price > 0 ORDER BY l.min_price ASC, l.product_id ASC LIMIT 1',
+				$wpdb->prefix . 'wc_product_meta_lookup',
+				$wpdb->posts,
+				'product',
+				'publish'
+			),
+			ARRAY_A
+		);
+
+		return $row ? array(
+			'id'    => (int) $row['product_id'],
+			'price' => (float) $row['min_price'],
+		) : null;
 	}
 
 	/**

@@ -352,7 +352,36 @@
 		if ( type === 'location' && cfg.locationMenus ) {
 			wrap.appendChild( locationMenus( control ) );
 		}
+		if ( type === 'menu' ) {
+			wrap.appendChild( menuLink( control ) );
+		}
 		return wrap;
+	}
+
+	/**
+	 * Under the menu field: the chosen menu on Appearance → Menus, or the menu
+	 * locations while the field shows the menu of the main location (0). A new tab,
+	 * so the layout being edited stays open.
+	 */
+	function menuLink( select ) {
+		var box = el( 'p', 'description' );
+		var link = el( 'a' );
+		var text = el( 'span' );
+		link.target = '_blank';
+		link.rel = 'noopener';
+		link.appendChild( text );
+		link.appendChild( el( 'span', 'screen-reader-text', ' ' + t.newTab ) );
+		box.appendChild( link );
+
+		function draw() {
+			var menu = Number( select.value );
+			link.href = cfg.menusUrl + ( menu ? '?action=edit&menu=' + menu : '?action=locations' );
+			text.textContent = menu ? t.editMenu : t.manageMenus;
+		}
+
+		select.addEventListener( 'change', draw );
+		draw();
+		return box;
 	}
 
 	/**

@@ -1,0 +1,956 @@
+{
+  "demo": {
+    "id": "healthcare-clinic",
+    "site_type": "healthcare",
+    "sub_option": "clinic",
+    "title": "Healthcare — Clinic",
+    "brand": "Fernlow Clinic",
+    "tagline": "Family and specialist care under one roof",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Fernlow Clinic",
+    "email": "fernlow.reception@example.com",
+    "phone": "+1 555 0172",
+    "phones": [
+      {
+        "label": "Reception and appointments",
+        "number": "+1 555 0172"
+      }
+    ],
+    "emails": [
+      {
+        "label": "Reception",
+        "address": "fernlow.reception@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "415 Thornbury Street, Suite 2",
+      "city": "Madison",
+      "region": "WI",
+      "postal_code": "53703",
+      "country": "US"
+    },
+    "map": {
+      "lat": 43.07,
+      "lng": -89.4,
+      "precision": "city centre, 2 decimals; does not point at a building",
+      "embed": false,
+      "directions_link": true
+    },
+    "hours": [
+      {
+        "days": "Mon-Thu",
+        "open": "08:00",
+        "close": "19:00"
+      },
+      {
+        "days": "Fri",
+        "open": "08:00",
+        "close": "17:00"
+      },
+      {
+        "days": "Sat",
+        "open": "09:00",
+        "close": "13:00"
+      },
+      {
+        "days": "Sun",
+        "open": "",
+        "close": ""
+      }
+    ],
+    "hours_extra": [],
+    "getting_here": [
+      "The clinic is on the ground and first floors of the building, with the entrance on Thornbury Street.",
+      "A small number of parking spaces are behind the building; street parking is nearby.",
+      "Local buses stop a short walk away. Check your local timetable."
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#0e6672",
+      "accent": "#e0a63a"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#0e6672",
+      "design_color_secondary": "#0b3a4a",
+      "design_color_accent": "#e0a63a",
+      "design_color_heading": "#10242c",
+      "design_color_text": "#33454d",
+      "design_color_link": "#0e6672",
+      "design_color_link_hover": "#0b3a4a",
+      "design_color_muted": "#56666d",
+      "design_color_border": "#d6e2e5",
+      "design_color_bg_light": "#f1f6f7",
+      "design_color_bg_dark": "#0b2a33"
+    }
+  },
+  "content_model": {
+    "types": [],
+    "taxonomies": []
+  },
+  "terms": {},
+  "profiles": [],
+  "records": [],
+  "forms": [
+    {
+      "id": "hc-contact",
+      "form_name": "General enquiry",
+      "heading": "Send us a message",
+      "description": "For general questions only, such as opening hours, parking or paperwork. Please do not send medical questions or symptoms through this form. To book, use the appointment page or call us.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "width": "100",
+          "options": [
+            "Opening hours and directions",
+            "Appointments and paperwork",
+            "Feedback",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that my details are stored to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Thank you",
+      "success_message": "We usually reply within our opening hours. For anything urgent, please call us.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "new:widget-arnsmesu-announcement-bar",
+          "texts": {
+            "text": "In an emergency, call your local emergency number now. The clinic does not treat emergencies."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Fernlow Clinic",
+            "heading": "Family and specialist care under one roof",
+            "description": "Family doctors, children's health, women's health, a skin clinic and physiotherapy in one place on Thornbury Street. Book online or call reception on +1 555 0172.",
+            "button": "Book an appointment",
+            "second_button": "Meet our team"
+          },
+          "image": "hc-hero-clinic"
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "What we offer",
+            "items": [
+              {
+                "title": "Family medicine",
+                "text": "New patient visits, check-ups and everyday care for adults and children.",
+                "button": "Family medicine"
+              },
+              {
+                "title": "Children and women's health",
+                "text": "Well-child visits, vaccination visits and women's health consultations.",
+                "button": "Children's health"
+              },
+              {
+                "title": "Skin clinic and physiotherapy",
+                "text": "Skin checks, physiotherapy assessments and follow-up sessions.",
+                "button": "All services"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "heading": "Our clinics",
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "Family Medicine",
+                    "text": "Everyday care for adults and children: new patient visits, check-ups and follow-up appointments."
+                  },
+                  {
+                    "title": "Skin Clinic",
+                    "text": "Appointments for skin, hair and nail concerns, including skin checks."
+                  },
+                  {
+                    "title": "Children's Health",
+                    "text": "Check-ups, vaccination visits and appointments for babies, children and teenagers."
+                  },
+                  {
+                    "title": "Physiotherapy",
+                    "text": "Assessment and exercise-based sessions for movement and recovery."
+                  },
+                  {
+                    "title": "Women's Health",
+                    "text": "Consultations and planned check-ups for women at every stage of life."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "heading": "Meet the people who will see you",
+            "description": "The family doctors, specialists and physiotherapist who work at Fernlow Clinic.",
+            "button": "Our team",
+            "members": [
+              {
+                "name": "Dr. Ingrid Tallow",
+                "role": "Physician, Skin Clinic",
+                "photo": "hc-portrait-tallow"
+              },
+              {
+                "name": "Dr. Lena Brightwater",
+                "role": "Physician, Women's Health",
+                "photo": "hc-portrait-brightwater"
+              },
+              {
+                "name": "Dr. Omar Fennick",
+                "role": "Family Physician",
+                "photo": "hc-portrait-fennick"
+              },
+              {
+                "name": "Dr. Samuel Achterberg",
+                "role": "Physician, Children's Health",
+                "photo": "hc-portrait-achterberg"
+              },
+              {
+                "name": "Jonas Merrifield",
+                "role": "Physiotherapist",
+                "photo": "hc-portrait-merrifield"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "Book in three steps",
+            "steps": [
+              {
+                "title": "Choose a service",
+                "text": "Tell us what the visit is for. You do not need to describe symptoms."
+              },
+              {
+                "title": "Pick a time",
+                "text": "Only free times are shown."
+              },
+              {
+                "title": "Check your email",
+                "text": "Your confirmation has the date, time and address."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Opening hours",
+            "button": "Directions and parking"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Registering with a family doctor?",
+            "description": "Book a new patient visit. It is longer than a usual appointment, so there is time to get to know you.",
+            "badge": "New patients welcome",
+            "button": "Book a new patient visit"
+          }
+        }
+      ]
+    },
+    {
+      "key": "departments",
+      "slug": "departments",
+      "title": "Our clinics",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Our clinics",
+            "description": "All our clinics are in one building on Thornbury Street, on the ground and first floors."
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "Family Medicine",
+                    "text": "Everyday care for adults and children: new patient visits, check-ups and follow-up appointments."
+                  },
+                  {
+                    "title": "Skin Clinic",
+                    "text": "Appointments for skin, hair and nail concerns, including skin checks."
+                  },
+                  {
+                    "title": "Children's Health",
+                    "text": "Check-ups, vaccination visits and appointments for babies, children and teenagers."
+                  },
+                  {
+                    "title": "Physiotherapy",
+                    "text": "Assessment and exercise-based sessions for movement and recovery."
+                  },
+                  {
+                    "title": "Women's Health",
+                    "text": "Consultations and planned check-ups for women at every stage of life."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Not sure which clinic you need?",
+            "description": "Start with a family doctor. They see adults and children and will refer you to other services when needed.",
+            "button": "Book with a family doctor"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "The information on this website is general. It does not replace advice from a qualified health professional who knows your situation."
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "slug": "services",
+      "title": "Services",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Services and appointments",
+            "description": "Everything you can book at Fernlow Clinic, with how long each visit takes."
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "New Patient Visit",
+                    "text": "A longer first visit so your doctor can get to know you."
+                  },
+                  {
+                    "title": "Preventive Check-up",
+                    "text": "A planned check-up for adults, at the interval your doctor suggests."
+                  },
+                  {
+                    "title": "Follow-up Visit",
+                    "text": "A short visit to continue care you have already started with us."
+                  },
+                  {
+                    "title": "Well-child Visit",
+                    "text": "Planned growth and development check for babies and children."
+                  },
+                  {
+                    "title": "Vaccination Visit",
+                    "text": "A short appointment for a planned vaccination."
+                  },
+                  {
+                    "title": "Women's Health Consultation",
+                    "text": "Consultation or planned check-up with the Women's Health team."
+                  },
+                  {
+                    "title": "Skin Check",
+                    "text": "A look at skin, moles, hair or nails you would like checked."
+                  },
+                  {
+                    "title": "Physiotherapy Assessment",
+                    "text": "First physiotherapy appointment: assessment and a plan agreed with you."
+                  },
+                  {
+                    "title": "Physiotherapy Session",
+                    "text": "A follow-up physiotherapy session after your assessment."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Common questions",
+            "items": [
+              {
+                "q": "Do I need a referral?",
+                "a": "Most appointments can be booked directly. Tests such as an ECG, an X-ray or an ultrasound need a referral from a doctor; the service card tells you when."
+              },
+              {
+                "q": "How long will my appointment take?",
+                "a": "Each card shows the time we set aside. Please arrive 10 minutes early to check in."
+              },
+              {
+                "q": "Can I bring someone with me?",
+                "a": "Yes. You are welcome to bring a family member, a friend or a carer. You can also call us before your visit to ask for a chaperone or an interpreter."
+              },
+              {
+                "q": "What does a visit cost?",
+                "a": "[Explain your fees, or how insurance and payment work, here. If you take payment online, say so.]"
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "The information on this website is general. It does not replace advice from a qualified health professional who knows your situation."
+          }
+        }
+      ]
+    },
+    {
+      "key": "doctors",
+      "slug": "doctors",
+      "title": "Our team",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Our team",
+            "description": "The family doctors, specialists and physiotherapist you can see at Fernlow Clinic."
+          }
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "members": [
+              {
+                "name": "Dr. Samuel Achterberg",
+                "role": "Physician, Children's Health",
+                "bio": "Dr. Achterberg sees babies, children and teenagers for check-ups, vaccination visits and appointments when something is worrying you. He talks to children as well as to their parents, and keeps the room calm for younger patients.",
+                "photo": "hc-portrait-achterberg"
+              },
+              {
+                "name": "Dr. Lena Brightwater",
+                "role": "Physician, Women's Health",
+                "bio": "Dr. Brightwater offers consultations and planned check-ups for women. You are welcome to bring someone with you, and you can call us before your visit to ask for a chaperone or an interpreter.",
+                "photo": "hc-portrait-brightwater"
+              },
+              {
+                "name": "Dr. Omar Fennick",
+                "role": "Family Physician",
+                "bio": "Dr. Fennick is a family doctor at Fernlow Clinic. He sees adults and children for everyday health questions and planned check-ups, and coordinates with the clinic's other teams when you need more than one service.",
+                "photo": "hc-portrait-fennick"
+              },
+              {
+                "name": "Jonas Merrifield",
+                "role": "Physiotherapist",
+                "bio": "Jonas is the clinic's physiotherapist. He starts with an assessment, then agrees a plan of sessions and home exercises with you.",
+                "photo": "hc-portrait-merrifield"
+              },
+              {
+                "name": "Dr. Ingrid Tallow",
+                "role": "Physician, Skin Clinic",
+                "bio": "Dr. Tallow sees adults and children in the Skin Clinic for skin, hair and nail concerns and for planned skin checks.",
+                "photo": "hc-portrait-tallow"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Not sure who to see?",
+            "description": "Book with a family doctor first; they will refer you within the clinic if needed.",
+            "button": "Book with a family doctor"
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About the clinic",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "About Fernlow Clinic",
+            "description": "Fernlow Clinic brings family doctors, children's health, women's health, a skin clinic and physiotherapy together in one building. If you need more than one service, your family doctor can arrange it within the clinic, so you do not have to start again somewhere else.",
+            "items": [
+              "Family doctors for adults and children",
+              "Specialist clinics on the first floor",
+              "Physiotherapy room on the ground floor"
+            ]
+          },
+          "image": "hc-about-clinic"
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "How we work",
+            "items": [
+              {
+                "title": "Clear information",
+                "text": "Every service page says how long the visit takes, whether you need a referral and what to bring."
+              },
+              {
+                "title": "Your time matters",
+                "text": "Book online at any hour, or call us during opening hours."
+              },
+              {
+                "title": "Privacy by default",
+                "text": "We only ask for the details we need to book your appointment."
+              },
+              {
+                "title": "Access for everyone",
+                "text": "Step-free access, interpreters on request and a quiet space if you need one."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "heading": "Our team",
+            "button": "See all",
+            "members": [
+              {
+                "name": "Dr. Samuel Achterberg",
+                "role": "Physician, Children's Health",
+                "bio": "Dr. Achterberg sees babies, children and teenagers for check-ups, vaccination visits and appointments when something is worrying you. He talks to children as well as to their parents, and keeps the room calm for younger patients.",
+                "photo": "hc-portrait-achterberg"
+              },
+              {
+                "name": "Dr. Lena Brightwater",
+                "role": "Physician, Women's Health",
+                "bio": "Dr. Brightwater offers consultations and planned check-ups for women. You are welcome to bring someone with you, and you can call us before your visit to ask for a chaperone or an interpreter.",
+                "photo": "hc-portrait-brightwater"
+              },
+              {
+                "name": "Dr. Omar Fennick",
+                "role": "Family Physician",
+                "bio": "Dr. Fennick is a family doctor at Fernlow Clinic. He sees adults and children for everyday health questions and planned check-ups, and coordinates with the clinic's other teams when you need more than one service.",
+                "photo": "hc-portrait-fennick"
+              },
+              {
+                "name": "Dr. Ingrid Tallow",
+                "role": "Physician, Skin Clinic",
+                "bio": "Dr. Tallow sees adults and children in the Skin Clinic for skin, hair and nail concerns and for planned skin checks.",
+                "photo": "hc-portrait-tallow"
+              },
+              {
+                "name": "Jonas Merrifield",
+                "role": "Physiotherapist",
+                "bio": "Jonas is the clinic's physiotherapist. He starts with an assessment, then agrees a plan of sessions and home exercises with you.",
+                "photo": "hc-portrait-merrifield"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Tell us how we are doing",
+            "description": "We read every message. Use the contact form for feedback about your visit, our building or this website. Please do not include medical details.",
+            "button": "Send feedback"
+          }
+        }
+      ]
+    },
+    {
+      "key": "book",
+      "slug": "book",
+      "title": "Book an appointment",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Book an appointment",
+            "description": "Choose a service, then a time. It takes about two minutes. You will get a confirmation by email."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Not for emergencies",
+            "body": "Online booking and messages are not checked around the clock. If you need urgent help, call your local emergency number."
+          }
+        },
+        {
+          "free_source": "new:hc-booking",
+          "texts": {
+            "button": "Confirm appointment"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "If you cannot come",
+            "body": "Please let us know at least 24 hours before your appointment so we can offer the time to someone else. Call us or reply to your confirmation email."
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "We use your details only to manage your appointment or answer your message. We do not use them for marketing. You can ask us to see or delete them at any time. Read our privacy notice for details."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-company-information",
+          "texts": {
+            "heading": "Prefer to call?",
+            "description": "Call +1 555 0172 during opening hours."
+          }
+        }
+      ]
+    },
+    {
+      "key": "patient-information",
+      "slug": "patient-information",
+      "title": "Patient information",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Patient information",
+            "description": "Everything you need to know before you come: what to bring, how to cancel, and how we look after your information."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Before your appointment",
+            "items": [
+              "Bring a photo ID.",
+              "Bring your insurance details, if you have any.",
+              "Bring a list of the medicines you take, including any you buy without a prescription.",
+              "Bring any letters, referral forms or results from other doctors.",
+              "Children: bring the child's health record book or vaccination record if you have one."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "On the day",
+            "items": [
+              "Please arrive 10 minutes early to check in.",
+              "Check in at the reception on the ground floor.",
+              "If you are running late, call us. We will try to see you, but we may need to offer you another time."
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "If you cannot come",
+            "body": "Please let us know at least 24 hours before your appointment so we can offer the time to someone else. Call us or reply to your confirmation email."
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "How we look after your information",
+            "items": [
+              {
+                "q": "What do you ask for when I book?",
+                "a": "Your name, email and phone number. We do not ask about symptoms or medical history online."
+              },
+              {
+                "q": "How long do you keep it?",
+                "a": "We keep booking details only as long as we need them to manage your appointments. You can ask us to delete them at any time."
+              },
+              {
+                "q": "Do reminders say why I am coming?",
+                "a": "We only send a confirmation email, with the date, time and address."
+              },
+              {
+                "q": "Can I see or delete my details?",
+                "a": "Yes. Contact us and we will send you a copy or delete them, unless we must keep them by law. Read our privacy notice for details."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Accessibility",
+            "items": [
+              "Step-free entrance and a lift to the first floor.",
+              "An accessible toilet is on the ground floor.",
+              "Call us before your visit if you need an interpreter or other support."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "The information on this website is general. It does not replace advice from a qualified health professional who knows your situation."
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Contact and directions",
+            "description": "How to reach us, where to park and how to send us a general question."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "button": "Get directions"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Getting here",
+            "items": [
+              "The clinic is on the ground and first floors of the building, with the entrance on Thornbury Street.",
+              "A small number of parking spaces are behind the building; street parking is nearby.",
+              "Local buses stop a short walk away. Check your local timetable.",
+              "Step-free entrance and a lift to the first floor.",
+              "An accessible toilet is on the ground floor.",
+              "Call us before your visit if you need an interpreter or other support."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "When we are closed, call [your local out-of-hours service or nurse advice line] for urgent problems that are not emergencies. In an emergency, call your local emergency number."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "hc-contact"
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "We use your details only to manage your appointment or answer your message. We do not use them for marketing. You can ask us to see or delete them at any time. Read our privacy notice for details."
+          }
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Services",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Clinics",
+        "link": {
+          "page": "departments"
+        }
+      },
+      {
+        "label": "Our team",
+        "link": {
+          "page": "doctors"
+        }
+      },
+      {
+        "label": "Patient information",
+        "link": {
+          "page": "patient-information"
+        }
+      },
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Book an appointment",
+        "link": {
+          "page": "book"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Book an appointment",
+        "link": {
+          "page": "book"
+        }
+      },
+      {
+        "label": "Patient information",
+        "link": {
+          "page": "patient-information"
+        }
+      },
+      {
+        "label": "Departments",
+        "link": {
+          "page": "departments"
+        }
+      },
+      {
+        "label": "Services",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Find a doctor",
+        "link": {
+          "page": "doctors"
+        }
+      },
+      {
+        "label": "About us",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact and directions",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "hc-hero-clinic",
+      "kind": "hero",
+      "pack_path": "healthcare-clinic/hc-hero-clinic.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Bright clinic reception with a low counter and a waiting area with chairs"
+    },
+    {
+      "id": "hc-about-clinic",
+      "kind": "hero",
+      "pack_path": "healthcare-clinic/hc-about-clinic.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Clinic waiting area with chairs, plants and a children's corner"
+    },
+    {
+      "id": "hc-portrait-achterberg",
+      "kind": "portrait",
+      "pack_path": "healthcare-clinic/hc-portrait-achterberg.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Dr. Samuel Achterberg"
+    },
+    {
+      "id": "hc-portrait-brightwater",
+      "kind": "portrait",
+      "pack_path": "healthcare-clinic/hc-portrait-brightwater.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Dr. Lena Brightwater"
+    },
+    {
+      "id": "hc-portrait-fennick",
+      "kind": "portrait",
+      "pack_path": "healthcare-clinic/hc-portrait-fennick.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Dr. Omar Fennick"
+    },
+    {
+      "id": "hc-portrait-tallow",
+      "kind": "portrait",
+      "pack_path": "healthcare-clinic/hc-portrait-tallow.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Dr. Ingrid Tallow"
+    },
+    {
+      "id": "hc-portrait-merrifield",
+      "kind": "portrait",
+      "pack_path": "healthcare-clinic/hc-portrait-merrifield.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Jonas Merrifield"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies (cancellation notice, arrival time, reply times, visiting rules, sample closure day, exam fee amount) stay as editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (marked example_notice in this file)."
+  ]
+}

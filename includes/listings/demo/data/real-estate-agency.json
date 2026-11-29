@@ -1,0 +1,1979 @@
+{
+  "demo": {
+    "id": "real-estate-agency",
+    "site_type": "real-estate",
+    "sub_option": "agency",
+    "title": "Real estate agency",
+    "brand": "Brindle & Hart",
+    "tagline": "Homes to buy and rent in the Raleigh-Durham area",
+    "locale": "en_US",
+    "currency": "USD",
+    "units": {
+      "area": "sq_ft",
+      "area_alternative": "m2",
+      "lot": "acres",
+      "lot_alternative": "m2"
+    }
+  },
+  "company": {
+    "name": "Brindle & Hart",
+    "email": "office.brindlehart@example.com",
+    "phone": "+1 555 0110",
+    "whatsapp": "",
+    "address": {
+      "street": "318 Pennacott Street",
+      "city": "Raleigh",
+      "region": "NC",
+      "postal_code": "27601",
+      "country": "US"
+    },
+    "map": {
+      "lat": 35.78,
+      "lng": -78.64,
+      "precision": "city centre, 2 decimals; does not point at a building"
+    },
+    "hours": [
+      {
+        "days": "Mon-Fri",
+        "open": "09:00",
+        "close": "18:00"
+      },
+      {
+        "days": "Sat",
+        "open": "10:00",
+        "close": "15:00"
+      }
+    ]
+  },
+  "listing_settings": {
+    "submission": {
+      "members": false
+    },
+    "report_link": "off",
+    "price_on_request": true,
+    "map": {
+      "provider": "OpenStreetMap",
+      "api_key": false,
+      "marker": "approximate circle; coordinates rounded to 2 decimals"
+    },
+    "mortgage_calculator_defaults": {
+      "down_payment_percent": 20,
+      "interest_rate_percent": 6.5,
+      "term_years": 30,
+      "label": "Example rate. Ask a lender for your rate."
+    }
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#1f4d43",
+      "accent": "#b8893b"
+    },
+    "font_pair": "playfair",
+    "design_tokens": {
+      "design_color_primary": "#1f4d43",
+      "design_color_secondary": "#2b2b2b",
+      "design_color_accent": "#b8893b",
+      "design_color_heading": "#1b1f1d",
+      "design_color_text": "#3d4441",
+      "design_color_link": "",
+      "design_color_link_hover": "",
+      "design_color_muted": "#5f6763",
+      "design_color_border": "#e3e0d8",
+      "design_color_bg_light": "#f7f5f0",
+      "design_color_bg_dark": "#17201d"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "re_property",
+        "plural": "Properties",
+        "singular": "Property"
+      },
+      {
+        "key": "re_agent",
+        "plural": "Agents",
+        "singular": "Agent"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "re_type",
+        "plural": "Property Types",
+        "singular": "Property Type",
+        "types": [
+          "re_property"
+        ],
+        "filter": "select"
+      },
+      {
+        "key": "re_location",
+        "plural": "Areas",
+        "singular": "Area",
+        "types": [
+          "re_property"
+        ],
+        "filter": "select"
+      }
+    ]
+  },
+  "terms": {
+    "re_type": [
+      {
+        "name": "Residential",
+        "slug": "residential"
+      },
+      {
+        "name": "House",
+        "slug": "house",
+        "parent": "residential"
+      },
+      {
+        "name": "Townhome",
+        "slug": "townhome",
+        "parent": "residential"
+      },
+      {
+        "name": "Condo",
+        "slug": "condo",
+        "parent": "residential"
+      },
+      {
+        "name": "Apartment",
+        "slug": "apartment",
+        "parent": "residential"
+      },
+      {
+        "name": "Land",
+        "slug": "land"
+      },
+      {
+        "name": "Commercial",
+        "slug": "commercial"
+      },
+      {
+        "name": "Retail",
+        "slug": "retail",
+        "parent": "commercial"
+      },
+      {
+        "name": "Office",
+        "slug": "office",
+        "parent": "commercial"
+      }
+    ],
+    "re_location": [
+      {
+        "name": "Raleigh",
+        "slug": "raleigh",
+        "description": "Downtown condos, historic bungalows and newer townhomes."
+      },
+      {
+        "name": "Durham",
+        "slug": "durham",
+        "description": "Older homes near the center and new building to the south."
+      },
+      {
+        "name": "Cary",
+        "slug": "cary",
+        "description": "Suburban streets, parks and larger family homes."
+      },
+      {
+        "name": "Chapel Hill",
+        "slug": "chapel-hill",
+        "description": "Condos and homes close to town and greenways."
+      },
+      {
+        "name": "Apex",
+        "slug": "apex",
+        "description": "New construction communities and a small downtown."
+      },
+      {
+        "name": "Garner",
+        "slug": "garner",
+        "description": "Ranch homes on larger lots south of Raleigh."
+      },
+      {
+        "name": "Wake Forest",
+        "slug": "wake-forest",
+        "description": "Wooded lots and quiet streets north of Raleigh."
+      },
+      {
+        "name": "Morrisville",
+        "slug": "morrisville",
+        "description": "Townhomes and apartments between Raleigh and Durham."
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "id": "ag-celeste",
+      "kind": "agent",
+      "storage": "cpt:re_agent",
+      "name": "Celeste Adebayo",
+      "photo": "ag-portrait-celeste",
+      "bio": "Celeste leads the Raleigh office and works with sellers on pricing and preparing a home for sale.",
+      "fields": {
+        "re_agent_areas": "Raleigh\nGarner\nWake Forest",
+        "re_agent_languages": "English\nYoruba",
+        "re_agent_license": "",
+        "re_agent_role": "Managing Broker",
+        "re_agent_email": "celeste.adebayo@example.com",
+        "re_agent_phone": "+1 555 0111"
+      }
+    },
+    {
+      "id": "ag-sofia",
+      "kind": "agent",
+      "storage": "cpt:re_agent",
+      "name": "Sofia Marchetti",
+      "photo": "ag-portrait-sofia",
+      "bio": "Sofia handles listings in Cary, Apex and Morrisville, from photos and floor plans to open houses.",
+      "fields": {
+        "re_agent_areas": "Cary\nApex\nMorrisville",
+        "re_agent_languages": "English\nItalian",
+        "re_agent_license": "",
+        "re_agent_role": "Listing Agent",
+        "re_agent_email": "sofia.marchetti@example.com",
+        "re_agent_phone": "+1 555 0112"
+      }
+    },
+    {
+      "id": "ag-rafael",
+      "kind": "agent",
+      "storage": "cpt:re_agent",
+      "name": "Rafael Quintero",
+      "photo": "ag-portrait-rafael",
+      "bio": "Rafael works with buyers in Durham and Chapel Hill and arranges viewings on weekday evenings.",
+      "fields": {
+        "re_agent_areas": "Durham\nChapel Hill",
+        "re_agent_languages": "English\nSpanish",
+        "re_agent_license": "",
+        "re_agent_role": "Buyer's Agent",
+        "re_agent_email": "rafael.quintero@example.com",
+        "re_agent_phone": "+1 555 0113"
+      }
+    },
+    {
+      "id": "ag-owen",
+      "kind": "agent",
+      "storage": "cpt:re_agent",
+      "name": "Owen Mercer",
+      "photo": "ag-portrait-owen",
+      "bio": "Owen looks after rentals: viewings, applications and move-in for tenants and landlords.",
+      "fields": {
+        "re_agent_areas": "Raleigh\nCary\nMorrisville",
+        "re_agent_languages": "English",
+        "re_agent_license": "",
+        "re_agent_role": "Leasing Manager",
+        "re_agent_email": "owen.mercer@example.com",
+        "re_agent_phone": "+1 555 0114"
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "p01",
+      "type": "re_property",
+      "title": "Renovated Bungalow near Downtown Raleigh",
+      "slug": "renovated-bungalow-downtown-raleigh",
+      "excerpt": "1920s bungalow with a new kitchen, a deep front porch and a fenced yard.",
+      "content": "A 1928 bungalow renovated in 2023 with a new kitchen, updated bathrooms and refinished heart pine floors. The deep front porch faces a tree-lined street; the fenced back yard has a small patio.\n\nThree bedrooms and two bathrooms on one level, with a finished attic room that works as a home office. Walk to restaurants and the farmers market.",
+      "terms": {
+        "re_type": [
+          "house"
+        ],
+        "re_location": [
+          "raleigh"
+        ]
+      },
+      "fields": {
+        "re_offer": "sale",
+        "re_status": "available",
+        "re_price": 585000,
+        "re_price_period": "total",
+        "re_ref": "BH-1042",
+        "re_agent": "ag-celeste",
+        "re_bedrooms": 3,
+        "re_bathrooms": 2,
+        "re_area": 1640,
+        "re_street": "1408 Marrowby Street",
+        "re_show_address": "",
+        "re_neighborhood": "Oakwood",
+        "re_zip": "27604",
+        "re_lat": 35.79,
+        "re_lng": -78.63,
+        "re_video_url": "",
+        "re_tour_url": "",
+        "re_gallery": [
+          "ag-img-01b",
+          "ag-img-01c"
+        ]
+      },
+      "featured_image": "ag-img-01a",
+      "dates": {
+        "posted_days_ago": 5
+      },
+      "flags": {
+        "featured": true
+      }
+    },
+    {
+      "id": "p02",
+      "type": "re_property",
+      "title": "Modern Townhome with Rooftop Terrace",
+      "slug": "modern-townhome-rooftop-terrace",
+      "excerpt": "Three floors, a two-car garage and a private rooftop terrace.",
+      "content": "Built in 2021, this end-unit townhome has an open kitchen and living area on the main floor, three bedrooms on the second and a flex room opening onto a private rooftop terrace.\n\nTwo-car garage with an EV charger. HOA covers the outside of the building, the lawn and trash.",
+      "terms": {
+        "re_type": [
+          "townhome"
+        ],
+        "re_location": [
+          "raleigh"
+        ]
+      },
+      "fields": {
+        "re_offer": "sale",
+        "re_status": "available",
+        "re_price": 469000,
+        "re_price_period": "total",
+        "re_hoa_fee": 185,
+        "re_ref": "BH-1046",
+        "re_agent": "ag-sofia",
+        "re_bedrooms": 3,
+        "re_bathrooms": 3.5,
+        "re_area": 1980,
+        "re_street": "77 Calloden Row",
+        "re_show_address": "",
+        "re_neighborhood": "Glenwood South",
+        "re_zip": "27603",
+        "re_lat": 35.79,
+        "re_lng": -78.65,
+        "re_gallery": [
+          "ag-img-02b",
+          "ag-img-02c"
+        ]
+      },
+      "featured_image": "ag-img-02a",
+      "dates": {
+        "posted_days_ago": 9
+      },
+      "flags": {}
+    },
+    {
+      "id": "p03",
+      "type": "re_property",
+      "title": "Downtown Condo with City Views",
+      "slug": "downtown-condo-city-views",
+      "excerpt": "Ninth-floor corner unit with floor-to-ceiling windows and a parking space.",
+      "content": "Corner condo on the ninth floor with windows on two sides. Two bedrooms, two bathrooms, an open kitchen with a breakfast bar and a small balcony.\n\nThe building has an elevator, a fitness room and one deeded parking space for this unit. HOA includes water, building insurance and the fitness room.",
+      "terms": {
+        "re_type": [
+          "condo"
+        ],
+        "re_location": [
+          "raleigh"
+        ]
+      },
+      "fields": {
+        "re_offer": "sale",
+        "re_status": "available",
+        "re_price": 412000,
+        "re_price_period": "total",
+        "re_hoa_fee": 410,
+        "re_ref": "BH-1039",
+        "re_agent": "ag-celeste",
+        "re_bedrooms": 2,
+        "re_bathrooms": 2,
+        "re_area": 1150,
+        "re_floor": 9,
+        "re_street": "200 Ashcombe Street, Unit 904",
+        "re_show_address": "",
+        "re_neighborhood": "Downtown",
+        "re_zip": "27601",
+        "re_lat": 35.78,
+        "re_lng": -78.64,
+        "re_gallery": [
+          "ag-img-03b",
+          "ag-img-03c"
+        ]
+      },
+      "featured_image": "ag-img-03a",
+      "dates": {
+        "posted_days_ago": 14
+      },
+      "flags": {}
+    },
+    {
+      "id": "p04",
+      "type": "re_property",
+      "title": "Family Home on a Cul-de-sac in Cary",
+      "slug": "family-home-cul-de-sac-cary",
+      "excerpt": "Four bedrooms, a screened porch and a large back yard.",
+      "content": "Two-story home at the end of a quiet cul-de-sac. The main floor has a formal dining room, a family room with a gas fireplace and a kitchen that opens to a screened porch.\n\nFour bedrooms upstairs, including a primary suite with a walk-in closet. The back yard backs onto a wooded buffer.",
+      "terms": {
+        "re_type": [
+          "house"
+        ],
+        "re_location": [
+          "cary"
+        ]
+      },
+      "fields": {
+        "re_offer": "sale",
+        "re_status": "available",
+        "re_price": 725000,
+        "re_price_period": "total",
+        "re_hoa_fee": 65,
+        "re_ref": "BH-1031",
+        "re_agent": "ag-sofia",
+        "re_bedrooms": 4,
+        "re_bathrooms": 3,
+        "re_area": 2860,
+        "re_street": "112 Wendlecote Court",
+        "re_show_address": "",
+        "re_neighborhood": "West Cary",
+        "re_zip": "27519",
+        "re_lat": 35.79,
+        "re_lng": -78.83,
+        "re_gallery": [
+          "ag-img-04b",
+          "ag-img-04c"
+        ]
+      },
+      "featured_image": "ag-img-04a",
+      "dates": {
+        "posted_days_ago": 21
+      },
+      "flags": {
+        "featured": true
+      }
+    },
+    {
+      "id": "p05",
+      "type": "re_property",
+      "title": "Brick Ranch with a Large Yard",
+      "slug": "brick-ranch-large-yard-garner",
+      "excerpt": "Single-level brick home on almost half an acre.",
+      "content": "Brick ranch on a 0.42-acre lot with mature trees. Three bedrooms, two bathrooms and a living room with a wood-burning fireplace.\n\nThe roof was replaced in 2022. A detached workshop at the back has power.",
+      "terms": {
+        "re_type": [
+          "house"
+        ],
+        "re_location": [
+          "garner"
+        ]
+      },
+      "fields": {
+        "re_offer": "sale",
+        "re_status": "under_offer",
+        "re_price": 389000,
+        "re_price_period": "total",
+        "re_ref": "BH-1027",
+        "re_agent": "ag-celeste",
+        "re_bedrooms": 3,
+        "re_bathrooms": 2,
+        "re_area": 1520,
+        "re_street": "905 Tillersby Lane",
+        "re_show_address": "",
+        "re_neighborhood": "Garner",
+        "re_zip": "27529",
+        "re_lat": 35.71,
+        "re_lng": -78.61,
+        "re_gallery": [
+          "ag-img-05b",
+          "ag-img-05c"
+        ]
+      },
+      "featured_image": "ag-img-05a",
+      "dates": {
+        "posted_days_ago": 34
+      },
+      "flags": {}
+    },
+    {
+      "id": "p06",
+      "type": "re_property",
+      "title": "New Construction Home in Apex",
+      "slug": "new-construction-home-apex",
+      "excerpt": "Move-in ready new build with the primary suite on the main floor.",
+      "content": "Newly built two-story home in a small community near downtown Apex. Primary suite on the main floor, three bedrooms and a loft upstairs, and a covered back porch.\n\nThe builder's warranty passes to the buyer. Community pool and walking trails.",
+      "terms": {
+        "re_type": [
+          "house"
+        ],
+        "re_location": [
+          "apex"
+        ]
+      },
+      "fields": {
+        "re_offer": "sale",
+        "re_status": "available",
+        "re_price": 612500,
+        "re_price_period": "total",
+        "re_hoa_fee": 95,
+        "re_ref": "BH-1048",
+        "re_agent": "ag-sofia",
+        "re_bedrooms": 4,
+        "re_bathrooms": 3.5,
+        "re_area": 2640,
+        "re_street": "48 Harrowmere Drive",
+        "re_show_address": "",
+        "re_neighborhood": "Apex",
+        "re_zip": "27502",
+        "re_lat": 35.73,
+        "re_lng": -78.85,
+        "re_gallery": [
+          "ag-img-06b",
+          "ag-img-06c"
+        ]
+      },
+      "featured_image": "ag-img-06a",
+      "dates": {
+        "posted_days_ago": 2
+      },
+      "flags": {}
+    },
+    {
+      "id": "p07",
+      "type": "re_property",
+      "title": "Historic Home in Central Durham",
+      "slug": "historic-home-central-durham",
+      "excerpt": "1915 four-square with original woodwork and a wraparound porch.",
+      "content": "A 1915 four-square with original trim, pocket doors and a wraparound porch. Four bedrooms and two and a half bathrooms.\n\nSold. Shown as an example of a completed sale.",
+      "terms": {
+        "re_type": [
+          "house"
+        ],
+        "re_location": [
+          "durham"
+        ]
+      },
+      "fields": {
+        "re_offer": "sale",
+        "re_status": "sold",
+        "re_price": 690000,
+        "re_price_period": "total",
+        "re_ref": "BH-1012",
+        "re_agent": "ag-rafael",
+        "re_bedrooms": 4,
+        "re_bathrooms": 2.5,
+        "re_area": 2350,
+        "re_street": "610 Quenby Avenue",
+        "re_show_address": "",
+        "re_neighborhood": "Central Durham",
+        "re_zip": "27701",
+        "re_lat": 35.99,
+        "re_lng": -78.9,
+        "re_gallery": [
+          "ag-img-07b",
+          "ag-img-07c"
+        ]
+      },
+      "featured_image": "ag-img-07a",
+      "dates": {
+        "posted_days_ago": 60
+      },
+      "flags": {}
+    },
+    {
+      "id": "p08",
+      "type": "re_property",
+      "title": "Home on a Wooded Lot in Wake Forest",
+      "slug": "home-wooded-lot-wake-forest",
+      "excerpt": "Five bedrooms on 1.2 acres; price on request.",
+      "content": "Five-bedroom home on 1.2 wooded acres with a long private drive. Main-floor guest suite, a large kitchen with a walk-in pantry, and a finished basement with a media room.\n\nPrice on request. Viewings by appointment only.",
+      "terms": {
+        "re_type": [
+          "house"
+        ],
+        "re_location": [
+          "wake-forest"
+        ]
+      },
+      "fields": {
+        "re_offer": "sale",
+        "re_status": "available",
+        "re_price_on_request": "1",
+        "re_price_period": "total",
+        "re_ref": "BH-1044",
+        "re_agent": "ag-celeste",
+        "re_bedrooms": 5,
+        "re_bathrooms": 4,
+        "re_area": 3900,
+        "re_street": "2210 Ormsley Road",
+        "re_show_address": "",
+        "re_neighborhood": "Wake Forest",
+        "re_zip": "27587",
+        "re_lat": 35.98,
+        "re_lng": -78.51,
+        "re_gallery": [
+          "ag-img-08b",
+          "ag-img-08c"
+        ]
+      },
+      "featured_image": "ag-img-08a",
+      "dates": {
+        "posted_days_ago": 7
+      },
+      "flags": {}
+    },
+    {
+      "id": "p09",
+      "type": "re_property",
+      "title": "Condo near Downtown Chapel Hill",
+      "slug": "condo-near-downtown-chapel-hill",
+      "excerpt": "Two-bedroom condo on the bus line, with a covered parking space.",
+      "content": "Second-floor condo with two bedrooms, two bathrooms and a balcony over a wooded courtyard. Updated kitchen and new flooring in 2024.\n\nOn the bus line to downtown; one covered parking space and a storage closet.",
+      "terms": {
+        "re_type": [
+          "condo"
+        ],
+        "re_location": [
+          "chapel-hill"
+        ]
+      },
+      "fields": {
+        "re_offer": "sale",
+        "re_status": "available",
+        "re_price": 339000,
+        "re_price_period": "total",
+        "re_hoa_fee": 290,
+        "re_ref": "BH-1037",
+        "re_agent": "ag-rafael",
+        "re_bedrooms": 2,
+        "re_bathrooms": 2,
+        "re_area": 1080,
+        "re_floor": 2,
+        "re_street": "450 Brackley Way, Unit 2C",
+        "re_show_address": "",
+        "re_neighborhood": "Chapel Hill",
+        "re_zip": "27514",
+        "re_lat": 35.91,
+        "re_lng": -79.06,
+        "re_gallery": [
+          "ag-img-09b",
+          "ag-img-09c"
+        ]
+      },
+      "featured_image": "ag-img-09a",
+      "dates": {
+        "posted_days_ago": 18
+      },
+      "flags": {}
+    },
+    {
+      "id": "r01",
+      "type": "re_property",
+      "title": "Two-Bedroom Apartment in Downtown Raleigh",
+      "slug": "two-bedroom-apartment-downtown-raleigh",
+      "excerpt": "Walk-up apartment with in-unit laundry; cats welcome.",
+      "content": "Two bedrooms and two bathrooms in a three-story building a few minutes' walk from downtown. In-unit washer and dryer, dishwasher and a balcony.\n\nTwelve-month lease; cats welcome with a pet deposit. Tenant pays electricity and internet.",
+      "terms": {
+        "re_type": [
+          "apartment"
+        ],
+        "re_location": [
+          "raleigh"
+        ]
+      },
+      "fields": {
+        "re_offer": "rent",
+        "re_status": "available",
+        "re_price": 1850,
+        "re_price_period": "month",
+        "re_ref": "BH-R210",
+        "re_agent": "ag-owen",
+        "re_bedrooms": 2,
+        "re_bathrooms": 2,
+        "re_area": 1020,
+        "re_floor": 3,
+        "re_furnished": "",
+        "re_pets": "cats",
+        "re_available_from": {
+          "days_from_install": 14
+        },
+        "re_lease_term": "12 months",
+        "re_deposit": 1850,
+        "re_street": "325 Fennimore Street, Apt 3B",
+        "re_show_address": "",
+        "re_neighborhood": "Downtown",
+        "re_zip": "27601",
+        "re_lat": 35.78,
+        "re_lng": -78.64,
+        "re_gallery": [
+          "ag-img-10b",
+          "ag-img-10c"
+        ]
+      },
+      "featured_image": "ag-img-10a",
+      "dates": {
+        "posted_days_ago": 3
+      },
+      "flags": {}
+    },
+    {
+      "id": "r02",
+      "type": "re_property",
+      "title": "Furnished Studio near North Hills",
+      "slug": "furnished-studio-north-hills",
+      "excerpt": "Furnished studio with utilities included; available now.",
+      "content": "Furnished studio with a full kitchen, a queen bed and a work desk. Water, electricity and internet included in the rent.\n\nMinimum six-month lease. No pets. Building has a fitness room and bike storage.",
+      "terms": {
+        "re_type": [
+          "apartment"
+        ],
+        "re_location": [
+          "raleigh"
+        ]
+      },
+      "fields": {
+        "re_offer": "rent",
+        "re_status": "available",
+        "re_price": 1425,
+        "re_price_period": "month",
+        "re_ref": "BH-R214",
+        "re_agent": "ag-owen",
+        "re_bedrooms": 0,
+        "re_bathrooms": 1,
+        "re_area": 560,
+        "re_floor": 4,
+        "re_furnished": "1",
+        "re_pets": "no",
+        "re_available_from": {
+          "days_from_install": 0
+        },
+        "re_lease_term": "6 months minimum",
+        "re_deposit": 1425,
+        "re_street": "4400 Tamberly Lane, Apt 412",
+        "re_show_address": "",
+        "re_neighborhood": "North Hills",
+        "re_zip": "27609",
+        "re_lat": 35.84,
+        "re_lng": -78.64,
+        "re_gallery": [
+          "ag-img-11b",
+          "ag-img-11c"
+        ]
+      },
+      "featured_image": "ag-img-11a",
+      "dates": {
+        "posted_days_ago": 1
+      },
+      "flags": {}
+    },
+    {
+      "id": "r03",
+      "type": "re_property",
+      "title": "Three-Bedroom House with Garage in Cary",
+      "slug": "three-bedroom-house-garage-cary",
+      "excerpt": "Two-car garage, fenced yard and a short drive to the parks.",
+      "content": "Three bedrooms, two and a half bathrooms, a two-car garage and a fenced back yard. Gas fireplace in the family room.\n\nPets considered case by case. Lawn care included in the rent.",
+      "terms": {
+        "re_type": [
+          "house"
+        ],
+        "re_location": [
+          "cary"
+        ]
+      },
+      "fields": {
+        "re_offer": "rent",
+        "re_status": "available",
+        "re_price": 2650,
+        "re_price_period": "month",
+        "re_ref": "BH-R205",
+        "re_agent": "ag-owen",
+        "re_bedrooms": 3,
+        "re_bathrooms": 2.5,
+        "re_area": 1900,
+        "re_furnished": "",
+        "re_pets": "case",
+        "re_available_from": {
+          "days_from_install": 30
+        },
+        "re_lease_term": "12 months",
+        "re_deposit": 2650,
+        "re_street": "19 Pellworth Drive",
+        "re_show_address": "",
+        "re_neighborhood": "Cary",
+        "re_zip": "27511",
+        "re_lat": 35.77,
+        "re_lng": -78.78,
+        "re_gallery": [
+          "ag-img-12b",
+          "ag-img-12c"
+        ]
+      },
+      "featured_image": "ag-img-12a",
+      "dates": {
+        "posted_days_ago": 6
+      },
+      "flags": {}
+    },
+    {
+      "id": "r04",
+      "type": "re_property",
+      "title": "Townhome for Rent in Morrisville",
+      "slug": "townhome-for-rent-morrisville",
+      "excerpt": "Rented. Three-bedroom townhome close to the park and ride.",
+      "content": "Three bedrooms and two and a half bathrooms over two floors, with a one-car garage.\n\nRented. Shown as an example of a let property.",
+      "terms": {
+        "re_type": [
+          "townhome"
+        ],
+        "re_location": [
+          "morrisville"
+        ]
+      },
+      "fields": {
+        "re_offer": "rent",
+        "re_status": "rented",
+        "re_price": 2200,
+        "re_price_period": "month",
+        "re_ref": "BH-R198",
+        "re_agent": "ag-owen",
+        "re_bedrooms": 3,
+        "re_bathrooms": 2.5,
+        "re_area": 1700,
+        "re_pets": "allowed",
+        "re_lease_term": "12 months",
+        "re_street": "806 Corriston Place",
+        "re_show_address": "",
+        "re_neighborhood": "Morrisville",
+        "re_zip": "27560",
+        "re_lat": 35.82,
+        "re_lng": -78.83,
+        "re_gallery": [
+          "ag-img-13b",
+          "ag-img-13c"
+        ]
+      },
+      "featured_image": "ag-img-13a",
+      "dates": {
+        "posted_days_ago": 45
+      },
+      "flags": {}
+    },
+    {
+      "id": "r05",
+      "type": "re_property",
+      "title": "Ground-Floor Retail Space in Durham",
+      "slug": "ground-floor-retail-space-durham",
+      "excerpt": "1,400 sq ft corner retail unit with large street windows.",
+      "content": "Ground-floor corner unit with two walls of street-facing windows, a small back office and a restroom. Suitable for a shop, cafe or studio, subject to zoning.\n\nOffered on a triple-net lease; rent shown per sq ft per year.",
+      "terms": {
+        "re_type": [
+          "retail"
+        ],
+        "re_location": [
+          "durham"
+        ]
+      },
+      "fields": {
+        "re_offer": "rent",
+        "re_status": "available",
+        "re_price": 32,
+        "re_price_period": "sqft_year",
+        "re_ref": "BH-C104",
+        "re_agent": "ag-rafael",
+        "re_area": 1400,
+        "re_lease_term": "3 to 5 years",
+        "re_street": "118 Laurick Street",
+        "re_show_address": "",
+        "re_neighborhood": "Downtown Durham",
+        "re_zip": "27701",
+        "re_lat": 35.99,
+        "re_lng": -78.9,
+        "re_gallery": [
+          "ag-img-14b",
+          "ag-img-14c"
+        ]
+      },
+      "featured_image": "ag-img-14a",
+      "dates": {
+        "posted_days_ago": 11
+      },
+      "flags": {}
+    }
+  ],
+  "woo_products": [],
+  "forms": [
+    {
+      "id": "request-info",
+      "template": "contact",
+      "form_name": "Property question",
+      "heading": "Ask about this property",
+      "description": "The listing agent answers by e-mail or phone.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "tel",
+          "label": "Phone (optional)",
+          "name": "phone",
+          "required": false,
+          "width": "50"
+        },
+        {
+          "type": "radio",
+          "label": "Contact me by",
+          "name": "contact_by",
+          "required": true,
+          "options": [
+            "E-mail",
+            "Phone"
+          ],
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "placeholder": "I would like to know more about this property."
+        },
+        {
+          "type": "hidden",
+          "label": "Property",
+          "name": "property",
+          "hidden_source": "page_title"
+        },
+        {
+          "type": "hidden",
+          "label": "Property address",
+          "name": "property_url",
+          "hidden_source": "page_url"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Brindle & Hart stores this message to answer it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "success_heading": "Thank you",
+      "success_message": "The agent has your message.",
+      "notify": "yes",
+      "email_to": "{listing_agent_email}",
+      "email_subject": "Question about {field:property}",
+      "autoreply": "yes"
+    },
+    {
+      "id": "schedule-viewing",
+      "template": "contact",
+      "form_name": "Viewing request",
+      "heading": "Schedule a viewing",
+      "description": "Pick a day and a time of day; the agent confirms the exact time.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "tel",
+          "label": "Phone",
+          "name": "phone",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "date",
+          "label": "Preferred day",
+          "name": "day",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Time of day",
+          "name": "time",
+          "required": true,
+          "options": [
+            "Morning (9-12)",
+            "Afternoon (12-5)",
+            "Evening (5-7)"
+          ],
+          "width": "50"
+        },
+        {
+          "type": "radio",
+          "label": "Viewing type",
+          "name": "viewing_type",
+          "required": true,
+          "options": [
+            "In person",
+            "Video call"
+          ],
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Anything we should know?",
+          "name": "message",
+          "required": false
+        },
+        {
+          "type": "hidden",
+          "label": "Property",
+          "name": "property",
+          "hidden_source": "page_title"
+        },
+        {
+          "type": "hidden",
+          "label": "Property address",
+          "name": "property_url",
+          "hidden_source": "page_url"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Brindle & Hart stores this request to arrange the viewing, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Request viewing",
+      "success_heading": "Request sent",
+      "success_message": "We will confirm the time by e-mail or phone.",
+      "notify": "yes",
+      "email_to": "{listing_agent_email}",
+      "autoreply": "yes"
+    },
+    {
+      "id": "contact",
+      "template": "contact",
+      "form_name": "Contact",
+      "heading": "Send us a message",
+      "description": "",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "I want to",
+          "name": "topic",
+          "required": true,
+          "options": [
+            "Buy",
+            "Sell",
+            "Rent",
+            "Let my property",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Brindle & Hart stores this message to answer it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "yes"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "new:listing-search",
+          "texts": {
+            "eyebrow": "Raleigh, Durham and nearby",
+            "heading": "Find a home in the Triangle",
+            "description": "Homes for sale and to rent, listed by our own agents.",
+            "tabs": [
+              "Buy",
+              "Rent"
+            ],
+            "button": "Search"
+          },
+          "settings": {
+            "post_type": "re_property",
+            "fields": [
+              "re_location",
+              "re_type",
+              "re_price",
+              "re_bedrooms"
+            ],
+            "tab_field": "re_offer",
+            "background_image": "ag-hero"
+          }
+        },
+        {
+          "free_source": "new:listing-results",
+          "texts": {
+            "heading": "Homes for sale",
+            "button": "See all homes for sale"
+          },
+          "settings": {
+            "post_type": "re_property",
+            "filters": [
+              [
+                "vendix:re_offer",
+                "=",
+                "sale"
+              ],
+              [
+                "vendix:re_status",
+                "!=",
+                "sold"
+              ]
+            ],
+            "order_by": "date",
+            "per_page": 6,
+            "item_template": "listing-item:re_property"
+          }
+        },
+        {
+          "free_source": "new:listing-results",
+          "texts": {
+            "heading": "Homes to rent",
+            "button": "See all rentals"
+          },
+          "settings": {
+            "post_type": "re_property",
+            "filters": [
+              [
+                "vendix:re_offer",
+                "=",
+                "rent"
+              ],
+              [
+                "vendix:re_status",
+                "=",
+                "available"
+              ]
+            ],
+            "order_by": "date",
+            "per_page": 3,
+            "item_template": "listing-item:re_property"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "How we can help",
+            "cards": [
+              {
+                "title": "Buying",
+                "text": "Viewings in the evening and help with offers.",
+                "button": "Homes for sale"
+              },
+              {
+                "title": "Selling",
+                "text": "A price range from recent local sales, photos and floor plans.",
+                "button": "Selling with us"
+              },
+              {
+                "title": "Renting",
+                "text": "Viewings, applications and move-in for tenants and landlords.",
+                "button": "Homes to rent"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:term-cards",
+          "texts": {
+            "heading": "Explore by area"
+          },
+          "settings": {
+            "taxonomy": "re_location",
+            "show": [
+              "name",
+              "description",
+              "live count"
+            ],
+            "image": false
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-team-members",
+          "texts": {
+            "heading": "Our agents",
+            "button": "Meet the team"
+          },
+          "settings": {
+            "post_type": "re_agent",
+            "per_page": 4,
+            "item_template": "listing-item:re_agent"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Thinking of selling?",
+            "description": "Ask for a price range for your home. No obligation.",
+            "button": "Request a valuation",
+            "second_button": "Call the office",
+            "button_link": "contact"
+          }
+        }
+      ]
+    },
+    {
+      "key": "homes-for-sale",
+      "slug": "homes-for-sale",
+      "title": "Homes for Sale",
+      "sections": [
+        {
+          "free_source": "new:listing-results",
+          "texts": {
+            "heading": "Homes for sale"
+          },
+          "settings": {
+            "post_type": "re_property",
+            "preset": {
+              "re_offer": "sale"
+            },
+            "sort": [
+              "newest",
+              "price_asc",
+              "price_desc"
+            ],
+            "views": [
+              "grid",
+              "list",
+              "map"
+            ],
+            "filters": [
+              "re_location",
+              "re_type",
+              "re_price",
+              "re_bedrooms",
+              "re_bathrooms",
+              "re_status"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "homes-to-rent",
+      "slug": "homes-to-rent",
+      "title": "Homes to Rent",
+      "sections": [
+        {
+          "free_source": "new:listing-results",
+          "texts": {
+            "heading": "Homes to rent"
+          },
+          "settings": {
+            "post_type": "re_property",
+            "preset": {
+              "re_offer": "rent"
+            },
+            "views": [
+              "grid",
+              "list",
+              "map"
+            ],
+            "filters": [
+              "re_location",
+              "re_type",
+              "re_price",
+              "re_bedrooms",
+              "re_furnished",
+              "re_pets"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "selling",
+      "slug": "selling",
+      "title": "Selling with Us",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "heading": "Selling with Brindle & Hart",
+            "description": "We price your home from recent sales nearby, prepare photos and floor plans, and handle viewings.",
+            "button": "Talk to an agent",
+            "second_button": "Request a valuation"
+          },
+          "image": "ag-sell"
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How a sale works",
+            "steps": [
+              {
+                "title": "Price range",
+                "text": "We look at recent sales of similar homes and agree a list price with you."
+              },
+              {
+                "title": "Preparation",
+                "text": "Photos, a floor plan and a short list of fixes worth doing."
+              },
+              {
+                "title": "Viewings",
+                "text": "We arrange and attend viewings and send you feedback."
+              },
+              {
+                "title": "Offers to closing",
+                "text": "We present offers and keep the sale on track until closing."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "contact",
+          "texts": {}
+        }
+      ]
+    },
+    {
+      "key": "agents",
+      "slug": "our-agents",
+      "title": "Our Agents",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-team-members",
+          "texts": {
+            "heading": "Our agents"
+          },
+          "settings": {
+            "post_type": "re_agent",
+            "per_page": 12,
+            "order_by": "menu_order",
+            "item_template": "listing-item:re_agent"
+          }
+        }
+      ]
+    },
+    {
+      "key": "mortgage-calculator",
+      "slug": "mortgage-calculator",
+      "title": "Mortgage Calculator",
+      "sections": [
+        {
+          "free_source": "new:mortgage-calculator",
+          "texts": {
+            "heading": "Estimate your monthly payment",
+            "disclaimer": "An estimate only, not a loan offer. Ask a lender for your rate and costs."
+          },
+          "settings": {
+            "defaults": "listing_settings.mortgage_calculator_defaults"
+          }
+        }
+      ]
+    },
+    {
+      "key": "favorites",
+      "slug": "favorites",
+      "title": "Saved Homes",
+      "sections": [
+        {
+          "free_source": "new:favorites",
+          "texts": {
+            "heading": "Saved homes",
+            "empty": "Tap the heart on a home to save it here."
+          },
+          "settings": {
+            "post_type": "re_property"
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "eyebrow": "About us",
+            "heading": "A small agency for the Triangle",
+            "body": "Brindle & Hart helps people buy, sell and rent homes in Raleigh, Durham and the towns around them. Every listing on this site is one of ours, entered and checked by the agent who handles it."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "How we work",
+            "items": [
+              {
+                "title": "One agent from start to finish",
+                "text": "The agent who lists a home answers questions about it."
+              },
+              {
+                "title": "Clear status",
+                "text": "Every listing shows if it is available, under offer, sold or rented."
+              },
+              {
+                "title": "Approximate maps",
+                "text": "We show the area, not the front door, until you book a viewing."
+              },
+              {
+                "title": "Your data",
+                "text": "Form messages are kept only to answer you; ask us to delete them at any time."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Visit or call the office"
+          },
+          "settings": {
+            "from": "Company Data",
+            "map": "OSM, city centre"
+          },
+          "image": "ag-office"
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "contact",
+          "texts": {}
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Buy",
+        "link": {
+          "page": "homes-for-sale"
+        },
+        "children": [
+          {
+            "label": "Mortgage Calculator",
+            "link": {
+              "page": "mortgage-calculator"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Rent",
+        "link": {
+          "page": "homes-to-rent"
+        }
+      },
+      {
+        "label": "Sell",
+        "link": {
+          "page": "selling"
+        },
+        "children": []
+      },
+      {
+        "label": "Agents",
+        "link": {
+          "page": "agents"
+        }
+      },
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Homes for Sale",
+        "link": {
+          "page": "homes-for-sale"
+        }
+      },
+      {
+        "label": "Homes to Rent",
+        "link": {
+          "page": "homes-to-rent"
+        }
+      },
+      {
+        "label": "Saved Homes",
+        "link": {
+          "page": "favorites"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "media": {
+    "pack": {
+      "name": "vendix-demo-media-real-estate-agency",
+      "root": "real-estate-agency/",
+      "manifest": "manifest.json"
+    }
+  },
+  "images": [
+    {
+      "id": "ag-hero",
+      "kind": "hero_wide",
+      "pack_path": "real-estate-agency/ag-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Front of a renovated craftsman bungalow with a deep porch at golden hour, street trees"
+    },
+    {
+      "id": "ag-sell",
+      "kind": "hero_split",
+      "pack_path": "real-estate-agency/ag-sell.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "House keys and a printed floor plan on a kitchen counter"
+    },
+    {
+      "id": "ag-office",
+      "kind": "office",
+      "pack_path": "real-estate-agency/ag-office.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Calm office interior with two desks"
+    },
+    {
+      "id": "ag-portrait-celeste",
+      "kind": "portrait",
+      "pack_path": "real-estate-agency/ag-portrait-celeste.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Head and shoulders, front view"
+    },
+    {
+      "id": "ag-portrait-sofia",
+      "kind": "portrait",
+      "pack_path": "real-estate-agency/ag-portrait-sofia.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Head and shoulders, front view"
+    },
+    {
+      "id": "ag-portrait-rafael",
+      "kind": "portrait",
+      "pack_path": "real-estate-agency/ag-portrait-rafael.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Head and shoulders, front view"
+    },
+    {
+      "id": "ag-portrait-owen",
+      "kind": "portrait",
+      "pack_path": "real-estate-agency/ag-portrait-owen.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Head and shoulders, front view"
+    },
+    {
+      "id": "ag-img-01a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-01a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Craftsman bungalow front with porch, small front yard"
+    },
+    {
+      "id": "ag-img-01b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-01b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Renovated kitchen with white cabinets and a wood counter"
+    },
+    {
+      "id": "ag-img-01c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-01c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Fenced back yard with a small brick patio"
+    },
+    {
+      "id": "ag-img-02a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-02a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Modern three-story end-unit townhome exterior"
+    },
+    {
+      "id": "ag-img-02b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-02b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Open-plan kitchen and living area"
+    },
+    {
+      "id": "ag-img-02c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-02c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Rooftop terrace with outdoor chairs at dusk"
+    },
+    {
+      "id": "ag-img-03a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-03a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Condo living room with floor-to-ceiling windows and a city view"
+    },
+    {
+      "id": "ag-img-03b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-03b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Kitchen with breakfast bar"
+    },
+    {
+      "id": "ag-img-03c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-03c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Small balcony with two chairs"
+    },
+    {
+      "id": "ag-img-04a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-04a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Two-story suburban family home at the end of a cul-de-sac"
+    },
+    {
+      "id": "ag-img-04b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-04b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Family room with gas fireplace"
+    },
+    {
+      "id": "ag-img-04c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-04c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Screened porch looking onto trees"
+    },
+    {
+      "id": "ag-img-05a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-05a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Brick ranch house with mature trees"
+    },
+    {
+      "id": "ag-img-05b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-05b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Living room with wood-burning fireplace"
+    },
+    {
+      "id": "ag-img-05c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-05c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Detached workshop in a large back yard"
+    },
+    {
+      "id": "ag-img-06a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-06a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "New-build two-story home with covered porch, fresh landscaping"
+    },
+    {
+      "id": "ag-img-06b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-06b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Bright main-floor primary bedroom"
+    },
+    {
+      "id": "ag-img-06c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-06c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Upstairs loft area"
+    },
+    {
+      "id": "ag-img-07a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-07a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "1910s four-square house with wraparound porch"
+    },
+    {
+      "id": "ag-img-07b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-07b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Original pocket doors and wood trim"
+    },
+    {
+      "id": "ag-img-07c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-07c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Dining room with original fireplace"
+    },
+    {
+      "id": "ag-img-08a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-08a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Large home among tall trees with a long drive"
+    },
+    {
+      "id": "ag-img-08b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-08b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Large kitchen with island and walk-in pantry door"
+    },
+    {
+      "id": "ag-img-08c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-08c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Finished basement media room"
+    },
+    {
+      "id": "ag-img-09a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-09a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Low-rise condo building in a wooded courtyard"
+    },
+    {
+      "id": "ag-img-09b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-09b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Updated condo kitchen"
+    },
+    {
+      "id": "ag-img-09c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-09c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Balcony overlooking trees"
+    },
+    {
+      "id": "ag-img-10a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-10a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Apartment living room with balcony door"
+    },
+    {
+      "id": "ag-img-10b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-10b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Apartment bedroom"
+    },
+    {
+      "id": "ag-img-10c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-10c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Laundry closet with washer and dryer"
+    },
+    {
+      "id": "ag-img-11a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-11a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Furnished studio: queen bed, desk, kitchenette"
+    },
+    {
+      "id": "ag-img-11b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-11b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Studio kitchenette close-up"
+    },
+    {
+      "id": "ag-img-11c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-11c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Building fitness room, empty"
+    },
+    {
+      "id": "ag-img-12a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-12a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Suburban house with two-car garage"
+    },
+    {
+      "id": "ag-img-12b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-12b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Family room with fireplace"
+    },
+    {
+      "id": "ag-img-12c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-12c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Fenced back yard"
+    },
+    {
+      "id": "ag-img-13a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-13a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Row of two-story townhomes with small garages"
+    },
+    {
+      "id": "ag-img-13b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-13b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Townhome living room"
+    },
+    {
+      "id": "ag-img-13c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-13c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Townhome kitchen"
+    },
+    {
+      "id": "ag-img-14a",
+      "kind": "listing",
+      "pack_path": "real-estate-agency/ag-img-14a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Empty corner retail unit with large street windows"
+    },
+    {
+      "id": "ag-img-14b",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-14b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Empty retail interior with concrete floor"
+    },
+    {
+      "id": "ag-img-14c",
+      "kind": "gallery",
+      "pack_path": "real-estate-agency/ag-img-14c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Small back office of a retail unit"
+    }
+  ],
+  "user_decisions": [
+    "\"An agent will contact you within two working days\" stays. Example text kept by user decision 2026-11-23: the wizard inserts it as an editable sample with an \"Example: edit before publishing\" notice; it is not a promise of the product."
+  ]
+}

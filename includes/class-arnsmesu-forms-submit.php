@@ -18,7 +18,15 @@
  *   404 { ok: false, code: "form", message }                  no such published form
  *   413 { ok: false, code: "too_large", message }             body above MAX_BODY
  *   429 { ok: false, code: "rate", message }                  rate limit, nothing stored
- *   503 { ok: false, code: "unavailable", message }           the table is not made yet
+ *   503 { ok: false, code: "unavailable", message }           the table is not made yet, or the form
+ *                                                             has fields ARN Smart Vendix stores encrypted
+ *
+ * A form with fields that ARN Smart Vendix stores encrypted ("Store encrypted",
+ * 4.0.0; ARNSMESU_Forms_Definition::sensitive_labels()) takes no message: this
+ * plugin cannot encrypt, and such a value is never stored or e-mailed in plain
+ * text. process() refuses it before anything is checked, stored or sent, with
+ * the answer Vendix gives to a message it cannot encrypt (503 "unavailable"),
+ * and notes the form for the editors of its page (ARNSMESU_Forms_Sealed).
  *
  * The route takes no nonce: forms are on cached pages, where a printed nonce is
  * older than its life. What protects it: only a published form's own fields are
@@ -28,6 +36,10 @@
  * transient) and the length limits of the field types.
  * Spam is stored as "spam" (kept SPAM_DAYS days) and gets the answer of a sent
  * message, without e-mail.
+ *
+ * A form that got a keeping time of its own in ARN Smart Vendix (its widget's
+ * "retention_days", 4.0.0) gives the entry its expires_gmt while the table has
+ * that column (Vendix's schema 4); without the column the setting applies.
  *
  * The shortest fill time is measured in the browser (elapsed): a time stamp
  * printed by the server would be the time the page was cached, and a fresh
@@ -107,6 +119,11 @@ final class ARNSMESU_Forms_Submit {
 		if ( ! $form ) {
 			return self::answer( 'form', 404 );
 		}
+		// Fields ARN Smart Vendix stores encrypted: this plugin cannot encrypt them, so the form takes no message (fail closed).
+		if ( ARNSMESU_Forms_Definition::sensitive_labels( $form ) ) {
+			ARNSMESU_Forms_Sealed::note_refused( $form );
+			return self::answer( 'unavailable', 503 );
+		}
 		if ( ! ARNSMESU_Forms_Schema::ready() ) {
 			return self::answer( 'unavailable', 503 );
 		}
@@ -166,6 +183,11 @@ final class ARNSMESU_Forms_Submit {
 			$spam = 'duplicate';
 		}
 
+		// The form's own keeping time from ARN Smart Vendix, while the table has its column (else the setting).
+		$form_days = (int) $form['settings']['retention_days'];
+		if ( $form_days > 0 && ! ARNSMESU_Forms_Entries::has_expiry() ) {
+			$form_days = 0;
+		}
 		$entry = array(
 			'form_key'     => $form['key'],
 			'post_id'      => $form['post_id'],
@@ -182,12 +204,13 @@ final class ARNSMESU_Forms_Submit {
 			// Spam is never e-mailed; the others get the result of the notification (process(), after the lock).
 			'notify_status' => '' === $spam ? '' : 'spam',
 			'lang'          => ARNSMESU_Forms::entry_language( $input, $form['post_id'] ),
+			'expires_gmt'   => $form_days > 0 ? gmdate( 'Y-m-d H:i:s', time() + $form_days * DAY_IN_SECONDS ) : '',
 		);
 		$entry['id'] = ARNSMESU_Forms_Entries::insert( $entry );
 		if ( ! $entry['id'] ) {
 			return array( 'answer' => self::answer( 'error', 500 ) );
 		}
-		ARNSMESU_Forms_Entries::plan_cleanup( 'spam' === $entry['status'] );
+		ARNSMESU_Forms_Entries::plan_cleanup( 'spam' === $entry['status'], $form_days );
 		return array( 'entry' => $entry );
 	}
 
@@ -280,7 +303,8 @@ final class ARNSMESU_Forms_Submit {
 
 	/**
 	 * Each field's clean value and, for a wrong one, its message. Hidden values
-	 * come from the server (the widget, the post, the page address).
+	 * come from the server (the widget, the post, the page address); a section
+	 * has none.
 	 *
 	 * @param array  $form Form.
 	 * @param array  $raw  Sent values by field name.
@@ -292,6 +316,9 @@ final class ARNSMESU_Forms_Submit {
 		$errors = array();
 		foreach ( $form['fields'] as $field ) {
 			$name = $field['name'];
+			if ( in_array( $field['type'], ARNSMESU_Forms_Definition::DISPLAY_TYPES, true ) ) {
+				continue;
+			}
 			if ( 'hidden' === $field['type'] ) {
 				$values[ $name ] = self::hidden_value( $field, $raw, $form, $page );
 				continue;
@@ -355,8 +382,72 @@ final class ARNSMESU_Forms_Submit {
 			case 'date':
 				$valid = preg_match( '/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/', $text, $parts ) && checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] );
 				return self::checked( $text, $valid ? '' : self::field_message( 'date' ) );
+			case 'url':
+				$address = self::web_address( $text );
+				return '' !== $address ? self::checked( $address ) : self::checked( $text, self::field_message( 'url' ) );
+			case 'time':
+				return self::check_time( $field, $text );
 		}
 		return self::checked( $text );
+	}
+
+	/**
+	 * A sent web address as it is stored: http or https (written in lower case),
+	 * a host, no spaces, and nothing that esc_url_raw() would take out or change;
+	 * '' when the text is not one.
+	 *
+	 * @param string $text Sent text.
+	 * @return string
+	 */
+	private static function web_address( $text ) {
+		if ( 1 !== preg_match( '#^(https?)(://[^\s/?\#]+[^\s]*)$#iD', $text, $parts ) ) {
+			return '';
+		}
+		$address = strtolower( $parts[1] ) . $parts[2];
+		$host    = wp_parse_url( $address, PHP_URL_HOST );
+		return is_string( $host ) && '' !== $host && esc_url_raw( $address, array( 'http', 'https' ) ) === $address ? $address : '';
+	}
+
+	/**
+	 * A time of day inside the field's earliest and latest time and on its
+	 * steps, counted from the earliest time (or midnight), as the browser
+	 * checks them. A range whose start is after its end passes midnight.
+	 *
+	 * @param array  $field Field.
+	 * @param string $text  Sent text.
+	 * @return array{value:string,error:string}
+	 */
+	private static function check_time( array $field, $text ) {
+		$minutes = ARNSMESU_Forms_Definition::time_minutes( $text );
+		if ( null === $minutes ) {
+			return self::checked( $text, self::field_message( 'time' ) );
+		}
+		$value = ARNSMESU_Forms_Definition::time_text( $minutes );
+		$first = ARNSMESU_Forms_Definition::time_minutes( $field['time_min'] );
+		$last  = ARNSMESU_Forms_Definition::time_minutes( $field['time_max'] );
+		if ( null !== $first && null !== $last && $first > $last ) {
+			$outside = $minutes < $first && $minutes > $last;
+		} else {
+			$outside = ( null !== $first && $minutes < $first ) || ( null !== $last && $minutes > $last );
+		}
+		if ( $outside ) {
+			if ( null !== $first && null !== $last ) {
+				/* translators: 1: The earliest time, 2: The latest time (both "HH:MM"). */
+				return self::checked( $value, sprintf( __( 'Choose a time from %1$s to %2$s.', 'arn-smart-site-utilities-for-elementor' ), $field['time_min'], $field['time_max'] ) );
+			}
+			if ( null !== $first ) {
+				/* translators: %s: The earliest time ("HH:MM"). */
+				return self::checked( $value, sprintf( __( 'Choose a time of %s or later.', 'arn-smart-site-utilities-for-elementor' ), $field['time_min'] ) );
+			}
+			/* translators: %s: The latest time ("HH:MM"). */
+			return self::checked( $value, sprintf( __( 'Choose a time of %s or earlier.', 'arn-smart-site-utilities-for-elementor' ), $field['time_max'] ) );
+		}
+		$step = (int) $field['time_step'];
+		if ( $step > 1 && 0 !== ( $minutes - ( null !== $first ? $first : 0 ) ) % $step ) {
+			/* translators: %d: Minutes between the times that may be chosen. */
+			return self::checked( $value, sprintf( _n( 'Choose a time in steps of %d minute.', 'Choose a time in steps of %d minutes.', $step, 'arn-smart-site-utilities-for-elementor' ), $step ) );
+		}
+		return self::checked( $value );
 	}
 
 	/**
@@ -510,7 +601,8 @@ final class ARNSMESU_Forms_Submit {
 	}
 
 	/**
-	 * The fields as stored: name, label, type and value, in the order of the form.
+	 * The fields as stored: name, label, type and value, in the order of the form;
+	 * a section is not stored.
 	 *
 	 * @param array $form   Form.
 	 * @param array $values Values by field name.
@@ -519,6 +611,9 @@ final class ARNSMESU_Forms_Submit {
 	private static function stored_fields( array $form, array $values ) {
 		$fields = array();
 		foreach ( $form['fields'] as $field ) {
+			if ( in_array( $field['type'], ARNSMESU_Forms_Definition::DISPLAY_TYPES, true ) ) {
+				continue;
+			}
 			$fields[] = array(
 				'name'  => $field['name'],
 				'label' => $field['label'],
@@ -585,7 +680,7 @@ final class ARNSMESU_Forms_Submit {
 	/**
 	 * The message of a wrong field.
 	 *
-	 * @param string $code required | acceptance | email | tel | number | choice | date.
+	 * @param string $code required | acceptance | email | tel | number | choice | date | url | time.
 	 * @return string
 	 */
 	private static function field_message( $code ) {
@@ -597,6 +692,8 @@ final class ARNSMESU_Forms_Submit {
 			'number'     => __( 'Enter a number.', 'arn-smart-site-utilities-for-elementor' ),
 			'choice'     => __( 'Choose one of the options.', 'arn-smart-site-utilities-for-elementor' ),
 			'date'       => __( 'Enter a valid date.', 'arn-smart-site-utilities-for-elementor' ),
+			'url'        => __( 'Enter a web address that starts with http:// or https://.', 'arn-smart-site-utilities-for-elementor' ),
+			'time'       => __( 'Enter a valid time.', 'arn-smart-site-utilities-for-elementor' ),
 		);
 		return $messages[ $code ];
 	}

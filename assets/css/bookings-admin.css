@@ -1,0 +1,379 @@
+/**
+ * Appointments screen (ARNSMESU_Bookings_Admin, ARNSMESU_Bookings_Stay_Admin). The product
+ * header, cards and buttons come from the plugin's admin styles (admin.css); this file only
+ * lays out what is the screen's own: the tab box, the appointment rows, the forms, the weekly
+ * hours, the week view, the import report, and a stay unit's part links and price check. No
+ * width or outer margin is set here: the page keeps the width of the product header.
+ */
+
+.arnsmesu-bk-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 16px 0;
+	padding: 6px;
+	border: 1px solid var(--arnsmesu-line, #dfe3e7);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.arnsmesu-bk-tabs__item {
+	padding: 8px 14px;
+	border-radius: 8px;
+	color: var(--arnsmesu-ink, #16202a);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.arnsmesu-bk-tabs__item:hover,
+.arnsmesu-bk-tabs__item:focus {
+	background: #f6f7f7;
+	color: var(--arnsmesu-ink, #16202a);
+}
+
+.arnsmesu-bk-tabs__item[aria-current="page"] {
+	background: var(--arnsmesu-orange, #ff8a00);
+	color: #fff;
+}
+
+.arnsmesu-bk-card h2 {
+	margin-top: 0;
+}
+
+.arnsmesu-bk-card__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.arnsmesu-bk-card__head h2 {
+	margin: 0;
+}
+
+.arnsmesu-bk-new summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.arnsmesu-bk-new[open] summary {
+	margin-bottom: 16px;
+}
+
+.arnsmesu-bk-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.arnsmesu-bk-filters label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.arnsmesu-bk-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-bk-row {
+	display: grid;
+	grid-template-columns: minmax(140px, 1fr) minmax(160px, 2fr) minmax(160px, 2fr) auto auto;
+	align-items: center;
+	gap: 12px 16px;
+	margin: 0;
+	padding: 12px 0;
+	border-top: 1px solid var(--arnsmesu-line, #dfe3e7);
+}
+
+.arnsmesu-bk-row:first-child {
+	border-top: 0;
+}
+
+.arnsmesu-bk-row > div > strong,
+.arnsmesu-bk-row > div > span {
+	display: block;
+}
+
+.arnsmesu-bk-row > div > span {
+	color: #50575e;
+}
+
+.arnsmesu-bk-row__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.arnsmesu-bk-row__actions form {
+	margin: 0;
+}
+
+.arnsmesu-bk-badge {
+	display: inline-block;
+	margin: 2px 4px 2px 0;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #3c434a;
+	font-size: 12px;
+	line-height: 20px;
+}
+
+.arnsmesu-bk-badge--confirmed,
+.arnsmesu-bk-badge--active {
+	background: #edfaef;
+	color: #00651f;
+}
+
+.arnsmesu-bk-badge--pending,
+.arnsmesu-bk-badge--requested {
+	background: #fcf9e8;
+	color: #7a5a00;
+}
+
+.arnsmesu-bk-badge--cancelled,
+.arnsmesu-bk-badge--inactive {
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+.arnsmesu-bk-badge--conflict,
+.arnsmesu-bk-badge--no_show {
+	background: #fcf0f1;
+	color: #a1151d;
+}
+
+.arnsmesu-bk-decline summary {
+	list-style: none;
+	cursor: pointer;
+}
+
+.arnsmesu-bk-decline summary::-webkit-details-marker {
+	display: none;
+}
+
+.arnsmesu-bk-decline[open] form {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 240px;
+	margin-top: 8px;
+}
+
+.arnsmesu-bk-empty {
+	margin: 8px 0;
+	color: #50575e;
+}
+
+.arnsmesu-bk-facts {
+	margin: 0 0 12px;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
+.arnsmesu-bk-pages {
+	margin-top: 16px;
+}
+
+.arnsmesu-bk-pages .page-numbers {
+	display: inline-block;
+	min-width: 32px;
+	padding: 4px 8px;
+	border-radius: 6px;
+	text-align: center;
+	text-decoration: none;
+}
+
+.arnsmesu-bk-pages .page-numbers.current {
+	background: var(--arnsmesu-orange, #ff8a00);
+	color: #fff;
+}
+
+.arnsmesu-bk-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 4px 16px;
+}
+
+.arnsmesu-bk-grid p {
+	margin: 0 0 12px;
+}
+
+.arnsmesu-bk-grid label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 500;
+}
+
+.arnsmesu-bk-grid input:not([type="checkbox"]),
+.arnsmesu-bk-grid select,
+.arnsmesu-bk-grid textarea {
+	width: 100%;
+	max-width: 100%;
+}
+
+.arnsmesu-bk-grid__wide,
+.arnsmesu-bk-grid__end {
+	grid-column: 1 / -1;
+}
+
+.arnsmesu-bk-grid fieldset {
+	margin: 4px 0 12px;
+	padding: 12px 16px;
+	border: 1px solid var(--arnsmesu-line, #dfe3e7);
+	border-radius: 10px;
+}
+
+.arnsmesu-bk-grid legend {
+	padding: 0 4px;
+	font-weight: 600;
+}
+
+.arnsmesu-bk-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 4px 16px 8px 0;
+	font-weight: 400;
+}
+
+.arnsmesu-bk-grid .arnsmesu-bk-check {
+	display: inline-flex;
+}
+
+.arnsmesu-bk-hours {
+	display: grid;
+	gap: 8px;
+	margin: 8px 0;
+}
+
+.arnsmesu-bk-hours__day {
+	display: grid;
+	grid-template-columns: 110px repeat(3, minmax(0, 1fr));
+	align-items: center;
+	gap: 8px 16px;
+}
+
+.arnsmesu-bk-hours__range {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.arnsmesu-bk-hours__range > span {
+	min-width: 40px;
+	color: #50575e;
+}
+
+.arnsmesu-bk-hours__range input[type="time"] {
+	min-width: 0;
+}
+
+.arnsmesu-bk-week {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.arnsmesu-bk-week__day {
+	min-height: 160px;
+	padding: 10px;
+	border: 1px solid var(--arnsmesu-line, #dfe3e7);
+	border-radius: 10px;
+	background: #fbfbfc;
+}
+
+.arnsmesu-bk-week__day h3 {
+	margin: 0 0 8px;
+	font-size: 13px;
+}
+
+.arnsmesu-bk-week__item {
+	margin: 0 0 6px;
+	padding: 6px 8px;
+	border-inline-start: 3px solid var(--arnsmesu-orange, #ff8a00);
+	border-radius: 6px;
+	background: #fff;
+	font-size: 12px;
+}
+
+.arnsmesu-bk-week__item.is-pending {
+	border-inline-start-color: #dba617;
+}
+
+.arnsmesu-bk-week__item span {
+	display: block;
+	color: #50575e;
+}
+
+/* Stays and rentals: the links to a unit's parts (the current one is the primary button). */
+.arnsmesu-bk-parts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.arnsmesu-bk-check-result {
+	margin-top: 8px;
+}
+
+.arnsmesu-bk-price {
+	width: 100%;
+	max-width: 520px;
+	border-collapse: collapse;
+}
+
+.arnsmesu-bk-price th,
+.arnsmesu-bk-price td {
+	padding: 6px 0;
+	border-top: 1px solid var(--arnsmesu-line, #dfe3e7);
+	font-weight: 400;
+	text-align: start;
+}
+
+.arnsmesu-bk-price td:last-child {
+	text-align: end;
+	white-space: nowrap;
+}
+
+.arnsmesu-bk-price tfoot th,
+.arnsmesu-bk-price tfoot td {
+	font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+	.arnsmesu-bk-row {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.arnsmesu-bk-row__actions {
+		justify-content: flex-start;
+	}
+
+	.arnsmesu-bk-week {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	.arnsmesu-bk-row,
+	.arnsmesu-bk-week {
+		grid-template-columns: 1fr;
+	}
+
+	.arnsmesu-bk-hours__day {
+		grid-template-columns: 1fr;
+	}
+
+	.arnsmesu-bk-week__day {
+		min-height: 0;
+	}
+}

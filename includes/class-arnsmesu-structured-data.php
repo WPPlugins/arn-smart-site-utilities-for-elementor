@@ -90,6 +90,11 @@ final class ARNSMESU_Structured_Data {
 	private static function page_nodes( $post_id, $s, $org_id, $website_id ) {
 		$url = ARNSMESU_Meta::canonical_url( $post_id ); $requested = get_post_meta( $post_id, '_arnsmesu_schema_type', true ) ?: ( is_singular( 'post' ) ? 'BlogPosting' : 'WebPage' );
 		$requested = self::safe_type( $requested, 'WebPage', array( 'WebPage', 'AboutPage', 'ContactPage', 'CollectionPage', 'Service', 'Product', 'SoftwareApplication', 'Article', 'BlogPosting' ) );
+		// Native WooCommerce owns the Product with its price, availability and reviews.
+		$native_product = 'Product' === $requested
+			&& 'product' === get_post_type( $post_id )
+			&& function_exists( 'wc_get_product' )
+			&& wc_get_product( $post_id );
 		// JSON-LD carries plain text: the title's HTML entities (&#8220;, &amp;) are decoded as the BreadcrumbList does.
 		$name = trim( html_entity_decode( wp_strip_all_tags( (string) ( get_post_meta( $post_id, '_arnsmesu_schema_name', true ) ?: get_the_title( $post_id ) ) ), ENT_QUOTES, 'UTF-8' ) ); $description = get_post_meta( $post_id, '_arnsmesu_meta_description', true ) ?: ARNSMESU_Meta::description( $post_id, 35 );
 		$page_type = in_array( $requested, array( 'AboutPage', 'ContactPage', 'CollectionPage' ), true ) ? $requested : 'WebPage';
@@ -99,12 +104,15 @@ final class ARNSMESU_Structured_Data {
 		$nodes = array(); $content_node = null;
 		if ( in_array( $requested, array( 'Article', 'BlogPosting' ), true ) ) {
 			$content_node = array( '@type' => $requested, '@id' => $url . '#article', 'url' => $url, 'headline' => $name, 'description' => ARNSMESU_Meta::plain_text( $description ), 'datePublished' => get_the_date( DATE_W3C, $post_id ), 'dateModified' => get_the_modified_date( DATE_W3C, $post_id ), 'inLanguage' => get_bloginfo( 'language' ), 'mainEntityOfPage' => array( '@id' => $url . '#webpage' ) ); if ( $org_id ) { $content_node['publisher'] = array( '@id' => $org_id ); } if ( $image ) { $content_node['image'] = array( '@id' => $url . '#primaryimage' ); }
-		} elseif ( in_array( $requested, array( 'Service', 'Product', 'SoftwareApplication' ), true ) ) {
+		} elseif ( ! $native_product && in_array( $requested, array( 'Service', 'Product', 'SoftwareApplication' ), true ) ) {
 			$content_node = array( '@type' => $requested, '@id' => $url . '#' . strtolower( $requested ), 'name' => $name, 'description' => ARNSMESU_Meta::plain_text( $description ), 'url' => $url, 'mainEntityOfPage' => array( '@id' => $url . '#webpage' ) );
 			$kind = get_post_meta( $post_id, '_arnsmesu_service_type', true );
 			if ( $kind ) { $content_node[ 'Service' === $requested ? 'serviceType' : ( 'SoftwareApplication' === $requested ? 'applicationCategory' : 'category' ) ] = $kind; }
 			if ( $org_id ) { $content_node[ 'Service' === $requested ? 'provider' : 'brand' ] = array( '@id' => $org_id ); }
 			if ( $image ) { $content_node['image'] = array( '@id' => $url . '#primaryimage' ); }
+		}
+		if ( $native_product ) {
+			$page['mainEntity'] = array( '@id' => get_permalink( $post_id ) . '#product' );
 		}
 		$target =& $page; if ( $content_node ) { $page['mainEntity'] = array( '@id' => $content_node['@id'] ); $target =& $content_node; }
 		$areas = ARNSMESU_Meta::lines( get_post_meta( $post_id, '_arnsmesu_area_served', true ) ); if ( $areas && 'Service' === $requested ) { $target['areaServed'] = self::things( $areas, 'Place' ); }

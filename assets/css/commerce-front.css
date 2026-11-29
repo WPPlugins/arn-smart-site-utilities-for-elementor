@@ -1,0 +1,121 @@
+/** Basic commerce controls with logical directions and a safe mobile inset. */
+.arnsmesu-commerce-bar {
+	display: none;
+}
+
+.arnsmesu-commerce-dialog {
+	box-sizing: border-box;
+	width: min(540px, calc(100vw - 32px));
+	max-height: calc(100dvh - 32px);
+	padding: 24px;
+	border: 1px solid #ddd;
+	border-radius: 16px;
+	background: #fff;
+	color: #242424;
+}
+
+.arnsmesu-commerce-dialog::backdrop {
+	background: rgb(0 0 0 / 55%);
+}
+
+.arnsmesu-commerce-dialog button {
+	min-height: 44px;
+	padding: 10px 16px;
+	border: 1px solid currentColor;
+	border-radius: 8px;
+	background: #fff;
+	color: #242424;
+	cursor: pointer;
+}
+
+.arnsmesu-commerce-dialog a {
+	display: inline-block;
+	padding-block: 10px;
+}
+
+.arnsmesu-commerce-dialog :focus-visible,
+.arnsmesu-commerce-bar :focus-visible {
+	outline: 3px solid #a44316;
+	outline-offset: 3px;
+}
+
+.arnsmesu-commerce-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+/* Real stock bar under the WooCommerce stock text; the native bar fills from the inline start in RTL too. */
+.arnsmesu-stock-level {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 320px;
+	height: 8px;
+	margin-block: 8px 16px;
+	overflow: hidden;
+	border: 0;
+	border-radius: 999px;
+	background: #ececec;
+	color: #a44316;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.arnsmesu-stock-level::-webkit-progress-bar {
+	border-radius: 999px;
+	background: #ececec;
+}
+
+.arnsmesu-stock-level::-webkit-progress-value {
+	border-radius: 999px;
+	background: #a44316;
+}
+
+.arnsmesu-stock-level::-moz-progress-bar {
+	border-radius: 999px;
+	background: #a44316;
+}
+
+@media (max-width: 767px) {
+	body.arnsmesu-commerce-mobile {
+		padding-block-end: calc(64px + env(safe-area-inset-bottom, 0px));
+	}
+
+	.arnsmesu-commerce-bar {
+		position: fixed;
+		inset-inline: 0;
+		inset-block-end: 0;
+		z-index: 9980;
+		display: flex;
+		align-items: stretch;
+		justify-content: space-around;
+		min-height: 56px;
+		padding-block: 4px calc(4px + env(safe-area-inset-bottom, 0px));
+		border-block-start: 1px solid #ddd;
+		background: #fff;
+		color: #242424;
+	}
+
+	.arnsmesu-commerce-bar a,
+	.arnsmesu-commerce-bar button {
+		display: flex;
+		flex: 1 1 0;
+		align-items: center;
+		justify-content: center;
+		min-width: 0;
+		min-height: 44px;
+		padding: 8px 4px;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-size: 12px;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.arnsmesu-commerce-bar .arnsmesu-hf-cart-count {
+		margin-inline-start: 4px;
+	}
+}

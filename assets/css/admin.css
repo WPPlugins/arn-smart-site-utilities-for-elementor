@@ -523,6 +523,12 @@
 	color: #b32d2e;
 }
 
+/* Checks left out of the readiness score: not applicable to the page type, or not measurable. */
+.arnsmesu-check--na,
+.arnsmesu-check--unmeasured {
+	color: #646970;
+}
+
 .arnsmesu-character-counter {
 	display: block;
 	margin-top: 4px;
@@ -1462,6 +1468,48 @@ body[class*="_page_arn-smart-site-utilities-for-elementor-"] #wpcontent {
 	width: auto;
 	min-width: 180px;
 	font-family: Consolas, Monaco, monospace;
+}
+
+/*
+ * Smart Features → Store Extensions: one fieldset per additional order field (G-29). min-width: otherwise a
+ * fieldset is as wide as its widest content and overflows a phone screen.
+ */
+#arnsmesu-panel-smart-features-commerce > fieldset.arnsmesu-field {
+	min-width: 0;
+	padding: 14px 16px 16px;
+	border: 1px solid var(--arnsmesu-line);
+	border-radius: 8px;
+	background: #fff;
+}
+
+#arnsmesu-panel-smart-features-commerce > fieldset.arnsmesu-field > legend {
+	padding: 0 4px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* Enabled and Required: the whole label is a 44 px target. */
+#arnsmesu-panel-smart-features-commerce > fieldset.arnsmesu-field > label:not([for]) {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	margin-bottom: 8px;
+	cursor: pointer;
+}
+
+#arnsmesu-panel-smart-features-commerce > fieldset.arnsmesu-field > label:not([for]) input {
+	margin: 0;
+}
+
+#arnsmesu-panel-smart-features-commerce > fieldset.arnsmesu-field > :is(input, select, textarea) {
+	display: block;
+	min-height: 44px;
+	margin: 0 0 14px;
+}
+
+#arnsmesu-panel-smart-features-commerce > fieldset.arnsmesu-field > :last-child {
+	margin-bottom: 0;
 }
 
 /* Dashboard status card (Design System). */

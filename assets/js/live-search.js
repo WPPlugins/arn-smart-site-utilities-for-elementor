@@ -24,6 +24,7 @@
 	var CACHE_SIZE = 50;
 	var PRICE_TAGS = [ 'SPAN', 'DEL', 'INS', 'BDI', 'SMALL', 'STRONG' ];
 	var forms = 0;
+	var suggestionProviders = [];
 
 	/**
 	 * The settings of a form, null when the attribute is missing or broken.
@@ -196,6 +197,8 @@
 		this.searchingTimer = 0;
 		this.request = null;
 		this.shown = null;
+		this.finishedQuery = '';
+		this.suggesting = false;
 
 		this.build();
 
@@ -205,17 +208,34 @@
 		this.input.addEventListener( 'keydown', function ( event ) {
 			self.keydown( event );
 		} );
+		form.addEventListener( 'submit', function () {
+			self.done( self.query(), false );
+		} );
 		this.input.addEventListener( 'focus', function () {
+			if ( self.query().length < self.config.minChars && self.suggestions() ) {
+				return;
+			}
 			if ( self.shown && self.shown.query === self.query() ) {
 				self.open();
 			}
 		} );
 		form.addEventListener( 'focusout', function () {
+			if ( self.shown && ! self.suggesting ) {
+				self.done( self.shown.query, false );
+			}
 			window.setTimeout( function () {
 				if ( ! form.contains( document.activeElement ) ) {
 					self.close();
 				}
 			}, 0 );
+		} );
+		this.list.addEventListener( 'click', function ( event ) {
+			var option = event.target.closest( '[role="option"]' );
+			if ( option && self.pickQuery( option ) ) {
+				event.preventDefault();
+			} else if ( option && self.shown ) {
+				self.done( self.shown.query, true );
+			}
 		} );
 		this.list.addEventListener( 'mousedown', function ( event ) {
 			// The field keeps the focus, so the list stays open until the link is followed.
@@ -243,6 +263,10 @@
 		this.empty.hidden = true;
 		this.panel.appendChild( this.list );
 		this.panel.appendChild( this.empty );
+		this.suggestionClear = make( 'button', 'arnsmesu-live-search__clear' );
+		this.suggestionClear.type = 'button';
+		this.suggestionClear.hidden = true;
+		this.panel.appendChild( this.suggestionClear );
 
 		this.status = make( 'div', 'arnsmesu-live-search__status' );
 		this.status.setAttribute( 'role', 'status' );
@@ -263,12 +287,110 @@
 		window.clearTimeout( this.timer );
 		if ( this.query().length < this.config.minChars ) {
 			this.abort();
-			this.close();
+			if ( ! this.suggestions() ) {
+				this.close();
+			}
 			return;
 		}
 		this.timer = window.setTimeout( function () {
 			self.search();
 		}, DELAY );
+	};
+
+	/** Optional local/server query groups share this form's single keyboard listbox. */
+	LiveSearch.prototype.suggestions = function () {
+		var self = this;
+		var groups = Array.isArray( this.config.suggestionGroups ) ? this.config.suggestionGroups.slice( 0, 3 ) : [];
+		suggestionProviders.forEach( function ( provider ) {
+			try {
+				var group = provider( { form: self.form, config: self.config, query: self.query() } );
+				if ( group && Array.isArray( group.items ) ) {
+					groups.unshift( group );
+				}
+			} catch ( problem ) {
+				// An unavailable optional provider cannot break ordinary search.
+			}
+		} );
+		if ( ! groups.some( function ( group ) { return group && Array.isArray( group.items ) && group.items.length; } ) ) {
+			return false;
+		}
+		this.suggesting = true;
+		this.shown = null;
+		this.list.textContent = '';
+		this.options = [];
+		this.active = -1;
+		this.input.removeAttribute( 'aria-activedescendant' );
+		this.suggestionClear.hidden = true;
+		groups.slice( 0, 3 ).forEach( function ( group, groupIndex ) {
+			if ( ! group || ! Array.isArray( group.items ) ) {
+				return;
+			}
+			var box = make( 'div', 'arnsmesu-live-search__group' );
+			var label = make( 'div', 'arnsmesu-live-search__group-label', String( group.label || '' ) );
+			label.id = self.id + '-queries-' + groupIndex;
+			box.setAttribute( 'role', 'group' );
+			box.setAttribute( 'aria-labelledby', label.id );
+			box.appendChild( label );
+			group.items.slice( 0, 10 ).forEach( function ( item ) {
+				var query = item && 'string' === typeof item.query ? item.query.trim().slice( 0, 200 ) : '';
+				if ( ! query || query.length < self.config.minChars ) {
+					return;
+				}
+				var option = make( 'a', 'arnsmesu-live-search__all', query );
+				option.href = '#';
+				option.setAttribute( 'data-search-query', query );
+				self.addOption( option );
+				box.appendChild( option );
+			} );
+			self.list.appendChild( box );
+			if ( 'function' === typeof group.clear && group.clearLabel ) {
+				self.suggestionClear.textContent = String( group.clearLabel );
+				self.suggestionClear.hidden = false;
+				self.suggestionClear.onclick = function () {
+					try {
+						group.clear();
+					} catch ( problem ) {
+						// Storage may become unavailable after the form opened.
+					}
+					self.close( false );
+					self.input.focus();
+					self.suggestions();
+				};
+			}
+		} );
+		if ( ! this.options.length ) {
+			this.suggestionClear.hidden = true;
+			return false;
+		}
+		if ( this.note ) {
+			this.note.hidden = true;
+		}
+		this.empty.hidden = true;
+		this.list.hidden = false;
+		this.open();
+		return true;
+	};
+
+	/** A query choice starts normal search, never navigation to a supplied URL. */
+	LiveSearch.prototype.pickQuery = function ( option ) {
+		var query = option.getAttribute( 'data-search-query' );
+		if ( null === query ) {
+			return false;
+		}
+		this.input.value = query;
+		this.close( false );
+		this.schedule( false );
+		return true;
+	};
+
+	/** A completed query event is independent of the optional server-side report. */
+	LiveSearch.prototype.done = function ( query, clicked ) {
+		query = String( query || '' ).trim().slice( 0, 200 );
+		if ( ! query || this.finishedQuery === query ) {
+			return;
+		}
+		this.finishedQuery = query;
+		this.form.dispatchEvent( new CustomEvent( 'arnvx:live-search-done', { bubbles: true, detail: { query: query, clicked: !! clicked } } ) );
 	};
 
 	/** Stops the request on its way and the "Searching…" announcement. */
@@ -357,6 +479,8 @@
 		var groups = Array.isArray( data.groups ) ? data.groups : [];
 		var count = 0;
 
+		this.suggesting = false;
+		this.suggestionClear.hidden = true;
 		this.shown = data;
 		this.list.textContent = '';
 		this.options = [];
@@ -545,7 +669,10 @@
 			case 'Enter':
 				if ( isOpen && this.options[ this.active ] ) {
 					event.preventDefault();
-					window.location.assign( this.options[ this.active ].href );
+					if ( ! this.pickQuery( this.options[ this.active ] ) ) {
+						this.done( this.shown ? this.shown.query : this.query(), true );
+						window.location.assign( this.options[ this.active ].href );
+					}
 				}
 				return;
 			case 'Escape':
@@ -602,7 +729,14 @@
 		} );
 	}
 
-	window.arnsmesuLiveSearch = { scan: scan };
+	window.arnsmesuLiveSearch = {
+		scan: scan,
+		addSuggestions: function ( provider ) {
+			if ( 'function' === typeof provider && suggestionProviders.indexOf( provider ) < 0 && suggestionProviders.length < 5 ) {
+				suggestionProviders.push( provider );
+			}
+		}
+	};
 	window.addEventListener( 'elementor/frontend/init', watchElementor );
 	if ( 'loading' === document.readyState ) {
 		document.addEventListener( 'DOMContentLoaded', function () {

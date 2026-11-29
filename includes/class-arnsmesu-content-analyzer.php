@@ -7,7 +7,10 @@ final class ARNSMESU_Content_Analyzer {
 	const RESULT_META      = '_arnsmesu_readiness_result';
 	const HASH_META        = '_arnsmesu_readiness_hash';
 	const SNAPSHOT_VERSION = 2;
-	const RULESET_VERSION  = 4;
+	const RULESET_VERSION  = 5;
+
+	/** The page profiles a page is judged by (profile()). */
+	const PROFILES = array( 'article', 'listing', 'contact' );
 
 	private static $pending = array();
 	private static $flush_registered = false;
@@ -73,7 +76,8 @@ final class ARNSMESU_Content_Analyzer {
 		$post = get_post( $post_id ); if ( ! $post ) { return self::empty_result(); }
 		$started = microtime( true );
 		$view = self::snapshot( $post );
-		$hash = self::content_hash( $post, $view );
+		$profile = self::profile( $post );
+		$hash = self::content_hash( $post, $view, $profile );
 		$stored_hash = (string) get_post_meta( $post_id, self::HASH_META, true );
 		if ( ! $force && $stored_hash && hash_equals( $stored_hash, $hash ) ) {
 			$cached = get_post_meta( $post_id, self::RESULT_META, true );
@@ -95,6 +99,9 @@ final class ARNSMESU_Content_Analyzer {
 			'technical' => array( 'label' => __( 'Technical Discoverability', 'arn-smart-site-utilities-for-elementor' ), 'max' => 20, 'score' => 0, 'checks' => array() ),
 			'experience' => array( 'label' => __( 'Content Experience', 'arn-smart-site-utilities-for-elementor' ), 'max' => 15, 'score' => 0, 'checks' => array() ),
 		);
+		$declared = array_map( function( $category ) { return $category['max']; }, $categories );
+		// Words a page needs for substance (full, partial): fewer on a product or listing page, none asked of a contact page.
+		$substance = array( 'article' => array( 350, 180 ), 'listing' => array( 120, 60 ) );
 
 		self::check( $categories['seo'], 5, $title_length >= 30 && $title_length <= 65, $title_length > 0, __( 'SEO title is descriptive and concise.', 'arn-smart-site-utilities-for-elementor' ), __( 'Write a clear, page-specific SEO title; displayed length varies by search context.', 'arn-smart-site-utilities-for-elementor' ) );
 		self::check( $categories['seo'], 4, $description_length >= 90 && $description_length <= 180, $description_length > 50, __( 'Meta description is useful and page-specific.', 'arn-smart-site-utilities-for-elementor' ), __( 'Write a useful page-specific meta description rather than a repeated template.', 'arn-smart-site-utilities-for-elementor' ) );
@@ -111,19 +118,31 @@ final class ARNSMESU_Content_Analyzer {
 		self::check( $categories['technical'], 4, 0 === $view['missing_alt'] && 0 === $view['alt_needs_review'], $view['images'] > 0 && 0 === $view['missing_alt'], __( 'Informative images have useful alternative text.', 'arn-smart-site-utilities-for-elementor' ), __( 'Review informative images with missing or unexplained empty alt text.', 'arn-smart-site-utilities-for-elementor' ) );
 		self::check( $categories['technical'], 3, (bool) get_post_meta( $post_id, '_arnsmesu_schema_type', true ) || ! empty( $s['schema_enabled'] ), ! empty( $s['schema_enabled'] ), __( 'Structured data is available.', 'arn-smart-site-utilities-for-elementor' ), __( 'Enable accurate structured data that matches visible content.', 'arn-smart-site-utilities-for-elementor' ) );
 		$language = self::language_match( $post_id, $text );
-		self::check( $categories['technical'], 2, 'mismatch' !== $language['status'], false, __( 'The page language matches the language of the content.', 'arn-smart-site-utilities-for-elementor' ), sprintf( /* translators: 1: declared language code, 2: script of the text. */ __( 'The page language is "%1$s" but the text is mostly written in %2$s. Set the right language for this page (Settings → General, or your translation plugin) so search engines and screen readers read it correctly.', 'arn-smart-site-utilities-for-elementor' ), $language['declared'], $language['script'] ) );
+		// Too little text, or a language written in more than one script: not judged, and not counted as a pass.
+		self::check( $categories['technical'], 2, 'match' === $language['status'], false, __( 'The page language matches the language of the content.', 'arn-smart-site-utilities-for-elementor' ), sprintf( /* translators: 1: declared language code, 2: script of the text. */ __( 'The page language is "%1$s" but the text is mostly written in %2$s. Set the right language for this page (Settings → General, or your translation plugin) so search engines and screen readers read it correctly.', 'arn-smart-site-utilities-for-elementor' ), $language['declared'], $language['script'] ), 'unknown' === $language['status'] ? 'unmeasured' : '' );
 
 
 
-		self::check( $categories['experience'], 4, $word_count >= 350, $word_count >= 180, __( 'Content has useful substance for its topic.', 'arn-smart-site-utilities-for-elementor' ), __( 'Add useful original information; do not pad the page for a word target.', 'arn-smart-site-utilities-for-elementor' ) );
+		$words_needed = isset( $substance[ $profile ] ) ? $substance[ $profile ] : array( 0, 0 );
+		self::check( $categories['experience'], 4, $word_count >= $words_needed[0], $word_count >= $words_needed[1], __( 'Content has useful substance for its topic.', 'arn-smart-site-utilities-for-elementor' ), __( 'Add useful original information; do not pad the page for a word target.', 'arn-smart-site-utilities-for-elementor' ), isset( $substance[ $profile ] ) ? '' : 'na' );
 		self::check( $categories['experience'], 3, $subheading_count >= 2, $subheading_count >= 1, __( 'Content is divided into scannable sections.', 'arn-smart-site-utilities-for-elementor' ), __( 'Use descriptive subheadings to make the page easier to scan.', 'arn-smart-site-utilities-for-elementor' ) );
 		self::check( $categories['experience'], 3, $avg_sentence > 0 && $avg_sentence <= 24, $avg_sentence <= 32, __( 'Sentence length is generally readable.', 'arn-smart-site-utilities-for-elementor' ), __( 'Review overly dense sentences while preserving meaning.', 'arn-smart-site-utilities-for-elementor' ) );
 		self::check( $categories['experience'], 3, $view['internal_links'] + $view['external_links'] >= 2, $view['links'] >= 1, __( 'Useful internal or external paths are present.', 'arn-smart-site-utilities-for-elementor' ), __( 'Add crawlable, descriptive links when they genuinely help the reader.', 'arn-smart-site-utilities-for-elementor' ) );
 
-		$total = 0; $scale = array( 'seo' => array( 25, 40 ), 'technical' => array( 20, 35 ), 'experience' => array( 13, 25 ) );
-		foreach ( $categories as $key => &$category ) { $raw = min( $scale[ $key ][0], $category['score'] ); $category['max'] = $scale[ $key ][1]; $category['score'] = round( $raw / $scale[ $key ][0] * $scale[ $key ][1], 1 ); $total += $category['score']; } unset( $category );
+		// A check that does not apply or could not be measured took its weight off the category (check()): the
+		// category is judged on the weight left, its share of the 100 points shrinks with it and the score is
+		// the share of the points the page could earn, on 100 (VDX-P-273 09-09).
+		$total = 0; $max = 0; $scale = array( 'seo' => array( 25, 40 ), 'technical' => array( 20, 35 ), 'experience' => array( 13, 25 ) );
+		foreach ( $categories as $key => &$category ) {
+			$share = ( $scale[ $key ][0] - ( $declared[ $key ] - $category['max'] ) ) / $scale[ $key ][0];
+			$cap   = $scale[ $key ][0] * $share;
+			$category['max']   = round( $scale[ $key ][1] * $share, 1 );
+			$category['score'] = $cap > 0 ? round( min( $cap, $category['score'] ) / $cap * $category['max'], 1 ) : 0;
+			$total += $category['score']; $max += $category['max'];
+		} unset( $category );
+		$total = $max > 0 ? $total / $max * 100 : 0;
 		$result = array(
-			'score' => (int) round( $total ), 'grade' => self::grade( $total ), 'categories' => $categories,
+			'score' => (int) round( $total ), 'grade' => self::grade( $total ), 'profile' => $profile, 'categories' => $categories,
 			'stats' => array(
 				'source' => $view['source'], 'source_label' => $view['source_label'], 'render_strategy' => $view['render_strategy'], 'fallback_used' => $view['fallback_used'],
 				'words' => $word_count, 'paragraphs' => $view['paragraphs'], 'paragraph_lengths' => $view['paragraph_lengths'], 'average_paragraph_length' => $view['average_paragraph_length'],
@@ -197,8 +216,54 @@ final class ARNSMESU_Content_Analyzer {
 	private static function detect_entities( $heading_order ) { $out = array(); foreach ( $heading_order as $heading ) { if ( preg_match_all( '/\b(?:[A-ZÇĞİÖŞÜ][\p{L}\p{M}0-9&.-]+(?:\s+|$)){1,4}/u', $heading['text'], $matches ) ) { foreach ( $matches[0] as $match ) { $match = trim( $match ); if ( self::length( $match ) >= 3 ) { $out[] = $match; } } } if ( preg_match( '/[\x{0600}-\x{06FF}]/u', $heading['text'] ) && ! self::is_question( $heading['text'] ) && count( self::words( $heading['text'] ) ) <= 5 ) { $out[] = trim( $heading['text'] ); } } return array_slice( array_values( array_unique( $out ) ), 0, 12 ); }
 	private static function detect_topics( $text ) { $stop = array( 'this','that','with','from','have','your','will','için','olan','olarak','veya','daha','gibi','ile','bir','the','and','are','was','were','على','هذه','هذا','التي','الذي','من','في','إلى','عن' ); $count = array(); foreach ( self::words( $text ) as $word ) { $word = function_exists( 'mb_strtolower' ) ? mb_strtolower( $word, 'UTF-8' ) : strtolower( $word ); if ( self::length( $word ) < 4 || in_array( $word, $stop, true ) || is_numeric( $word ) ) { continue; } $count[ $word ] = isset( $count[ $word ] ) ? $count[ $word ] + 1 : 1; } arsort( $count ); return array_slice( array_keys( $count ), 0, 12 ); }
 	private static function hierarchy_gaps( $levels ) { $gaps = array(); $previous = 0; foreach ( $levels as $level ) { if ( $previous && $level > $previous + 1 ) { $gaps[] = $previous . '→' . $level; } $previous = $level; } return array_values( array_unique( $gaps ) ); }
-	private static function content_hash( $post, $view ) { $keys = array( '_arnsmesu_focus_keyphrase','_arnsmesu_secondary_phrases','_arnsmesu_search_intent','_arnsmesu_meta_title','_arnsmesu_meta_description','_arnsmesu_robots','_arnsmesu_canonical','_arnsmesu_schema_type' ); $editorial = array(); foreach ( $keys as $key ) { $editorial[ $key ] = get_post_meta( $post->ID, $key, true ); } $semantic = $view; unset( $semantic['source_label'] ); return hash( 'sha256', self::SNAPSHOT_VERSION . '|' . self::RULESET_VERSION . '|' . $post->post_status . '|' . wp_json_encode( $semantic ) . '|' . wp_json_encode( $editorial ) ); }
-	private static function check( &$category, $weight, $pass, $partial, $success, $recommendation ) { $earned = $pass ? $weight : ( $partial ? $weight * .5 : 0 ); $category['score'] += $earned; $category['checks'][] = array( 'status' => $pass ? 'pass' : ( $partial ? 'partial' : 'fail' ), 'weight' => $weight, 'earned' => $earned, 'message' => $pass ? $success : $recommendation ); }
+	private static function content_hash( $post, $view, $profile ) { $keys = array( '_arnsmesu_focus_keyphrase','_arnsmesu_secondary_phrases','_arnsmesu_search_intent','_arnsmesu_meta_title','_arnsmesu_meta_description','_arnsmesu_robots','_arnsmesu_canonical','_arnsmesu_schema_type' ); $editorial = array(); foreach ( $keys as $key ) { $editorial[ $key ] = get_post_meta( $post->ID, $key, true ); } $semantic = $view; unset( $semantic['source_label'] ); return hash( 'sha256', self::SNAPSHOT_VERSION . '|' . self::RULESET_VERSION . '|' . $profile . '|' . $post->post_status . '|' . wp_json_encode( $semantic ) . '|' . wp_json_encode( $editorial ) ); }
+
+	/**
+	 * One check of a category. $state '' judges it: pass, partial (half the weight) or fail.
+	 * 'na' (it does not apply to the page profile) and 'unmeasured' (the page gives too
+	 * little to judge it) earn nothing and take the weight off the category's maximum, so
+	 * neither counts as a pass or a fail. Their message names the check.
+	 */
+	private static function check( &$category, $weight, $pass, $partial, $success, $recommendation, $state = '' ) {
+		if ( 'na' === $state || 'unmeasured' === $state ) {
+			$category['max']     -= $weight;
+			$category['checks'][] = array( 'status' => $state, 'weight' => $weight, 'earned' => 0, 'message' => $success );
+			return;
+		}
+		$earned = $pass ? $weight : ( $partial ? $weight * .5 : 0 );
+		$category['score'] += $earned;
+		$category['checks'][] = array( 'status' => $pass ? 'pass' : ( $partial ? 'partial' : 'fail' ), 'weight' => $weight, 'earned' => $earned, 'message' => $pass ? $success : $recommendation );
+	}
+
+	/**
+	 * The profile a page is judged by:
+	 * - 'listing': a product (a WooCommerce product, a page whose primary content type is
+	 *   Product, Service or SoftwareApplication);
+	 * - 'contact': a contact, about or utility page (primary content type ContactPage or
+	 *   AboutPage, or a page that is not a post with a navigational, local or transactional intent);
+	 * - 'article': anything else.
+	 * An article is judged by every check; a listing needs fewer words for substance, a
+	 * contact page none.
+	 *
+	 * Filter arnsmesu/analyzer/profile( string $profile, WP_Post $post ): the site names the
+	 * profile of its own types ('article', 'listing' or 'contact'; 'article' everywhere gives
+	 * the rules of before).
+	 *
+	 * @param WP_Post $post Post.
+	 * @return string
+	 */
+	public static function profile( $post ) {
+		$schema  = (string) get_post_meta( $post->ID, '_arnsmesu_schema_type', true );
+		$intent  = (string) get_post_meta( $post->ID, '_arnsmesu_search_intent', true );
+		$profile = 'article';
+		if ( 'product' === $post->post_type || in_array( $schema, array( 'Product', 'Service', 'SoftwareApplication' ), true ) ) {
+			$profile = 'listing';
+		} elseif ( in_array( $schema, array( 'ContactPage', 'AboutPage' ), true ) || ( 'post' !== $post->post_type && in_array( $intent, array( 'navigational', 'local', 'transactional' ), true ) ) ) {
+			$profile = 'contact';
+		}
+		$profile = (string) apply_filters( 'arnsmesu/analyzer/profile', $profile, $post );
+		return in_array( $profile, self::PROFILES, true ) ? $profile : 'article';
+	}
 	private static function words( $text ) { preg_match_all( "/[\p{L}\p{N}][\p{L}\p{N}\p{M}'’\x{2010}-\x{2015}-]*/u", $text, $matches ); return isset( $matches[0] ) ? $matches[0] : array(); }
 	private static function sentences( $text ) { $sentences = preg_split( '/(?<=[.!?؟。！？])\s+/u', trim( $text ), -1, PREG_SPLIT_NO_EMPTY ); return is_array( $sentences ) ? $sentences : array(); }
 	public static function sentence_word_count( $sentence ) { return count( self::words( $sentence ) ); }

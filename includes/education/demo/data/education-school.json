@@ -1,0 +1,514 @@
+{
+  "demo": {
+    "id": "education-school",
+    "title": "Education — School or academy",
+    "site_type": "education",
+    "site_type_label": "Education",
+    "sub_option": "school",
+    "sub_option_label": "School or academy (terms, applications, parent consent)",
+    "stage": "4.0.0-e",
+    "items": [
+      "VDX-NEW-16",
+      "VDX-P-225",
+      "VDX-P-241"
+    ],
+    "edition": "free",
+    "levels": {
+      "simple": "the whole data (made from the Pro data's free tier)"
+    },
+    "brand": "Fernhill Arts Academy",
+    "tagline": "Music and art classes for young people aged 8 to 18",
+    "site_description": "Fernhill Arts Academy teaches music and art to young people in weekly term classes, with a portfolio course for students preparing for art school.",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Fernhill Arts Academy",
+    "email": "office.fernhill@example.org",
+    "phone": "+1 555 0138",
+    "address": {
+      "street": "19 Chapel Hill Road",
+      "city": "Asheville",
+      "region": "NC",
+      "postal_code": "28801",
+      "country": "US"
+    },
+    "hours": [
+      {
+        "days": "Mon-Fri",
+        "open": "13:00",
+        "close": "19:00"
+      },
+      {
+        "days": "Sat",
+        "open": "09:00",
+        "close": "13:00"
+      }
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#2f5d3a",
+      "accent": "#e9b949"
+    },
+    "font_pair": "poppins",
+    "design_tokens": {
+      "design_color_primary": "#2f5d3a",
+      "design_color_secondary": "#1f3f27",
+      "design_color_accent": "#e9b949",
+      "design_color_heading": "#18221a",
+      "design_color_text": "#2f3830",
+      "design_color_link": "#2f5d3a",
+      "design_color_link_hover": "#1f3f27",
+      "design_color_muted": "#5a645b",
+      "design_color_border": "#dfe6e0",
+      "design_color_bg_light": "#f5f8f4",
+      "design_color_bg_dark": "#162018"
+    }
+  },
+  "module_terms": {
+    "arnsmesu_course_subject": [
+      {
+        "slug": "music",
+        "name": "Music"
+      },
+      {
+        "slug": "art",
+        "name": "Art"
+      }
+    ],
+    "arnsmesu_course_level": [
+      {
+        "slug": "ages-8-12",
+        "name": "Ages 8–12"
+      },
+      {
+        "slug": "ages-13-18",
+        "name": "Ages 13–18"
+      }
+    ],
+    "arnsmesu_course_format": [
+      {
+        "slug": "weekly-term",
+        "name": "Weekly, one term"
+      }
+    ]
+  },
+  "instructors": [
+    {
+      "id": "ed-s-ruth",
+      "title": "Ruth Calloway",
+      "slug": "ruth-calloway",
+      "image": "ed-s-portrait-ruth",
+      "job_title": "Head of music",
+      "expertise": "Piano, music theory",
+      "content": "Ruth leads the music department and teaches piano to beginners and to students preparing for their grade exams."
+    },
+    {
+      "id": "ed-s-david",
+      "title": "David Mensah",
+      "slug": "david-mensah",
+      "image": "ed-s-portrait-david",
+      "job_title": "Art teacher",
+      "expertise": "Drawing, painting, portfolio preparation",
+      "content": "David teaches drawing and painting and helps older students prepare a portfolio for art school applications."
+    }
+  ],
+  "courses": [
+    {
+      "id": "ed-s-piano-junior",
+      "title": "Junior Piano",
+      "slug": "junior-piano",
+      "image": "ed-s-piano",
+      "excerpt": "Weekly piano lessons in groups of four for children aged 8 to 12.",
+      "content": "Children learn to read music and play simple pieces with both hands, in a small group around four pianos. At the end of the term the group plays a short concert for families.\n\nNo instrument at home is needed for the first term; a keyboard helps with practice.",
+      "terms": {
+        "arnsmesu_course_subject": [
+          "music"
+        ],
+        "arnsmesu_course_level": [
+          "ages-8-12"
+        ],
+        "arnsmesu_course_format": [
+          "weekly-term"
+        ]
+      },
+      "duration": "One term, 12 weeks",
+      "language": "English",
+      "location": "Fernhill Arts Academy, music room",
+      "price": 360,
+      "age_min": 8,
+      "age_max": 12,
+      "instructors": [
+        "ed-s-ruth"
+      ],
+      "intakes": [
+        {
+          "label": "Spring term, Tuesday",
+          "start_days": 30,
+          "end_days": 114,
+          "schedule": "Tuesdays, 16:30–17:30"
+        },
+        {
+          "label": "Spring term, Saturday",
+          "start_days": 34,
+          "end_days": 118,
+          "schedule": "Saturdays, 10:00–11:00"
+        }
+      ]
+    },
+    {
+      "id": "ed-s-drawing-teen",
+      "title": "Drawing and Painting for Teens",
+      "slug": "drawing-and-painting-for-teens",
+      "image": "ed-s-drawing",
+      "excerpt": "A weekly studio class in drawing and painting for ages 13 to 18.",
+      "content": "Each week starts with a short demonstration, then students work on their own piece with help from the teacher: still life, portraits, landscapes and a project of their choice.\n\nAll materials are included in the fee.",
+      "terms": {
+        "arnsmesu_course_subject": [
+          "art"
+        ],
+        "arnsmesu_course_level": [
+          "ages-13-18"
+        ],
+        "arnsmesu_course_format": [
+          "weekly-term"
+        ]
+      },
+      "duration": "One term, 12 weeks",
+      "language": "English",
+      "location": "Fernhill Arts Academy, art studio",
+      "price": 330,
+      "age_min": 13,
+      "age_max": 18,
+      "instructors": [
+        "ed-s-david"
+      ],
+      "intakes": [
+        {
+          "label": "Spring term",
+          "start_days": 32,
+          "end_days": 116,
+          "schedule": "Thursdays, 17:00–19:00"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "ed-s-contact",
+      "template": "contact",
+      "form_name": "Contact Fernhill Arts Academy",
+      "placement": "Contact page",
+      "heading": "Write to the office",
+      "description": "Questions about classes, terms or applications: the office answers within two working days.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Your message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Fernhill Arts Academy keeps my message to answer it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "success_heading": "Thank you",
+      "success_message": "The office will answer within two working days.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "no",
+      "example_notice": true
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Fernhill Arts Academy · Asheville",
+            "heading": "Music and art classes for young people, one term at a time",
+            "description": "Weekly classes in small groups for ages 8 to 18. See the next terms, the times and the places left, and book online.",
+            "button": "Classes and terms",
+            "second_button": "Our teachers"
+          },
+          "links": {
+            "button": {
+              "page": "classes"
+            },
+            "second_button": {
+              "page": "teachers"
+            }
+          },
+          "image": "ed-s-hero"
+        },
+        {
+          "free_source": "new:ed-catalog",
+          "texts": {
+            "heading": "Next term",
+            "description": "Classes that start soon, with the places left."
+          },
+          "settings": {
+            "limit": 3,
+            "filters": false
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Our departments",
+            "cards": [
+              {
+                "title": "Music",
+                "text": "Piano for children and teens, in groups of four, with a concert at the end of each term.",
+                "button": "Classes and terms"
+              },
+              {
+                "title": "Art",
+                "text": "Drawing and painting in the studio, all materials included.",
+                "button": "Classes and terms"
+              },
+              {
+                "title": "Families",
+                "text": "Term dates, safeguarding and what to bring, on one page.",
+                "button": "For families"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Questions before you book?",
+            "description": "The office is open on weekday afternoons and Saturday mornings.",
+            "button": "Contact"
+          },
+          "links": {
+            "button": {
+              "page": "contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "classes",
+      "slug": "classes-and-terms",
+      "title": "Classes and terms",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Classes and terms",
+            "description": "Filter by subject and age group. Every class shows its terms, the day and time and the places left."
+          },
+          "settings": {
+            "breadcrumbs": true
+          }
+        },
+        {
+          "free_source": "new:ed-catalog",
+          "settings": {
+            "limit": 12,
+            "filters": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "teachers",
+      "slug": "teachers",
+      "title": "Our teachers",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Our teachers"
+          },
+          "settings": {
+            "breadcrumbs": true
+          }
+        },
+        {
+          "free_source": "new:ed-instructors",
+          "settings": {
+            "limit": 12
+          }
+        }
+      ]
+    },
+    {
+      "key": "families",
+      "slug": "for-families",
+      "title": "For families",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "For families",
+            "items": [
+              {
+                "q": "Who books the place?",
+                "a": "A parent or guardian books and pays for students under 18 and receives the e-mails about the class."
+              },
+              {
+                "q": "What happens if my child misses a class?",
+                "a": "Tell the office before the class. Missed group classes are not made up, but the teacher sends home what was covered."
+              },
+              {
+                "q": "Who collects my child?",
+                "a": "Tell the office who may collect your child. Students under 12 are only handed over to an adult on that list."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Visit the academy",
+            "description": "Drop-off and pick-up at the main entrance on Chapel Hill Road. The studio and the music room are on the ground floor."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "ed-s-contact"
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Classes and terms",
+        "link": {
+          "page": "classes"
+        }
+      },
+      {
+        "label": "Our teachers",
+        "link": {
+          "page": "teachers"
+        }
+      },
+      {
+        "label": "For families",
+        "link": {
+          "page": "families"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Book a class",
+        "link": {
+          "page": "classes"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "All classes",
+        "link": {
+          "archive": "arnsmesu_course"
+        }
+      },
+      {
+        "label": "For families",
+        "link": {
+          "page": "families"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "ed-s-hero",
+      "kind": "hero",
+      "use": "Home hero (LCP)",
+      "alt": "An art studio with easels, paint jars and drawings pinned to the wall",
+      "lcp": true
+    },
+    {
+      "id": "ed-s-piano",
+      "kind": "card",
+      "use": "Course: Junior Piano (featured image)",
+      "alt": "Small hands on the keys of an upright piano",
+      "lcp": false
+    },
+    {
+      "id": "ed-s-drawing",
+      "kind": "card",
+      "use": "Course: Drawing and Painting for Teens (featured image)",
+      "alt": "A still life of fruit and a jug being painted on an easel",
+      "lcp": false
+    },
+    {
+      "id": "ed-s-portrait-ruth",
+      "kind": "portrait",
+      "use": "Instructor: Ruth Calloway",
+      "alt": "Portrait of Ruth Calloway",
+      "lcp": false
+    },
+    {
+      "id": "ed-s-portrait-david",
+      "kind": "portrait",
+      "use": "Instructor: David Mensah",
+      "alt": "Portrait of David Mensah",
+      "lcp": false
+    }
+  ],
+  "user_decisions": [
+    "Example texts, dates, prices and policies stay editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (user decision 2026-11-23 for b, applied to every stage).",
+    "No testimonials, stats, logos or ratings; no sample application, consent or enrollment is made (b decision, applied to every stage).",
+    "Pictures show no recognisable children: hands, instruments and work only.",
+    "Demo images are not part of the plugin; they come with the demo media pack (user decision 2026-11-23 10:1x)."
+  ]
+}

@@ -1,0 +1,48 @@
+.arnsmesu-commerce-google {
+    display: inline-block;
+    max-width: 100%;
+    padding: 16px;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f1f1f;
+    overflow-wrap: anywhere;
+}
+
+.arnsmesu-commerce-google button {
+    padding: 8px 14px;
+    border: 1px solid #1f1f1f;
+    border-radius: 5px;
+    background: #1f1f1f;
+    color: #fff;
+    cursor: pointer;
+}
+
+.arnsmesu-commerce-google button:focus-visible,
+.arnsmesu-commerce-google a:focus-visible {
+    outline: 2px solid #4338ca;
+    outline-offset: 3px;
+}
+
+.arnsmesu-commerce-google button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.arnsmesu-commerce-google__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.arnsmesu-commerce-google__attribution {
+    margin: 10px 10px 5px;
+    font-family: sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: normal;
+    white-space: nowrap;
+    text-transform: none;
+    color: #1f1f1f;
+}

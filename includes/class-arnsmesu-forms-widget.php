@@ -11,6 +11,10 @@
  * aria-describedby. assets/js/forms-front.js sends the form as JSON to the
  * REST route and shows the answer.
  *
+ * A form with fields ARN Smart Vendix stores encrypted ("Store encrypted",
+ * 4.0.0) takes no message from this plugin; in the Elementor editor render()
+ * says so above the form, with the fields and the fix (ARNSMESU_Forms_Sealed).
+ *
  * Registered by ARNSMESU_Plugin::register_elementor_widgets() while the forms
  * module runs; the file loads through ARNSMESU_Forms::autoload().
  *
@@ -276,23 +280,27 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 					'text'       => __( 'Text', 'arn-smart-site-utilities-for-elementor' ),
 					'email'      => __( 'Email', 'arn-smart-site-utilities-for-elementor' ),
 					'tel'        => __( 'Phone', 'arn-smart-site-utilities-for-elementor' ),
+					'url'        => __( 'Web address', 'arn-smart-site-utilities-for-elementor' ),
 					'textarea'   => __( 'Long text', 'arn-smart-site-utilities-for-elementor' ),
 					'number'     => __( 'Number', 'arn-smart-site-utilities-for-elementor' ),
 					'select'     => __( 'Select', 'arn-smart-site-utilities-for-elementor' ),
 					'checkbox'   => __( 'Check boxes', 'arn-smart-site-utilities-for-elementor' ),
 					'radio'      => __( 'Radio buttons', 'arn-smart-site-utilities-for-elementor' ),
 					'date'       => __( 'Date', 'arn-smart-site-utilities-for-elementor' ),
+					'time'       => __( 'Time', 'arn-smart-site-utilities-for-elementor' ),
 					'hidden'     => __( 'Hidden', 'arn-smart-site-utilities-for-elementor' ),
 					'acceptance' => __( 'Consent box', 'arn-smart-site-utilities-for-elementor' ),
+					'section'    => __( 'Section heading', 'arn-smart-site-utilities-for-elementor' ),
 				),
 			)
 		);
 		$repeater->add_control(
 			'field_label',
 			array(
-				'label'   => __( 'Label', 'arn-smart-site-utilities-for-elementor' ),
-				'type'    => \Elementor\Controls_Manager::TEXT,
-				'default' => __( 'Field', 'arn-smart-site-utilities-for-elementor' ),
+				'label'       => __( 'Label', 'arn-smart-site-utilities-for-elementor' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => __( 'Field', 'arn-smart-site-utilities-for-elementor' ),
+				'description' => __( 'Check box and consent: [Privacy Policy](https://example.com/privacy) becomes a link that opens in a new tab. A consent label with its own link gets no second privacy policy link.', 'arn-smart-site-utilities-for-elementor' ),
 			)
 		);
 		$repeater->add_control(
@@ -302,6 +310,17 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'default'     => '',
 				'description' => __( 'Letters, digits and _; used in {field:name}. Empty: made from the row.', 'arn-smart-site-utilities-for-elementor' ),
+				'condition'   => array( 'field_type!' => ARNSMESU_Forms_Definition::DISPLAY_TYPES ),
+			)
+		);
+		$repeater->add_control(
+			'section_text',
+			array(
+				'label'       => __( 'Text', 'arn-smart-site-utilities-for-elementor' ),
+				'type'        => \Elementor\Controls_Manager::TEXTAREA,
+				'default'     => '',
+				'description' => __( 'Shown under the heading. A section takes no value: it is not sent or stored.', 'arn-smart-site-utilities-for-elementor' ),
+				'condition'   => array( 'field_type' => 'section' ),
 			)
 		);
 		$repeater->add_control(
@@ -311,7 +330,7 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'default'      => '',
 				'return_value' => 'yes',
-				'condition'    => array( 'field_type!' => array( 'hidden', 'acceptance' ) ),
+				'condition'    => array( 'field_type!' => array( 'hidden', 'acceptance', 'section' ) ),
 			)
 		);
 		$repeater->add_control(
@@ -321,6 +340,17 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 				'type'        => \Elementor\Controls_Manager::TEXTAREA,
 				'default'     => '',
 				'description' => __( 'One per line; "Label|value" to send another value. Check boxes without options are one box.', 'arn-smart-site-utilities-for-elementor' ),
+				'condition'   => array( 'field_type' => ARNSMESU_Forms_Definition::CHOICE_TYPES ),
+			)
+		);
+		$repeater->add_control(
+			'preselect_param',
+			array(
+				'label'       => __( 'Choose from the address', 'arn-smart-site-utilities-for-elementor' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => '',
+				'placeholder' => 'service',
+				'description' => __( 'Name of an address parameter. A link such as /contact/?service=website chooses the option whose value is "website"; check boxes take several (?service=a&service=b). Other values are ignored.', 'arn-smart-site-utilities-for-elementor' ),
 				'condition'   => array( 'field_type' => ARNSMESU_Forms_Definition::CHOICE_TYPES ),
 			)
 		);
@@ -335,7 +365,7 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 					'50'  => __( 'Half', 'arn-smart-site-utilities-for-elementor' ),
 					'33'  => __( 'One third', 'arn-smart-site-utilities-for-elementor' ),
 				),
-				'condition' => array( 'field_type!' => 'hidden' ),
+				'condition' => array( 'field_type!' => array( 'hidden', 'section' ) ),
 			)
 		);
 		$repeater->add_control(
@@ -344,7 +374,7 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 				'label'     => __( 'Placeholder', 'arn-smart-site-utilities-for-elementor' ),
 				'type'      => \Elementor\Controls_Manager::TEXT,
 				'default'   => '',
-				'condition' => array( 'field_type' => array( 'text', 'email', 'tel', 'textarea', 'number', 'select' ) ),
+				'condition' => array( 'field_type' => array( 'text', 'email', 'tel', 'url', 'textarea', 'number', 'select' ) ),
 			)
 		);
 		$repeater->add_control(
@@ -354,7 +384,7 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 				'type'      => \Elementor\Controls_Manager::NUMBER,
 				'default'   => '',
 				'min'       => 1,
-				'condition' => array( 'field_type' => array( 'text', 'textarea', 'tel' ) ),
+				'condition' => array( 'field_type' => array( 'text', 'textarea', 'tel', 'url' ) ),
 			)
 		);
 		$repeater->add_control(
@@ -373,6 +403,39 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 				'type'      => \Elementor\Controls_Manager::NUMBER,
 				'default'   => '',
 				'condition' => array( 'field_type' => 'number' ),
+			)
+		);
+		$repeater->add_control(
+			'time_min',
+			array(
+				'label'       => __( 'Earliest time', 'arn-smart-site-utilities-for-elementor' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => '',
+				'placeholder' => '09:00',
+				'description' => __( '24-hour time. A latest time before the earliest one is a range over midnight.', 'arn-smart-site-utilities-for-elementor' ),
+				'condition'   => array( 'field_type' => 'time' ),
+			)
+		);
+		$repeater->add_control(
+			'time_max',
+			array(
+				'label'       => __( 'Latest time', 'arn-smart-site-utilities-for-elementor' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => '',
+				'placeholder' => '17:00',
+				'condition'   => array( 'field_type' => 'time' ),
+			)
+		);
+		$repeater->add_control(
+			'time_step',
+			array(
+				'label'       => __( 'Minutes between times', 'arn-smart-site-utilities-for-elementor' ),
+				'type'        => \Elementor\Controls_Manager::NUMBER,
+				'default'     => '',
+				'min'         => 1,
+				'max'         => ARNSMESU_Forms_Definition::MAX_TIME_STEP,
+				'description' => __( 'For example 30: every half hour from the earliest time (or from midnight). Empty: any minute.', 'arn-smart-site-utilities-for-elementor' ),
+				'condition'   => array( 'field_type' => 'time' ),
 			)
 		);
 		$repeater->add_control(
@@ -424,6 +487,20 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 		}
 
 		$submit = '' !== $settings['submit_text'] ? $settings['submit_text'] : __( 'Send message', 'arn-smart-site-utilities-for-elementor' );
+		// A section heading is one level under the heading of the form.
+		$section_tag = '' !== $settings['heading'] ? 'h4' : 'h3';
+
+		// Fields ARN Smart Vendix stores encrypted: the form takes no message here (ARNSMESU_Forms_Submit). The
+		// Elementor editor says why; the page a visitor sees does not.
+		$sensitive = ARNSMESU_Forms_Definition::sensitive_labels( $form );
+		if ( $sensitive && \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+			$note = sprintf(
+				/* translators: %s: Field labels, separated by commas. */
+				__( 'This form does not accept messages: it has fields marked "Store encrypted" (%s), and this plugin cannot encrypt.', 'arn-smart-site-utilities-for-elementor' ),
+				implode( ', ', $sensitive )
+			);
+			echo '<div class="arnsmesu-widget-notice">' . esc_html( $note . ' ' . ARNSMESU_Forms_Sealed::refused_fix() ) . '</div>';
+		}
 		?>
 		<div class="arnsmesu-form-wrap arnsmesu-form-wrap--<?php echo esc_attr( $settings['layout'] ); ?> arnsmesu-form-wrap--<?php echo esc_attr( $form['template'] ); ?>">
 			<?php if ( '' !== $settings['heading'] || '' !== $settings['description'] ) : ?>
@@ -440,6 +517,10 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 				<div class="arnsmesu-form__fields">
 					<?php
 					foreach ( $form['fields'] as $field ) {
+						if ( 'section' === $field['type'] ) {
+							self::render_section( $field, $section_tag );
+							continue;
+						}
 						$this->render_field( $field, $base );
 					}
 					?>
@@ -484,7 +565,7 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 		$single  = 'acceptance' === $type || ( 'checkbox' === $type && ! $field['options'] );
 		$wanted  = $field['required'] ? ' required aria-required="true"' : '';
 		?>
-		<div class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" data-field="<?php echo esc_attr( $field['name'] ); ?>"<?php echo $field['required'] ? ' data-required="' . esc_attr( 'acceptance' === $type ? 'acceptance' : 'yes' ) . '"' : ''; ?>>
+		<div class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" data-field="<?php echo esc_attr( $field['name'] ); ?>"<?php echo $field['required'] ? ' data-required="' . esc_attr( 'acceptance' === $type ? 'acceptance' : 'yes' ) . '"' : ''; ?><?php echo '' !== $field['preselect'] ? ' data-preselect="' . esc_attr( $field['preselect'] ) . '"' : ''; ?>>
 			<?php if ( $group ) : ?>
 				<fieldset class="arnsmesu-form__choices<?php echo 'checkbox' === $type ? ' arnsmesu-form__choices--chips' : ''; ?>" aria-describedby="<?php echo esc_attr( $error ); ?>">
 					<legend class="arnsmesu-form__label"><?php echo esc_html( $field['label'] ); ?><?php self::required_mark( $field ); ?></legend>
@@ -499,9 +580,11 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 				<div class="arnsmesu-form__check">
 					<input type="checkbox" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" aria-describedby="<?php echo esc_attr( $error ); ?>"<?php echo $wanted; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- A fixed attribute string. ?>>
 					<label for="<?php echo esc_attr( $id ); ?>">
-						<?php echo esc_html( $field['label'] ); ?>
 						<?php
-						if ( 'acceptance' === $type ) {
+						$check_label = ARNSMESU_Forms_Definition::check_label_html( $field['label'] );
+						echo $check_label['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped piece by piece in check_label_html().
+						// A consent box whose label links a page itself gets no second privacy link.
+						if ( 'acceptance' === $type && ! $check_label['links'] ) {
 							echo wp_kses_post( get_the_privacy_policy_link() );
 						}
 						self::required_mark( $field );
@@ -513,6 +596,30 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 				<?php $this->render_control( $field, $id, $name, $error, $wanted ); ?>
 			<?php endif; ?>
 			<p class="arnsmesu-form__error" id="<?php echo esc_attr( $error ); ?>" hidden></p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * A section between the fields: its heading and its text. It has no control
+	 * and sends nothing.
+	 *
+	 * @param array  $field Normalized field of the type "section".
+	 * @param string $tag   Heading element: h3, or h4 under the heading of the form.
+	 * @return void
+	 */
+	private static function render_section( array $field, $tag ) {
+		if ( '' === $field['label'] && '' === $field['text'] ) {
+			return;
+		}
+		?>
+		<div class="arnsmesu-form__section">
+			<?php if ( '' !== $field['label'] ) : ?>
+				<<?php echo tag_escape( $tag ); ?> class="arnsmesu-form__section-title"><?php echo esc_html( $field['label'] ); ?></<?php echo tag_escape( $tag ); ?>>
+			<?php endif; ?>
+			<?php if ( '' !== $field['text'] ) : ?>
+				<p class="arnsmesu-form__section-text"><?php echo esc_html( $field['text'] ); ?></p>
+			<?php endif; ?>
 		</div>
 		<?php
 	}
@@ -539,7 +646,7 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 			return;
 		}
 		$extra = '' !== $field['placeholder'] ? ' placeholder="' . esc_attr( $field['placeholder'] ) . '"' : '';
-		if ( in_array( $field['type'], array( 'text', 'textarea', 'tel', 'email' ), true ) ) {
+		if ( in_array( $field['type'], array( 'text', 'textarea', 'tel', 'email', 'url' ), true ) ) {
 			$extra .= ' maxlength="' . esc_attr( (string) $field['max_length'] ) . '"';
 		}
 		if ( 'textarea' === $field['type'] ) {
@@ -549,6 +656,7 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 		$autocomplete = array(
 			'email' => 'email',
 			'tel'   => 'tel',
+			'url'   => 'url',
 		);
 		if ( isset( $autocomplete[ $field['type'] ] ) ) {
 			$extra .= ' autocomplete="' . esc_attr( $autocomplete[ $field['type'] ] ) . '"';
@@ -557,6 +665,12 @@ final class ARNSMESU_Forms_Widget extends ARNSMESU_Elementor_Widget_Base {
 			$extra .= ' step="any"';
 			$extra .= null !== $field['min'] ? ' min="' . esc_attr( (string) $field['min'] ) . '"' : '';
 			$extra .= null !== $field['max'] ? ' max="' . esc_attr( (string) $field['max'] ) . '"' : '';
+		}
+		if ( 'time' === $field['type'] ) {
+			// The browser's step is in seconds.
+			$extra .= null !== $field['time_min'] ? ' min="' . esc_attr( $field['time_min'] ) . '"' : '';
+			$extra .= null !== $field['time_max'] ? ' max="' . esc_attr( $field['time_max'] ) . '"' : '';
+			$extra .= $field['time_step'] > 1 ? ' step="' . esc_attr( (string) ( $field['time_step'] * 60 ) ) . '"' : '';
 		}
 		echo '<input type="' . esc_attr( $field['type'] ) . '"' . $common . $extra . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped while built above.
 	}

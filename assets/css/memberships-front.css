@@ -1,0 +1,110 @@
+/*
+ * ARN Smart Site Utilities memberships: the sign-up (the plan, the account form, the join button)
+ * and the box members-only pages show to visitors who may not read them. Colours follow the theme
+ * where they can (currentColor, inherit); touch targets are at least 44px; right-to-left pages
+ * mirror with logical properties.
+ */
+
+.arnsmesu-ms-signup,
+.arnsmesu-ms-gate {
+	margin: 2em 0;
+	padding: 1.25em;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 8px;
+}
+
+.arnsmesu-ms-signup__title {
+	margin: 0 0 0.5em;
+	font-size: 1.4em;
+}
+
+.arnsmesu-ms-signup__notice {
+	margin: 0 0 1em;
+	padding: 0.75em 1em;
+	border-inline-start: 4px solid currentColor;
+	background: rgba(0, 0, 0, 0.04);
+}
+
+.arnsmesu-ms-signup__notice--error {
+	border-inline-start-color: #b32d2e;
+}
+
+.arnsmesu-ms-plan__name {
+	margin: 0 0 0.25em;
+	font-size: 1.2em;
+}
+
+.arnsmesu-ms-plan__price {
+	margin: 0 0 0.75em;
+	font-size: 1.15em;
+	font-weight: 600;
+}
+
+.arnsmesu-ms-plan__features {
+	margin: 0 0 1em;
+	padding-inline-start: 1.25em;
+}
+
+.arnsmesu-ms-plan__state {
+	font-weight: 600;
+}
+
+.arnsmesu-ms-form__field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25em;
+	margin: 0 0 0.75em;
+}
+
+.arnsmesu-ms-form__field input {
+	min-height: 44px;
+	max-width: 100%;
+}
+
+.arnsmesu-ms-form__trap {
+	position: absolute;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+.arnsmesu-ms-form__help {
+	font-size: 0.95em;
+}
+
+.arnsmesu-ms-form__actions,
+.arnsmesu-ms-plan__actions,
+.arnsmesu-ms-gate__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75em;
+	margin: 1em 0 0;
+}
+
+.arnsmesu-ms-plan__button,
+.arnsmesu-ms-gate__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0.5em 1.25em;
+	border: 1px solid currentColor;
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.arnsmesu-ms-gate__excerpt {
+	margin: 0 0 0.75em;
+}
+
+.arnsmesu-ms-gate__notice {
+	margin: 0;
+}

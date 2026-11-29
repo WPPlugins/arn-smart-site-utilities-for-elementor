@@ -1,0 +1,4 @@
+event_id,event_title,event_status,start,end,timezone,all_day,capacity,venue,venue_address,venue_city,venue_country,ticket_type,ticket_price,ticket_capacity,order_id,order_status,order_total,currency,buyer_name,buyer_email,attendee_name,attendee_email,checked_in,created_utc
+E1,Spring Concert (sample),publish,2027-04-10 19:00,2027-04-10 22:00,Europe/London,0,200,City Hall (sample),1 Main Street,London,GB,Standard,25.00,150,O1,paid,50.00,GBP,Jane Sample,jane@example.com,Jane Sample,jane@example.com,0,2027-03-01 10:00:00
+E1,Spring Concert (sample),publish,2027-04-10 19:00,2027-04-10 22:00,Europe/London,0,200,City Hall (sample),1 Main Street,London,GB,Standard,25.00,150,O1,paid,50.00,GBP,Jane Sample,jane@example.com,John Sample,john@example.com,0,2027-03-01 10:00:00
+E2,Open Day (sample),publish,2027-05-02 10:00,2027-05-02 16:00,,0,,,,,,,,,,,,,,,,,,

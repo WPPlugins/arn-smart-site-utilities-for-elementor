@@ -15,6 +15,8 @@
  *   ARNSMESU_Forms_Widget      the ARN Form Elementor widget (its markup; assets/js/forms-front.js sends it)
  *   ARNSMESU_Forms_Admin       ARN Utilities → Forms: Entries, Settings
  *   ARNSMESU_Forms_List_Table  the entries list of that screen
+ *   ARNSMESU_Forms_Sealed      the placeholder of values ARN Smart Vendix stored encrypted, and the
+ *                              notice of forms refused for fields it stores encrypted (4.0.0)
  *
  * The module has no switch: a site without an ARN Form widget pays only for the
  * hooks below, which name the other classes by string so their files load only
@@ -45,10 +47,24 @@ final class ARNSMESU_Forms {
 	/** Fired after a message that is not spam was stored: ( int $entry_id, array $entry, array $form ). */
 	const ENTRY_SAVED = 'arnsmesu_form_entry_saved';
 
-	/** admin-post.php action: status and deletion of entries (ARNSMESU_Forms_Actions). */
-	const ACTION_ENTRIES = 'arnsmesu_forms_entries';
+	/**
+	 * admin-post.php actions: status and deletion of entries, sending the notification of an entry again and the
+	 * test e-mail of the settings (ARNSMESU_Forms_Actions).
+	 */
+	const ACTION_ENTRIES   = 'arnsmesu_forms_entries';
+	const ACTION_RESEND    = 'arnsmesu_forms_resend';
+	const ACTION_TEST_MAIL = 'arnsmesu_forms_test_mail';
 
 	const CRON_CLEANUP = 'arnsmesu_forms_cleanup';
+
+	/** Transient: the cleanup was planned again from the table today (ARNSMESU_Forms_Entries::check_cleanup()). */
+	const CLEANUP_CHECKED = 'arnsmesu_forms_cleanup_checked';
+
+	/**
+	 * Option (autoloaded, a few forms at most): the forms that refused a message for their fields ARN Smart
+	 * Vendix stores encrypted, form key => time of the first refusal (ARNSMESU_Forms_Sealed::note_refused()).
+	 */
+	const REFUSED_OPTION = 'arnsmesu_forms_refused';
 
 	/** Style and script handle of the ARN Form widget. */
 	const HANDLE = 'arnsmesu-forms';
@@ -239,9 +255,15 @@ final class ARNSMESU_Forms {
 
 		if ( is_admin() ) {
 			add_action( 'admin_post_' . self::ACTION_ENTRIES, array( 'ARNSMESU_Forms_Actions', 'entries' ) );
+			add_action( 'admin_post_' . self::ACTION_RESEND, array( 'ARNSMESU_Forms_Actions', 'resend' ) );
+			add_action( 'admin_post_' . self::ACTION_TEST_MAIL, array( 'ARNSMESU_Forms_Actions', 'test_mail' ) );
 			if ( ! wp_doing_ajax() ) {
 				add_action( 'admin_init', array( 'ARNSMESU_Forms_Schema', 'admin_upgrade' ) );
+				// Once a day: a cleanup run dropped while ARN Smart Vendix ran the forms is planned again.
+				add_action( 'admin_init', array( 'ARNSMESU_Forms_Entries', 'check_cleanup' ) );
 				add_action( 'admin_init', array( 'ARNSMESU_Forms_Privacy', 'policy_text' ) );
+				// A form refused messages for its fields ARN Smart Vendix stores encrypted: the editors of its page are told why.
+				add_action( 'admin_notices', array( 'ARNSMESU_Forms_Sealed', 'refused_notice' ) );
 				// ARN Utilities → Forms (Entries, Settings).
 				add_action( 'admin_menu', array( 'ARNSMESU_Forms_Admin', 'menu' ), 20 );
 			}
@@ -263,6 +285,7 @@ final class ARNSMESU_Forms {
 			array(
 				'required'   => __( 'This field is required.', 'arn-smart-site-utilities-for-elementor' ),
 				'email'      => __( 'Enter a valid email address.', 'arn-smart-site-utilities-for-elementor' ),
+				'url'        => __( 'Enter a web address that starts with http:// or https://.', 'arn-smart-site-utilities-for-elementor' ),
 				'acceptance' => __( 'Please tick this box to continue.', 'arn-smart-site-utilities-for-elementor' ),
 				'invalid'    => __( 'Please check the marked fields.', 'arn-smart-site-utilities-for-elementor' ),
 				'failed'     => __( 'Your message could not be sent. Please check your connection and try again.', 'arn-smart-site-utilities-for-elementor' ),
@@ -312,7 +335,7 @@ final class ARNSMESU_Forms {
 		if ( empty( $settings['ip_hash'] ) || '' === $ip ) {
 			return '';
 		}
-		return hash_hmac( 'sha256', self::rate_network( $ip ), wp_salt( 'nonce' ) );
+		return ARNSMESU_Site_Key::hash( 'forms-address', self::rate_network( $ip ) );
 	}
 
 	/**

@@ -375,7 +375,13 @@ final class ARNSMESU_Search_Replace {
 		return true;
 	}
 
-	/** Next batch of rows that may hold a search text (LIKE finds plain, JSON and URL-encoded forms; base64 is looked up by name). */
+	/**
+	 * Next batch of rows that may hold a search text (LOCATE finds plain, JSON and URL-encoded forms; base64 is looked up by name).
+	 *
+	 * LOCATE() and not LIKE for the search texts: with the utf8mb4_unicode_ci and utf8mb4_unicode_520_ci
+	 * collations a LIKE pattern whose text starts with an escaped backslash (the JSON form "\/\/old-site"
+	 * of "//old-site") matches nothing, so rows holding it only in JSON were skipped.
+	 */
 	private static function candidate_rows( $table, array $info, array $job, $engine ) {
 		global $wpdb;
 		$wpdb->last_error = '';
@@ -383,26 +389,30 @@ final class ARNSMESU_Search_Replace {
 		if ( ! $columns ) {
 			return array();
 		}
-		$needles = $engine ? $engine->needles() : array( 'wp-content%uploads' );
-		$like    = array();
-		$values  = array();
+		$finds  = array();
+		$values = array();
 		foreach ( $columns as $column ) {
-			foreach ( $needles as $needle ) {
-				$like[]   = '`' . $column . '` LIKE %s';
-				$values[] = '%' . ( $engine ? $wpdb->esc_like( $needle ) : $needle ) . '%';
+			if ( $engine ) {
+				foreach ( $engine->needles() as $needle ) {
+					$finds[] = 'LOCATE( %s, %i ) > 0';
+					array_push( $values, $needle, $column );
+				}
+			} else {
+				$finds[]  = '`' . $column . '` LIKE %s';
+				$values[] = '%wp-content%uploads%';
 			}
 		}
 		if ( $engine ) {
 			foreach ( $columns as $column ) {
-				$like[]   = '`' . $column . '` LIKE %s';
+				$finds[]  = '`' . $column . '` LIKE %s';
 				$values[] = '%' . $wpdb->esc_like( '[vc_raw_' ) . '%';
 			}
 			if ( $wpdb->postmeta === $table ) {
-				$like[] = 'meta_key IN (' . implode( ',', array_fill( 0, count( self::BASE64_META_KEYS ), '%s' ) ) . ')';
-				$values = array_merge( $values, self::BASE64_META_KEYS );
+				$finds[] = 'meta_key IN (' . implode( ',', array_fill( 0, count( self::BASE64_META_KEYS ), '%s' ) ) . ')';
+				$values  = array_merge( $values, self::BASE64_META_KEYS );
 			}
 		}
-		$where = '(' . implode( ' OR ', $like ) . ')';
+		$where = '(' . implode( ' OR ', $finds ) . ')';
 		if ( null !== $job['last_key'] ) {
 			$where   .= ' AND `' . $info['key'] . '` > ' . ( $info['numeric'] ? '%d' : '%s' );
 			$values[] = $job['last_key'];

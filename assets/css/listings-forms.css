@@ -1,0 +1,465 @@
+/*
+ * Listings owner forms (VDX-F-072 b, package LF3): the submission form, the owner's listings
+ * page and a visitor's manage link, and the contact form. It builds on listings.css (its
+ * tokens, buttons and fields) and loads only on pages that show one of these forms. Logical
+ * properties keep the layout right in RTL; the forms fit 320 px wide screens.
+ */
+
+/* Shared ----------------------------------------------------------------------------- */
+
+.arnsmesu-lst-owner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--arnsmesu-lst-gap);
+	margin-block-end: calc(var(--arnsmesu-lst-gap) * 1.5);
+}
+
+.arnsmesu-lst-owner__title {
+	margin: 0;
+	color: var(--arnsmesu-lst-heading);
+	font-size: 1.375em;
+	line-height: 1.3;
+}
+
+.arnsmesu-lst-owner__note {
+	margin: 0;
+	color: var(--arnsmesu-lst-muted);
+	font-size: 0.875em;
+}
+
+.arnsmesu-lst-owner__links,
+.arnsmesu-lst-login {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0;
+}
+
+.arnsmesu-lst-notice {
+	padding-block: 12px;
+	padding-inline: 16px;
+	border: 1px solid var(--arnsmesu-lst-border);
+	border-inline-start-width: 4px;
+	border-radius: var(--arnsmesu-lst-radius);
+	background: #ffffff;
+}
+
+.arnsmesu-lst-notice p {
+	margin: 0;
+}
+
+.arnsmesu-lst-notice--success {
+	border-color: #15803d;
+	background: #f0fdf4;
+	color: #14532d;
+}
+
+.arnsmesu-lst-notice--error {
+	border-color: #b91c1c;
+	background: #fef2f2;
+	color: #7f1d1d;
+}
+
+.arnsmesu-lst-button--small {
+	min-block-size: 36px;
+	padding-block: 4px;
+	padding-inline: 12px;
+	font-size: 0.875em;
+}
+
+.arnsmesu-lst-button--danger {
+	border-color: #b91c1c;
+	background: transparent;
+	color: #b91c1c;
+}
+
+.arnsmesu-lst-required {
+	margin-inline-start: 2px;
+	color: #b91c1c;
+}
+
+/* The honeypot is out of sight and out of the tab order; people never fill it. */
+.arnsmesu-lst-hp {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+/* Form ----------------------------------------------------------------------------------- */
+
+.arnsmesu-lst-form {
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--arnsmesu-lst-gap) * 1.5);
+	margin: 0;
+}
+
+.arnsmesu-lst-form__group {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-inline-size: 0;
+	margin: 0;
+	padding: var(--arnsmesu-lst-gap);
+	border: 1px solid var(--arnsmesu-lst-border);
+	border-radius: var(--arnsmesu-lst-radius);
+}
+
+.arnsmesu-lst-form__legend {
+	margin: 0;
+	padding-inline: 4px;
+	color: var(--arnsmesu-lst-heading);
+	font-size: 1.125em;
+	font-weight: 700;
+}
+
+.arnsmesu-lst-form__fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: var(--arnsmesu-lst-gap);
+}
+
+.arnsmesu-lst-form__fields > .arnsmesu-lst-field--textarea,
+.arnsmesu-lst-form__fields > .arnsmesu-lst-field--checks,
+.arnsmesu-lst-form__fields > .arnsmesu-lst-field--file {
+	grid-column: 1 / -1;
+}
+
+.arnsmesu-lst-form__actions {
+	margin: 0;
+}
+
+.arnsmesu-lst-field--invalid .arnsmesu-lst-input,
+.arnsmesu-lst-field--invalid .arnsmesu-lst-select {
+	border-color: #b91c1c;
+	border-width: 2px;
+}
+
+.arnsmesu-lst-field__error {
+	margin: 0;
+	color: #b91c1c;
+	font-size: 0.875em;
+	font-weight: 600;
+}
+
+.arnsmesu-lst-field__error[hidden] {
+	display: none;
+}
+
+.arnsmesu-lst-field--checks .arnsmesu-lst-checks {
+	max-block-size: none;
+}
+
+.arnsmesu-lst-field--toggle .arnsmesu-lst-check,
+.arnsmesu-lst-field--consent .arnsmesu-lst-check {
+	align-items: flex-start;
+}
+
+.arnsmesu-lst-field--toggle .arnsmesu-lst-check input,
+.arnsmesu-lst-field--consent .arnsmesu-lst-check input {
+	flex: 0 0 auto;
+	margin-block-start: 2px;
+}
+
+textarea.arnsmesu-lst-input {
+	min-block-size: 120px;
+	resize: vertical;
+}
+
+.arnsmesu-lst-file {
+	max-inline-size: 100%;
+	font: inherit;
+}
+
+/* Error summary */
+
+.arnsmesu-lst-errors {
+	padding: var(--arnsmesu-lst-gap);
+	border: 2px solid #b91c1c;
+	border-radius: var(--arnsmesu-lst-radius);
+	background: #fef2f2;
+	color: #7f1d1d;
+}
+
+.arnsmesu-lst-errors__title {
+	margin: 0 0 8px;
+	font-size: 1em;
+}
+
+.arnsmesu-lst-errors__list {
+	margin: 0;
+	padding-inline-start: 20px;
+}
+
+.arnsmesu-lst-errors__list a {
+	color: inherit;
+	font-weight: 600;
+}
+
+/* Stored photos */
+
+.arnsmesu-lst-photos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-lst-photos__item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	inline-size: 110px;
+}
+
+.arnsmesu-lst-photos__item img {
+	display: block;
+	inline-size: 110px;
+	block-size: 110px;
+	border-radius: var(--arnsmesu-lst-radius);
+	object-fit: cover;
+}
+
+/* Location */
+
+.arnsmesu-lst-location__map .arnsmesu-lst-map {
+	block-size: clamp(240px, 45vh, 360px);
+}
+
+/* The picked point is drawn as a marker; clicks on it fall through to the map. */
+.arnsmesu-lst-map__pin--pick {
+	pointer-events: none;
+}
+
+/* Owner's listings ----------------------------------------------------------------------- */
+
+.arnsmesu-lst-table-wrap {
+	overflow-x: auto;
+}
+
+.arnsmesu-lst-table {
+	inline-size: 100%;
+	border-collapse: collapse;
+}
+
+.arnsmesu-lst-table th,
+.arnsmesu-lst-table td {
+	padding-block: 10px;
+	padding-inline: 12px;
+	border-block-end: 1px solid var(--arnsmesu-lst-border);
+	text-align: start;
+	vertical-align: top;
+}
+
+.arnsmesu-lst-table thead th {
+	color: var(--arnsmesu-lst-muted);
+	font-size: 0.875em;
+	font-weight: 600;
+}
+
+.arnsmesu-lst-table tbody th {
+	font-weight: 600;
+}
+
+.arnsmesu-lst-table__type,
+.arnsmesu-lst-table__note {
+	display: block;
+	margin-block-start: 4px;
+	color: var(--arnsmesu-lst-muted);
+	font-size: 0.875em;
+	font-weight: 400;
+}
+
+.arnsmesu-lst-table__note {
+	color: #7f1d1d;
+}
+
+.arnsmesu-lst-status {
+	display: inline-block;
+	padding-block: 2px;
+	padding-inline: 8px;
+	border-radius: 999px;
+	background: var(--arnsmesu-lst-surface);
+	color: var(--arnsmesu-lst-text);
+	font-size: 0.875em;
+	white-space: nowrap;
+}
+
+.arnsmesu-lst-status--publish {
+	background: #dcfce7;
+	color: #14532d;
+}
+
+.arnsmesu-lst-status--pending {
+	background: #fef3c7;
+	color: #713f12;
+}
+
+.arnsmesu-lst-status--expired,
+.arnsmesu-lst-status--removed {
+	background: #fee2e2;
+	color: #7f1d1d;
+}
+
+.arnsmesu-lst-row-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.arnsmesu-lst-row-form {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+.arnsmesu-lst-select--small {
+	inline-size: auto;
+	min-block-size: 36px;
+	padding-block: 4px;
+	font-size: 0.875em;
+}
+
+/* Below 640 px a row becomes a card: each cell under the label of its column. */
+@media (max-width: 639px) {
+	.arnsmesu-lst-table thead {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+	}
+
+	.arnsmesu-lst-table,
+	.arnsmesu-lst-table tbody,
+	.arnsmesu-lst-table tr,
+	.arnsmesu-lst-table th,
+	.arnsmesu-lst-table td {
+		display: block;
+	}
+
+	.arnsmesu-lst-table tr {
+		padding-block: 8px;
+		border-block-end: 1px solid var(--arnsmesu-lst-border);
+	}
+
+	.arnsmesu-lst-table th,
+	.arnsmesu-lst-table td {
+		padding-block: 4px;
+		padding-inline: 0;
+		border: 0;
+	}
+
+	.arnsmesu-lst-table td::before {
+		content: attr(data-label);
+		display: block;
+		color: var(--arnsmesu-lst-muted);
+		font-size: 0.8125em;
+	}
+}
+
+/* A visitor's listing and the new link form */
+
+.arnsmesu-lst-manage__card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: var(--arnsmesu-lst-gap);
+	border: 1px solid var(--arnsmesu-lst-border);
+	border-radius: var(--arnsmesu-lst-radius);
+}
+
+.arnsmesu-lst-manage__name {
+	margin: 0;
+	font-size: 1.125em;
+}
+
+.arnsmesu-lst-manage__facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin: 0;
+}
+
+.arnsmesu-lst-manage__facts dt {
+	color: var(--arnsmesu-lst-muted);
+	font-size: 0.875em;
+}
+
+.arnsmesu-lst-manage__facts dd {
+	margin: 0;
+}
+
+.arnsmesu-lst-link-form {
+	gap: 8px;
+	padding: var(--arnsmesu-lst-gap);
+	border: 1px solid var(--arnsmesu-lst-border);
+	border-radius: var(--arnsmesu-lst-radius);
+	background: var(--arnsmesu-lst-surface);
+}
+
+.arnsmesu-lst-link-form__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+}
+
+.arnsmesu-lst-link-form__row .arnsmesu-lst-field {
+	flex: 1 1 240px;
+}
+
+/* Contact ---------------------------------------------------------------------------------- */
+
+.arnsmesu-lst-contact {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.arnsmesu-lst-contact--inline[open] {
+	flex: 1 1 100%;
+	padding: var(--arnsmesu-lst-gap);
+	border: 1px solid var(--arnsmesu-lst-border);
+	border-radius: var(--arnsmesu-lst-radius);
+}
+
+.arnsmesu-lst-contact__toggle {
+	list-style: none;
+	align-self: flex-start;
+}
+
+.arnsmesu-lst-contact__toggle::-webkit-details-marker {
+	display: none;
+}
+
+.arnsmesu-lst-contact__body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.arnsmesu-lst-contact--inline .arnsmesu-lst-contact__body {
+	margin-block-start: 12px;
+}
+
+.arnsmesu-lst-contact__status:empty {
+	display: none;
+}
+
+.arnsmesu-lst-contact__form .arnsmesu-lst-field--message {
+	grid-column: 1 / -1;
+}
+
+.arnsmesu-lst-contact__form[aria-busy="true"] .arnsmesu-lst-button {
+	opacity: 0.6;
+	cursor: progress;
+}

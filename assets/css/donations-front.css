@@ -1,0 +1,217 @@
+/*
+ * ARN Smart Site Utilities donations: the donation form, the thank-you text of the order page
+ * and the donor's receipt page (templates/donations/). Colours follow the theme where they can
+ * (currentColor, inherit); touch targets are at least 44px; right-to-left pages mirror with
+ * logical properties.
+ */
+
+.arnsmesu-don-box {
+	margin: 2em 0;
+	padding: 1.25em;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 8px;
+}
+
+.arnsmesu-don-title {
+	margin: 0 0 0.5em;
+	font-size: 1.4em;
+}
+
+.arnsmesu-don-progress {
+	margin: 0 0 1em;
+}
+
+.arnsmesu-don-raised {
+	margin: 0 0 0.5em;
+	font-size: 1.15em;
+	font-weight: 600;
+}
+
+.arnsmesu-don-goal {
+	font-weight: 400;
+}
+
+.arnsmesu-don-bar {
+	overflow: hidden;
+	height: 0.75em;
+	border-radius: 999px;
+	background: rgba(0, 0, 0, 0.1);
+}
+
+.arnsmesu-don-bar-fill {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: currentColor;
+}
+
+.arnsmesu-don-percent,
+.arnsmesu-don-meta {
+	margin: 0.4em 0 0;
+	font-size: 0.95em;
+}
+
+.arnsmesu-don-note {
+	margin: 0.75em 0;
+	padding: 0.75em 1em;
+	border-inline-start: 4px solid currentColor;
+	background: rgba(0, 0, 0, 0.04);
+}
+
+.arnsmesu-don-form fieldset {
+	margin: 0 0 1em;
+	padding: 0;
+	border: 0;
+}
+
+.arnsmesu-don-form legend {
+	margin: 0 0 0.5em;
+	font-weight: 600;
+}
+
+.arnsmesu-don-amounts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+}
+
+.arnsmesu-don-amounts legend {
+	flex-basis: 100%;
+}
+
+.arnsmesu-don-amount {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	min-height: 44px;
+	padding: 0 1em;
+	border: 1px solid rgba(0, 0, 0, 0.25);
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.arnsmesu-don-amount:has(input:checked) {
+	border-color: currentColor;
+	box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.arnsmesu-don-amount input:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.arnsmesu-don-other {
+	flex-basis: 100%;
+	margin-top: 0.25em;
+}
+
+.arnsmesu-don-other-input {
+	min-height: 44px;
+	max-width: 12em;
+}
+
+.arnsmesu-don-hint {
+	flex-basis: 100%;
+	margin: 0.25em 0 0;
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+.arnsmesu-don-form label {
+	display: block;
+}
+
+.arnsmesu-don-form .arnsmesu-don-amount {
+	display: inline-flex;
+}
+
+.arnsmesu-don-form input[type="text"],
+.arnsmesu-don-form input[type="email"],
+.arnsmesu-don-form select,
+.arnsmesu-don-form textarea {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	margin: 0.25em 0 0.75em;
+}
+
+.arnsmesu-don-form .arnsmesu-don-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5em;
+	margin: 0.5em 0;
+	min-height: 44px;
+}
+
+.arnsmesu-don-form .arnsmesu-don-check input {
+	margin-top: 0.3em;
+}
+
+.arnsmesu-don-total {
+	margin: 0.75em 0;
+	font-weight: 600;
+}
+
+.arnsmesu-don-trap {
+	position: absolute;
+	inset-inline-start: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.arnsmesu-don-errors:not(:empty) {
+	margin: 0.75em 0;
+	padding: 0.75em 1em;
+	border-inline-start: 4px solid #b32d2e;
+	background: rgba(179, 45, 46, 0.08);
+}
+
+.arnsmesu-don-submit {
+	min-height: 44px;
+	padding: 0.6em 1.5em;
+	cursor: pointer;
+}
+
+.arnsmesu-don-thanks {
+	margin: 0 0 1.5em;
+	padding: 1em;
+	border-inline-start: 4px solid currentColor;
+	background: rgba(0, 0, 0, 0.04);
+}
+
+/* The receipt page. */
+
+.arnsmesu-don-page {
+	margin: 0;
+	padding: 24px 16px;
+	background: #f6f7f7;
+	color: #1d2327;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.arnsmesu-don-sheet {
+	box-sizing: border-box;
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 24px;
+	border-radius: 8px;
+	background: #ffffff;
+}
+
+.arnsmesu-don-page-actions {
+	margin: 1em 0 0;
+	font-size: 0.9em;
+	color: #50575e;
+}
+
+@media print {
+	.arnsmesu-don-page {
+		padding: 0;
+		background: #ffffff;
+	}
+
+	.arnsmesu-don-page-actions {
+		display: none;
+	}
+}

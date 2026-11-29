@@ -56,6 +56,8 @@ final class ARNSMESU_Frontend {
 			'arnsmesu-carousel'   => 'frontend-carousel.css',
 			'arnsmesu-hero'       => 'frontend-hero.css',
 			'arnsmesu-corporate'  => 'frontend-corporate.css',
+			// Pricing Table: only its pages load these (09-27).
+			'arnsmesu-pricing-table' => 'frontend-pricing-table.css',
 			// Elementor's Element Cache keeps ARN Rating Badge: a cached widget enqueues only handles registered here.
 			'arnsmesu-rating-badge' => 'rating-badge.css',
 		);

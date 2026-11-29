@@ -54,6 +54,25 @@
     return items;
   }
 
+  /*
+   * "Content shown" signal (research item 04-04). When the FAQ reveals an
+   * answer it calls contentShown(panel, source): the panel sends the bubbling
+   * event "arnsmesu:content-shown" (detail.source: "faq"), and in the next
+   * frame the window sends one "resize", so sliders, maps, lazy content and
+   * Elementor widgets inside measure themselves again. Other scripts can
+   * listen with document.addEventListener("arnsmesu:content-shown", handler).
+   */
+  function contentShown(panel, source) {
+    if (!panel || !panel.dispatchEvent) return;
+    panel.dispatchEvent(new CustomEvent("arnsmesu:content-shown", {
+      bubbles: true,
+      detail: { source: source },
+    }));
+    window.requestAnimationFrame(function () {
+      window.dispatchEvent(new Event("resize"));
+    });
+  }
+
   function scan(scope) {
     const root = scope && scope.querySelectorAll ? scope : document;
     modules.forEach(function (module) {
@@ -144,6 +163,7 @@
     registerCleanup: registerCleanup,
     managedEvent: managedEvent,
     managedObserver: managedObserver,
+    contentShown: contentShown,
   };
 
   window.addEventListener("elementor/frontend/init", boot);

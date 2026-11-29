@@ -7,7 +7,9 @@
  * language, month, search. The language column and filter are there only on a
  * site with WPML or Polylang (VDX-D-03). Bulk actions: mark as read, mark as
  * spam, not spam, delete; they are done by ARNSMESU_Forms_Admin::load() with
- * the list's nonce (bulk-entries).
+ * the list's nonce (bulk-entries). Encrypted values (4.0.0,
+ * ARNSMESU_Forms_Sealed) never show here: the sender's name and the message
+ * line leave them out, and a badge says the entry has them.
  *
  * @package ARN_Smart_Elementor_Site_Utilities
  */
@@ -196,7 +198,8 @@ final class ARNSMESU_Forms_List_Table extends WP_List_Table {
 	}
 
 	protected function column_message( $item ) {
-		return '<span dir="auto">' . esc_html( self::summary( $item ) ) . '</span>';
+		$badge = ARNSMESU_Forms_Sealed::has_sealed( $item['fields'] ) ? ' ' . ARNSMESU_Forms_Sealed::badge() : '';
+		return '<span dir="auto">' . esc_html( self::summary( $item ) ) . '</span>' . $badge;
 	}
 
 	protected function column_form( $item ) {
@@ -268,7 +271,8 @@ final class ARNSMESU_Forms_List_Table extends WP_List_Table {
 	}
 
 	/**
-	 * The sender's name: a field named like a name, else the first text field.
+	 * The sender's name: a field named like a name, else the first text field;
+	 * never an encrypted one.
 	 *
 	 * @param array $item Entry.
 	 * @return string
@@ -276,7 +280,7 @@ final class ARNSMESU_Forms_List_Table extends WP_List_Table {
 	public static function sender_name( array $item ) {
 		$first = '';
 		foreach ( $item['fields'] as $field ) {
-			if ( 'text' !== $field['type'] || ! is_string( $field['value'] ) || '' === $field['value'] ) {
+			if ( 'text' !== $field['type'] || ! is_string( $field['value'] ) || '' === $field['value'] || ARNSMESU_Forms_Sealed::is_sealed( $field ) ) {
 				continue;
 			}
 			if ( in_array( $field['name'], array( 'name', 'full_name', 'your_name' ), true ) ) {
@@ -288,7 +292,8 @@ final class ARNSMESU_Forms_List_Table extends WP_List_Table {
 	}
 
 	/**
-	 * A short line of the entry: the first long text, else its other values.
+	 * A short line of the entry: the first long text, else its other values;
+	 * encrypted fields are left out.
 	 *
 	 * @param array $item Entry.
 	 * @return string
@@ -296,6 +301,9 @@ final class ARNSMESU_Forms_List_Table extends WP_List_Table {
 	public static function summary( array $item ) {
 		$parts = array();
 		foreach ( $item['fields'] as $field ) {
+			if ( ARNSMESU_Forms_Sealed::is_sealed( $field ) ) {
+				continue;
+			}
 			$value = is_array( $field['value'] ) ? implode( ', ', $field['value'] ) : (string) $field['value'];
 			if ( 'textarea' === $field['type'] && '' !== $value ) {
 				return wp_html_excerpt( $value, 70, '…' );

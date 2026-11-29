@@ -1,0 +1,406 @@
+{
+  "demo": {
+    "id": "nonprofit",
+    "title": "Nonprofit — Charity or association",
+    "site_type": "nonprofit",
+    "site_type_label": "Nonprofit",
+    "sub_option": "",
+    "sub_option_label": "Charity or association (campaigns and donations)",
+    "stage": "4.0.0-e",
+    "items": [
+      "VDX-NEW-11",
+      "VDX-P-225",
+      "VDX-P-241"
+    ],
+    "edition": "free",
+    "levels": {
+      "simple": "the whole data (made from the Pro data's free tier)"
+    },
+    "brand": "Brightwater Community Trust",
+    "tagline": "Food, warmth and reading for families in our part of the city",
+    "site_description": "Brightwater Community Trust runs a community pantry, a winter warmth appeal and a reading corner for children, with volunteers from the neighborhood.",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Brightwater Community Trust",
+    "email": "hello.brightwater@example.org",
+    "phone": "+1 555 0127",
+    "address": {
+      "street": "212 Alder Street",
+      "city": "Spokane",
+      "region": "WA",
+      "postal_code": "99201",
+      "country": "US"
+    },
+    "hours": [
+      {
+        "days": "Mon-Thu",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "days": "Sat",
+        "open": "09:00",
+        "close": "12:00"
+      }
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#1d6b5a",
+      "accent": "#f2c14e"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#1d6b5a",
+      "design_color_secondary": "#134a3e",
+      "design_color_accent": "#f2c14e",
+      "design_color_heading": "#162420",
+      "design_color_text": "#2e3a36",
+      "design_color_link": "#1d6b5a",
+      "design_color_link_hover": "#134a3e",
+      "design_color_muted": "#56635f",
+      "design_color_border": "#dbe5e1",
+      "design_color_bg_light": "#f3f8f6",
+      "design_color_bg_dark": "#14211d"
+    }
+  },
+  "campaigns": [
+    {
+      "id": "don-winter-warmth",
+      "title": "Winter Warmth Appeal",
+      "slug": "winter-warmth-appeal",
+      "image": "np-winter",
+      "excerpt": "Warm coats, blankets and help with heating bills for families this winter.",
+      "content": "Every winter we hand out warm coats and blankets and help families who are behind on their heating bills. This year we want to help one hundred households through the coldest months.\n\nYour gift buys coats and blankets from local shops and pays heating bills directly to the supplier. We publish what we raised and how we spent it at the end of the season.",
+      "goal": 25000,
+      "end_days": 75,
+      "amounts": [
+        25,
+        50,
+        100,
+        250
+      ],
+      "custom": true,
+      "min": 5,
+      "default": 50,
+      "thanks": "Thank you for keeping a family warm this winter. Your receipt is on its way by e-mail."
+    }
+  ],
+  "forms": [
+    {
+      "id": "np-contact",
+      "template": "contact",
+      "form_name": "Contact Brightwater Community Trust",
+      "placement": "Contact page",
+      "heading": "Write to us",
+      "description": "Questions about a gift, a receipt or volunteering: we answer within three working days.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "About",
+          "name": "topic",
+          "required": false,
+          "width": "50",
+          "options": [
+            "A gift or a receipt",
+            "Volunteering",
+            "Getting help",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Your message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Brightwater Community Trust keeps my message to answer it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "success_heading": "Thank you",
+      "success_message": "We have your message and will answer within three working days.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "no",
+      "example_notice": true
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Brightwater Community Trust · Spokane",
+            "heading": "Food, warmth and reading for families in our neighborhood",
+            "description": "We are a small local charity run with volunteers. Every gift goes to one of our three programs, and every donor gets a receipt by e-mail.",
+            "button": "Donate",
+            "second_button": "Winter Warmth Appeal"
+          },
+          "links": {
+            "button": {
+              "page": "donate"
+            },
+            "second_button": {
+              "record": "don-winter-warmth"
+            }
+          },
+          "image": "np-hero"
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Where your gift goes",
+            "cards": [
+              {
+                "title": "Winter Warmth Appeal",
+                "text": "Warm coats, blankets and help with heating bills for families this winter.",
+                "button": "Support the Winter Warmth Appeal"
+              },
+              {
+                "title": "After-school club",
+                "text": "Homework help and a quiet place to read, four afternoons a week.",
+                "button": "About us"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:don-form",
+          "texts": {
+            "heading": "Give to the Winter Warmth Appeal",
+            "description": "Choose an amount or enter your own. Your receipt comes by e-mail.",
+            "title": "Donate"
+          },
+          "settings": {
+            "campaign": "don-winter-warmth"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How giving works",
+            "steps": [
+              {
+                "title": "Choose an amount",
+                "text": "Pick a suggested amount or enter your own."
+              },
+              {
+                "title": "Give online",
+                "text": "Pay online with your card, whenever you like."
+              },
+              {
+                "title": "Get your receipt",
+                "text": "A numbered receipt comes by e-mail right away."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "badge": "Volunteer",
+            "heading": "Have a few hours a month?",
+            "description": "Help sort the pantry, read with the children or drive a delivery round. Tell us what you would like to do.",
+            "button": "Contact us"
+          },
+          "links": {
+            "button": {
+              "page": "contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "donate",
+      "slug": "donate",
+      "title": "Donate",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Donate",
+            "description": "Your gift goes to the Winter Warmth Appeal."
+          },
+          "settings": {
+            "breadcrumbs": true
+          }
+        },
+        {
+          "free_source": "new:don-form",
+          "texts": {
+            "title": "Give to the Winter Warmth Appeal"
+          },
+          "settings": {
+            "campaign": "don-winter-warmth"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "About your gift",
+            "items": [
+              {
+                "q": "Will I get a receipt?",
+                "a": "Yes, a numbered receipt by e-mail right after your gift."
+              },
+              {
+                "q": "Is my gift tax-deductible?",
+                "a": "Ask your tax adviser; our receipt shows the amount and the date of each gift."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About us",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Neighbors helping neighbors",
+            "description": "Brightwater Community Trust started as a food shelf in a church hall. Today we run three programs from our building on Alder Street, with two part-time staff and a team of volunteers.",
+            "items": [
+              "Community Pantry, Tuesdays and Saturdays",
+              "After-school club, Monday to Thursday",
+              "Winter Warmth Appeal, November to March"
+            ]
+          },
+          "image": "np-volunteers"
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Visit us",
+            "description": "Our building is step-free. The pantry entrance is on the side street."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "np-contact"
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Winter Warmth Appeal",
+        "link": {
+          "record": "don-winter-warmth"
+        }
+      },
+      {
+        "label": "About us",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Donate",
+        "link": {
+          "page": "donate"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Winter Warmth Appeal",
+        "link": {
+          "record": "don-winter-warmth"
+        }
+      },
+      {
+        "label": "All campaigns",
+        "link": {
+          "archive": "arnsmesu_campaign"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "np-hero",
+      "kind": "hero",
+      "use": "Home hero (LCP)",
+      "alt": "Volunteers packing food boxes on a long table in a community hall",
+      "lcp": true
+    },
+    {
+      "id": "np-volunteers",
+      "kind": "wide",
+      "use": "About page",
+      "alt": "A volunteer handing a bag of groceries across a counter",
+      "lcp": false
+    },
+    {
+      "id": "np-winter",
+      "kind": "card",
+      "use": "Campaign: Winter Warmth Appeal (featured image)",
+      "alt": "Folded blankets and winter coats on shelves",
+      "lcp": false
+    }
+  ],
+  "user_decisions": [
+    "Example texts, goals, amounts and policies stay editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (user decision 2026-11-23 for b, applied to every stage).",
+    "No testimonials, stats, logos or ratings; no sample donation is made, so totals, counters and donor walls start empty (b decision, applied to every stage).",
+    "Donations carry no tax (S1–S5 decision 2026-11-23); the FAQ does not promise a tax deduction.",
+    "Demo images are not part of the plugin; they come with the demo media pack (user decision 2026-11-23 10:1x)."
+  ]
+}

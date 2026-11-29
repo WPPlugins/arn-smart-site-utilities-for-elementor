@@ -102,6 +102,14 @@ trait ARNSMESU_Admin_Sanitize {
 			$output['site_banner']      = ARNSMESU_Site_Banner::sanitize_settings( isset( $input['site_banner'] ) ? $input['site_banner'] : array() );
 			$output['newspaper']        = ARNSMESU_News::sanitize_settings( isset( $input['newspaper'] ) ? $input['newspaper'] : array() );
 			$output['push']             = ARNSMESU_Push::sanitize_settings( isset( $input['push'] ) ? $input['push'] : array() );
+			// Site-type modules (SITE_MODULES): each cleans its own key; it gets null when the save did not carry it.
+			foreach ( self::site_modules() as $site_module_key => $site_module_class ) {
+				$site_module_admin          = $site_module_class . '_Admin';
+				$output[ $site_module_key ] = $site_module_admin::sanitize(
+					isset( $input[ $site_module_key ] ) ? $input[ $site_module_key ] : null,
+					isset( $previous_settings[ $site_module_key ] ) && is_array( $previous_settings[ $site_module_key ] ) ? $previous_settings[ $site_module_key ] : array()
+				);
+			}
 		}
 		if ( ! $scope || 'design' === $scope ) {
 			$output = array_merge( $output, ARNSMESU_Design_System::sanitize_settings( $input ) );
@@ -118,6 +126,7 @@ trait ARNSMESU_Admin_Sanitize {
 			$output['woo_product_shipping'] = ARNSMESU_Woo_Product_Shipping::sanitize_settings( isset( $input['woo_product_shipping'] ) ? $input['woo_product_shipping'] : array() );
 			$output['woo_analytics']        = ARNSMESU_Shop_Interest::sanitize_settings( isset( $input['woo_analytics'] ) ? $input['woo_analytics'] : array() );
 			$output['woo_questions']        = ARNSMESU_Woo_Questions::sanitize_settings( isset( $input['woo_questions'] ) ? $input['woo_questions'] : array() );
+			$output['woo_order_tools']      = ARNSMESU_Woo_Order_Tools::sanitize_settings( isset( $input['woo_order_tools'] ) ? $input['woo_order_tools'] : array() );
 		}
 		if ( ! $scope || 'forms' === $scope ) {
 			$output['forms'] = ARNSMESU_Forms::sanitize_settings( isset( $input['forms'] ) ? $input['forms'] : array() );
@@ -227,7 +236,7 @@ trait ARNSMESU_Admin_Sanitize {
 			'woocommerce' => array(
 				'store_type_enabled', 'store_type_mode', 'store_type_allowed_product_types', 'store_type_prevent_variation_meta_bloat',
 				'product_identifiers', 'woo_order_limits', 'woo_discount_rules', 'woo_order_edit', 'woo_product_shipping', 'woo_analytics',
-				'woo_questions', 'woo_currency',
+				'woo_questions', 'woo_currency', 'woo_order_tools',
 			),
 			'media' => array( 'media_intelligence_enabled', 'media_auto_alt_enabled' ),
 			'forms' => array( 'forms' ),
@@ -243,6 +252,8 @@ trait ARNSMESU_Admin_Sanitize {
 				'organization_contact_url',
 			),
 		);
+		// The site-type modules in this copy (SITE_MODULES): one key each, saved with Smart Features.
+		$groups['smart_features'] = array_merge( $groups['smart_features'], array_keys( self::site_modules() ) );
 
 		return isset( $groups[ $scope ] ) ? $groups[ $scope ] : array();
 	}

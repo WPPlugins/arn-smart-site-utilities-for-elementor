@@ -1,0 +1,98 @@
+/*
+ * Menu & Orders (VDX-F-080 f1a): the print view of the menu (?arnsmesu_dn_print=1), a plain
+ * document without images. On paper the link back to the page is left out and sections do not
+ * break inside a dish.
+ */
+
+.arnsmesu-dn-print {
+	max-inline-size: 760px;
+	margin: 0 auto;
+	padding: 24px 16px;
+	background: #ffffff;
+	color: #111827;
+	font-family: Georgia, "Times New Roman", serif;
+	line-height: 1.45;
+}
+
+.arnsmesu-dn-print a {
+	color: #1d4ed8;
+}
+
+.arnsmesu-dn-print-head {
+	margin-block-end: 24px;
+	text-align: center;
+}
+
+.arnsmesu-dn-print-site {
+	margin: 0;
+	font-size: 0.875em;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.arnsmesu-dn-print h1 {
+	margin: 4px 0 0;
+}
+
+.arnsmesu-dn-print h2 {
+	margin: 24px 0 4px;
+	padding-block-end: 4px;
+	border-block-end: 2px solid #111827;
+}
+
+.arnsmesu-dn-print h3 {
+	margin: 16px 0 4px;
+}
+
+.arnsmesu-dn-print-note,
+.arnsmesu-dn-print-meta {
+	margin: 0;
+	font-size: 0.875em;
+	color: #374151;
+}
+
+.arnsmesu-dn-print-items {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-dn-print-item {
+	padding-block: 6px;
+	break-inside: avoid;
+}
+
+.arnsmesu-dn-print-line {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 0;
+}
+
+.arnsmesu-dn-print-description {
+	margin: 0;
+}
+
+.arnsmesu-dn-print-notice {
+	margin-block-start: 24px;
+	padding-block-start: 8px;
+	border-block-start: 1px solid #111827;
+	font-size: 0.875em;
+}
+
+@media print {
+	.arnsmesu-dn-print {
+		max-inline-size: none;
+		padding: 0;
+		font-size: 11pt;
+	}
+
+	.arnsmesu-dn-print-back {
+		display: none;
+	}
+
+	.arnsmesu-dn-print h2,
+	.arnsmesu-dn-print h3 {
+		break-after: avoid;
+	}
+}

@@ -14,7 +14,16 @@
  * Google hosts are contacted, over HTTPS, without redirects. One sync spends at most
  * SYNC_SECONDS on Google: once Google does not answer (or the time is spent), the
  * families left are tried again with the next save. When a download fails the
- * screen says so and the fallback font stack is used.
+ * screen says so; the copy downloaded earlier stays in use, and without one the
+ * fallback font stack is used.
+ *
+ * Since 4.0.0 (FORMAT 2, VDX-P-230 proposal 3): a family wanted in several weights
+ * is asked for as one weight range (wght@400..700), which a variable family answers
+ * with one file per subset; a family that is not variable is refused that way and
+ * asked for in its weights as before. Only the subsets of the site's languages are
+ * kept (subsets()): Latin always, Latin Extended and Arabic where a language of the
+ * site needs them. A record of an earlier format is downloaded again with the next
+ * save; until that download succeeds its faces are printed as they are.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -32,8 +41,17 @@ final class ARNSMESU_Google_Fonts {
 	const CSS_HOST  = 'fonts.googleapis.com';
 	const FILE_HOST = 'fonts.gstatic.com';
 
-	/** Subsets kept from the Google stylesheet (it names each face's subset in a comment). */
+	/** Subsets that may be kept from the Google stylesheet (it names each face's subset in a comment); subsets() picks them by language. */
 	const SUBSETS = array( 'latin', 'latin-ext', 'arabic' );
+
+	/** Languages whose letters reach past the Latin subset (Latin Extended: ş, ğ, ł, ő, ț …). */
+	const LATIN_EXT_LANGUAGES = array( 'tr', 'az', 'pl', 'cs', 'sk', 'hu', 'ro', 'hr', 'sl', 'bs', 'lt', 'lv', 'et', 'mt', 'cy', 'eo', 'ku', 'uz', 'tk', 'ca', 'vi' );
+
+	/** Languages written in the Arabic script. */
+	const ARABIC_LANGUAGES = array( 'ar', 'fa', 'ur', 'ps', 'ckb', 'ug', 'sd', 'azb', 'ary', 'arq', 'arz' );
+
+	/** Format of the record: 2 since the weight ranges and the subsets by language (4.0.0). */
+	const FORMAT = 2;
 
 	const TIMEOUT        = 10;
 	const MAX_CSS_BYTES  = 262144;
@@ -123,18 +141,77 @@ final class ARNSMESU_Google_Fonts {
 		return $wanted;
 	}
 
+	/**
+	 * The subsets the site's languages need: Latin always; Latin Extended for a
+	 * language whose letters reach past Latin (LATIN_EXT_LANGUAGES); Arabic for a
+	 * language written in the Arabic script (ARABIC_LANGUAGES) or while the
+	 * Design System has a font for right-to-left pages (in this edition the body
+	 * and heading fonts, which serve both reading directions). The languages are
+	 * the site's own and, on a multilingual site, every language of WPML or Polylang.
+	 *
+	 * @param array $settings Plugin settings.
+	 * @return string[] Subsets of SUBSETS, in its order.
+	 */
+	public static function subsets( array $settings ) {
+		$languages = array( strtolower( (string) strtok( (string) get_locale(), '_' ) ) );
+		if ( class_exists( 'ARNSMESU_Multilingual' ) && ARNSMESU_Multilingual::active() ) {
+			foreach ( ARNSMESU_Multilingual::languages() as $code ) {
+				$locale      = ARNSMESU_Multilingual::locale( $code );
+				$languages[] = strtolower( (string) strtok( '' !== $locale ? $locale : $code, '_-' ) );
+			}
+		}
+		$subsets = array( 'latin' );
+		if ( array_intersect( $languages, self::LATIN_EXT_LANGUAGES ) ) {
+			$subsets[] = 'latin-ext';
+		}
+		if ( array_intersect( $languages, self::ARABIC_LANGUAGES ) || '' !== trim( (string) ( $settings['design_font_rtl'] ?? '' ) ) || '' !== trim( (string) ( $settings['design_heading_font_rtl'] ?? '' ) ) ) {
+			$subsets[] = 'arabic';
+		}
+		/**
+		 * The subsets of the Google fonts the site downloads (of latin, latin-ext, arabic).
+		 *
+		 * @param string[] $subsets  Subsets for the site's languages.
+		 * @param array    $settings Plugin settings.
+		 */
+		$subsets = (array) apply_filters( 'arnsmesu/fonts/subsets', $subsets, $settings );
+		return array_values( array_intersect( self::SUBSETS, $subsets ) );
+	}
+
 	/** A font weight from 100 to 900 in steps of 100. */
 	private static function weight( $value ) {
 		return (string) ( max( 1, min( 9, (int) round( (int) $value / 100 ) ) ) * 100 );
 	}
 
 	/**
+	 * The weight of a saved face: one weight (weight()), or the range "MIN MAX" of a
+	 * variable file, its ends kept within 100 and 900.
+	 *
+	 * @param string $value "400" or "400 700".
+	 * @return string
+	 */
+	private static function face_weight( $value ) {
+		$parts = preg_split( '/\s+/', trim( (string) $value ) );
+		if ( 2 !== count( $parts ) || ! is_numeric( $parts[0] ) || ! is_numeric( $parts[1] ) ) {
+			return self::weight( $parts[0] );
+		}
+		$ends = array();
+		foreach ( $parts as $part ) {
+			$ends[] = max( 100, min( 900, (int) round( (float) $part / 100 ) * 100 ) );
+		}
+		sort( $ends );
+		return $ends[0] === $ends[1] ? (string) $ends[0] : $ends[0] . ' ' . $ends[1];
+	}
+
+	/**
 	 * The saved faces and the choice they belong to; failed: family => reason of the
 	 * last try; refused: family => weights Google refused for good (not asked for
-	 * again until the choice changes).
+	 * again until the choice changes); format and subsets: what the faces were
+	 * downloaded with (a record of an earlier release is format 1).
 	 */
 	public static function manifest() {
 		$empty = array(
+			'format'  => 1,
+			'subsets' => array(),
 			'wanted'  => array(),
 			'faces'   => array(),
 			'failed'  => array(),
@@ -163,7 +240,7 @@ final class ARNSMESU_Google_Fonts {
 		if ( empty( $settings['design_system_enabled'] ) ) {
 			return;
 		}
-		self::sync( self::wanted( $settings ) );
+		self::sync( self::wanted( $settings ), self::subsets( $settings ) );
 	}
 
 	/**
@@ -193,14 +270,20 @@ final class ARNSMESU_Google_Fonts {
 	 * time is spent, the families left are not asked for; they are kept as a
 	 * failure that may pass and tried again with the next save.
 	 *
-	 * @param array<string,string[]> $wanted Family => weights.
+	 * Faces downloaded with an earlier format or other subsets are downloaded again;
+	 * while that fails they stay, with the family kept as a failure.
+	 *
+	 * @param array<string,string[]> $wanted  Family => weights.
+	 * @param string[]|null          $subsets Subsets to keep (subsets()); null: those of the saved settings.
 	 * @return array Manifest.
 	 */
-	public static function sync( array $wanted ) {
+	public static function sync( array $wanted, $subsets = null ) {
 		$manifest = self::manifest();
+		$subsets  = is_array( $subsets ) ? array_values( $subsets ) : self::subsets( ARNSMESU_Admin::get_settings() );
+		$current  = self::FORMAT === (int) $manifest['format'] && $subsets === $manifest['subsets'];
 		// A failure that may pass (a timeout, HTTP 5xx) is tried again; a family Google refused is not.
 		$retry = array_diff_key( $manifest['failed'], $manifest['refused'] );
-		if ( $wanted === $manifest['wanted'] && ! $retry && self::files_present( $manifest['faces'] ) ) {
+		if ( $current && $wanted === $manifest['wanted'] && ! $retry && self::files_present( $manifest['faces'] ) ) {
 			return $manifest;
 		}
 
@@ -213,22 +296,28 @@ final class ARNSMESU_Google_Fonts {
 		foreach ( $wanted as $family => $weights ) {
 			$kept = $manifest['wanted'][ $family ] ?? null;
 			$old  = array_values( array_filter( $manifest['faces'], static function ( $face ) use ( $family ) { return $face['family'] === $family; } ) );
-			if ( $kept === $weights && $old && self::files_present( $old ) ) {
-				$faces = array_merge( $faces, $old );
+			// The saved faces of the same weights. Until a new download of the family
+			// succeeds (a record of an earlier format or other subsets) they are printed
+			// on, and the family stays failed, so the next save asks again.
+			$fallback = $kept === $weights && $old && self::files_present( $old ) ? $old : array();
+			if ( $current && $fallback && ! isset( $manifest['failed'][ $family ] ) ) {
+				$faces = array_merge( $faces, $fallback );
 				continue;
 			}
 			// Google refused this family with these weights: asked again only after the choice changes.
 			if ( isset( $manifest['refused'][ $family ], $manifest['failed'][ $family ] ) && $manifest['refused'][ $family ] === $weights ) {
 				$failed[ $family ]  = $manifest['failed'][ $family ];
 				$refused[ $family ] = $weights;
+				$faces              = array_merge( $faces, $fallback );
 				continue;
 			}
 			if ( ! $answered ) {
 				// Google did not answer in time: the family waits for the next save.
 				$failed[ $family ] = __( 'Google did not answer in time', 'arn-smart-site-utilities-for-elementor' );
+				$faces             = array_merge( $faces, $fallback );
 				continue;
 			}
-			$downloaded = self::download_family( $family, $weights );
+			$downloaded = self::download_family( $family, $weights, $subsets );
 			if ( is_wp_error( $downloaded ) ) {
 				$failed[ $family ] = $downloaded->get_error_message();
 				if ( self::refused( $downloaded ) ) {
@@ -236,6 +325,7 @@ final class ARNSMESU_Google_Fonts {
 				} elseif ( self::unanswered( $downloaded ) ) {
 					$answered = false;
 				}
+				$faces = array_merge( $faces, $fallback );
 				continue;
 			}
 			$faces = array_merge( $faces, $downloaded );
@@ -245,6 +335,8 @@ final class ARNSMESU_Google_Fonts {
 		self::remove_unused( $manifest['faces'], $faces );
 
 		$manifest = array(
+			'format'  => self::FORMAT,
+			'subsets' => $subsets,
 			'wanted'  => $wanted,
 			'faces'   => $faces,
 			'failed'  => $failed,
@@ -277,10 +369,10 @@ final class ARNSMESU_Google_Fonts {
 		foreach ( $failed as $family => $reason ) {
 			if ( isset( $refused[ $family ] ) ) {
 				/* translators: 1: font family, 2: reason. */
-				$text = __( 'Google does not offer the font %1$s (%2$s), so saving again does not help. Choose another font; the fallback font stack is used until then.', 'arn-smart-site-utilities-for-elementor' );
+				$text = __( 'Google does not offer the font %1$s (%2$s), so saving again does not help. Choose another font. Until then the copy downloaded earlier is used, or the fallback font stack if there is none.', 'arn-smart-site-utilities-for-elementor' );
 			} else {
 				/* translators: 1: font family, 2: reason. */
-				$text = __( 'The Google font %1$s could not be downloaded to this site (%2$s). The fallback font stack is used until it is saved again.', 'arn-smart-site-utilities-for-elementor' );
+				$text = __( 'The Google font %1$s could not be downloaded to this site (%2$s). Until it is saved again, the copy downloaded earlier is used, or the fallback font stack if there is none.', 'arn-smart-site-utilities-for-elementor' );
 			}
 			$notices[ $family ] = sprintf( $text, $family, $reason );
 		}
@@ -295,9 +387,10 @@ final class ARNSMESU_Google_Fonts {
 	 *
 	 * @param string   $family  Google family.
 	 * @param string[] $weights Weights.
+	 * @param string[] $subsets Subsets kept.
 	 * @return array|WP_Error Faces.
 	 */
-	private static function download_family( $family, array $weights ) {
+	private static function download_family( $family, array $weights, array $subsets ) {
 		if ( ! preg_match( '/^[A-Za-z0-9 ]+$/', $family ) ) {
 			return new WP_Error( 'arnsmesu_font_name', __( 'unexpected font name', 'arn-smart-site-utilities-for-elementor' ), array( 'refused' => true ) );
 		}
@@ -307,7 +400,7 @@ final class ARNSMESU_Google_Fonts {
 			return $css;
 		}
 
-		$faces = self::parse_faces( $css, $family );
+		$faces = self::parse_faces( $css, $family, $subsets );
 		if ( ! $faces ) {
 			return new WP_Error( 'arnsmesu_font_css', __( 'no font file in the answer', 'arn-smart-site-utilities-for-elementor' ), array( 'refused' => true ) );
 		}
@@ -328,7 +421,7 @@ final class ARNSMESU_Google_Fonts {
 				if ( 0 !== strpos( $body, 'wOF2' ) ) {
 					return self::discard( $folder['path'], $files, new WP_Error( 'arnsmesu_font_type', __( 'the file is not a WOFF2 font', 'arn-smart-site-utilities-for-elementor' ) ) );
 				}
-				$file = sanitize_file_name( sanitize_title( $family ) . '-' . $face['weight'] . '-' . $face['style'] . '-' . $face['subset'] . '.woff2' );
+				$file = sanitize_file_name( sanitize_title( $family ) . '-' . str_replace( ' ', '-', $face['weight'] ) . '-' . $face['style'] . '-' . $face['subset'] . '.woff2' );
 				if ( ! self::write( $folder['path'] . '/' . $file, $body ) ) {
 					// A file the failed write left behind goes too.
 					return self::discard( $folder['path'], array_merge( $files, array( $file ) ), new WP_Error( 'arnsmesu_font_write', __( 'the uploads folder is not writable', 'arn-smart-site-utilities-for-elementor' ) ) );
@@ -367,6 +460,11 @@ final class ARNSMESU_Google_Fonts {
 	/**
 	 * The Google stylesheet of a family in the wanted weights.
 	 *
+	 * Several weights are asked for first as one range (wght@400..700): a variable
+	 * family answers with one file per subset for the whole range; a family that
+	 * is not variable, or lacks an end of the range, is refused (HTTP 400) and
+	 * asked for in its weights as below.
+	 *
 	 * The CSS2 API refuses the whole request (HTTP 400) when the family lacks one of
 	 * the weights (a single-weight family asked for 400 and bold, for example). Then
 	 * each weight is asked for alone and the ones the family has are kept. When the
@@ -381,6 +479,13 @@ final class ARNSMESU_Google_Fonts {
 	 * @return string|WP_Error Stylesheet.
 	 */
 	private static function google_css( $family, array $weights ) {
+		if ( count( $weights ) > 1 ) {
+			$range = self::fetch( self::css_url( $family, $weights, true ), self::MAX_CSS_BYTES, 'text/css' );
+			if ( ! is_wp_error( $range ) || ! self::refused( $range ) ) {
+				return $range;
+			}
+		}
+
 		$css = self::fetch( self::css_url( $family, $weights ), self::MAX_CSS_BYTES, 'text/css' );
 		if ( ! is_wp_error( $css ) || ! self::refused( $css ) ) {
 			return $css;
@@ -405,16 +510,20 @@ final class ARNSMESU_Google_Fonts {
 	}
 
 	/**
-	 * The CSS2 address of a family in some weights; without weights Google gives
-	 * the family in its own weight.
+	 * The CSS2 address of a family in some weights, or in the range from the
+	 * lightest to the boldest of them; without weights Google gives the family in
+	 * its own weight.
 	 *
 	 * @param string   $family  Google family.
-	 * @param string[] $weights Weights.
+	 * @param string[] $weights Weights, sorted.
+	 * @param bool     $range   Whether to ask for the range (wght@400..700).
 	 * @return string
 	 */
-	private static function css_url( $family, array $weights ) {
+	private static function css_url( $family, array $weights, $range = false ) {
 		$url = 'https://' . self::CSS_HOST . '/css2?family=' . str_replace( ' ', '+', $family );
-		if ( $weights ) {
+		if ( $range && $weights ) {
+			$url .= ':wght@' . min( $weights ) . '..' . max( $weights );
+		} elseif ( $weights ) {
 			$url .= ':wght@' . implode( ';', $weights );
 		}
 		return $url . '&display=swap';
@@ -493,18 +602,20 @@ final class ARNSMESU_Google_Fonts {
 
 	/**
 	 * Faces of a Google stylesheet in the kept subsets. Google writes the subset in a
-	 * comment before each @font-face rule.
+	 * comment before each @font-face rule. The weight of a face of a range request
+	 * is the range ("400 700").
 	 *
-	 * @param string $css    Stylesheet.
-	 * @param string $family Family asked for.
+	 * @param string   $css     Stylesheet.
+	 * @param string   $family  Family asked for.
+	 * @param string[] $subsets Subsets kept.
 	 * @return array<int,array{family:string,style:string,weight:string,subset:string,unicode_range:string,url:string}>
 	 */
-	private static function parse_faces( $css, $family ) {
+	private static function parse_faces( $css, $family, array $subsets ) {
 		preg_match_all( '#/\*\s*([a-z0-9\-]+)\s*\*/\s*@font-face\s*\{([^}]*)\}#i', $css, $blocks, PREG_SET_ORDER );
 		$faces = array();
 		foreach ( $blocks as $block ) {
 			$subset = strtolower( $block[1] );
-			if ( ! in_array( $subset, self::SUBSETS, true ) ) {
+			if ( ! in_array( $subset, $subsets, true ) ) {
 				continue;
 			}
 			$rule = $block[2];
@@ -512,7 +623,7 @@ final class ARNSMESU_Google_Fonts {
 				continue;
 			}
 			$style  = preg_match( '/font-style:\s*(normal|italic)/i', $rule, $match ) ? strtolower( $match[1] ) : 'normal';
-			$weight = preg_match( '/font-weight:\s*(\d{3})/', $rule, $match ) ? self::weight( $match[1] ) : '400';
+			$weight = preg_match( '/font-weight:\s*(\d{3})(?:\s+(\d{3}))?/', $rule, $match ) ? self::face_weight( $match[1] . ( isset( $match[2] ) ? ' ' . $match[2] : '' ) ) : '400';
 			$range  = preg_match( '/unicode-range:\s*([^;]+);/i', $rule, $match ) ? trim( $match[1] ) : '';
 			if ( '' !== $range && ! preg_match( '/^[uU+0-9A-Fa-f\-?,\s]+$/', $range ) ) {
 				$range = '';
@@ -616,7 +727,7 @@ final class ARNSMESU_Google_Fonts {
 			$declarations = array(
 				'font-family:"' . str_replace( array( '\\', '"' ), '', (string) $face['family'] ) . '"',
 				'font-style:' . ( 'italic' === $face['style'] ? 'italic' : 'normal' ),
-				'font-weight:' . self::weight( $face['weight'] ),
+				'font-weight:' . self::face_weight( $face['weight'] ),
 				'font-display:swap',
 				'src:url(' . wp_json_encode( esc_url_raw( $base . $face['file'] ) ) . ') format("woff2")',
 			);
@@ -626,6 +737,35 @@ final class ARNSMESU_Google_Fonts {
 			$css .= '@font-face{' . implode( ';', $declarations ) . ';}';
 		}
 		return $css;
+	}
+
+	/**
+	 * The address of the downloaded file a page draws its first text with: the
+	 * upright face of a family that holds a weight, in a subset; '' when none
+	 * was downloaded (for the one font preload of the Design System).
+	 *
+	 * @param string $family Google family.
+	 * @param string $weight Weight (100 to 900).
+	 * @param string $subset Subset.
+	 * @return string
+	 */
+	public static function face_url( $family, $weight, $subset ) {
+		$manifest = self::manifest();
+		if ( ! $manifest['faces'] ) {
+			return '';
+		}
+		$weight = (int) self::weight( $weight );
+		foreach ( $manifest['faces'] as $face ) {
+			if ( $family !== $face['family'] || 'normal' !== $face['style'] || $subset !== $face['subset'] || empty( $face['file'] ) ) {
+				continue;
+			}
+			$ends = array_map( 'intval', explode( ' ', self::face_weight( $face['weight'] ) ) );
+			if ( $weight >= min( $ends ) && $weight <= max( $ends ) ) {
+				$uploads = wp_upload_dir( null, false );
+				return esc_url_raw( untrailingslashit( set_url_scheme( (string) $uploads['baseurl'] ) ) . '/' . self::FOLDER . '/' . $face['file'] );
+			}
+		}
+		return '';
 	}
 
 	/**

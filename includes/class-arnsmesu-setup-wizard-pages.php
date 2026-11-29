@@ -6,8 +6,11 @@
  * in sections of Elementor containers, with short sample texts in the language
  * of the site: a heading, the widget that fits the page, and on the home page a
  * call to action. The news home page shows the news widgets (Content Grid while
- * they are off) and the store home page the WooCommerce product grid. A widget
- * that has the sample content marker gets it, as the editor would save it.
+ * they are off) and the store home page the WooCommerce product grid. A site
+ * type or its variant may build a page from its own sections instead (registry
+ * key 'sections': "Class::method" builders, ARNSMESU_Setup_Wizard_Types), as the
+ * Software & App pages do (ARNSMESU_Setup_Wizard_Software). A widget that has the
+ * sample content marker gets it, as the editor would save it.
  *
  * A published page with the same slug, or the page an earlier apply made for
  * the same key, is used as it is; no second one is made. Every page made here
@@ -82,7 +85,7 @@ final class ARNSMESU_Setup_Wizard_Pages {
 	public static function create( $key, array $state, $marker ) {
 		// Titles and sample texts are page content: in the language of the site, not of the administrator.
 		$switched = switch_to_locale( get_locale() );
-		$titles   = ARNSMESU_Setup_Wizard_Profiles::page_titles();
+		$titles   = ARNSMESU_Setup_Wizard_Profiles::page_titles( $state['type'], $state['variant'] );
 		$elements = self::elements( $key, $state );
 		if ( $switched ) {
 			restore_previous_locale();
@@ -118,32 +121,35 @@ final class ARNSMESU_Setup_Wizard_Pages {
 	}
 
 	/**
-	 * Elementor elements of a sample page, with new element IDs.
+	 * Elementor elements of a sample page, with new element IDs: the sections the
+	 * site type gives for the key, otherwise the built-in page.
 	 *
 	 * @param string $key   Page key.
 	 * @param array  $state Setup state.
 	 * @return array Empty for an unknown key.
 	 */
 	private static function elements( $key, array $state ) {
-		switch ( $key ) {
-			case 'home':
-				$sections = self::home_sections( $state );
-				break;
-			case 'about':
-				$sections = self::about_sections();
-				break;
-			case 'services':
-				$sections = self::services_sections();
-				break;
-			case 'faq':
-				$sections = self::faq_sections();
-				break;
-			case 'contact':
-				$sections = self::contact_sections();
-				break;
-			default:
-				return array();
+		$builders = ARNSMESU_Setup_Wizard_Profiles::page_sections( $state['type'], $state['variant'] );
+		if ( isset( $builders[ $key ] ) ) {
+			$sections = self::type_sections( $builders[ $key ], $state );
+		} else {
+			$sections = self::builtin_sections( $key, $state );
 		}
+		if ( ! $sections ) {
+			return array();
+		}
+		return self::prepared( $sections );
+	}
+
+	/**
+	 * Sections ready to be saved: every element gets a new ID, and a widget that
+	 * has the sample content marker gets it, as the editor would save it. The
+	 * starter sections (ARNSMESU_Starter_Sections) are saved the same way.
+	 *
+	 * @param array[] $sections Elementor containers.
+	 * @return array[]
+	 */
+	public static function prepared( array $sections ) {
 		return \Elementor\Plugin::$instance->db->iterate_data(
 			$sections,
 			static function ( $element ) {
@@ -155,6 +161,57 @@ final class ARNSMESU_Setup_Wizard_Pages {
 				return $element;
 			}
 		);
+	}
+
+	/**
+	 * The built-in sections of a page key.
+	 *
+	 * @param string $key   Page key.
+	 * @param array  $state Setup state.
+	 * @return array[] Empty for a key without a built-in page.
+	 */
+	private static function builtin_sections( $key, array $state ) {
+		switch ( $key ) {
+			case 'home':
+				return self::home_sections( $state );
+			case 'about':
+				return self::about_sections();
+			case 'services':
+				return self::services_sections();
+			case 'faq':
+				return self::faq_sections();
+			case 'contact':
+				return self::contact_sections();
+		}
+		return array();
+	}
+
+	/**
+	 * The sections of a page that the site type builds: each "Class::method"
+	 * builder answers one Elementor container or a list of them for the state. A
+	 * builder that cannot be called, or answers no container, adds nothing.
+	 *
+	 * @param string[] $builders "Class::method" builders.
+	 * @param array    $state    Setup state.
+	 * @return array[]
+	 */
+	private static function type_sections( array $builders, array $state ) {
+		$sections = array();
+		foreach ( $builders as $builder ) {
+			if ( ! ARNSMESU_Setup_Wizard_Types::load_class( $builder ) ) {
+				continue;
+			}
+			$built = call_user_func( $builder, $state );
+			if ( ! is_array( $built ) ) {
+				continue;
+			}
+			foreach ( isset( $built['elType'] ) ? array( $built ) : $built as $section ) {
+				if ( is_array( $section ) && isset( $section['elType'], $section['elements'] ) && 'container' === $section['elType'] ) {
+					$sections[] = $section;
+				}
+			}
+		}
+		return $sections;
 	}
 
 	/**
@@ -385,7 +442,7 @@ final class ARNSMESU_Setup_Wizard_Pages {
 		);
 	}
 
-	/* Widgets ------------------------------------------------------------------- */
+	/* Widgets (public: the starter sections use them too) ---------------------- */
 
 	/**
 	 * ARN Advanced Heading with its main line only, an optional description and button.
@@ -396,7 +453,7 @@ final class ARNSMESU_Setup_Wizard_Pages {
 	 * @param array  $button      Button text and address; no button when empty or without an address.
 	 * @return array
 	 */
-	private static function heading( $title, $description = '', $tag = 'h2', array $button = array() ) {
+	public static function heading( $title, $description = '', $tag = 'h2', array $button = array() ) {
 		$settings = array(
 			'show_eyebrow'     => '',
 			'eyebrow'          => '',
@@ -423,7 +480,7 @@ final class ARNSMESU_Setup_Wizard_Pages {
 	 * @param array[] $items Each [title, description].
 	 * @return array
 	 */
-	private static function features( array $items ) {
+	public static function features( array $items ) {
 		$rows = array();
 		foreach ( array_values( $items ) as $index => $item ) {
 			$rows[] = array(
@@ -443,7 +500,7 @@ final class ARNSMESU_Setup_Wizard_Pages {
 	}
 
 	/** Three services for the business pages. */
-	private static function service_items() {
+	public static function service_items() {
 		return array(
 			array( __( 'Consulting', 'arn-smart-site-utilities-for-elementor' ), __( 'We listen first, then show you the clearest way to your goal.', 'arn-smart-site-utilities-for-elementor' ) ),
 			array( __( 'Delivery', 'arn-smart-site-utilities-for-elementor' ), __( 'A plan with dates, and work that is done when we said it would be.', 'arn-smart-site-utilities-for-elementor' ) ),
@@ -452,7 +509,7 @@ final class ARNSMESU_Setup_Wizard_Pages {
 	}
 
 	/** Questions of the services page. */
-	private static function service_questions() {
+	public static function service_questions() {
 		return array(
 			array( __( 'How do we start?', 'arn-smart-site-utilities-for-elementor' ), __( 'Send us a message or call us. We arrange a short talk about what you need.', 'arn-smart-site-utilities-for-elementor' ) ),
 			array( __( 'How long does a project take?', 'arn-smart-site-utilities-for-elementor' ), __( 'It depends on the work; you get a plan with dates before we begin.', 'arn-smart-site-utilities-for-elementor' ) ),
@@ -466,7 +523,7 @@ final class ARNSMESU_Setup_Wizard_Pages {
 	 * @param array[] $items Each [question, answer].
 	 * @return array
 	 */
-	private static function faq( array $items ) {
+	public static function faq( array $items ) {
 		$rows = array();
 		foreach ( $items as $item ) {
 			$rows[] = array(
@@ -500,7 +557,7 @@ final class ARNSMESU_Setup_Wizard_Pages {
 	}
 
 	/** ARN Team Members with three sample members and the plugin's sample portraits. */
-	private static function team() {
+	public static function team() {
 		$rows = array();
 		foreach ( array( 'nadia.svg', 'tomas.svg', 'priya.svg' ) as $photo ) {
 			$rows[] = array(
@@ -534,7 +591,7 @@ final class ARNSMESU_Setup_Wizard_Pages {
 	}
 
 	/** ARN Process / Timeline with three sample steps. */
-	private static function process() {
+	public static function process() {
 		$steps = array(
 			array( __( 'Talk', 'arn-smart-site-utilities-for-elementor' ), __( 'We learn about your goals and answer your questions.', 'arn-smart-site-utilities-for-elementor' ) ),
 			array( __( 'Plan', 'arn-smart-site-utilities-for-elementor' ), __( 'You get a clear plan with dates and a price.', 'arn-smart-site-utilities-for-elementor' ) ),
@@ -559,16 +616,16 @@ final class ARNSMESU_Setup_Wizard_Pages {
 		);
 	}
 
-	/* Helpers ------------------------------------------------------------------- */
+	/* Helpers (public: the section builders of a site type use them too) -------- */
 
 	/** The address of a page an earlier step of this apply made or used, '' when there is none. */
-	private static function page_url( $key ) {
+	public static function page_url( $key ) {
 		$page_id = self::existing( $key );
 		return $page_id ? (string) get_permalink( $page_id ) : '';
 	}
 
 	/** An Elementor link setting. */
-	private static function link( $url ) {
+	public static function link( $url ) {
 		return array(
 			'url'         => (string) $url,
 			'is_external' => '',
@@ -577,7 +634,7 @@ final class ARNSMESU_Setup_Wizard_Pages {
 	}
 
 	/** An Elementor image setting for a sample image of this plugin (assets/img/demo). */
-	private static function image( $file ) {
+	public static function image( $file ) {
 		return array(
 			'url' => ARNSMESU_URL . 'assets/img/demo/' . $file,
 			'id'  => '',
@@ -585,7 +642,7 @@ final class ARNSMESU_Setup_Wizard_Pages {
 	}
 
 	/** A boxed section container. */
-	private static function container( array $elements ) {
+	public static function container( array $elements ) {
 		return array(
 			'id'       => '',
 			'elType'   => 'container',
@@ -621,7 +678,8 @@ final class ARNSMESU_Setup_Wizard_Pages {
 		);
 	}
 
-	private static function widget( $type, array $settings ) {
+	/** A widget element of this type with these settings (elements() gives it a new ID). */
+	public static function widget( $type, array $settings ) {
 		return array(
 			'id'         => '',
 			'elType'     => 'widget',

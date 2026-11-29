@@ -311,6 +311,18 @@ final class ARNSMESU_Elementor_Content_Grid extends ARNSMESU_Elementor_Content_B
 				'description' => __( 'Empty: the default label in the site language.', 'arn-smart-site-utilities-for-elementor' ),
 			)
 		);
+		// Off by default: Elementor keeps a setting at its default out of the saved data,
+		// so a default of "on" would move the link on every grid built before.
+		$this->add_control(
+			'read_more_bottom',
+			array(
+				'label'        => __( 'Read More at Card Bottom', 'arn-smart-site-utilities-for-elementor' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+				'description'  => __( 'Cards of one row are equally tall; this puts their Read More links on one line at the bottom.', 'arn-smart-site-utilities-for-elementor' ),
+			)
+		);
 		$this->add_responsive_control(
 			'columns',
 			array(
@@ -413,7 +425,8 @@ final class ARNSMESU_Elementor_Content_Grid extends ARNSMESU_Elementor_Content_B
 						'icon'  => self::inline_side_icon( 'eicon-text-align-', 'end' ),
 					),
 				),
-				'selectors' => array( '{{WRAPPER}} .arnsmesu-content-card__body' => 'text-align:{{VALUE}};' ),
+				// The variable keeps the Read More link at the card bottom (read_more_bottom) on the same side.
+				'selectors' => array( '{{WRAPPER}} .arnsmesu-content-card__body' => 'text-align:{{VALUE}};--arnsmesu-content-card-align:{{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -546,7 +559,11 @@ final class ARNSMESU_Elementor_Content_Grid extends ARNSMESU_Elementor_Content_B
 		$layout = $this->safe_layout( $s['layout'], self::LAYOUTS, 'cards' );
 		$this->render_header( $s );
 
-		echo '<div class="arnsmesu-content-grid arnsmesu-content-grid--' . esc_attr( $layout ) . '">';
+		$classes = 'arnsmesu-content-grid arnsmesu-content-grid--' . $layout;
+		if ( 'yes' === ( isset( $s['read_more_bottom'] ) ? $s['read_more_bottom'] : '' ) ) {
+			$classes .= ' arnsmesu-content-grid--more-bottom';
+		}
+		echo '<div class="' . esc_attr( $classes ) . '">';
 		echo '<div class="arnsmesu-content-grid__items">';
 		while ( $query->have_posts() ) {
 			$query->the_post();
@@ -606,7 +623,13 @@ final class ARNSMESU_Elementor_Content_Grid extends ARNSMESU_Elementor_Content_B
 				?>
 			</a>
 			<div class="arnsmesu-content-card__body">
-				<?php self::render_card_labels( $show_topic ); ?>
+				<?php
+				// The labels share one line, also when the body lays its parts out as a column (Read More at Card Bottom).
+				$labels = self::card_labels( $show_topic );
+				if ( '' !== $labels ) {
+					echo '<div class="arnsmesu-content-card__labels">' . $labels . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- card_labels() escapes each label.
+				}
+				?>
 				<div class="arnsmesu-content-card__meta"><?php echo esc_html( get_the_date() ); ?></div>
 				<<?php echo esc_attr( $title_tag ); ?> class="arnsmesu-item-title"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $title ); ?></a></<?php echo esc_attr( $title_tag ); ?>>
 				<?php if ( $show_excerpt ) : ?>
@@ -625,27 +648,26 @@ final class ARNSMESU_Elementor_Content_Grid extends ARNSMESU_Elementor_Content_B
 	 * Elementor editor and in previews) and the topic label.
 	 *
 	 * @param bool $show_topic Whether the card shows its topic label.
+	 * @return string Escaped markup, empty for a card without labels.
 	 */
-	private static function render_card_labels( $show_topic ) {
+	private static function card_labels( $show_topic ) {
+		$labels = '';
 		$status = (string) get_post_status();
 		if ( 'publish' !== $status ) {
 			$status_object = get_post_status_object( $status );
-			echo '<span class="arnsmesu-content-card__status">' . esc_html( $status_object ? $status_object->label : $status ) . '</span>';
-		}
-		if ( ! $show_topic ) {
-			return;
+			$labels       .= '<span class="arnsmesu-content-card__status">' . esc_html( $status_object ? $status_object->label : $status ) . '</span>';
 		}
 
-		$term = self::topic_term();
-		if ( ! $term ) {
-			return;
+		$term = $show_topic ? self::topic_term() : null;
+		if ( $term ) {
+			$link = get_term_link( $term );
+			if ( is_wp_error( $link ) ) {
+				$labels .= '<span class="arnsmesu-content-card__topic">' . esc_html( $term->name ) . '</span>';
+			} else {
+				$labels .= '<a class="arnsmesu-content-card__topic" href="' . esc_url( $link ) . '">' . esc_html( $term->name ) . '</a>';
+			}
 		}
-		$link = get_term_link( $term );
-		if ( is_wp_error( $link ) ) {
-			echo '<span class="arnsmesu-content-card__topic">' . esc_html( $term->name ) . '</span>';
-			return;
-		}
-		echo '<a class="arnsmesu-content-card__topic" href="' . esc_url( $link ) . '">' . esc_html( $term->name ) . '</a>';
+		return $labels;
 	}
 
 	/**

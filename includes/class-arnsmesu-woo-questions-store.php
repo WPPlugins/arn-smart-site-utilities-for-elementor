@@ -293,9 +293,10 @@ KEY author_email (author_email)
 		}
 		$statuses = self::statuses( $view );
 		$in       = implode( ',', array_fill( 0, count( $statuses ), '%s' ) );
-		$where    = $product_id > 0 ? $wpdb->prepare( ' AND product_id = %d', $product_id ) : '';
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Own table; $in holds placeholders and $where is prepared; the values come as one array_merge().
-		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE status IN ({$in}){$where} ORDER BY created_gmt DESC, id DESC LIMIT %d OFFSET %d", array_merge( array( self::table() ), $statuses, array( $limit, $offset ) ) ) );
+		$where    = $product_id > 0 ? ' AND product_id = %d' : '';
+		$product  = $product_id > 0 ? array( (int) $product_id ) : array();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own table; $in and $where hold only placeholders; the values come as one array_merge().
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE status IN ({$in}){$where} ORDER BY created_gmt DESC, id DESC LIMIT %d OFFSET %d", array_merge( array( self::table() ), $statuses, $product, array( $limit, $offset ) ) ) );
 	}
 
 	/**
@@ -312,9 +313,10 @@ KEY author_email (author_email)
 		}
 		$statuses = self::statuses( $view );
 		$in       = implode( ',', array_fill( 0, count( $statuses ), '%s' ) );
-		$where    = $product_id > 0 ? $wpdb->prepare( ' AND product_id = %d', $product_id ) : '';
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table; $in holds placeholders and $where is prepared.
-		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE status IN ({$in}){$where}", array_merge( array( self::table() ), $statuses ) ) );
+		$where    = $product_id > 0 ? ' AND product_id = %d' : '';
+		$product  = $product_id > 0 ? array( (int) $product_id ) : array();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own table; $in and $where hold only placeholders; the values come as one array_merge().
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE status IN ({$in}){$where}", array_merge( array( self::table() ), $statuses, $product ) ) );
 	}
 
 	/**

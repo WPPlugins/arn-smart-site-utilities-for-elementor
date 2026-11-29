@@ -87,8 +87,10 @@ final class ARNSMESU_Forms_Privacy {
 				),
 			);
 			foreach ( $entry['fields'] as $field ) {
+				// A check box label's inline links as their text with the address in brackets (research item 01-30).
+				$label   = '' !== $field['label'] ? $field['label'] : $field['name'];
 				$items[] = array(
-					'name'  => '' !== $field['label'] ? $field['label'] : $field['name'],
+					'name'  => ARNSMESU_Forms_Definition::is_single_check( $field ) ? ARNSMESU_Forms_Definition::check_label_text( $label ) : $label,
 					'value' => is_array( $field['value'] ) ? implode( ', ', $field['value'] ) : (string) $field['value'],
 				);
 			}

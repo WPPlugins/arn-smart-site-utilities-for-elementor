@@ -401,14 +401,14 @@ final class ARNSMESU_Push_Queue {
 	}
 
 	/**
-	 * The signature of a message's click address (the click route checks it;
-	 * the same string as in ARN Smart Vendix, so clicks count after the move).
+	 * The signature of a message's click address (the click route checks it),
+	 * keyed with the site key (ARNSMESU_Site_Key).
 	 *
 	 * @param int $id Message ID.
 	 * @return string
 	 */
 	public static function click_key( $id ) {
-		return wp_hash( 'arnvx-push-click|' . (int) $id );
+		return substr( ARNSMESU_Site_Key::hash( 'push-click', (string) (int) $id ), 0, 32 );
 	}
 
 	/**

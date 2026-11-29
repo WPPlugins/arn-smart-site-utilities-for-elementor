@@ -25,6 +25,11 @@
  * - lang (version 3, VDX-D-03): on a site with WPML or Polylang the language of
  *   the page the message was sent from (a language code: en, pt-br); empty
  *   without one and for entries of earlier versions.
+ * - expires_gmt: only in the table of ARN Smart Vendix 4.0.0 (its schema 4,
+ *   DEFAULT NULL), a keeping time a form gave its entries. This plugin does not
+ *   make it; while the column is there it writes it for a form that Vendix gave
+ *   such a time (its other rows get NULL) and its cleanup keeps that time
+ *   (ARNSMESU_Forms_Submit, ARNSMESU_Forms_Entries).
  *
  * The table is created and upgraded only on the admin path (admin_init of an
  * administrator, under a lock); a visitor request never runs dbDelta. Until the
@@ -50,6 +55,9 @@ final class ARNSMESU_Forms_Schema {
 
 	/** The schema version option of ARN Smart Vendix, which uses the same table. */
 	const PRO_DB_OPTION = 'arnvx_forms_db';
+
+	/** The option of the key ARN Smart Vendix 4.0.0 encrypts values of the table with (ARNSMESU_Forms_Sealed). */
+	const PRO_KEY_OPTION = 'arnvx_forms_key';
 
 	/**
 	 * Full name of the entries table.
@@ -156,9 +164,12 @@ KEY created_gmt (created_gmt)
 	}
 
 	/**
-	 * Uninstall: the cleanup event always goes; with full cleanup the schema
-	 * options go too, and the entries table unless ARN Smart Vendix still keeps
-	 * it (the same table, see the file comment).
+	 * Uninstall: the cleanup event, its daily check and the note of the forms
+	 * refused for their encrypted fields (ARNSMESU_Forms_Sealed) always go; with full
+	 * cleanup the schema options go too, and the entries table unless ARN Smart
+	 * Vendix still keeps it (the same table, see the file comment). The key ARN
+	 * Smart Vendix 4.0.0 encrypted values of the table with goes with the table:
+	 * without the table it opens nothing.
 	 *
 	 * @param bool $delete_all_data Whether the administrator chose full cleanup.
 	 * @return void
@@ -166,6 +177,8 @@ KEY created_gmt (created_gmt)
 	public static function uninstall( $delete_all_data ) {
 		global $wpdb;
 		wp_unschedule_hook( ARNSMESU_Forms::CRON_CLEANUP );
+		delete_transient( ARNSMESU_Forms::CLEANUP_CHECKED );
+		delete_option( ARNSMESU_Forms::REFUSED_OPTION );
 		if ( ! $delete_all_data ) {
 			return;
 		}
@@ -173,6 +186,7 @@ KEY created_gmt (created_gmt)
 		delete_option( self::LOCK );
 		if ( false === get_option( self::PRO_DB_OPTION, false ) ) {
 			$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', self::entries_table() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Full cleanup on uninstall drops the plugin's own table.
+			delete_option( self::PRO_KEY_OPTION );
 		}
 	}
 }

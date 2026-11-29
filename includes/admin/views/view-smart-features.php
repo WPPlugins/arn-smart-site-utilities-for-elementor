@@ -36,4 +36,8 @@ ARNSMESU_Site_Banner::render_panel();
 ARNSMESU_News::render_panel();
 ARNSMESU_Push::render_panel();
 ARNSMESU_Search_Replace::render_panel();
+// The site-type modules in this copy (ARNSMESU_Admin::SITE_MODULES): each draws its own tab panel.
+foreach ( array_keys( ARNSMESU_Admin::site_modules() ) as $arnsmesu_site_module_key ) {
+	require ARNSMESU_PATH . 'includes/' . $arnsmesu_site_module_key . '/views/panel.php';
+}
 } )();

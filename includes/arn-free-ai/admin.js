@@ -1,4 +1,4 @@
-/* ARN Free AI settings screen: shows the chosen engine and providers, and runs Test, Load models, Remove saved key and Clear usage. Without JavaScript every section stays visible and the form still saves. */
+/* ARN Free AI settings screen and network screen: shows the chosen engine and providers, and runs Test, Load models, Remove saved key and Clear usage. Without JavaScript every section stays visible and the form still saves. */
 ( function () {
 	'use strict';
 
@@ -17,8 +17,18 @@
 
 	function refresh() {
 		var current = engine();
-		var text = form.querySelector( '[data-arn-free-ai-text]' ).value;
-		var image = form.querySelector( '[data-arn-free-ai-image]' ).value;
+		var textField = form.querySelector( '[data-arn-free-ai-text]' );
+		var imageField = form.querySelector( '[data-arn-free-ai-image]' );
+		var text;
+		var image;
+
+		// A site that uses the network's AI connection shows it read-only (1.0.8): no engine or provider to switch.
+		if ( ! textField || ! imageField ) {
+			return;
+		}
+
+		text = textField.value;
+		image = imageField.value;
 
 		form.querySelectorAll( '[data-arn-free-ai-panel]' ).forEach( function ( panel ) {
 			panel.hidden = panel.getAttribute( 'data-arn-free-ai-panel' ) !== current;
@@ -50,7 +60,8 @@
 	function send( task, data, holder, done ) {
 		var body = new FormData();
 
-		body.append( 'action', 'arn_free_ai_' + task );
+		// The network screen (1.0.8) has its own AJAX actions: arn_free_ai_network_test, _models and _remove_key.
+		body.append( 'action', ( config.network ? 'arn_free_ai_network_' : 'arn_free_ai_' ) + task );
 		body.append( 'nonce', config.nonces[ task ] );
 		Object.keys( data ).forEach( function ( key ) {
 			body.append( key, data[ key ] );

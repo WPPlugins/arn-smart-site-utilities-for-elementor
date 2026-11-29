@@ -1,0 +1,922 @@
+{
+  "demo": {
+    "id": "fitness-beauty-beauty",
+    "site_type": "fitness-beauty",
+    "sub_option": "beauty",
+    "title": "Beauty salon, spa and barber",
+    "brand": "Sorrelby Salon & Spa",
+    "tagline": "Hair, skin, nails, massage and a barber room",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Sorrelby Salon & Spa",
+    "email": "hello.sorrelby@example.com",
+    "phone": "+1 555 0189",
+    "phone_barber": "+1 555 0190",
+    "whatsapp": "+1 555 0189",
+    "address": {
+      "street": "86 Tallowfield Street",
+      "city": "Richmond",
+      "region": "VA",
+      "postal_code": "23219",
+      "country": "US"
+    },
+    "map": {
+      "lat": 37.54,
+      "lng": -77.44,
+      "precision": "city centre, 2 decimals; does not point at a building"
+    },
+    "hours": [
+      {
+        "days": "Mon",
+        "open": "",
+        "close": ""
+      },
+      {
+        "days": "Tue-Wed",
+        "open": "09:30",
+        "close": "18:00"
+      },
+      {
+        "days": "Thu-Fri",
+        "open": "09:30",
+        "close": "20:00"
+      },
+      {
+        "days": "Sat",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "days": "Sun",
+        "open": "",
+        "close": ""
+      }
+    ],
+    "access": [
+      "Ground-floor salon; the treatment rooms are on the same floor.",
+      "Tell us when you book if you need a chair without a footrest or a quieter room."
+    ],
+    "resources": [
+      {
+        "key": "hair-stations",
+        "label": "Hair stations",
+        "count": 4
+      },
+      {
+        "key": "wash-basins",
+        "label": "Basins",
+        "count": 2
+      },
+      {
+        "key": "treatment-1",
+        "label": "Treatment Room 1",
+        "count": 1
+      },
+      {
+        "key": "treatment-2",
+        "label": "Treatment Room 2",
+        "count": 1
+      },
+      {
+        "key": "nail-desks",
+        "label": "Nail desks",
+        "count": 2
+      },
+      {
+        "key": "barber-chairs",
+        "label": "Barber chairs",
+        "count": 2
+      }
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#7A3E48",
+      "accent": "#E7C9A9"
+    },
+    "font_pair": "playfair",
+    "design_tokens": {
+      "design_color_primary": "#7A3E48",
+      "design_color_secondary": "#2A1D20",
+      "design_color_accent": "#E7C9A9",
+      "design_color_heading": "#2A1D20",
+      "design_color_text": "#4A3F42",
+      "design_color_link": "",
+      "design_color_link_hover": "#2A1D20",
+      "design_color_muted": "#6B5F62",
+      "design_color_border": "#E6DCD6",
+      "design_color_bg_light": "#FAF6F3",
+      "design_color_bg_dark": "#2A1D20"
+    }
+  },
+  "content_model": {
+    "types": [],
+    "taxonomies": []
+  },
+  "terms": {},
+  "profiles": [],
+  "records": [],
+  "forms": [
+    {
+      "id": "previsit",
+      "form_name": "Before your treatment",
+      "heading": "Before your treatment",
+      "description": "For color, skin, massage and nail appointments. We do not ask for health details online; your therapist will ask you in person.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "date",
+          "label": "Date of your appointment",
+          "name": "appointment_date",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "radio",
+          "label": "Color appointments only: have you had a skin test with us at least 48 hours before?",
+          "name": "skin_test",
+          "required": true,
+          "options": [
+            "Yes",
+            "Not yet, please book one for me",
+            "My appointment is not for color"
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Is there anything, such as an allergy, a skin condition or a pregnancy, that your therapist should know before they start?",
+          "name": "talk_first",
+          "required": true,
+          "options": [
+            "Yes, I would like to mention it at the start",
+            "No"
+          ]
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Sorrelby Salon & Spa keeps these answers to prepare my appointment, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "success_heading": "Thank you",
+      "success_message": "We have your answers. If you asked for a skin test, we will reply with a time.",
+      "notify": "yes",
+      "email_to": "{company_email}"
+    },
+    {
+      "id": "contact",
+      "form_name": "Contact",
+      "heading": "Send us a message",
+      "description": "For questions about services or your booking. To cancel a booking, use the link in your confirmation e-mail.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Sorrelby Salon & Spa keeps this message to reply to me, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Message sent",
+      "success_message": "We reply within one working day.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "example_notice": true
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Sorrelby Salon & Spa · Richmond",
+            "heading": "Hair, skin, nails and a quiet hour for yourself",
+            "description": "A neighborhood salon with two treatment rooms and a barber room at the back. See every price before you book, and choose the time that suits you.",
+            "button": "Book now",
+            "second_button": "See services and prices"
+          },
+          "image": "fb-beauty-hero"
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "What we do",
+            "items": [
+              {
+                "title": "Hair",
+                "text": "Cuts, blow-dries and styling for all hair types."
+              },
+              {
+                "title": "Color",
+                "text": "Root color, highlights and gloss, after a quick skin test."
+              },
+              {
+                "title": "Skin",
+                "text": "Classic and express facials in a quiet room."
+              },
+              {
+                "title": "Massage",
+                "text": "Back, neck and shoulder or full body, with the pressure you choose."
+              },
+              {
+                "title": "Nails",
+                "text": "Manicure, gel manicure and pedicure."
+              },
+              {
+                "title": "Barber",
+                "text": "Cuts, beard work and hot towel shaves. Walk-ins when a chair is free."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "Book in three steps",
+            "button": "Book now",
+            "steps": [
+              {
+                "title": "Choose a service",
+                "text": "Every service shows its length and price."
+              },
+              {
+                "title": "Pick a time",
+                "text": "Only free times are shown, so two people never get the same slot."
+              },
+              {
+                "title": "Get your confirmation",
+                "text": "An e-mail with the details and a link to cancel your booking."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "heading": "The team",
+            "description": "Five people, each with their own chair, room or desk.",
+            "button": "Meet the team",
+            "members": [
+              {
+                "name": "Sofia L.",
+                "role": "Hair stylist and colorist",
+                "photo": "fb-portrait-sofia"
+              },
+              {
+                "name": "Rafael S.",
+                "role": "Hair stylist",
+                "photo": "fb-portrait-rafael"
+              },
+              {
+                "name": "Lena M.",
+                "role": "Skin therapist",
+                "photo": "fb-portrait-lena"
+              },
+              {
+                "name": "Mira T.",
+                "role": "Massage and nail therapist",
+                "photo": "fb-portrait-mira"
+              },
+              {
+                "name": "Owen D.",
+                "role": "Barber",
+                "photo": "fb-portrait-owen"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Room for a slower afternoon",
+            "description": "Our treatment rooms are away from the hair dryers. Tell us before your visit if you would like a session without music or small talk.",
+            "button": "Massage and skin services"
+          },
+          "image": "fb-beauty-massage"
+        },
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Opening hours",
+            "description": "Late evenings on Thursday and Friday.",
+            "button": "Get directions"
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "slug": "services",
+      "title": "Services and Prices",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "eyebrow": "Sorrelby Salon & Spa",
+            "heading": "Services and prices",
+            "description": "Every service shows how long it takes and what it costs. Times include a short consultation at the start."
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "groups": [
+              {
+                "title": "Hair",
+                "text": "Cuts and blow-dries for all hair types. Tell us how you wear your hair day to day.",
+                "cards": [
+                  {
+                    "title": "Cut and finish",
+                    "text": "Consultation, wash, cut and blow-dry. Tell us how you wear your hair day to day.",
+                    "details": "60 min · $75"
+                  },
+                  {
+                    "title": "Short hair cut and finish",
+                    "text": "For hair above the collar: wash, cut and a quick finish.",
+                    "details": "45 min · $55"
+                  },
+                  {
+                    "title": "Wash and blow-dry",
+                    "text": "Smooth, waves or volume. Add a plait or simple up-do when you book.",
+                    "details": "45 min · $45"
+                  }
+                ]
+              },
+              {
+                "title": "Color",
+                "text": "Permanent and semi-permanent color. A quick skin test at least 48 hours before your first color appointment is needed; it takes five minutes and costs nothing.",
+                "cards": [
+                  {
+                    "title": "Root color",
+                    "text": "Permanent color on the regrowth, then a wash and finish. A skin test is needed before your first color with us.",
+                    "details": "90 min · $95"
+                  },
+                  {
+                    "title": "Color skin test",
+                    "text": "A small amount of color behind the ear, at least 48 hours before your color appointment. It takes five minutes.",
+                    "details": "10 min · No charge"
+                  }
+                ]
+              },
+              {
+                "title": "Skin",
+                "text": "Facials in Treatment Room 1. Your therapist asks about products you react to before starting.",
+                "cards": [
+                  {
+                    "title": "Classic facial",
+                    "text": "Cleanse, gentle exfoliation, mask and moisturiser, with a short neck and shoulder massage.",
+                    "details": "60 min · $95"
+                  },
+                  {
+                    "title": "Express facial",
+                    "text": "Cleanse, mask and moisturiser in half an hour.",
+                    "details": "30 min · $55"
+                  }
+                ]
+              },
+              {
+                "title": "Massage",
+                "text": "Massage in Treatment Room 2, the quiet end of the salon.",
+                "cards": [
+                  {
+                    "title": "Back, neck and shoulder massage",
+                    "text": "A 30-minute massage focused on the upper back. Tell your therapist how much pressure you like.",
+                    "details": "30 min · $60"
+                  },
+                  {
+                    "title": "Full body massage",
+                    "text": "A 60-minute relaxing massage with warm oil. Quiet room, no music if you prefer.",
+                    "details": "60 min · $105"
+                  }
+                ]
+              },
+              {
+                "title": "Nails",
+                "text": "Manicures and pedicures at the nail desks.",
+                "cards": [
+                  {
+                    "title": "Manicure",
+                    "text": "Shape, cuticle care, hand cream and polish.",
+                    "details": "40 min · $35"
+                  },
+                  {
+                    "title": "Gel manicure",
+                    "text": "Manicure with gel polish. Removal of an old gel finish is included.",
+                    "details": "60 min · $50"
+                  },
+                  {
+                    "title": "Pedicure",
+                    "text": "Foot soak, nail shape, hard-skin care and polish.",
+                    "details": "50 min · $55"
+                  }
+                ]
+              },
+              {
+                "title": "Barber",
+                "text": "Cuts, beard trims and hot towel shaves in the barber room. Walk-ins welcome when a chair is free; call +1 555 0190 to check.",
+                "cards": [
+                  {
+                    "title": "Barber cut",
+                    "text": "Clipper or scissor cut, neck tidy and styling.",
+                    "details": "30 min · $35"
+                  },
+                  {
+                    "title": "Beard trim and shape",
+                    "text": "Trim, line-up and beard oil.",
+                    "details": "20 min · $22"
+                  },
+                  {
+                    "title": "Hot towel shave",
+                    "text": "Traditional wet shave with hot towels and a cool balm.",
+                    "details": "40 min · $40"
+                  }
+                ]
+              }
+            ],
+            "book": "Book"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Before you book",
+            "items": [
+              {
+                "q": "How early should I arrive?",
+                "a": "Five minutes before your time. For a first color appointment, ten minutes."
+              },
+              {
+                "q": "Can I book two services together?",
+                "a": "Yes. Book the first, then book the second for the time right after it."
+              },
+              {
+                "q": "How do I change my booking?",
+                "a": "Use the link in your confirmation e-mail to cancel, then book a new time, or call us."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "team",
+      "slug": "team",
+      "title": "Team",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "The team",
+            "description": "Five people, each with their own chair, room or desk."
+          }
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "button": "Book a time",
+            "members": [
+              {
+                "name": "Sofia L.",
+                "role": "Hair stylist and colorist",
+                "bio": "Sofia does cuts, color and highlights. She starts every color appointment with a few minutes at the mirror to agree on the shade.",
+                "photo": "fb-portrait-sofia"
+              },
+              {
+                "name": "Rafael S.",
+                "role": "Hair stylist",
+                "bio": "Rafael cuts and styles all hair types and helps out in the barber room on Saturdays.",
+                "photo": "fb-portrait-rafael"
+              },
+              {
+                "name": "Lena M.",
+                "role": "Skin therapist",
+                "bio": "Lena does facials and nails. She will ask about your skin and any products you react to before she begins.",
+                "photo": "fb-portrait-lena"
+              },
+              {
+                "name": "Mira T.",
+                "role": "Massage and nail therapist",
+                "bio": "Mira does the massage appointments and pedicures. Ask for a quiet session and she will keep talk to a minimum.",
+                "photo": "fb-portrait-mira"
+              },
+              {
+                "name": "Owen D.",
+                "role": "Barber",
+                "bio": "Owen runs the barber room: clipper and scissor cuts, beard work and hot towel shaves. Walk-ins are welcome when a chair is free.",
+                "photo": "fb-portrait-owen"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Work with us",
+            "description": "We sometimes have a chair or a room free for a self-employed stylist or therapist. Send a short note.",
+            "button": "Get in touch"
+          }
+        }
+      ]
+    },
+    {
+      "key": "book",
+      "slug": "book",
+      "title": "Book an Appointment",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Book an appointment",
+            "description": "Choose a service, then a time. You will see the price and our booking policy before you confirm."
+          }
+        },
+        {
+          "free_source": "new:booking",
+          "texts": {
+            "button": "Confirm booking"
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Prefer to book by phone?",
+            "description": "Call +1 555 0189, or +1 555 0190 for the barber room."
+          }
+        }
+      ]
+    },
+    {
+      "key": "prices",
+      "slug": "prices",
+      "title": "Prices",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Prices",
+            "description": "Every service has its own price on the services page. Prices in USD; tax is added at checkout where it applies."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Every service has its own price",
+            "button": "Services and prices"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions about paying",
+            "items": [
+              {
+                "q": "Do I pay when I book?",
+                "a": "For services booked online, yes, unless you choose to pay in the salon."
+              },
+              {
+                "q": "Can I get a refund?",
+                "a": "If you cancel within the cancellation time, the payment goes back to your card. See the policies for details."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "before-your-visit",
+      "slug": "before-your-visit",
+      "title": "Before Your Treatment",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Before your treatment",
+            "description": "For color, skin, massage and nail appointments. It takes a minute."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "items": [
+              "Arrive five minutes early, ten for a first color appointment.",
+              "Color: a skin test is needed at least 48 hours before your first color with us. It takes five minutes and costs nothing.",
+              "Skin and massage: your therapist asks about allergies and anything else that matters before they start.",
+              "Running late? Call us. We will do what we can in the time left, or move your appointment."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "previsit"
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "How we use your answers is explained in our Privacy Policy."
+          }
+        }
+      ]
+    },
+    {
+      "key": "policies",
+      "slug": "policies",
+      "title": "Booking Policies",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Booking policies",
+            "description": "Clear rules, shown before you book. Nothing is charged that is not written here."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Booking and cancelling",
+            "items": [
+              {
+                "q": "How do I cancel?",
+                "a": "From the link in your confirmation e-mail, up to 24 hours before."
+              },
+              {
+                "q": "What if I cancel later or do not come?",
+                "a": "Please call us as early as you can; nothing is charged online."
+              },
+              {
+                "q": "Running late?",
+                "a": "Call us. We will do what we can in the time left or move your appointment."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "In the salon",
+            "items": [
+              "A skin test at least 48 hours before your first color is needed. Without it we will offer you a cut or blow-dry instead.",
+              "Tell your therapist about allergies or anything else that matters before a skin, massage or nail treatment.",
+              "Children are welcome with an adult; under-16s need a parent present for color."
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Payments and refunds",
+            "body": "Payments are taken through our online shop. Refunds go back to the card you paid with, usually within a few working days, depending on your bank."
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Something not covered here?",
+            "button": "Contact us"
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Visit the salon",
+            "description": "Ground-floor salon. Tell us before your visit if you need a chair without a footrest or a quieter room. Closed on Sunday and Monday. Late evenings on Thursday and Friday. Barber room +1 555 0190"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image",
+          "texts": {},
+          "image": "fb-beauty-reception"
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "contact"
+        }
+      ]
+    },
+    {
+      "key": "privacy",
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "free_source": "new:text-blocks",
+          "texts": {
+            "blocks": [
+              {
+                "heading": "Who we are",
+                "text": "Sorrelby Salon & Spa, [legal name and registered address]. Contact: hello.sorrelby@example.com."
+              },
+              {
+                "heading": "What we keep and why",
+                "items": [
+                  "Bookings: your name, e-mail, phone (if you give it), what you booked and when. We need this to hold your place and to contact you about it.",
+                  "Payments: handled by our online shop and payment provider. We do not see or keep your full card number.",
+                  "Before-your-visit answers: we ask only yes or no about your health. Details are talked through in person and not written down online.",
+                  "Messages: what you send through the contact form."
+                ]
+              },
+              {
+                "heading": "How long we keep it",
+                "items": [
+                  "Bookings and payments: [number] years, for our accounts.",
+                  "Contact messages: [number] months.",
+                  "Accounts: until you ask us to delete yours."
+                ]
+              },
+              {
+                "heading": "Photos",
+                "text": "We do not publish photos of clients without their written permission. Before and after photos are shown only with the client's written permission, and removed if they ask."
+              },
+              {
+                "heading": "Your rights",
+                "text": "You can ask for a copy of your data, ask us to correct it or delete it. Use the request form [link to the WordPress personal data request page] or write to us. We reply within [number] days."
+              },
+              {
+                "heading": "Changes",
+                "text": "We update this notice when what we do changes. Last updated: [date]."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Services",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Team",
+        "link": {
+          "page": "team"
+        }
+      },
+      {
+        "label": "Prices",
+        "link": {
+          "page": "prices"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Book Now",
+        "link": {
+          "page": "book"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Services",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Before Your Treatment",
+        "link": {
+          "page": "before-your-visit"
+        }
+      },
+      {
+        "label": "Booking Policies",
+        "link": {
+          "page": "policies"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "page": "privacy"
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "fb-beauty-hero",
+      "kind": "hero",
+      "pack_path": "fitness-beauty-beauty/fb-beauty-hero.webp",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "id": "fb-beauty-massage",
+      "kind": "card",
+      "pack_path": "fitness-beauty-beauty/fb-beauty-massage.webp",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "id": "fb-beauty-reception",
+      "kind": "wide",
+      "pack_path": "fitness-beauty-beauty/fb-beauty-reception.webp",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "fb-portrait-sofia",
+      "kind": "portrait",
+      "pack_path": "fitness-beauty-beauty/fb-portrait-sofia.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "fb-portrait-rafael",
+      "kind": "portrait",
+      "pack_path": "fitness-beauty-beauty/fb-portrait-rafael.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "fb-portrait-lena",
+      "kind": "portrait",
+      "pack_path": "fitness-beauty-beauty/fb-portrait-lena.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "fb-portrait-mira",
+      "kind": "portrait",
+      "pack_path": "fitness-beauty-beauty/fb-portrait-mira.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "fb-portrait-owen",
+      "kind": "portrait",
+      "pack_path": "fitness-beauty-beauty/fb-portrait-owen.webp",
+      "width": 400,
+      "height": 400
+    }
+  ],
+  "user_decisions": [
+    "Example texts (response times, cancellation and no-show rules, deposit and refund terms) stay. The wizard inserts it as an editable sample with an \"Example: edit before publishing\" notice; sections and products that carry it have \"example_notice\": true. It is not a promise of the product."
+  ]
+}

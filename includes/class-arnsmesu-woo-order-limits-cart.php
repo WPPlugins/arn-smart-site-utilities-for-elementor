@@ -446,7 +446,8 @@ final class ARNSMESU_Woo_Order_Limits_Cart {
 
 	/**
 	 * The messages of every limit the cart is outside of: products, then
-	 * categories, then the cart.
+	 * categories, then the cart. A cart without a line that counts (only payment
+	 * lines, for example) has no limit to meet.
 	 *
 	 * @param WC_Cart $cart Cart.
 	 * @return string[]
@@ -454,6 +455,10 @@ final class ARNSMESU_Woo_Order_Limits_Cart {
 	public static function cart_errors( $cart ) {
 		$tally  = self::tally( $cart );
 		$errors = array();
+
+		if ( ! $tally['products'] ) {
+			return $errors;
+		}
 
 		foreach ( $tally['products'] as $product_id => $line ) {
 			$rule  = self::product_rule( $product_id );
@@ -581,7 +586,7 @@ final class ARNSMESU_Woo_Order_Limits_Cart {
 		);
 
 		foreach ( $cart->get_cart() as $item ) {
-			if ( ! isset( $item['data'], $item['product_id'], $item['quantity'] ) || ! $item['data'] instanceof WC_Product ) {
+			if ( ! self::counts_item( $item ) ) {
 				continue;
 			}
 
@@ -613,6 +618,30 @@ final class ARNSMESU_Woo_Order_Limits_Cart {
 		}
 
 		return $tally;
+	}
+
+	/**
+	 * Whether a cart line counts for the limits: every product line, unless
+	 * another part of this plugin leaves it out (the payment lines of
+	 * ARNSMESU_Payments).
+	 *
+	 * @param array $item Cart line.
+	 * @return bool
+	 */
+	private static function counts_item( $item ) {
+		if ( ! isset( $item['data'], $item['product_id'], $item['quantity'] ) || ! $item['data'] instanceof WC_Product ) {
+			return false;
+		}
+
+		/**
+		 * Whether a cart line counts for the order limits.
+		 *
+		 * @since 4.0.0
+		 *
+		 * @param bool  $counts Whether it counts.
+		 * @param array $item   Cart line.
+		 */
+		return (bool) apply_filters( 'arnsmesu/woo_order_limits/counts_item', true, $item );
 	}
 
 	/* Messages ---------------------------------------------------------------------- */

@@ -303,26 +303,30 @@ final class ARN_Free_AI_Usage { // phpcs:ignore WordPress.NamingConventions.Pref
 			return array();
 		}
 
-		$groups = array(
+		// Column expressions, not values: the query below goes through prepare(), so a literal % is written %%.
+		$groups  = array(
 			'all'      => "'all'",
 			'day'      => 'day',
-			'month'    => "DATE_FORMAT(day, '%Y-%m')",
+			'month'    => "DATE_FORMAT(day, '%%Y-%%m')",
 			'product'  => 'product',
 			'feature'  => 'feature',
 			'provider' => "CONCAT(provider, ':', model)",
 		);
-		$group  = $groups[ $args['group'] ?? 'all' ] ?? $groups['all'];
-		$table  = self::table();
-		$where  = $wpdb->prepare( 'day >= %s AND day <= %s', $args['from'] ?? '1970-01-01', $args['to'] ?? '9999-12-31' );
-		if ( ! empty( $args['product'] ) ) {
-			$where .= $wpdb->prepare( ' AND product = %s', sanitize_key( $args['product'] ) );
-		}
+		$group   = $groups[ $args['group'] ?? 'all' ] ?? $groups['all'];
+		$table   = self::table();
+		$product = sanitize_key( $args['product'] ?? '' );
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Report on the module's own table; $group comes from the fixed list above and $where is prepared.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Report on the module's own table: the table name comes from $wpdb->prefix and $group from the fixed list above; every value is a placeholder.
 		$rows = $wpdb->get_results(
-			"SELECT $group AS label, SUM(requests) AS requests, SUM(failed) AS failed, SUM(estimated) AS estimated,
-				SUM(input_tokens) AS input_tokens, SUM(output_tokens) AS output_tokens, SUM(cost) AS cost, SUM(priced) AS priced
-			FROM $table WHERE $where GROUP BY label ORDER BY label DESC",
+			$wpdb->prepare(
+				"SELECT $group AS label, SUM(requests) AS requests, SUM(failed) AS failed, SUM(estimated) AS estimated,
+					SUM(input_tokens) AS input_tokens, SUM(output_tokens) AS output_tokens, SUM(cost) AS cost, SUM(priced) AS priced
+				FROM $table WHERE day >= %s AND day <= %s AND ( %s = '' OR product = %s ) GROUP BY label ORDER BY label DESC",
+				$args['from'] ?? '1970-01-01',
+				$args['to'] ?? '9999-12-31',
+				$product,
+				$product
+			),
 			ARRAY_A
 		);
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter

@@ -13,7 +13,9 @@
  *   table or the short view on product pages, its title, and the "You save" row.
  *
  * Prices are worked out from the product's own price, so coupons apply to the
- * discounted price and the order limits count the discounted amounts.
+ * discounted price and the order limits count the discounted amounts. The
+ * checkout refuses a cart that the tiers take to 0 (ARNSMESU_Woo_Zero_Total,
+ * PZ-CC-03); saving a tier that takes a product to 0 shows a warning.
  *
  * The module is off until its switch is on (sanitize_settings() stores "_active"
  * then), and it does not start while ARN Smart Vendix runs the WooCommerce tools

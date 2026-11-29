@@ -186,7 +186,7 @@ final class ARNSMESU_Product_Identifiers {
 
 		add_action( 'woocommerce_product_quick_edit_end', array( __CLASS__, 'render_quick_edit_fields' ) );
 		add_action( 'woocommerce_product_quick_edit_save', array( __CLASS__, 'save_quick_edit_fields' ) );
-		add_action( 'admin_footer-edit.php', array( __CLASS__, 'print_quick_edit_script' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_quick_edit_script' ) );
 
 		add_action( 'woocommerce_product_meta_start', array( __CLASS__, 'render_frontend_product' ) );
 		add_filter( 'woocommerce_available_variation', array( __CLASS__, 'render_frontend_variation' ), 10, 3 );
@@ -314,40 +314,20 @@ final class ARNSMESU_Product_Identifiers {
 			<strong id="arnsmesu-margin-preview">&mdash;</strong>
 			<span class="description"><?php esc_html_e( 'Updates as you type. Selling price with an estimated tax removed, minus every internal cost field enabled above. Save the product for the exact figure — this is a live estimate only.', 'arn-smart-site-utilities-for-elementor' ); ?></span>
 		</p>
-		<script>
-		( function () {
-			var costIds = <?php echo wp_json_encode( $cost_field_ids ); ?>;
-			var taxRate = <?php echo wp_json_encode( $tax_rate ); ?>;
-			var pricesIncludeTax = <?php echo wp_json_encode( $prices_include_tax ); ?>;
-			var out = document.getElementById( 'arnsmesu-margin-preview' );
-			if ( ! out ) { return; }
-			function num( id ) {
-				var el = document.getElementById( id );
-				if ( ! el ) { return 0; }
-				var v = parseFloat( String( el.value || '' ).replace( ',', '.' ) );
-				return isNaN( v ) ? 0 : v;
-			}
-			function recalc() {
-				var price = num( '_sale_price' ) || num( '_regular_price' );
-				if ( ! price ) { out.textContent = '—'; return; }
-				var priceExclTax = ( pricesIncludeTax && taxRate > 0 ) ? price / ( 1 + taxRate / 100 ) : price;
-				var totalCost = 0;
-				costIds.forEach( function ( id ) { totalCost += num( id ); } );
-				var profit = priceExclTax - totalCost;
-				var margin = priceExclTax > 0 ? ( profit / priceExclTax * 100 ) : 0;
-				out.textContent = margin.toFixed( 1 ) + '% (' + profit.toFixed( 2 ) + ')';
-			}
-			[ '_regular_price', '_sale_price' ].concat( costIds ).forEach( function ( id ) {
-				var el = document.getElementById( id );
-				if ( el ) {
-					el.addEventListener( 'input', recalc );
-					el.addEventListener( 'change', recalc );
-				}
-			} );
-			recalc();
-		}() );
-		</script>
 		<?php
+		// Printed in the admin footer, after the fields it reads.
+		wp_enqueue_script( 'arnsmesu-product-margin-preview', ARNSMESU_URL . 'assets/js/product-margin-preview.js', array(), ARNSMESU_VERSION, true );
+		wp_add_inline_script(
+			'arnsmesu-product-margin-preview',
+			'window.arnsmesuMarginPreview = ' . wp_json_encode(
+				array(
+					'costIds'          => array_values( $cost_field_ids ),
+					'taxRate'          => $tax_rate,
+					'pricesIncludeTax' => $prices_include_tax,
+				)
+			) . ';',
+			'before'
+		);
 	}
 
 	public static function save_main_fields( $product ) {
@@ -579,9 +559,15 @@ final class ARNSMESU_Product_Identifiers {
 		}
 	}
 
-	public static function print_quick_edit_script() {
+	/**
+	 * admin_enqueue_scripts on the Products list: the script that fills the Quick Edit
+	 * fields, with the values of the listed products (the list query has run by then).
+	 *
+	 * @param string $hook_suffix Admin page.
+	 */
+	public static function enqueue_quick_edit_script( $hook_suffix ) {
 		global $typenow, $wp_query;
-		if ( 'product' !== $typenow ) { return; }
+		if ( 'edit.php' !== $hook_suffix || 'product' !== $typenow ) { return; }
 		$fields = array();
 		foreach ( self::active_fields() as $key => $field ) {
 			if ( ! empty( $field['quick_edit'] ) ) { $fields[ $key ] = $field; }
@@ -599,26 +585,8 @@ final class ARNSMESU_Product_Identifiers {
 			$data[ $post->ID ] = $row;
 		}
 		if ( ! $data ) { return; }
-		?>
-		<script>
-		( function() {
-			var arnsmesuQeData = <?php echo wp_json_encode( $data ); ?>;
-			if ( typeof inlineEditPost === 'undefined' ) { return; }
-			var wpInlineEdit = inlineEditPost.edit;
-			inlineEditPost.edit = function( id ) {
-				wpInlineEdit.apply( this, arguments );
-				var postId = ( typeof id === 'object' ) ? parseInt( this.getId( id ), 10 ) : parseInt( id, 10 );
-				if ( ! postId || ! arnsmesuQeData[ postId ] ) { return; }
-				var editRow = document.getElementById( 'edit-' + postId );
-				if ( ! editRow ) { return; }
-				Object.keys( arnsmesuQeData[ postId ] ).forEach( function( key ) {
-					var field = editRow.querySelector( '.arnsmesu-qe-' + key );
-					if ( field ) { field.value = arnsmesuQeData[ postId ][ key ]; }
-				} );
-			};
-		}() );
-		</script>
-		<?php
+		wp_enqueue_script( 'arnsmesu-product-quick-edit', ARNSMESU_URL . 'assets/js/product-quick-edit.js', array( 'inline-edit-post' ), ARNSMESU_VERSION, true );
+		wp_add_inline_script( 'arnsmesu-product-quick-edit', 'window.arnsmesuQuickEdit = ' . wp_json_encode( $data ) . ';', 'before' );
 	}
 
 	/* ---------------- Frontend display ---------------- */
@@ -661,14 +629,41 @@ final class ARNSMESU_Product_Identifiers {
 		if ( class_exists( 'ARNSMESU_Sitemap' ) && ARNSMESU_Sitemap::external_seo_active() ) {
 			return $markup; // Avoid a second, conflicting Product schema block.
 		}
+		// WooCommerce describes one variation (its Offer, SKU and GTIN, in the product group) when the address chooses it.
+		$variation = isset( $markup['inProductGroupWithID'] ) ? self::requested_variation( $product ) : null;
 		foreach ( self::active_fields() as $key => $field ) {
 			if ( empty( $field['schema'] ) || empty( $field['schema_property'] ) ) { continue; }
-			$value = self::get_value( $product, $key, $field );
+			$value = $variation ? self::get_value( $variation, $key, $field ) : '';
+			// A GTIN or an MPN names one item, so the parent's is not the variation's; the manufacturer is the parent's too.
+			if ( '' === $value && ( ! $variation || ! in_array( $key, array( 'gtin', 'mpn' ), true ) ) ) {
+				$value = self::get_value( $product, $key, $field );
+			}
 			if ( '' !== $value ) {
 				$markup[ $field['schema_property'] ] = $value;
 			}
 		}
 		return $markup;
+	}
+
+	/**
+	 * The variation the address chooses with every attribute, found as WooCommerce
+	 * finds it for its own structured data.
+	 *
+	 * @param WC_Product $product Product of the page.
+	 * @return WC_Product_Variation|null
+	 */
+	private static function requested_variation( $product ) {
+		if ( ! $product instanceof WC_Product_Variable ) {
+			return null;
+		}
+		$attributes = array();
+		foreach ( array_keys( $product->get_variation_attributes() ) as $name ) {
+			$key = wc_variation_attribute_name( $name );
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The product address, read as WooCommerce reads it for the same markup.
+			$attributes[ $key ] = isset( $_GET[ $key ] ) ? sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) : '';
+		}
+		$variation = wc_get_product( WC_Data_Store::load( 'product' )->find_matching_product_variation( $product, $attributes ) );
+		return $variation instanceof WC_Product_Variation ? $variation : null;
 	}
 
 	/* ---------------- Required-field notice (soft validation) ---------------- */

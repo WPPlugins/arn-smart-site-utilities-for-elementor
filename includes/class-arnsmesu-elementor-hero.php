@@ -325,6 +325,19 @@ final class ARNSMESU_Elementor_Hero extends ARNSMESU_Elementor_Widget_Base {
 			)
 		);
 
+		// Empty keeps the tag from before the setting existed: the first slide
+		// follows "First Slide Title HTML Tag", the others print H2.
+		$repeater->add_control(
+			'title_tag',
+			array(
+				'label'       => __( 'Title HTML tag', 'arn-smart-site-utilities-for-elementor' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => array( '' => __( 'Default', 'arn-smart-site-utilities-for-elementor' ) ) + $this->item_title_tag_options(),
+				'description' => __( 'Default: the first slide uses First Slide Title HTML Tag, the other slides H2.', 'arn-smart-site-utilities-for-elementor' ),
+			)
+		);
+
 		$repeater->add_control(
 			'subtitle',
 			array(
@@ -455,7 +468,7 @@ final class ARNSMESU_Elementor_Hero extends ARNSMESU_Elementor_Widget_Base {
 			__( 'First Slide Title HTML Tag', 'arn-smart-site-utilities-for-elementor' ),
 			'h1',
 			array(
-				'description' => __( 'One H1 per page: pick H2 when the page has its own H1. The other slides always use H2.', 'arn-smart-site-utilities-for-elementor' ),
+				'description' => __( 'One H1 per page: pick H2 when the page has its own H1. The other slides use H2 unless a slide picks its own tag.', 'arn-smart-site-utilities-for-elementor' ),
 			)
 		);
 
@@ -766,6 +779,33 @@ final class ARNSMESU_Elementor_Hero extends ARNSMESU_Elementor_Widget_Base {
 				'max'     => 15000,
 				'step'    => 500,
 				'default' => 6000,
+			)
+		);
+
+		// On by default, also for sliders saved before the setting existed: moving
+		// content needs a way to stop it (WCAG 2.2.2), and hover or focus alone
+		// does not give that to touch and screen reader users.
+		$this->add_control(
+			'pause_button',
+			array(
+				'label'        => __( 'Play / pause button', 'arn-smart-site-utilities-for-elementor' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'description'  => __( 'Lets visitors stop the autoplay. Autoplay waits for the play button for visitors who prefer reduced motion.', 'arn-smart-site-utilities-for-elementor' ),
+				'condition'    => array( 'autoplay' => 'yes' ),
+			)
+		);
+
+		// The name screen readers give the slideshow (VDX-P-273); empty: Slideshow.
+		$this->add_control(
+			'screen_reader_name',
+			array(
+				'label'       => __( 'Screen reader name', 'arn-smart-site-utilities-for-elementor' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => '',
+				'placeholder' => __( 'Slideshow', 'arn-smart-site-utilities-for-elementor' ),
+				'description' => __( 'Names the slideshow for screen readers, for example "Spring offers". Empty: Slideshow.', 'arn-smart-site-utilities-for-elementor' ),
 			)
 		);
 
@@ -1630,6 +1670,50 @@ final class ARNSMESU_Elementor_Hero extends ARNSMESU_Elementor_Widget_Base {
 		<?php
 	}
 
+	/**
+	 * Heading tag of one slide: its own choice, or else the first slide
+	 * carries the page heading (First Slide Title HTML Tag) and the others H2.
+	 */
+	private function slide_title_tag( array $s, array $slide, $index ) {
+		$own = isset( $slide['title_tag'] ) ? (string) $slide['title_tag'] : '';
+
+		if ( '' !== $own && array_key_exists( $own, $this->item_title_tag_options() ) ) {
+			return $own;
+		}
+
+		return 0 === $index ? $this->item_title_tag( $s, 'first_title_tag', 'h1' ) : 'h2';
+	}
+
+	/**
+	 * Play / pause button of the autoplay, first in the hero so the autoplay can
+	 * be stopped before the slides are read; the runtime switches its state and
+	 * label. It prints on the line of the track, so a slider without it keeps
+	 * its markup byte for byte.
+	 */
+	private function render_toggle() {
+		printf(
+			'<button class="arnsmesu-hero__toggle" type="button" data-state="playing" aria-label="%1$s" data-label-pause="%1$s" data-label-play="%2$s">'
+			. '<svg class="arnsmesu-hero__toggle-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2 H6.5 V14 H4 Z M9.5 2 H12 V14 H9.5 Z" fill="currentColor"/></svg>'
+			. '<svg class="arnsmesu-hero__toggle-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2 L13.5 8 L4.5 14 Z" fill="currentColor"/></svg>'
+			. "</button>\n\t\t\t",
+			esc_attr__( 'Pause slideshow', 'arn-smart-site-utilities-for-elementor' ),
+			esc_attr__( 'Play slideshow', 'arn-smart-site-utilities-for-elementor' )
+		);
+	}
+
+	/** The role and place of a slide for screen readers (VDX-P-273); nothing while there is one slide. */
+	private function render_slide_label( $index, $count ) {
+		if ( $count < 2 ) {
+			return;
+		}
+		printf(
+			' role="group" aria-roledescription="%1$s" aria-label="%2$s"',
+			esc_attr__( 'Slide', 'arn-smart-site-utilities-for-elementor' ),
+			/* translators: 1: slide number, 2: number of slides. */
+			esc_attr( sprintf( __( '%1$d of %2$d', 'arn-smart-site-utilities-for-elementor' ), $index + 1, $count ) )
+		);
+	}
+
 	protected function render() {
 		$s = $this->get_settings_for_display();
 
@@ -1678,22 +1762,50 @@ final class ARNSMESU_Elementor_Hero extends ARNSMESU_Elementor_Widget_Base {
 		}
 
 		$this->add_render_attribute( 'hero', 'data-config', wp_json_encode( $config ) );
+
+		// A slideshow is a carousel region named for screen readers (VDX-P-273); one slide is no slideshow.
+		$slide_count = count( $s['slides'] );
+		if ( $slide_count > 1 ) {
+			$screen_reader_name = isset( $s['screen_reader_name'] ) ? trim( (string) $s['screen_reader_name'] ) : '';
+			$this->add_render_attribute( 'hero', 'aria-roledescription', __( 'Carousel', 'arn-smart-site-utilities-for-elementor' ) );
+			$this->add_render_attribute( 'hero', 'aria-label', '' !== $screen_reader_name ? $screen_reader_name : __( 'Slideshow', 'arn-smart-site-utilities-for-elementor' ) );
+		}
+		$has_toggle = $config['autoplay'] && isset( $s['pause_button'] ) && 'yes' === $s['pause_button'] && count( $s['slides'] ) > 1;
+
+		// The first image is the first thing a visitor sees: it loads at once, and ahead of other images when it
+		// takes the request's one high priority (before the head when the slider opens the page).
+		$first_slide = reset( $s['slides'] );
+		$first_high  = ! empty( $first_slide['desktop_image']['url'] )
+			&& ( ARNSMESU_Hero_Preload::claimed( $this->get_id() ) || ARNSMESU_Image_Loading::claim_priority() );
 		?>
 		<section <?php echo $this->get_render_attribute_string( 'hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes registered render attributes. ?>>
-			<div class="arnsmesu-hero__track">
+			<?php if ( $has_toggle ) { $this->render_toggle(); } ?><div class="arnsmesu-hero__track">
 				<?php foreach ( $s['slides'] as $index => $slide ) :
 					$desktop = ! empty( $slide['desktop_image']['url'] ) ? $slide['desktop_image']['url'] : '';
 					$mobile  = ! empty( $slide['mobile_image']['url'] ) ? $slide['mobile_image']['url'] : $desktop;
+					// Images of the media library list their registered sizes: a phone fetches a file about as wide as the screen.
+					$mobile_media = ! empty( $slide['mobile_image']['url'] ) ? $slide['mobile_image'] : $slide['desktop_image'];
 					$position = in_array( $slide['content_position'], array( 'left', 'center', 'right' ), true ) ? $slide['content_position'] : 'left';
 
 					$overlay = isset( $slide['overlay']['size'] ) ? min( 90, max( 0, (int) $slide['overlay']['size'] ) ) : 42;
 					$overlay_color_1 = ! empty( $slide['overlay_color_1'] ) ? $slide['overlay_color_1'] : '#000000';
+
+					$source_addresses = $mobile ? ARNSMESU_Image_Loading::source_srcset( $mobile_media, ARNSMESU_Hero_Preload::image_sizes( $s, $mobile_media ) ) : '';
+					$image_addresses  = ' src="' . esc_url( $desktop ) . '"';
+					if ( '' !== $desktop ) {
+						$image_addresses .= ARNSMESU_Image_Loading::srcset_attributes( $slide['desktop_image'], ARNSMESU_Hero_Preload::image_sizes( $s, $slide['desktop_image'] ) );
+					}
+					// The slides after the first fetch their image just before they are shown, not at page open.
+					if ( 0 !== $index ) {
+						$source_addresses = ARNSMESU_Image_Loading::deferred_attributes( $source_addresses );
+						$image_addresses  = ARNSMESU_Image_Loading::deferred_attributes( $image_addresses );
+					}
 					?>
-					<article class="arnsmesu-hero__slide <?php echo 0 === $index ? 'is-active' : ''; ?>" aria-hidden="<?php echo 0 === $index ? 'false' : 'true'; ?>">
+					<article class="arnsmesu-hero__slide <?php echo 0 === $index ? 'is-active' : ''; ?>"<?php $this->render_slide_label( $index, $slide_count ); ?> aria-hidden="<?php echo 0 === $index ? 'false' : 'true'; ?>">
 						<picture class="arnsmesu-hero__media">
-							<?php if ( $mobile ) : ?><source media="(max-width:767px)" srcset="<?php echo esc_url( $mobile ); ?>"><?php endif; ?>
-							<?php // The first image is the first thing a visitor sees: it loads at once and ahead of other images. ?>
-							<img src="<?php echo esc_url( $desktop ); ?>" alt="" loading="<?php echo 0 === $index ? 'eager' : 'lazy'; ?>"<?php echo 0 === $index ? ' fetchpriority="high"' : ''; ?> decoding="async">
+							<?php if ( $mobile ) : ?><source media="(max-width:767px)"<?php echo $source_addresses . ARNSMESU_Image_Loading::size_attributes( $mobile_media ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped addresses, whole numbers and fixed words. ?>><?php endif; ?>
+							<?php $high = 0 === $index && $first_high; ?>
+							<img<?php echo $image_addresses . ( '' !== $desktop ? ARNSMESU_Image_Loading::size_attributes( $slide['desktop_image'], 'full', $high ? 'high' : ( 0 === $index ? '' : 'lazy' ) ) : '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped addresses, whole numbers and fixed words. ?> alt="" loading="<?php echo 0 === $index ? 'eager' : 'lazy'; ?>"<?php echo $high ? ' fetchpriority="high"' : ''; ?> decoding="async">
 						</picture>
 						<?php
 						printf(
@@ -1708,8 +1820,7 @@ final class ARNSMESU_Elementor_Hero extends ARNSMESU_Elementor_Widget_Base {
 								<div class="arnsmesu-hero__inner">
 								<?php
 								if ( ! empty( $slide['title'] ) ) :
-									// The first slide carries the page heading unless the page has its own H1.
-									$heading_tag = 0 === $index ? $this->item_title_tag( $s, 'first_title_tag', 'h1' ) : 'h2';
+									$heading_tag = $this->slide_title_tag( $s, $slide, $index );
 									printf(
 										'<%1$s class="arnsmesu-hero__title arnsmesu-hero__animate arnsmesu-hero__animate--1">%2$s</%1$s>',
 										esc_attr( $heading_tag ),

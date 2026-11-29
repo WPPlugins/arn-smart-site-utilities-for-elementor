@@ -1,0 +1,1359 @@
+{
+  "demo": {
+    "id": "restaurant-cafe-bakery",
+    "site_type": "restaurant",
+    "sub_option": "cafe",
+    "title": "Restaurant & Cafe — Cafe and bakery",
+    "brand": "Quernby Bakehouse",
+    "tagline": "Bakery and cafe in Ann Arbor",
+    "locale": "en_US"
+  },
+  "company": {
+    "name": "Quernby Bakehouse",
+    "email": "hello.quernby@example.com",
+    "phone": "+1 555 0168",
+    "phones": [
+      {
+        "label": "Cafe",
+        "number": "+1 555 0168"
+      }
+    ],
+    "emails": [
+      {
+        "label": "Orders and questions",
+        "address": "hello.quernby@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "215 Wrenfield Avenue",
+      "city": "Ann Arbor",
+      "region": "MI",
+      "postal_code": "48104",
+      "country": "US"
+    },
+    "map": {
+      "lat": 42.28,
+      "lng": -83.74,
+      "precision": "city centre, 2 decimals; does not point at a building",
+      "embed": "on click (new:dn-map)",
+      "directions_link": true
+    },
+    "hours": [
+      {
+        "days": "Mon-Fri",
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "days": "Sat",
+        "open": "08:00",
+        "close": "17:00"
+      },
+      {
+        "days": "Sun",
+        "open": "08:00",
+        "close": "15:00"
+      }
+    ],
+    "getting_here": [
+      "The door is on Wrenfield Avenue. [Add the nearest bus stop, bike racks and parking.]"
+    ]
+  },
+  "dining_settings": {
+    "engine": "Dining module of 4.0.0-f (servis-f/PLAN.md); key names are proposals.",
+    "menu_page": "menu",
+    "depends_on": "servis-f PLAN 7.2 (a) options in Free, 7.3 (a) Free kitchen list, 7.4 (a) items are WooCommerce products",
+    "modes": {
+      "pickup": {
+        "label": "Order ahead"
+      },
+      "counter": {
+        "label": "In the cafe"
+      }
+    },
+    "ordering_hours": "company.hours; online orders until 30 minutes before closing",
+    "last_order_minutes_before_close": 30,
+    "pickup": {
+      "choose_time": "one time within today's ordering hours",
+      "lead_minutes": 15,
+      "step_minutes": 10
+    },
+    "payment": {
+      "pay_now": {
+        "where": [
+          "order ahead"
+        ]
+      },
+      "gateways": "not touched (woo_settings)"
+    },
+    "stations": [
+      {
+        "id": "coffee-bar",
+        "label": "Coffee bar"
+      },
+      {
+        "id": "kitchen",
+        "label": "Kitchen"
+      },
+      {
+        "id": "counter",
+        "label": "Counter"
+      }
+    ],
+    "kitchen": "one list, sound for new orders, 80 mm ticket (servis-f PLAN 7.3 (a))",
+    "qr": {
+      "target": "page:menu",
+      "formats": [
+        "png",
+        "svg"
+      ]
+    },
+    "print_menu": "print view of the menu page",
+    "option_groups": {
+      "milk": {
+        "name": "Milk",
+        "type": "single",
+        "required": true,
+        "choices": [
+          {
+            "label": "Whole milk",
+            "price": "0.00"
+          },
+          {
+            "label": "Oat drink (contains oats, a gluten cereal)",
+            "price": "0.50",
+            "allergens_proposal": [
+              "gluten"
+            ]
+          },
+          {
+            "label": "Soy drink (contains soy)",
+            "price": "0.50",
+            "allergens_proposal": [
+              "soy"
+            ]
+          }
+        ]
+      },
+      "extra-shot": {
+        "name": "Extra shot",
+        "type": "multi",
+        "required": false,
+        "choices": [
+          {
+            "label": "Extra shot of espresso",
+            "price": "0.80"
+          }
+        ]
+      }
+    },
+    "sold_out": {
+      "free": "manual switch",
+      "reset_time": "04:00"
+    },
+    "pause_orders": false,
+    "item_note_max": 140,
+    "allergen_notice": "Please ask us about allergies before you order. Our bakery uses wheat flour, milk, eggs, nuts, peanuts, sesame and soy, so we cannot rule out traces in anything we bake.",
+    "diet_notice": "Diet marks describe the item as listed; milk choices and extras can change them.",
+    "emails": {
+      "order": "WooCommerce order e-mails"
+    },
+    "retention_days": 90,
+    "example_notice": true
+  },
+  "woo_products": [
+    {
+      "id": "cf-espresso",
+      "name": "Espresso",
+      "price": "2.80",
+      "short_description": "A double shot of our house espresso.",
+      "menu": [
+        "cf-coffee"
+      ],
+      "allergens": [],
+      "diets": [
+        "vegan",
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "coffee-bar",
+      "options": [
+        "extra-shot"
+      ]
+    },
+    {
+      "id": "cf-flat-white",
+      "name": "Flat white",
+      "price": "3.80",
+      "short_description": "Double espresso with a small amount of steamed milk.",
+      "menu": [
+        "cf-coffee"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "coffee-bar",
+      "options": [
+        "milk",
+        "extra-shot"
+      ],
+      "image": "dn-cf-flatwhite"
+    },
+    {
+      "id": "cf-latte",
+      "name": "Latte",
+      "type": "variable",
+      "attribute": "Size",
+      "variations": [
+        {
+          "value": "Regular",
+          "price": "3.90"
+        },
+        {
+          "value": "Large",
+          "price": "4.60"
+        }
+      ],
+      "default_variation": "Regular",
+      "short_description": "Espresso with plenty of steamed milk.",
+      "menu": [
+        "cf-coffee"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "coffee-bar",
+      "options": [
+        "milk",
+        "extra-shot",
+        {
+          "name": "Syrup",
+          "type": "multi",
+          "required": false,
+          "choices": [
+            {
+              "label": "Vanilla",
+              "price": "0.60"
+            },
+            {
+              "label": "Caramel",
+              "price": "0.60"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-hot-chocolate",
+      "name": "Hot chocolate",
+      "price": "3.90",
+      "short_description": "Dark chocolate melted into steamed milk.",
+      "menu": [
+        "cf-other-drinks"
+      ],
+      "allergens": [
+        "milk",
+        "soy"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "coffee-bar",
+      "options": [
+        "milk"
+      ]
+    },
+    {
+      "id": "cf-tea",
+      "name": "Pot of loose-leaf tea",
+      "price": "3.20",
+      "short_description": "Tea for one, brewed in a pot.",
+      "menu": [
+        "cf-other-drinks"
+      ],
+      "allergens": [],
+      "diets": [
+        "vegan",
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "coffee-bar",
+      "options": [
+        {
+          "name": "Tea",
+          "type": "single",
+          "required": true,
+          "choices": [
+            {
+              "label": "Breakfast blend",
+              "price": "0.00"
+            },
+            {
+              "label": "Earl Grey",
+              "price": "0.00"
+            },
+            {
+              "label": "Green tea",
+              "price": "0.00"
+            },
+            {
+              "label": "Peppermint",
+              "price": "0.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-orange-juice",
+      "name": "Fresh orange juice",
+      "price": "4.20",
+      "short_description": "Squeezed to order.",
+      "menu": [
+        "cf-other-drinks"
+      ],
+      "allergens": [],
+      "diets": [
+        "vegan",
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "coffee-bar"
+    },
+    {
+      "id": "cf-croissant",
+      "name": "Butter croissant",
+      "price": "3.20",
+      "short_description": "Laminated with butter and baked every morning.",
+      "menu": [
+        "cf-pastries"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "eggs"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "counter",
+      "image": "dn-cf-croissant"
+    },
+    {
+      "id": "cf-almond-croissant",
+      "name": "Almond croissant",
+      "price": "3.90",
+      "short_description": "Twice-baked croissant with almond cream and flaked almonds.",
+      "menu": [
+        "cf-pastries"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "eggs",
+        "nuts"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "counter",
+      "stock": "outofstock"
+    },
+    {
+      "id": "cf-cardamom-bun",
+      "name": "Cardamom bun",
+      "price": "3.60",
+      "short_description": "Knotted bun with butter, sugar and ground cardamom.",
+      "menu": [
+        "cf-pastries"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "eggs"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "counter",
+      "image": "dn-cf-bun"
+    },
+    {
+      "id": "cf-sourdough",
+      "name": "Seeded sourdough loaf",
+      "price": "6.50",
+      "short_description": "Whole loaf with sunflower, pumpkin and sesame seeds.",
+      "menu": [
+        "cf-bread"
+      ],
+      "allergens": [
+        "gluten",
+        "sesame"
+      ],
+      "diets": [
+        "vegan",
+        "vegetarian"
+      ],
+      "station": "counter",
+      "options": [
+        {
+          "name": "Slicing",
+          "type": "single",
+          "required": true,
+          "choices": [
+            {
+              "label": "Whole",
+              "price": "0.00"
+            },
+            {
+              "label": "Sliced",
+              "price": "0.00"
+            }
+          ]
+        }
+      ],
+      "image": "dn-cf-sourdough"
+    },
+    {
+      "id": "cf-cookie",
+      "name": "Chocolate chip cookie",
+      "price": "2.80",
+      "short_description": "Brown butter cookie with dark chocolate chips.",
+      "menu": [
+        "cf-cookies-cake"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "eggs",
+        "soy"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "counter"
+    },
+    {
+      "id": "cf-banana-bread",
+      "name": "Banana and walnut bread, slice",
+      "price": "3.40",
+      "short_description": "Made without milk or eggs, with walnuts.",
+      "menu": [
+        "cf-cookies-cake"
+      ],
+      "allergens": [
+        "gluten",
+        "nuts"
+      ],
+      "diets": [
+        "vegan",
+        "vegetarian"
+      ],
+      "station": "counter"
+    },
+    {
+      "id": "cf-toast",
+      "name": "Toast and jam",
+      "price": "4.50",
+      "short_description": "Two slices of toasted country sourdough with butter and jam.",
+      "menu": [
+        "cf-breakfast-plates"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "kitchen",
+      "options": [
+        {
+          "name": "Spread",
+          "type": "single",
+          "required": true,
+          "choices": [
+            {
+              "label": "Butter and jam",
+              "price": "0.00"
+            },
+            {
+              "label": "Peanut butter (contains peanuts)",
+              "price": "0.00",
+              "allergens_proposal": [
+                "peanuts"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-avocado-toast",
+      "name": "Avocado on toast",
+      "price": "9.50",
+      "short_description": "Avocado on toasted seeded sourdough with chili flakes and lime.",
+      "menu": [
+        "cf-breakfast-plates"
+      ],
+      "allergens": [
+        "gluten",
+        "sesame"
+      ],
+      "diets": [
+        "vegan",
+        "vegetarian",
+        "spicy"
+      ],
+      "station": "kitchen",
+      "options": [
+        {
+          "name": "Add",
+          "type": "multi",
+          "required": false,
+          "choices": [
+            {
+              "label": "Poached egg (contains egg)",
+              "price": "2.00",
+              "allergens_proposal": [
+                "eggs"
+              ]
+            },
+            {
+              "label": "Feta (contains milk)",
+              "price": "1.80",
+              "allergens_proposal": [
+                "milk"
+              ]
+            }
+          ]
+        }
+      ],
+      "image": "dn-cf-avocado"
+    },
+    {
+      "id": "cf-granola",
+      "name": "Yogurt and granola",
+      "price": "7.50",
+      "short_description": "Thick yogurt with our oat and almond granola and berries.",
+      "menu": [
+        "cf-breakfast-plates"
+      ],
+      "allergens": [
+        "milk",
+        "gluten",
+        "nuts"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "kitchen"
+    },
+    {
+      "id": "cf-breakfast-sandwich",
+      "name": "Breakfast sandwich",
+      "price": "8.50",
+      "short_description": "Fried egg and cheddar in a brioche bun.",
+      "menu": [
+        "cf-breakfast-plates"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs",
+        "milk"
+      ],
+      "diets": [],
+      "station": "kitchen",
+      "options": [
+        {
+          "name": "Filling",
+          "type": "single",
+          "required": true,
+          "choices": [
+            {
+              "label": "With bacon",
+              "price": "0.00"
+            },
+            {
+              "label": "With spinach and tomato",
+              "price": "0.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-tomato-soup",
+      "name": "Tomato soup",
+      "price": "7.50",
+      "short_description": "Roasted tomato soup made with vegetable stock and cream, with a slice of sourdough.",
+      "menu": [
+        "cf-soup-sandwiches"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "celery"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "kitchen"
+    },
+    {
+      "id": "cf-toastie",
+      "name": "Ham and cheese toastie",
+      "price": "8.00",
+      "short_description": "Ham, cheddar and mustard on toasted sourdough.",
+      "menu": [
+        "cf-soup-sandwiches"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "mustard"
+      ],
+      "diets": [],
+      "station": "kitchen"
+    },
+    {
+      "id": "cf-focaccia",
+      "name": "Roasted vegetable focaccia",
+      "price": "8.50",
+      "short_description": "Focaccia with roasted peppers, zucchini and hummus.",
+      "menu": [
+        "cf-soup-sandwiches"
+      ],
+      "allergens": [
+        "gluten",
+        "sesame"
+      ],
+      "diets": [
+        "vegan",
+        "vegetarian"
+      ],
+      "station": "kitchen",
+      "image": "dn-cf-focaccia"
+    }
+  ],
+  "woo_settings": {
+    "currency": "unchanged",
+    "taxes": "unchanged; no tax rate or class is created",
+    "payment_gateways": "unchanged",
+    "shipping": "adds a Local pickup method (classic checkout) or one pickup location \"Quernby Bakehouse\" (checkout block) if none exists; Undo removes only what the writer added",
+    "guest_checkout": "kept as WooCommerce has it (on by default)"
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#7c4a1e",
+      "accent": "#e8c07a"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#7c4a1e",
+      "design_color_secondary": "#5b3514",
+      "design_color_accent": "#e8c07a",
+      "design_color_heading": "#2b2118",
+      "design_color_text": "#40352b",
+      "design_color_link": "#7c4a1e",
+      "design_color_link_hover": "#5b3514",
+      "design_color_muted": "#6e6257",
+      "design_color_border": "#eadfd3",
+      "design_color_bg_light": "#faf5ee",
+      "design_color_bg_dark": "#2a2018"
+    }
+  },
+  "content_model": {
+    "types": [],
+    "taxonomies": []
+  },
+  "terms": {
+    "arnvx_menu": [
+      {
+        "name": "Coffee and drinks",
+        "slug": "coffee-drinks",
+        "order": 1,
+        "description": "All day."
+      },
+      {
+        "name": "Coffee",
+        "slug": "cf-coffee",
+        "parent": "coffee-drinks",
+        "order": 1
+      },
+      {
+        "name": "Tea and other drinks",
+        "slug": "cf-other-drinks",
+        "parent": "coffee-drinks",
+        "order": 2
+      },
+      {
+        "name": "Bakery",
+        "slug": "bakery",
+        "order": 2,
+        "description": "Baked every morning, until sold out."
+      },
+      {
+        "name": "Pastries and buns",
+        "slug": "cf-pastries",
+        "parent": "bakery",
+        "order": 1
+      },
+      {
+        "name": "Bread",
+        "slug": "cf-bread",
+        "parent": "bakery",
+        "order": 2
+      },
+      {
+        "name": "Cookies and cake",
+        "slug": "cf-cookies-cake",
+        "parent": "bakery",
+        "order": 3
+      },
+      {
+        "name": "Breakfast",
+        "slug": "breakfast",
+        "order": 3,
+        "description": "Until 11:30."
+      },
+      {
+        "name": "Toast and plates",
+        "slug": "cf-breakfast-plates",
+        "parent": "breakfast",
+        "order": 1
+      },
+      {
+        "name": "Lunch",
+        "slug": "lunch",
+        "order": 4,
+        "description": "From 11:30."
+      },
+      {
+        "name": "Soup and sandwiches",
+        "slug": "cf-soup-sandwiches",
+        "parent": "lunch",
+        "order": 1
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [],
+  "forms": [
+    {
+      "id": "dn-cf-cake-order",
+      "form_name": "Cake request",
+      "heading": "Request a cake",
+      "description": "Tell us the day, the cake and the size. We reply with the price and confirm the order; nothing is charged by this form.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "tel",
+          "label": "Phone",
+          "name": "phone",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "date",
+          "label": "Collection date",
+          "name": "collection_date",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Cake",
+          "name": "cake",
+          "required": true,
+          "width": "50",
+          "options": [
+            "Chocolate layer cake",
+            "Lemon cake",
+            "Carrot and walnut cake"
+          ]
+        },
+        {
+          "type": "select",
+          "label": "Size",
+          "name": "size",
+          "required": true,
+          "width": "50",
+          "options": [
+            "For 6 people",
+            "For 10 people",
+            "For 16 people"
+          ]
+        },
+        {
+          "type": "text",
+          "label": "Message on the cake (optional)",
+          "name": "cake_message",
+          "required": false,
+          "width": "100"
+        },
+        {
+          "type": "textarea",
+          "label": "Anything else (optional)",
+          "name": "notes",
+          "required": false,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Quernby Bakehouse stores these details to answer my request, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send request",
+      "success_message": "Thank you. This is a request, not an order yet: we reply with the price within one working day.",
+      "email_to": "hello.quernby@example.com",
+      "email_subject": "Cake request: {cake}, {collection_date}",
+      "example_notice": "Example: edit before publishing"
+    },
+    {
+      "id": "dn-cf-contact",
+      "form_name": "General enquiry",
+      "heading": "Send us a message",
+      "description": "For questions about the cafe, an order or a larger catering order.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "width": "100",
+          "options": [
+            "An order I placed",
+            "A larger order for a meeting or event",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Quernby Bakehouse stores these details to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_message": "Thank you. We usually reply within one working day.",
+      "email_to": "hello.quernby@example.com",
+      "email_subject": "Website message: {topic}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Wrenfield Avenue, Ann Arbor",
+            "heading": "Bread, pastries and coffee from seven",
+            "description": "Baked here every morning. Order ahead and collect at the counter, or sit down with us.",
+            "button": "Order ahead",
+            "second_button": "Opening hours"
+          },
+          "image": "dn-cf-hero"
+        },
+        {
+          "free_source": "new:dn-menu",
+          "texts": {
+            "heading": "Out of the oven",
+            "description": "A few things we bake every day. Allergens are marked on each one.",
+            "button": "See everything"
+          },
+          "settings": {
+            "layout": "highlights",
+            "items": [
+              "cf-croissant",
+              "cf-cardamom-bun",
+              "cf-sourdough",
+              "cf-banana-bread"
+            ],
+            "ordering": false,
+            "link": "menu"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "Order ahead",
+            "steps": [
+              {
+                "title": "Choose",
+                "text": "Pick your coffee and bakes from the menu."
+              },
+              {
+                "title": "Pick a time",
+                "text": "Choose when you want to collect."
+              },
+              {
+                "title": "Pay online",
+                "text": "Pay when you order. No account needed."
+              },
+              {
+                "title": "Collect",
+                "text": "Your order waits for you at the counter."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "In the cafe",
+            "items": [
+              {
+                "title": "See the menu on your phone",
+                "text": "Scan the code on your table to open the menu with its allergens."
+              },
+              {
+                "title": "Order at the counter",
+                "text": "Tell us what you would like and pay at the counter."
+              },
+              {
+                "title": "Allergens on every item",
+                "text": "Every item on the menu shows what it contains."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Baked in the back",
+            "description": "Our bakers start before the doors open. What you see on the counter was baked that morning.",
+            "button": "About the bakehouse",
+            "items": [
+              "Sourdough, buns and pastries every day",
+              "Vegan bread and bakes at the counter",
+              "Whole cakes to order"
+            ]
+          },
+          "example_notice": true,
+          "image": "dn-cf-bakers"
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "A cake for a celebration?",
+            "description": "Request a whole cake at least two days ahead and collect it at the counter.",
+            "second_button": "Call us",
+            "button": "Request a cake"
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "menu",
+      "slug": "menu",
+      "title": "Menu",
+      "sections": [
+        {
+          "free_source": "new:dn-order-type",
+          "texts": {
+            "heading": "Order ahead",
+            "description": "Collect at the counter."
+          },
+          "settings": {
+            "modes": [
+              "pickup"
+            ],
+            "hidden_with_point": true,
+            "times": "dining_settings.pickup"
+          }
+        },
+        {
+          "free_source": "new:dn-menu",
+          "texts": {
+            "heading": "Menu",
+            "description": "Coffee and bakes all day. Breakfast until 11:30, lunch from 11:30.",
+            "note_placeholder": "For example: extra hot"
+          },
+          "settings": {
+            "menus": [
+              "coffee-drinks",
+              "bakery",
+              "breakfast",
+              "lunch"
+            ],
+            "layout": "full",
+            "tabs": true,
+            "filter": {
+              "allergens": true,
+              "diets": true
+            },
+            "ordering": {
+              "pickup": true
+            }
+          }
+        },
+        {
+          "free_source": "new:dn-menu-print",
+          "texts": {
+            "heading": "A menu for the office",
+            "description": "Print the menu to keep or share."
+          },
+          "settings": {}
+        }
+      ]
+    },
+    {
+      "key": "cakes",
+      "slug": "cakes",
+      "title": "Celebration cakes",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Celebration cakes",
+            "heading": "Whole cakes to order",
+            "description": "Tell us the day, the cake and the size. We reply with the price and confirm your order."
+          },
+          "example_notice": true,
+          "image": "dn-cf-cake"
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Our cakes",
+            "items": [
+              {
+                "title": "Chocolate layer cake",
+                "text": "Dark chocolate sponge with chocolate buttercream. Contains gluten, milk, eggs and soy."
+              },
+              {
+                "title": "Lemon cake",
+                "text": "Lemon sponge with lemon curd and cream cheese frosting. Contains gluten, milk and eggs."
+              },
+              {
+                "title": "Carrot and walnut cake",
+                "text": "Spiced carrot cake with walnuts and cream cheese frosting. Contains gluten, milk, eggs and tree nuts (walnuts)."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {
+            "intro": "We reply within one working day. Nothing is charged until we confirm."
+          },
+          "example_notice": true,
+          "form": "dn-cf-cake-order"
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Cake questions",
+            "items": [
+              {
+                "q": "How far ahead do I order?",
+                "a": "At least two days before the day you want to collect it."
+              },
+              {
+                "q": "Can you write on the cake?",
+                "a": "Yes, a short message of up to 40 characters."
+              },
+              {
+                "q": "Can you make it vegan or without nuts?",
+                "a": "Ask in the form. Our bakery uses nuts, milk, eggs and wheat flour, so we cannot promise a cake free of traces."
+              },
+              {
+                "q": "How do I pay?",
+                "a": "[Write how you take payment for cakes: at collection, or with a payment link you send.]"
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "allergens",
+      "slug": "allergens",
+      "title": "Allergens",
+      "sections": [
+        {
+          "free_source": "new:dn-allergen-table",
+          "texts": {
+            "heading": "Allergens",
+            "description": "Everything on our menu and the major allergens it contains. When a recipe changes, this table changes with it."
+          },
+          "example_notice": true,
+          "settings": {}
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About the bakehouse",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "About us",
+            "heading": "A small bakery with a cafe in front",
+            "description": "We bake bread, buns and pastries in the back and serve them with coffee in the front.",
+            "button": "See the menu"
+          },
+          "image": "dn-cf-flour"
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "How we bake"
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Visit us",
+            "description": "Open every day: from 7:00 on weekdays and from 8:00 at weekends.",
+            "button": "Opening hours"
+          }
+        }
+      ]
+    },
+    {
+      "key": "visit",
+      "slug": "visit",
+      "title": "Visit",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "eyebrow": "Visit",
+            "heading": "Opening hours and address",
+            "description": "Weekdays 7:00-17:00, Saturday 8:00-17:00, Sunday 8:00-15:00. Online orders until 30 minutes before closing."
+          }
+        },
+        {
+          "free_source": "new:dn-map",
+          "texts": {
+            "heading": "Getting here",
+            "description": "On Wrenfield Avenue in Ann Arbor."
+          },
+          "settings": {
+            "markers": [
+              "company"
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {
+            "intro": "We usually reply within one working day."
+          },
+          "example_notice": true,
+          "form": "dn-cf-contact"
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Menu",
+        "link": {
+          "page": "menu"
+        }
+      },
+      {
+        "label": "Cakes",
+        "link": {
+          "page": "cakes"
+        }
+      },
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Visit",
+        "link": {
+          "page": "visit"
+        }
+      },
+      {
+        "label": "Order ahead",
+        "link": {
+          "page": "menu"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Menu",
+        "link": {
+          "page": "menu"
+        }
+      },
+      {
+        "label": "Allergens",
+        "link": {
+          "page": "allergens"
+        }
+      },
+      {
+        "label": "Celebration cakes",
+        "link": {
+          "page": "cakes"
+        }
+      },
+      {
+        "label": "Visit",
+        "link": {
+          "page": "visit"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "dn-cf-hero",
+      "kind": "split",
+      "pack_path": "restaurant-cafe-bakery/dn-cf-hero.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A bakery counter with pastries and bread in the morning"
+    },
+    {
+      "id": "dn-cf-cake",
+      "kind": "split",
+      "pack_path": "restaurant-cafe-bakery/dn-cf-cake.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Three whole cakes on cake stands"
+    },
+    {
+      "id": "dn-cf-flour",
+      "kind": "split",
+      "pack_path": "restaurant-cafe-bakery/dn-cf-flour.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Hands shaping dough on a floured bench"
+    },
+    {
+      "id": "dn-cf-bakers",
+      "kind": "split",
+      "pack_path": "restaurant-cafe-bakery/dn-cf-bakers.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Sourdough loaves cooling on racks"
+    },
+    {
+      "id": "dn-cf-croissant",
+      "kind": "dish",
+      "pack_path": "restaurant-cafe-bakery/dn-cf-croissant.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "Two butter croissants on a plate"
+    },
+    {
+      "id": "dn-cf-bun",
+      "kind": "dish",
+      "pack_path": "restaurant-cafe-bakery/dn-cf-bun.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "Knotted cardamom buns on a baking tray"
+    },
+    {
+      "id": "dn-cf-sourdough",
+      "kind": "dish",
+      "pack_path": "restaurant-cafe-bakery/dn-cf-sourdough.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "A seeded sourdough loaf with one slice cut"
+    },
+    {
+      "id": "dn-cf-flatwhite",
+      "kind": "dish",
+      "pack_path": "restaurant-cafe-bakery/dn-cf-flatwhite.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "A flat white with latte art"
+    },
+    {
+      "id": "dn-cf-avocado",
+      "kind": "dish",
+      "pack_path": "restaurant-cafe-bakery/dn-cf-avocado.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "Avocado on seeded toast with chili and lime"
+    },
+    {
+      "id": "dn-cf-focaccia",
+      "kind": "dish",
+      "pack_path": "restaurant-cafe-bakery/dn-cf-focaccia.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "A focaccia sandwich with roasted vegetables"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies stay as editable samples with the \"Example: edit before publishing\" notice (b decision 7 of 2026-11-23, applied to c, d and f)."
+  ]
+}

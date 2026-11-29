@@ -120,6 +120,7 @@ final class ARNSMESU_Forms_Admin {
 		$entry    = $ready && 'entries' === $tab && $entry_id ? ARNSMESU_Forms_Entries::get( $entry_id ) : null;
 		echo '<div class="wrap arnsmesu-forms">';
 		if ( $entry ) {
+			self::mail_notice();
 			self::render_entry( $entry );
 			echo '</div>';
 			return;
@@ -152,6 +153,10 @@ final class ARNSMESU_Forms_Admin {
 	 * @return void
 	 */
 	private static function notices( $ready ) {
+		self::mail_notice();
+		if ( $ready ) {
+			self::failed_notice();
+		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only a count to show.
 		if ( ! $ready || ! isset( $_GET[ ARNSMESU_Forms_Actions::DONE_ARG ] ) ) {
 			return;
@@ -160,6 +165,47 @@ final class ARNSMESU_Forms_Admin {
 		/* translators: %d: Number of entries. */
 		$text = sprintf( _n( '%d entry changed.', '%d entries changed.', $done, 'arn-smart-site-utilities-for-elementor' ), $done );
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $text ) . '</p></div>';
+	}
+
+	/**
+	 * The result of a resend or of the test e-mail (ARNSMESU_Forms_Actions::MAIL_ARG), after the redirect.
+	 *
+	 * @return void
+	 */
+	private static function mail_notice() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only a result to show.
+		$result = isset( $_GET[ ARNSMESU_Forms_Actions::MAIL_ARG ] ) ? sanitize_key( wp_unslash( $_GET[ ARNSMESU_Forms_Actions::MAIL_ARG ] ) ) : '';
+		if ( ! in_array( $result, ARNSMESU_Forms_Actions::MAIL_RESULTS, true ) ) {
+			return;
+		}
+		$texts = array(
+			'sent'        => __( 'The notification was sent again.', 'arn-smart-site-utilities-for-elementor' ),
+			'failed'      => __( 'The notification could not be sent: WordPress could not hand the e-mail to the mail server. Send a test e-mail from the Settings tab, or set up an SMTP plugin.', 'arn-smart-site-utilities-for-elementor' ),
+			'off'         => __( 'Nothing was sent: the form of this entry sends no notification.', 'arn-smart-site-utilities-for-elementor' ),
+			/* translators: %s: E-mail address. */
+			'test-sent'   => sprintf( __( 'A test e-mail was handed to the mail server for %s. If it does not arrive, look in the spam folder or set up an SMTP plugin.', 'arn-smart-site-utilities-for-elementor' ), ARNSMESU_Forms_Notify::site_email() ),
+			'test-failed' => __( 'The test e-mail could not be sent: WordPress could not hand it to the mail server. Set up an SMTP plugin or ask your host.', 'arn-smart-site-utilities-for-elementor' ),
+		);
+		$level = in_array( $result, array( 'sent', 'test-sent' ), true ) ? 'success' : ( 'off' === $result ? 'info' : 'error' );
+		echo '<div class="notice notice-' . esc_attr( $level ) . ' is-dismissible"><p>' . esc_html( $texts[ $result ] ) . '</p></div>';
+	}
+
+	/**
+	 * A warning while notifications of the last 7 days could not be sent (wp_mail() refused them).
+	 *
+	 * @return void
+	 */
+	private static function failed_notice() {
+		$failed = ARNSMESU_Forms_Entries::failed_notifications( 7 );
+		if ( ! $failed ) {
+			return;
+		}
+		$text = sprintf(
+			/* translators: %d: Number of entries. */
+			_n( 'The notification of %d entry of the last 7 days could not be sent. The site may not be able to send e-mail.', 'The notifications of %d entries of the last 7 days could not be sent. The site may not be able to send e-mail.', $failed, 'arn-smart-site-utilities-for-elementor' ),
+			$failed
+		);
+		echo '<div class="notice notice-warning"><p>' . esc_html( $text ) . ' <a href="' . esc_url( self::url( 'settings' ) ) . '">' . esc_html__( 'Send a test e-mail', 'arn-smart-site-utilities-for-elementor' ) . '</a></p></div>';
 	}
 
 	/**
@@ -192,17 +238,24 @@ final class ARNSMESU_Forms_Admin {
 	private static function render_entry( array $entry ) {
 		/* translators: %d: Entry number. */
 		echo '<h1>' . esc_html( sprintf( __( 'Entry #%d', 'arn-smart-site-utilities-for-elementor' ), $entry['id'] ) ) . '</h1>';
-		echo '<p><a href="' . esc_url( self::url( 'entries' ) ) . '">&larr; ' . esc_html__( 'All entries', 'arn-smart-site-utilities-for-elementor' ) . '</a></p>';
+		// The arrow points back in the reading direction of the screen.
+		echo '<p><a href="' . esc_url( self::url( 'entries' ) ) . '">' . ( is_rtl() ? '&rarr;' : '&larr;' ) . ' ' . esc_html__( 'All entries', 'arn-smart-site-utilities-for-elementor' ) . '</a></p>';
 		echo '<div class="arnsmesu-forms-entry">';
 		// Addresses, paths and values in their own direction: right-to-left screens do not turn them around.
 		$path = (string) wp_parse_url( (string) get_permalink( $entry['post_id'] ), PHP_URL_PATH );
 		echo '<div class="postbox"><h2 class="arnsmesu-forms-box-title">' . esc_html( $entry['form_name'] ) . ( '' !== $path ? ' — <bdi dir="ltr">' . esc_html( $path ) . '</bdi>' : '' ) . '</h2><div class="inside"><table class="arnsmesu-forms-kv">';
 		foreach ( $entry['fields'] as $field ) {
-			$value = is_array( $field['value'] ) ? implode( ', ', $field['value'] ) : (string) $field['value'];
-			if ( in_array( $field['type'], array( 'acceptance', 'checkbox' ), true ) && ! is_array( $field['value'] ) ) {
+			// An encrypted value (4.0.0) is already the placeholder of ARNSMESU_Forms_Sealed here; it gets the badge.
+			$sealed = ARNSMESU_Forms_Sealed::is_sealed( $field );
+			$value  = is_array( $field['value'] ) ? implode( ', ', $field['value'] ) : (string) $field['value'];
+			if ( ! $sealed && in_array( $field['type'], array( 'acceptance', 'checkbox' ), true ) && ! is_array( $field['value'] ) ) {
 				$value = '1' === $value ? __( 'Agreed', 'arn-smart-site-utilities-for-elementor' ) : __( 'No', 'arn-smart-site-utilities-for-elementor' );
 			}
-			echo '<tr><th scope="row">' . esc_html( '' !== $field['label'] ? $field['label'] : $field['name'] ) . '</th><td><bdi>' . nl2br( esc_html( $value ) ) . '</bdi></td></tr>';
+			$badge = $sealed ? ' ' . ARNSMESU_Forms_Sealed::badge() : '';
+			// A check box label shows its inline links as on the form (research item 01-30).
+			$label = '' !== $field['label'] ? $field['label'] : $field['name'];
+			$label = ARNSMESU_Forms_Definition::is_single_check( $field ) ? ARNSMESU_Forms_Definition::check_label_html( $label )['html'] : esc_html( $label );
+			echo '<tr><th scope="row">' . $label . $badge . '</th><td><bdi>' . nl2br( esc_html( $value ) ) . '</bdi></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $label is escaped above (check_label_html() piece by piece), $badge is ARNSMESU_Forms_Sealed::badge(), which escapes.
 		}
 		echo '</table></div></div>';
 
@@ -214,6 +267,11 @@ final class ARNSMESU_Forms_Admin {
 		}
 		/* translators: %s: Date and time. */
 		echo '<p>' . esc_html( sprintf( __( 'Received: %s', 'arn-smart-site-utilities-for-elementor' ), get_date_from_gmt( $entry['created_gmt'], 'Y/m/d H:i' ) ) ) . '</p>';
+		if ( '' !== $entry['expires_gmt'] ) {
+			// A keeping time of its own, from its form (4.0.0): the entry is deleted then, not after the setting.
+			/* translators: %s: Date and time. */
+			echo '<p>' . esc_html( sprintf( __( 'Kept until: %s', 'arn-smart-site-utilities-for-elementor' ), get_date_from_gmt( $entry['expires_gmt'], 'Y/m/d H:i' ) ) ) . '</p>';
+		}
 		if ( '' !== $entry['page_url'] ) {
 			echo '<p>' . esc_html__( 'Page:', 'arn-smart-site-utilities-for-elementor' ) . ' <a href="' . esc_url( $entry['page_url'] ) . '" dir="ltr">' . esc_html( (string) wp_parse_url( $entry['page_url'], PHP_URL_PATH ) ) . '</a></p>';
 		}
@@ -236,6 +294,8 @@ final class ARNSMESU_Forms_Admin {
 		if ( 'spam' === $entry['status'] ) {
 			echo '<a class="button" href="' . esc_url( ARNSMESU_Forms_Actions::entry_url( 'new', $entry['id'] ) ) . '">' . esc_html__( 'Not spam', 'arn-smart-site-utilities-for-elementor' ) . '</a>';
 		} else {
+			// Spam is never e-mailed; the others can have their notification sent again (01-22).
+			echo '<a class="button" href="' . esc_url( ARNSMESU_Forms_Actions::resend_url( $entry['id'] ) ) . '">' . esc_html__( 'Resend notification', 'arn-smart-site-utilities-for-elementor' ) . '</a> ';
 			echo '<a class="button" href="' . esc_url( ARNSMESU_Forms_Actions::entry_url( 'spam', $entry['id'] ) ) . '">' . esc_html__( 'Mark as spam', 'arn-smart-site-utilities-for-elementor' ) . '</a>';
 		}
 		echo '</p>';
@@ -266,6 +326,8 @@ final class ARNSMESU_Forms_Admin {
 					<td>
 						<input type="email" class="regular-text" id="arnsmesu-forms-recipient" name="<?php echo esc_attr( $name( 'recipient' ) ); ?>" value="<?php echo esc_attr( $s['recipient'] ); ?>" placeholder="<?php echo esc_attr( ARNSMESU_Forms_Notify::site_email() ); ?>">
 						<p class="description"><?php esc_html_e( 'For the forms that name no recipient. Empty: the Company Data email, else the site admin.', 'arn-smart-site-utilities-for-elementor' ); ?></p>
+						<?php // To the saved default recipient: a changed address is saved first. ?>
+						<p><a class="button" href="<?php echo esc_url( ARNSMESU_Forms_Actions::test_mail_url() ); ?>"><?php esc_html_e( 'Send a test e-mail', 'arn-smart-site-utilities-for-elementor' ); ?></a></p>
 					</td>
 				</tr>
 				<tr>

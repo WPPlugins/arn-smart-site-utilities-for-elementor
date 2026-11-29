@@ -1,0 +1,787 @@
+{
+  "demo": {
+    "id": "portfolio-creative-photography",
+    "site_type": "portfolio-creative",
+    "sub_option": "photography",
+    "title": "Photographer",
+    "brand": "Northhallow Photo Studio",
+    "tagline": "Weddings, families and quiet places, in natural light",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Northhallow Photo Studio",
+    "email": "hello.northhallow@example.com",
+    "phone": "+1 555 0191",
+    "whatsapp": "",
+    "address": {
+      "street": "Studio 3, 40 Halyard Quay Road",
+      "city": "Portsmouth",
+      "region": "NH",
+      "postal_code": "03801",
+      "country": "US"
+    },
+    "map": {
+      "lat": 43.07,
+      "lng": -70.76,
+      "precision": "city centre, 2 decimals; does not point at a building"
+    },
+    "hours": [
+      {
+        "days": "Mon",
+        "open": "",
+        "close": ""
+      },
+      {
+        "days": "Tue-Fri",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "days": "Sat",
+        "open": "09:00",
+        "close": "18:00"
+      },
+      {
+        "days": "Sun",
+        "open": "",
+        "close": ""
+      }
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#1F1F1F",
+      "accent": "#8C6A3C"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#1F1F1F",
+      "design_color_secondary": "#3A3A3A",
+      "design_color_accent": "#8C6A3C",
+      "design_color_heading": "#141414",
+      "design_color_text": "#3D3D3D",
+      "design_color_link": "",
+      "design_color_link_hover": "#8C6A3C",
+      "design_color_muted": "#626262",
+      "design_color_border": "#DEDBD6",
+      "design_color_bg_light": "#F5F4F1",
+      "design_color_bg_dark": "#141414"
+    }
+  },
+  "content_model": {
+    "types": [],
+    "taxonomies": []
+  },
+  "terms": {},
+  "profiles": [],
+  "records": [],
+  "forms": [
+    {
+      "id": "enquiry",
+      "form_name": "Photography inquiry",
+      "heading": "Tell me about your day",
+      "description": "For weddings, interiors and anything you cannot book online. I reply within two working days.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "What would you like photographed?",
+          "name": "shoot_type",
+          "required": true,
+          "width": "50",
+          "options": [
+            "Wedding",
+            "Interiors",
+            "Still life or products",
+            "Something else"
+          ]
+        },
+        {
+          "type": "date",
+          "label": "Date, if you know it",
+          "name": "date",
+          "required": false,
+          "width": "50"
+        },
+        {
+          "type": "text",
+          "label": "Where?",
+          "name": "place",
+          "required": false,
+          "placeholder": "Town or venue"
+        },
+        {
+          "type": "select",
+          "label": "Budget",
+          "name": "budget",
+          "required": false,
+          "options": [
+            "Under $2,000",
+            "$2,000 to $4,000",
+            "Over $4,000",
+            "Not sure yet"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Anything else?",
+          "name": "message",
+          "required": false
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Northhallow Photo Studio keeps this message to reply to me, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send inquiry",
+      "success_heading": "Thank you",
+      "success_message": "I have your message and will reply within two working days.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "example_notice": true
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Northhallow Photo Studio",
+            "heading": "Weddings, families and quiet places, in natural light",
+            "description": "Unhurried pictures of the people and places you care about. Based by the harbor, working within an hour of the studio.",
+            "button": "See the work",
+            "second_button": "Book a portrait or family session"
+          },
+          "image": "pc-ph-hero"
+        },
+        {
+          "free_source": "new:portfolio-grid",
+          "texts": {
+            "heading": "Selected work",
+            "button": "All work",
+            "projects": [
+              {
+                "title": "A small harbor wedding",
+                "text": "Thirty guests, one long table by the water and a walk along the harbor wall before dinner.",
+                "image": "pc-ph-wed-1",
+                "details": "Weddings"
+              },
+              {
+                "title": "Autumn family session",
+                "text": "An hour of kicking leaves, a picnic blanket and two very muddy pairs of boots.",
+                "image": "pc-ph-fam-1",
+                "details": "Families"
+              },
+              {
+                "title": "Guesthouse interiors",
+                "text": "Six bedrooms, the breakfast room and the staircase, photographed in one morning of soft light.",
+                "image": "pc-ph-int-1",
+                "details": "Interiors"
+              },
+              {
+                "title": "Still life for a ceramics shop",
+                "text": "Bowls, plates and vases on linen and slate, for an online shop and a printed price list.",
+                "image": "pc-ph-still-1",
+                "details": "Still life"
+              },
+              {
+                "title": "Coastline in winter",
+                "text": "Low sun, fog and wet sand: a winter of early walks along the shore.",
+                "image": "pc-ph-coast-1",
+                "details": "Personal work"
+              }
+            ]
+          },
+          "settings": {
+            "columns": 3
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "What I photograph",
+            "button": "See the work",
+            "items": [
+              {
+                "title": "Weddings",
+                "text": "Small weddings and elopements, from getting ready to the first dance. Mostly natural light, a few posed pictures, plenty of time for the people you love."
+              },
+              {
+                "title": "Families and portraits",
+                "text": "An hour in the studio or a walk in the park. Children set the pace; we take breaks when they need them."
+              },
+              {
+                "title": "Interiors",
+                "text": "Rooms, cafés, guesthouses and shops photographed for websites and booking platforms. We plan the light and the order of rooms before the day."
+              },
+              {
+                "title": "Still life and products",
+                "text": "Products on simple backgrounds or in a styled setting, for online shops and printed catalogs."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How a session works",
+            "button": "Book a session",
+            "steps": [
+              {
+                "title": "Book",
+                "text": "Choose a portrait or family session and a time online. For weddings and interiors, send an inquiry and we agree the date first."
+              },
+              {
+                "title": "Plan",
+                "text": "A short call or e-mail about places, clothes and anyone who should be in the pictures."
+              },
+              {
+                "title": "The shoot",
+                "text": "Relaxed and short on posing. Children and dogs set the pace."
+              },
+              {
+                "title": "Your gallery",
+                "text": "A private online gallery within three weeks, protected with a password."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Hello, I'm Elin",
+            "description": "I photograph weddings, families and places, mostly in window light. I keep directions short and edit every picture myself.",
+            "button": "More about the studio"
+          },
+          "image": "pc-portrait-elin"
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Planning a wedding?",
+            "description": "Tell me the date and the place. I reply within two working days with availability and a full price.",
+            "badge": "Weddings",
+            "button": "Send an inquiry"
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "slug": "work",
+      "title": "Work",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Work",
+            "description": "Weddings, families, interiors and still life, and a few pictures for myself."
+          }
+        },
+        {
+          "free_source": "new:portfolio-grid",
+          "texts": {
+            "projects": [
+              {
+                "title": "A small harbor wedding",
+                "text": "Thirty guests, one long table by the water and a walk along the harbor wall before dinner.",
+                "image": "pc-ph-wed-1",
+                "details": "Weddings"
+              },
+              {
+                "title": "Autumn family session",
+                "text": "An hour of kicking leaves, a picnic blanket and two very muddy pairs of boots.",
+                "image": "pc-ph-fam-1",
+                "details": "Families"
+              },
+              {
+                "title": "Guesthouse interiors",
+                "text": "Six bedrooms, the breakfast room and the staircase, photographed in one morning of soft light.",
+                "image": "pc-ph-int-1",
+                "details": "Interiors"
+              },
+              {
+                "title": "Still life for a ceramics shop",
+                "text": "Bowls, plates and vases on linen and slate, for an online shop and a printed price list.",
+                "image": "pc-ph-still-1",
+                "details": "Still life"
+              },
+              {
+                "title": "Coastline in winter",
+                "text": "Low sun, fog and wet sand: a winter of early walks along the shore.",
+                "image": "pc-ph-coast-1",
+                "details": "Personal work"
+              }
+            ]
+          },
+          "settings": {
+            "columns": 3
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Like what you see?",
+            "button": "Book a session"
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Hello, I'm Elin",
+            "description": "I started Northhallow to photograph the kind of days I like: small weddings, families outdoors and quiet rooms in good light. I work alone, so the person you talk to is the person who takes and edits your pictures."
+          },
+          "image": "pc-portrait-elin"
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "How I work",
+            "items": [
+              "Natural light first; a small flash only when a room is too dark.",
+              "Short directions, no long poses.",
+              "Every picture edited by hand, in a consistent, natural style.",
+              "Your gallery within three weeks of the shoot."
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Want to work together?",
+            "second_button": "Send an inquiry",
+            "button": "Book a session"
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "slug": "services",
+      "title": "Sessions and Prices",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Sessions and prices",
+            "description": "Portrait and family sessions can be booked online. For weddings and interiors, send an inquiry so we can agree the date first."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "items": [
+              {
+                "title": "Weddings",
+                "text": "Small weddings and elopements, from getting ready to the first dance. Mostly natural light, a few posed pictures, plenty of time for the people you love.",
+                "button": "See examples"
+              },
+              {
+                "title": "Families and portraits",
+                "text": "An hour in the studio or a walk in the park. Children set the pace; we take breaks when they need them.",
+                "button": "See examples"
+              },
+              {
+                "title": "Interiors",
+                "text": "Rooms, cafés, guesthouses and shops photographed for websites and booking platforms. We plan the light and the order of rooms before the day.",
+                "button": "See examples"
+              },
+              {
+                "title": "Still life and products",
+                "text": "Products on simple backgrounds or in a styled setting, for online shops and printed catalogs.",
+                "button": "See examples"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "heading": "Sessions",
+            "description": "Prices in USD. Travel beyond 25 miles and extra prints are quoted separately.",
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "Portrait session",
+                    "text": "One hour in the studio for one to three people. Up to 1 hour in the studio A private online gallery to choose from 20 edited pictures, full size, to download",
+                    "details": "$350",
+                    "button": "Book online"
+                  },
+                  {
+                    "title": "Family session outdoors",
+                    "text": "Ninety minutes in a park or by the sea, close to the studio. Up to 90 minutes on location A private online gallery to choose from 30 edited pictures, full size, to download",
+                    "details": "$450",
+                    "button": "Book online"
+                  },
+                  {
+                    "title": "Small wedding",
+                    "text": "Up to six hours, from getting ready to the first dance. Up to 6 hours on the day A meeting or call before the day A private online gallery for you and your guests All edited pictures, full size, to download",
+                    "details": "From $2,800",
+                    "button": "Ask for a quote"
+                  },
+                  {
+                    "title": "Interiors, half day",
+                    "text": "Up to four hours on site for rooms, details and the outside of the building. Up to 4 hours on site A shot list agreed before the day Up to 25 edited pictures with a license for your website and booking platforms",
+                    "details": "$850",
+                    "button": "Ask for a quote"
+                  }
+                ]
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions",
+            "items": [
+              {
+                "q": "When do we get the pictures?",
+                "a": "Within three weeks, in a private online gallery."
+              },
+              {
+                "q": "Can we print them?",
+                "a": "Yes, the files are yours to print for personal use."
+              },
+              {
+                "q": "What if it rains?",
+                "a": "Outdoor sessions can be moved free of charge; I write to you the day before."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Ready to book?",
+            "button": "Book a session"
+          }
+        }
+      ]
+    },
+    {
+      "key": "book-a-shoot",
+      "slug": "book-a-shoot",
+      "title": "Book a Session",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Book a session",
+            "description": "Choose a portrait session in the studio or a family session outdoors, then a time. For weddings and interiors, please send an inquiry.",
+            "button": "Send an inquiry"
+          }
+        },
+        {
+          "free_source": "new:booking",
+          "texts": {
+            "button": "Confirm booking"
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "What to expect",
+            "description": "Wear clothes you feel like yourself in; plain colors are easiest to photograph. Bring a favorite toy for small children. Sessions are relaxed, and we take breaks whenever someone needs one."
+          },
+          "image": "pc-ph-studio"
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Booking a wedding or an interiors shoot?",
+            "description": "These start with an inquiry so we can check the date, the place and the full price.",
+            "button": "Send an inquiry"
+          }
+        }
+      ]
+    },
+    {
+      "key": "client-gallery",
+      "slug": "client-galleries",
+      "title": "Client Galleries",
+      "noindex": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Client galleries",
+            "description": "Your gallery has its own link and password, sent by e-mail after your shoot. Open the link and enter the password.",
+            "button": "Forgot your link?"
+          }
+        }
+      ]
+    },
+    {
+      "key": "gallery-autumn-family",
+      "slug": "gallery-autumn-family",
+      "title": "Autumn Family Session — Gallery",
+      "password": "autumn-sample",
+      "noindex": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Autumn family session",
+            "description": "Thank you for a lovely afternoon. Click a picture to see it large. To order prints or files, reply to the e-mail with the picture numbers."
+          }
+        },
+        {
+          "free_source": "new:widget-image-gallery",
+          "texts": {},
+          "images": [
+            "pc-ph-fam-1",
+            "pc-ph-fam-2",
+            "pc-ph-fam-3"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Get in touch",
+            "description": "For weddings, interiors and anything you cannot book online. Portrait and family sessions can be booked directly."
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "enquiry"
+        }
+      ]
+    },
+    {
+      "key": "privacy",
+      "slug": "privacy-policy",
+      "title": "Privacy and Image Use",
+      "sections": [
+        {
+          "free_source": "new:text-blocks",
+          "texts": {
+            "blocks": [
+              {
+                "heading": "Who we are",
+                "text": "Northhallow Photo Studio, [legal name and address]. Contact: hello.northhallow@example.com."
+              },
+              {
+                "heading": "What we keep and why",
+                "items": [
+                  "Inquiries and briefs: what you send through the contact form, to reply and to prepare a quote.",
+                  "Bookings: name, e-mail, phone if you give it, the session, date and place, to hold your time and contact you about it.",
+                  "Orders: handled by our online shop and payment provider; we do not see or keep your full card number."
+                ]
+              },
+              {
+                "heading": "How long we keep it",
+                "items": [
+                  "Inquiries that do not become a project: [number] months.",
+                  "Bookings, orders and invoices: [number] years, for our accounts."
+                ]
+              },
+              {
+                "heading": "Pictures of people",
+                "items": [
+                  "We show pictures of clients on this site, in the portfolio or on social media only with their written permission. You can say no and still book.",
+                  "If you change your mind, write to us and we remove the pictures from the site within [number] days.",
+                  "For children, we ask a parent or guardian.",
+                  "Guests at a wedding can ask us not to show pictures of them."
+                ]
+              },
+              {
+                "heading": "Using our pictures and designs",
+                "text": "The pictures from your session are for your personal use: print, share with family and post on social media with a credit. Selling them or using them in advertising needs a separate license. Full-size files bought in the gallery come with the same personal license. Right-click saving is turned off on some pages to discourage copying; it does not stop screenshots, so please ask before using our images."
+              },
+              {
+                "heading": "Your rights",
+                "text": "You can ask for a copy of your data, ask us to correct it or delete it. Use the request form [link to the WordPress personal data request page] or write to us. We reply within [number] days."
+              },
+              {
+                "heading": "Changes",
+                "text": "Last updated: [date]."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Work",
+        "link": {
+          "page": "work"
+        }
+      },
+      {
+        "label": "Sessions and Prices",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Book a Session",
+        "link": {
+          "page": "book-a-shoot"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Work",
+        "link": {
+          "page": "work"
+        }
+      },
+      {
+        "label": "Book a Session",
+        "link": {
+          "page": "book-a-shoot"
+        }
+      },
+      {
+        "label": "Client Galleries",
+        "link": {
+          "page": "client-gallery"
+        }
+      },
+      {
+        "label": "Privacy and Image Use",
+        "link": {
+          "page": "privacy"
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "pc-ph-hero",
+      "kind": "hero",
+      "pack_path": "portfolio-creative-photography/pc-ph-hero.webp",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "id": "pc-ph-wed-1",
+      "kind": "photo_landscape",
+      "pack_path": "portfolio-creative-photography/pc-ph-wed-1.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "id": "pc-ph-fam-1",
+      "kind": "photo_landscape",
+      "pack_path": "portfolio-creative-photography/pc-ph-fam-1.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "id": "pc-ph-fam-2",
+      "kind": "photo_portrait",
+      "pack_path": "portfolio-creative-photography/pc-ph-fam-2.webp",
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "id": "pc-ph-fam-3",
+      "kind": "photo_landscape",
+      "pack_path": "portfolio-creative-photography/pc-ph-fam-3.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "id": "pc-ph-int-1",
+      "kind": "photo_landscape",
+      "pack_path": "portfolio-creative-photography/pc-ph-int-1.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "id": "pc-ph-still-1",
+      "kind": "photo_landscape",
+      "pack_path": "portfolio-creative-photography/pc-ph-still-1.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "id": "pc-ph-coast-1",
+      "kind": "photo_landscape",
+      "pack_path": "portfolio-creative-photography/pc-ph-coast-1.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "id": "pc-ph-studio",
+      "kind": "wide",
+      "pack_path": "portfolio-creative-photography/pc-ph-studio.webp",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "pc-portrait-elin",
+      "kind": "portrait",
+      "pack_path": "portfolio-creative-photography/pc-portrait-elin.webp",
+      "width": 400,
+      "height": 400
+    }
+  ],
+  "user_decisions": [
+    "Example texts (reply times, booking, deposit, delivery and return rules, license terms, commission times) stay. The wizard inserts it as an editable sample with an \"Example: edit before publishing\" notice; sections, forms and products that carry it have \"example_notice\": true. It is not a promise of the product."
+  ]
+}

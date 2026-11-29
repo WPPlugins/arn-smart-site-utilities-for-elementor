@@ -1,0 +1,830 @@
+{
+  "demo": {
+    "id": "auto-service",
+    "site_type": "auto-marine",
+    "sub_option": "service",
+    "title": "Car service center",
+    "brand": "Quarrybrook Auto Care",
+    "tagline": "Car maintenance and repair in Columbus, Ohio",
+    "locale": "en_US",
+    "currency": "USD",
+    "units": {
+      "distance": "mi",
+      "distance_alternative": "km"
+    }
+  },
+  "company": {
+    "name": "Quarrybrook Auto Care",
+    "email": "service.quarrybrook@example.com",
+    "phone": "+1 555 0150",
+    "whatsapp": "",
+    "address": {
+      "street": "3360 Ellery Pike Road",
+      "city": "Columbus",
+      "region": "OH",
+      "postal_code": "43214",
+      "country": "US"
+    },
+    "map": {
+      "lat": 40.03,
+      "lng": -83.01,
+      "precision": "neighborhood centre, 2 decimals; does not point at a building"
+    },
+    "hours": [
+      {
+        "days": "Mon-Fri",
+        "open": "07:30",
+        "close": "18:00"
+      },
+      {
+        "days": "Sat",
+        "open": "08:00",
+        "close": "14:00"
+      },
+      {
+        "days": "Sun",
+        "open": "",
+        "close": ""
+      }
+    ]
+  },
+  "listing_settings": {
+    "submission": {
+      "members": false
+    },
+    "report_link": "off",
+    "booking": {
+      "4.0.0-b": "request form (no slots)"
+    }
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#1e3a5f",
+      "accent": "#c2410c"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#1e3a5f",
+      "design_color_secondary": "#2d3e50",
+      "design_color_accent": "#c2410c",
+      "design_color_heading": "#142233",
+      "design_color_text": "#3a4756",
+      "design_color_link": "#1d5fa7",
+      "design_color_link_hover": "#1e3a5f",
+      "design_color_muted": "#5e6b7a",
+      "design_color_border": "#e1e6ec",
+      "design_color_bg_light": "#f5f7f9",
+      "design_color_bg_dark": "#142233"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "sv_service",
+        "plural": "Services",
+        "singular": "Service"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "sv_category",
+        "plural": "Service Categories",
+        "singular": "Service Category",
+        "types": [
+          "sv_service"
+        ],
+        "filter": "select"
+      }
+    ]
+  },
+  "terms": {
+    "sv_category": [
+      {
+        "name": "Maintenance",
+        "slug": "maintenance"
+      },
+      {
+        "name": "Brakes",
+        "slug": "brakes"
+      },
+      {
+        "name": "Tires and Wheels",
+        "slug": "tires-wheels"
+      },
+      {
+        "name": "Battery and Electrical",
+        "slug": "battery-electrical"
+      },
+      {
+        "name": "Heating and Air Conditioning",
+        "slug": "climate"
+      },
+      {
+        "name": "Diagnostics and Inspections",
+        "slug": "diagnostics"
+      },
+      {
+        "name": "Hybrid and Electric",
+        "slug": "hybrid-electric"
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "sv01",
+      "type": "sv_service",
+      "title": "Oil and Filter Change",
+      "slug": "oil-and-filter-change",
+      "menu_order": 1,
+      "excerpt": "Synthetic oil up to 5 quarts, new filter and a quick check of fluids and tires.",
+      "content": "We drain the old oil, fit a new filter and refill with synthetic oil to your car maker's grade. While the car is up we check the other fluids, the tire pressures and the wiper blades and note anything that needs attention.",
+      "terms": {
+        "sv_category": [
+          "maintenance"
+        ]
+      },
+      "fields": {
+        "sv_price_from": 69,
+        "sv_duration": "About 45 minutes",
+        "sv_included": "Synthetic oil up to 5 quarts\nNew oil filter\nFluid top-up\nTire pressure check",
+        "sv_bookable": "1",
+        "sv_icon": "oil"
+      }
+    },
+    {
+      "id": "sv02",
+      "type": "sv_service",
+      "title": "Brake Inspection",
+      "slug": "brake-inspection",
+      "menu_order": 2,
+      "excerpt": "Pads, rotors, calipers and brake fluid checked, with a written result.",
+      "content": "We remove the wheels, measure pad thickness and rotor wear, check the calipers and brake hoses and test the brake fluid. You get the measurements in writing; there is no charge when you only want the inspection.",
+      "terms": {
+        "sv_category": [
+          "brakes"
+        ]
+      },
+      "fields": {
+        "sv_price_from": 0,
+        "sv_duration": "About 30 minutes",
+        "sv_included": "Pad and rotor measurement\nCaliper and hose check\nBrake fluid test\nWritten result",
+        "sv_bookable": "1",
+        "sv_icon": "brake"
+      }
+    },
+    {
+      "id": "sv03",
+      "type": "sv_service",
+      "title": "Brake Pad Replacement",
+      "slug": "brake-pad-replacement",
+      "menu_order": 3,
+      "excerpt": "New pads, hardware and a road test. Price per axle.",
+      "content": "New brake pads and fitting hardware on one axle, with the caliper slides cleaned and greased. Rotors are measured; if they are below the minimum we show you before replacing them.",
+      "terms": {
+        "sv_category": [
+          "brakes"
+        ]
+      },
+      "fields": {
+        "sv_price_from": 189,
+        "sv_duration": "About 1.5 hours",
+        "sv_included": "Pads and hardware\nSlides cleaned and greased\nRoad test",
+        "sv_bookable": "1",
+        "sv_icon": "brake"
+      }
+    },
+    {
+      "id": "sv04",
+      "type": "sv_service",
+      "title": "Tire Rotation and Balance",
+      "slug": "tire-rotation-and-balance",
+      "menu_order": 4,
+      "excerpt": "All four wheels rotated and balanced; tread depth recorded.",
+      "content": "We rotate the tires to the pattern your car needs, balance all four wheels and record the tread depth so you can see how they wear over time.",
+      "terms": {
+        "sv_category": [
+          "tires-wheels"
+        ]
+      },
+      "fields": {
+        "sv_price_from": 49,
+        "sv_duration": "About 45 minutes",
+        "sv_included": "Rotation\nBalance\nTread depth record",
+        "sv_bookable": "1",
+        "sv_icon": "tire"
+      }
+    },
+    {
+      "id": "sv05",
+      "type": "sv_service",
+      "title": "Wheel Alignment",
+      "slug": "wheel-alignment",
+      "menu_order": 5,
+      "excerpt": "Four-wheel alignment with a before and after printout.",
+      "content": "Four-wheel alignment on our alignment rack. You get a printout of the angles before and after the adjustment.",
+      "terms": {
+        "sv_category": [
+          "tires-wheels"
+        ]
+      },
+      "fields": {
+        "sv_price_from": 119,
+        "sv_duration": "About 1 hour",
+        "sv_included": "Four-wheel alignment\nBefore and after printout",
+        "sv_bookable": "1",
+        "sv_icon": "tire"
+      }
+    },
+    {
+      "id": "sv06",
+      "type": "sv_service",
+      "title": "Battery Test and Replacement",
+      "slug": "battery-test-and-replacement",
+      "menu_order": 6,
+      "excerpt": "Free battery and charging test; replacement priced with the battery.",
+      "content": "We test the battery, the starter and the alternator output. If the battery needs replacing we quote it first, fit the new one and recycle the old one.",
+      "terms": {
+        "sv_category": [
+          "battery-electrical"
+        ]
+      },
+      "fields": {
+        "sv_price_from": 159,
+        "sv_duration": "About 30 minutes",
+        "sv_included": "Battery test\nCharging system test\nFitting and recycling",
+        "sv_bookable": "1",
+        "sv_icon": "battery"
+      }
+    },
+    {
+      "id": "sv07",
+      "type": "sv_service",
+      "title": "Air Conditioning Check",
+      "slug": "air-conditioning-check",
+      "menu_order": 7,
+      "excerpt": "Vent temperature, pressures and a leak check.",
+      "content": "We measure the vent temperature and the system pressures and look for leaks. Recharging is quoted after the check, as it depends on the refrigerant your car uses.",
+      "terms": {
+        "sv_category": [
+          "climate"
+        ]
+      },
+      "fields": {
+        "sv_price_from": 89,
+        "sv_duration": "About 45 minutes",
+        "sv_included": "Vent temperature\nPressure test\nLeak check",
+        "sv_bookable": "1",
+        "sv_icon": "snowflake"
+      }
+    },
+    {
+      "id": "sv08",
+      "type": "sv_service",
+      "title": "Coolant Flush",
+      "slug": "coolant-flush",
+      "menu_order": 8,
+      "excerpt": "Old coolant drained and replaced with the type your car needs.",
+      "content": "We drain the cooling system, refill it with the coolant type your car maker specifies and bleed the air out. Hoses and the radiator cap are checked at the same time.",
+      "terms": {
+        "sv_category": [
+          "maintenance"
+        ]
+      },
+      "fields": {
+        "sv_price_from": 139,
+        "sv_duration": "About 1 hour",
+        "sv_included": "Drain and refill\nAir bleed\nHose and cap check",
+        "sv_bookable": "1",
+        "sv_icon": "oil"
+      }
+    },
+    {
+      "id": "sv09",
+      "type": "sv_service",
+      "title": "Check Engine Light Diagnosis",
+      "slug": "check-engine-light-diagnosis",
+      "menu_order": 9,
+      "excerpt": "Codes read and the cause traced, with a written estimate before any repair.",
+      "content": "Reading the fault code is only the start. We test the related parts to find the cause, then give you a written estimate before any repair work begins.",
+      "terms": {
+        "sv_category": [
+          "diagnostics"
+        ]
+      },
+      "fields": {
+        "sv_price_from": 129,
+        "sv_duration": "About 1 hour",
+        "sv_included": "Code reading\nComponent tests\nWritten estimate",
+        "sv_bookable": "1",
+        "sv_icon": "gauge"
+      }
+    },
+    {
+      "id": "sv10",
+      "type": "sv_service",
+      "title": "Pre-Purchase Inspection",
+      "slug": "pre-purchase-inspection",
+      "menu_order": 10,
+      "excerpt": "A full check of a used car before you buy it.",
+      "content": "Bring the car you are thinking of buying. We check the body, underside, brakes, suspension, engine and electronics, take a road test and give you a written report.",
+      "terms": {
+        "sv_category": [
+          "diagnostics"
+        ]
+      },
+      "fields": {
+        "sv_price_from": 149,
+        "sv_duration": "About 1.5 hours",
+        "sv_included": "Body and underside\nBrakes and suspension\nEngine and electronics\nRoad test\nWritten report",
+        "sv_bookable": "1",
+        "sv_icon": "gauge"
+      }
+    },
+    {
+      "id": "sv11",
+      "type": "sv_service",
+      "title": "Hybrid Battery Health Check",
+      "slug": "hybrid-battery-health-check",
+      "menu_order": 11,
+      "excerpt": "Cell balance and cooling fan check for hybrid cars.",
+      "content": "We read the hybrid battery data, check the cell balance and clean the battery cooling fan and intake, a common cause of overheating.",
+      "terms": {
+        "sv_category": [
+          "hybrid-electric"
+        ]
+      },
+      "fields": {
+        "sv_price_from": 99,
+        "sv_duration": "About 1 hour",
+        "sv_included": "Battery data reading\nCell balance check\nCooling fan cleaning",
+        "sv_bookable": "1",
+        "sv_icon": "plug"
+      }
+    },
+    {
+      "id": "sv12",
+      "type": "sv_service",
+      "title": "Electric Vehicle Maintenance Check",
+      "slug": "electric-vehicle-maintenance-check",
+      "menu_order": 12,
+      "excerpt": "Brakes, tires, cabin filter, coolant and 12-volt battery for EVs.",
+      "content": "Electric cars need less maintenance, not none. We check the brakes (which can corrode from low use), the tires, the cabin filter, the battery coolant level and the 12-volt battery.",
+      "terms": {
+        "sv_category": [
+          "hybrid-electric"
+        ]
+      },
+      "fields": {
+        "sv_price_from": 89,
+        "sv_duration": "About 1 hour",
+        "sv_included": "Brake check\nTire check\nCabin filter\nCoolant level\n12-volt battery test",
+        "sv_bookable": "1",
+        "sv_icon": "plug"
+      }
+    }
+  ],
+  "woo_products": [],
+  "forms": [
+    {
+      "id": "service-request",
+      "template": "quote",
+      "form_name": "Service request",
+      "heading": "Request a service appointment",
+      "description": "Choose the work and a preferred day; we call or e-mail to confirm the time.",
+      "fields": [
+        {
+          "type": "checkbox",
+          "label": "Services",
+          "name": "services",
+          "required": true,
+          "options": [
+            "Oil and filter change",
+            "Brake inspection",
+            "Brake pad replacement",
+            "Tire rotation and balance",
+            "Wheel alignment",
+            "Battery test",
+            "Air conditioning check",
+            "Coolant flush",
+            "Check engine light",
+            "Pre-purchase inspection",
+            "Hybrid battery check",
+            "EV maintenance check",
+            "Something else"
+          ]
+        },
+        {
+          "type": "text",
+          "label": "License plate",
+          "name": "plate",
+          "required": false,
+          "width": "33"
+        },
+        {
+          "type": "text",
+          "label": "Make and model",
+          "name": "vehicle",
+          "required": true,
+          "width": "33"
+        },
+        {
+          "type": "number",
+          "label": "Year",
+          "name": "year",
+          "required": false,
+          "min": 1980,
+          "max": 2027,
+          "width": "33"
+        },
+        {
+          "type": "number",
+          "label": "Mileage",
+          "name": "mileage",
+          "required": false,
+          "min": 0,
+          "max": 500000,
+          "width": "50"
+        },
+        {
+          "type": "date",
+          "label": "Preferred day",
+          "name": "day",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Time of day",
+          "name": "time",
+          "required": true,
+          "options": [
+            "Early (7:30-10)",
+            "Midday (10-13)",
+            "Afternoon (13-17)"
+          ],
+          "width": "50"
+        },
+        {
+          "type": "radio",
+          "label": "Will you wait?",
+          "name": "wait",
+          "required": true,
+          "options": [
+            "I will wait",
+            "I will drop the car off"
+          ],
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Describe the problem (optional)",
+          "name": "notes",
+          "required": false
+        },
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "tel",
+          "label": "Phone",
+          "name": "phone",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Quarrybrook Auto Care stores these details to book and carry out the service, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send request",
+      "success_heading": "Request received",
+      "success_message": "We will confirm the time by phone or e-mail.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "yes"
+    },
+    {
+      "id": "contact",
+      "template": "contact",
+      "form_name": "Contact",
+      "heading": "Send us a message",
+      "description": "",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Quarrybrook Auto Care stores this message to answer it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "yes"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Columbus, Ohio",
+            "heading": "Car service with prices up front",
+            "description": "Maintenance, brakes, tires and diagnostics for most makes, including hybrids and electric cars. Every repair starts with a written estimate.",
+            "button": "Book a service",
+            "second_button": "See prices"
+          },
+          "image": "sv-hero"
+        },
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {
+            "heading": "Popular services",
+            "button": "All services and prices"
+          },
+          "settings": {
+            "post_type": "sv_service",
+            "ids": [
+              "sv01",
+              "sv02",
+              "sv04",
+              "sv06",
+              "sv09",
+              "sv12"
+            ],
+            "layout": "cards",
+            "item_template": "listing-item:sv_service"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How a visit works",
+            "steps": [
+              {
+                "title": "Request",
+                "text": "Choose the work and a day online or by phone."
+              },
+              {
+                "title": "Check",
+                "text": "We inspect the car and call you with a written estimate."
+              },
+              {
+                "title": "Your approval",
+                "text": "No work starts until you say yes."
+              },
+              {
+                "title": "Pick up",
+                "text": "We show you the old parts if you want to see them."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Find us"
+          },
+          "settings": {
+            "from": "Company Data",
+            "map": "OSM"
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "slug": "services-and-prices",
+      "title": "Services and Prices",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {
+            "heading": "Services and prices",
+            "description": "Starting prices for most cars. Parts that need replacing are quoted before we fit them."
+          },
+          "settings": {
+            "post_type": "sv_service",
+            "group_by": "sv_category",
+            "order_by": "menu_order",
+            "layout": "list",
+            "per_page": 48
+          }
+        }
+      ]
+    },
+    {
+      "key": "book-service",
+      "slug": "book-service",
+      "title": "Book a Service",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "service-request",
+          "texts": {
+            "intro": "Prefer to call? The phone number is at the top of the page."
+          }
+        }
+      ]
+    },
+    {
+      "key": "faq",
+      "slug": "faq",
+      "title": "FAQ",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions",
+            "items": [
+              {
+                "q": "Do you work on all makes?",
+                "a": "We service most cars and light trucks, including hybrids and electric cars. Call us about classic or specialist vehicles."
+              },
+              {
+                "q": "Will servicing here affect my warranty?",
+                "a": "Check your warranty booklet; in many cases maintenance done to the maker's schedule with suitable parts is accepted. We keep a record of the work for you."
+              },
+              {
+                "q": "Do you give estimates?",
+                "a": "Yes. Repairs always start with a written estimate, and no work starts without your approval."
+              },
+              {
+                "q": "Can I bring my own parts?",
+                "a": "Ask us first; we may not be able to offer a warranty on parts we did not supply."
+              },
+              {
+                "q": "How do I pay?",
+                "a": "Card or cash at pick-up."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "About Quarrybrook Auto Care",
+            "description": "An independent service center for most makes. We explain what we find, show you the measurements and write down the price before we start.",
+            "items": [
+              "Written estimates",
+              "Old parts shown on request",
+              "Hybrid and electric car checks"
+            ],
+            "button": "Book a service"
+          },
+          "image": "sv-about"
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Contact"
+          },
+          "settings": {
+            "from": "Company Data",
+            "map": "OSM"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "contact",
+          "texts": {}
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Services and Prices",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "FAQ",
+        "link": {
+          "page": "faq"
+        }
+      },
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Book a Service",
+        "link": {
+          "page": "book-service"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Services and Prices",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Book a Service",
+        "link": {
+          "page": "book-service"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "media": {
+    "pack": {
+      "name": "vendix-demo-media-auto-service",
+      "root": "auto-service/",
+      "manifest": "manifest.json"
+    }
+  },
+  "images": [
+    {
+      "id": "sv-hero",
+      "kind": "hero_split",
+      "pack_path": "auto-service/sv-hero.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Technician's gloved hands checking a front brake rotor in a clean, bright service bay"
+    },
+    {
+      "id": "sv-about",
+      "kind": "hero_split",
+      "pack_path": "auto-service/sv-about.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Tidy service reception counter with a waiting area"
+    }
+  ],
+  "user_decisions": [
+    "Care plan prices and terms stay. Example text kept by user decision 2026-11-23: the wizard inserts it as an editable sample with an \"Example: edit before publishing\" notice; it is not a promise of the product."
+  ]
+}

@@ -1,0 +1,1641 @@
+{
+  "demo": {
+    "id": "auto-dealer",
+    "site_type": "auto-marine",
+    "sub_option": "dealer",
+    "title": "Car dealer with boats",
+    "brand": "Saltgrove Motor & Marine",
+    "tagline": "Used cars and trucks in Tampa Bay",
+    "locale": "en_US",
+    "currency": "USD",
+    "units": {
+      "distance": "mi",
+      "distance_alternative": "km",
+      "length": "ft",
+      "length_alternative": "m"
+    }
+  },
+  "company": {
+    "name": "Saltgrove Motor & Marine",
+    "email": "sales.saltgrove@example.com",
+    "phone": "+1 555 0135",
+    "whatsapp": "+1 555 0135",
+    "address": {
+      "street": "4810 Wexmoor Boulevard",
+      "city": "Tampa",
+      "region": "FL",
+      "postal_code": "33607",
+      "country": "US"
+    },
+    "map": {
+      "lat": 27.95,
+      "lng": -82.46,
+      "precision": "city centre, 2 decimals; does not point at a building"
+    },
+    "hours": [
+      {
+        "days": "Mon-Fri",
+        "open": "09:00",
+        "close": "19:00"
+      },
+      {
+        "days": "Sat",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "days": "Sun",
+        "open": "",
+        "close": ""
+      }
+    ],
+    "branches": [
+      {
+        "id": "br-tampa",
+        "name": "Tampa Showroom",
+        "street": "4810 Wexmoor Boulevard",
+        "city": "Tampa",
+        "region": "FL",
+        "postal_code": "33607",
+        "phone": "+1 555 0135",
+        "email": "sales.saltgrove@example.com",
+        "map": {
+          "lat": 27.95,
+          "lng": -82.46
+        },
+        "image": "dl-branch-tampa"
+      }
+    ],
+    "staff": [
+      {
+        "id": "st-grace",
+        "name": "Grace Han",
+        "role": "Sales Consultant, Cars",
+        "email": "grace.han@example.com",
+        "phone": "+1 555 0137"
+      },
+      {
+        "id": "st-luca",
+        "name": "Luca Bellamy",
+        "role": "Boat Sales",
+        "email": "luca.bellamy@example.com",
+        "phone": "+1 555 0138"
+      }
+    ]
+  },
+  "listing_settings": {
+    "submission": {
+      "members": false
+    },
+    "report_link": "off",
+    "status_labels": {
+      "available": "",
+      "reserved": "Reserved",
+      "sold": "Sold",
+      "new_arrival": "Just arrived (posted within 7 days)",
+      "price_drop": "Price drop (price lowered by the dealer; the old price is kept in a field)"
+    },
+    "sold_stays_visible_days": 14,
+    "finance_calculator_defaults": {
+      "down_payment_percent": 10,
+      "apr_percent": 7.9,
+      "term_months": 60,
+      "label": "Example rate for illustration. Your rate depends on the lender.",
+      "locked": false
+    },
+    "csv_import": "manual upload in admin",
+    "map": {
+      "provider": "OpenStreetMap",
+      "api_key": false
+    }
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#0b3d5c",
+      "accent": "#f28c28"
+    },
+    "font_pair": "poppins",
+    "design_tokens": {
+      "design_color_primary": "#0b3d5c",
+      "design_color_secondary": "#12263a",
+      "design_color_accent": "#f28c28",
+      "design_color_heading": "#0e1f2b",
+      "design_color_text": "#34495e",
+      "design_color_link": "#0b5c8a",
+      "design_color_link_hover": "#0b3d5c",
+      "design_color_muted": "#5d7080",
+      "design_color_border": "#dde5ec",
+      "design_color_bg_light": "#f3f7fa",
+      "design_color_bg_dark": "#0e1f2b"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "av_vehicle",
+        "plural": "Inventory",
+        "singular": "Vehicle"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "av_make",
+        "plural": "Makes and Models",
+        "singular": "Make or Model",
+        "types": [
+          "av_vehicle"
+        ],
+        "filter": "select"
+      },
+      {
+        "key": "av_body",
+        "plural": "Body Styles",
+        "singular": "Body Style",
+        "types": [
+          "av_vehicle"
+        ],
+        "filter": "multi"
+      },
+      {
+        "key": "av_feature",
+        "plural": "Features",
+        "singular": "Feature",
+        "types": [
+          "av_vehicle"
+        ],
+        "filter": "multi"
+      }
+    ]
+  },
+  "terms": {
+    "av_make": [
+      {
+        "name": "Toyota",
+        "slug": "toyota"
+      },
+      {
+        "name": "RAV4",
+        "slug": "toyota-rav4",
+        "parent": "toyota"
+      },
+      {
+        "name": "Camry",
+        "slug": "toyota-camry",
+        "parent": "toyota"
+      },
+      {
+        "name": "Ford",
+        "slug": "ford"
+      },
+      {
+        "name": "F-150",
+        "slug": "ford-f-150",
+        "parent": "ford"
+      },
+      {
+        "name": "Honda",
+        "slug": "honda"
+      },
+      {
+        "name": "Civic",
+        "slug": "honda-civic",
+        "parent": "honda"
+      },
+      {
+        "name": "Subaru",
+        "slug": "subaru"
+      },
+      {
+        "name": "Outback",
+        "slug": "subaru-outback",
+        "parent": "subaru"
+      },
+      {
+        "name": "Hyundai",
+        "slug": "hyundai"
+      },
+      {
+        "name": "Ioniq 5",
+        "slug": "hyundai-ioniq-5",
+        "parent": "hyundai"
+      },
+      {
+        "name": "Jeep",
+        "slug": "jeep"
+      },
+      {
+        "name": "Wrangler",
+        "slug": "jeep-wrangler",
+        "parent": "jeep"
+      },
+      {
+        "name": "Chevrolet",
+        "slug": "chevrolet"
+      },
+      {
+        "name": "Tahoe",
+        "slug": "chevrolet-tahoe",
+        "parent": "chevrolet"
+      },
+      {
+        "name": "Mazda",
+        "slug": "mazda"
+      },
+      {
+        "name": "CX-5",
+        "slug": "mazda-cx-5",
+        "parent": "mazda"
+      },
+      {
+        "name": "BMW",
+        "slug": "bmw"
+      },
+      {
+        "name": "3 Series",
+        "slug": "bmw-3-series",
+        "parent": "bmw"
+      }
+    ],
+    "av_body": [
+      {
+        "name": "Cars",
+        "slug": "cars"
+      },
+      {
+        "name": "Sedan",
+        "slug": "sedan",
+        "parent": "cars"
+      },
+      {
+        "name": "SUV",
+        "slug": "suv",
+        "parent": "cars"
+      },
+      {
+        "name": "Pickup",
+        "slug": "pickup",
+        "parent": "cars"
+      },
+      {
+        "name": "Hatchback",
+        "slug": "hatchback",
+        "parent": "cars"
+      },
+      {
+        "name": "Wagon",
+        "slug": "wagon",
+        "parent": "cars"
+      }
+    ],
+    "av_feature": [
+      {
+        "name": "Backup camera",
+        "slug": "backup-camera"
+      },
+      {
+        "name": "Smartphone integration",
+        "slug": "smartphone-integration"
+      },
+      {
+        "name": "Heated seats",
+        "slug": "heated-seats"
+      },
+      {
+        "name": "Navigation",
+        "slug": "navigation"
+      },
+      {
+        "name": "Sunroof",
+        "slug": "sunroof"
+      },
+      {
+        "name": "Third-row seating",
+        "slug": "third-row"
+      },
+      {
+        "name": "Tow package",
+        "slug": "tow-package"
+      },
+      {
+        "name": "Adaptive cruise control",
+        "slug": "adaptive-cruise"
+      },
+      {
+        "name": "Blind-spot monitoring",
+        "slug": "blind-spot"
+      },
+      {
+        "name": "Leather seats",
+        "slug": "leather-seats"
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "v01",
+      "type": "av_vehicle",
+      "title": "2022 Toyota RAV4 XLE AWD",
+      "slug": "2022-toyota-rav4-xle-awd",
+      "excerpt": "28,400 miles, one owner, all-weather mats and roof rails.",
+      "content": "One-owner RAV4 XLE with all-wheel drive. Regular service records, two keys, all-weather floor mats and roof rails.\n\nInspected by our technicians before sale; the checklist is available at the showroom.",
+      "terms": {
+        "av_make": [
+          "toyota-rav4"
+        ],
+        "av_body": [
+          "suv"
+        ],
+        "av_feature": [
+          "backup-camera",
+          "smartphone-integration",
+          "adaptive-cruise",
+          "blind-spot"
+        ]
+      },
+      "fields": {
+        "av_kind": "car",
+        "av_stock_no": "SG-24017",
+        "av_condition": "used",
+        "av_status": "available",
+        "av_year": 2022,
+        "av_trim": "XLE AWD",
+        "av_price": 28900,
+        "av_mileage": 28400,
+        "av_fuel": "gasoline",
+        "av_transmission": "automatic",
+        "av_drivetrain": "awd",
+        "av_engine": "2.5L 4-cylinder",
+        "av_ext_color": "Silver",
+        "av_int_color": "Black cloth",
+        "av_seats": 5,
+        "av_vin": "",
+        "av_gallery": [
+          "dl-img-01b",
+          "dl-img-01c"
+        ]
+      },
+      "featured_image": "dl-img-01a",
+      "dates": {
+        "posted_days_ago": 3
+      },
+      "flags": {}
+    },
+    {
+      "id": "v02",
+      "type": "av_vehicle",
+      "title": "2021 Ford F-150 XLT SuperCrew 4x4",
+      "slug": "2021-ford-f-150-xlt-supercrew-4x4",
+      "excerpt": "41,200 miles, tow package and spray-in bed liner.",
+      "content": "F-150 XLT SuperCrew with four-wheel drive, factory tow package and a spray-in bed liner. New tires at 38,000 miles.\n\nClean interior, cloth seats, rear camera.",
+      "terms": {
+        "av_make": [
+          "ford-f-150"
+        ],
+        "av_body": [
+          "pickup"
+        ],
+        "av_feature": [
+          "tow-package",
+          "backup-camera",
+          "smartphone-integration"
+        ]
+      },
+      "fields": {
+        "av_kind": "car",
+        "av_stock_no": "SG-24011",
+        "av_condition": "used",
+        "av_status": "available",
+        "av_year": 2021,
+        "av_trim": "XLT SuperCrew 4x4",
+        "av_price": 36500,
+        "av_mileage": 41200,
+        "av_fuel": "gasoline",
+        "av_transmission": "automatic",
+        "av_drivetrain": "4wd",
+        "av_engine": "2.7L V6 twin turbo",
+        "av_ext_color": "Blue",
+        "av_int_color": "Grey cloth",
+        "av_seats": 5,
+        "av_vin": "",
+        "av_gallery": [
+          "dl-img-02b",
+          "dl-img-02c"
+        ]
+      },
+      "featured_image": "dl-img-02a",
+      "dates": {
+        "posted_days_ago": 12
+      },
+      "flags": {}
+    },
+    {
+      "id": "v03",
+      "type": "av_vehicle",
+      "title": "2023 Honda Civic Sport Sedan",
+      "slug": "2023-honda-civic-sport-sedan",
+      "excerpt": "12,800 miles, still under the factory warranty.",
+      "content": "Civic Sport sedan with low mileage and the balance of the factory warranty. Sport seats, alloy wheels and a rear camera.\n\nPrice lowered this week.",
+      "terms": {
+        "av_make": [
+          "honda-civic"
+        ],
+        "av_body": [
+          "sedan"
+        ],
+        "av_feature": [
+          "backup-camera",
+          "smartphone-integration"
+        ]
+      },
+      "fields": {
+        "av_kind": "car",
+        "av_stock_no": "SG-24021",
+        "av_condition": "used",
+        "av_status": "available",
+        "av_year": 2023,
+        "av_trim": "Sport",
+        "av_price": 23900,
+        "av_old_price": 24900,
+        "av_mileage": 12800,
+        "av_fuel": "gasoline",
+        "av_transmission": "automatic",
+        "av_drivetrain": "fwd",
+        "av_engine": "2.0L 4-cylinder",
+        "av_ext_color": "Grey",
+        "av_int_color": "Black cloth",
+        "av_seats": 5,
+        "av_vin": "",
+        "av_gallery": [
+          "dl-img-03b",
+          "dl-img-03c"
+        ]
+      },
+      "featured_image": "dl-img-03a",
+      "dates": {
+        "posted_days_ago": 20
+      },
+      "flags": {}
+    },
+    {
+      "id": "v04",
+      "type": "av_vehicle",
+      "title": "2020 Subaru Outback Premium",
+      "slug": "2020-subaru-outback-premium",
+      "excerpt": "Reserved. 47,900 miles, roof cross bars, heated seats.",
+      "content": "Outback Premium with all-wheel drive, heated front seats and roof cross bars.\n\nReserved with a deposit; ask about similar wagons.",
+      "terms": {
+        "av_make": [
+          "subaru-outback"
+        ],
+        "av_body": [
+          "wagon"
+        ],
+        "av_feature": [
+          "heated-seats",
+          "adaptive-cruise",
+          "backup-camera"
+        ]
+      },
+      "fields": {
+        "av_kind": "car",
+        "av_stock_no": "SG-23988",
+        "av_condition": "used",
+        "av_status": "reserved",
+        "av_year": 2020,
+        "av_trim": "Premium",
+        "av_price": 22700,
+        "av_mileage": 47900,
+        "av_fuel": "gasoline",
+        "av_transmission": "automatic",
+        "av_drivetrain": "awd",
+        "av_engine": "2.5L 4-cylinder boxer",
+        "av_ext_color": "Green",
+        "av_int_color": "Grey cloth",
+        "av_seats": 5,
+        "av_vin": "",
+        "av_gallery": [
+          "dl-img-04b",
+          "dl-img-04c"
+        ]
+      },
+      "featured_image": "dl-img-04a",
+      "dates": {
+        "posted_days_ago": 26
+      },
+      "flags": {}
+    },
+    {
+      "id": "v05",
+      "type": "av_vehicle",
+      "title": "2024 Hyundai Ioniq 5 SEL",
+      "slug": "2024-hyundai-ioniq-5-sel",
+      "excerpt": "Electric, 9,600 miles, home charging cable included.",
+      "content": "Ioniq 5 SEL, fully electric, with the long-range battery and rear-wheel drive. Includes the portable charging cable.\n\nBattery health report available on request.",
+      "terms": {
+        "av_make": [
+          "hyundai-ioniq-5"
+        ],
+        "av_body": [
+          "suv"
+        ],
+        "av_feature": [
+          "navigation",
+          "heated-seats",
+          "adaptive-cruise",
+          "blind-spot"
+        ]
+      },
+      "fields": {
+        "av_kind": "car",
+        "av_stock_no": "SG-24025",
+        "av_condition": "used",
+        "av_status": "available",
+        "av_year": 2024,
+        "av_trim": "SEL",
+        "av_price": 33900,
+        "av_mileage": 9600,
+        "av_fuel": "electric",
+        "av_transmission": "automatic",
+        "av_drivetrain": "rwd",
+        "av_engine": "Electric motor",
+        "av_ext_color": "White",
+        "av_int_color": "Black",
+        "av_seats": 5,
+        "av_vin": "",
+        "av_gallery": [
+          "dl-img-05b",
+          "dl-img-05c"
+        ]
+      },
+      "featured_image": "dl-img-05a",
+      "dates": {
+        "posted_days_ago": 1
+      },
+      "flags": {}
+    },
+    {
+      "id": "v06",
+      "type": "av_vehicle",
+      "title": "2019 Jeep Wrangler Unlimited Sport 4x4",
+      "slug": "2019-jeep-wrangler-unlimited-sport",
+      "excerpt": "Sold. Kept on the site for 14 days as a sold example.",
+      "content": "Four-door Wrangler Unlimited Sport with a hard top.\n\nSold.",
+      "terms": {
+        "av_make": [
+          "jeep-wrangler"
+        ],
+        "av_body": [
+          "suv"
+        ],
+        "av_feature": [
+          "tow-package"
+        ]
+      },
+      "fields": {
+        "av_kind": "car",
+        "av_stock_no": "SG-23940",
+        "av_condition": "used",
+        "av_status": "sold",
+        "av_year": 2019,
+        "av_trim": "Unlimited Sport",
+        "av_price": 27800,
+        "av_mileage": 58300,
+        "av_fuel": "gasoline",
+        "av_transmission": "automatic",
+        "av_drivetrain": "4wd",
+        "av_engine": "3.6L V6",
+        "av_ext_color": "Red",
+        "av_int_color": "Black cloth",
+        "av_seats": 5,
+        "av_vin": "",
+        "av_gallery": [
+          "dl-img-06b",
+          "dl-img-06c"
+        ]
+      },
+      "featured_image": "dl-img-06a",
+      "dates": {
+        "posted_days_ago": 40
+      },
+      "flags": {}
+    },
+    {
+      "id": "v07",
+      "type": "av_vehicle",
+      "title": "2022 Toyota Camry SE Hybrid",
+      "slug": "2022-toyota-camry-se-hybrid",
+      "excerpt": "31,500 miles, hybrid, two keys and service records.",
+      "content": "Camry SE Hybrid with the sport trim, two keys and service records. Good fuel economy for daily commuting.\n\nInspected before sale.",
+      "terms": {
+        "av_make": [
+          "toyota-camry"
+        ],
+        "av_body": [
+          "sedan"
+        ],
+        "av_feature": [
+          "backup-camera",
+          "smartphone-integration",
+          "adaptive-cruise"
+        ]
+      },
+      "fields": {
+        "av_kind": "car",
+        "av_stock_no": "SG-24014",
+        "av_condition": "used",
+        "av_status": "available",
+        "av_year": 2022,
+        "av_trim": "SE Hybrid",
+        "av_price": 26200,
+        "av_mileage": 31500,
+        "av_fuel": "hybrid",
+        "av_transmission": "automatic",
+        "av_drivetrain": "fwd",
+        "av_engine": "2.5L hybrid",
+        "av_ext_color": "Black",
+        "av_int_color": "Black synthetic leather",
+        "av_seats": 5,
+        "av_vin": "",
+        "av_gallery": [
+          "dl-img-07b",
+          "dl-img-07c"
+        ]
+      },
+      "featured_image": "dl-img-07a",
+      "dates": {
+        "posted_days_ago": 9
+      },
+      "flags": {}
+    },
+    {
+      "id": "v08",
+      "type": "av_vehicle",
+      "title": "2021 Chevrolet Tahoe LT 4WD",
+      "slug": "2021-chevrolet-tahoe-lt-4wd",
+      "excerpt": "Eight seats, third row, 44,700 miles.",
+      "content": "Tahoe LT with four-wheel drive and eight seats. Third row folds flat; tow package and rear climate controls.\n\nOne small scuff on the rear bumper, shown in the photos.",
+      "terms": {
+        "av_make": [
+          "chevrolet-tahoe"
+        ],
+        "av_body": [
+          "suv"
+        ],
+        "av_feature": [
+          "third-row",
+          "tow-package",
+          "navigation",
+          "backup-camera"
+        ]
+      },
+      "fields": {
+        "av_kind": "car",
+        "av_stock_no": "SG-24006",
+        "av_condition": "used",
+        "av_status": "available",
+        "av_year": 2021,
+        "av_trim": "LT 4WD",
+        "av_price": 49500,
+        "av_mileage": 44700,
+        "av_fuel": "gasoline",
+        "av_transmission": "automatic",
+        "av_drivetrain": "4wd",
+        "av_engine": "5.3L V8",
+        "av_ext_color": "Dark grey",
+        "av_int_color": "Black leather",
+        "av_seats": 8,
+        "av_vin": "",
+        "av_gallery": [
+          "dl-img-08b",
+          "dl-img-08c"
+        ]
+      },
+      "featured_image": "dl-img-08a",
+      "dates": {
+        "posted_days_ago": 15
+      },
+      "flags": {}
+    },
+    {
+      "id": "v09",
+      "type": "av_vehicle",
+      "title": "2023 Mazda CX-5 2.5 S Preferred AWD",
+      "slug": "2023-mazda-cx-5-preferred-awd",
+      "excerpt": "18,900 miles, heated seats and power liftgate.",
+      "content": "CX-5 Preferred with all-wheel drive, heated front seats, power liftgate and blind-spot monitoring.\n\nNon-smoker vehicle.",
+      "terms": {
+        "av_make": [
+          "mazda-cx-5"
+        ],
+        "av_body": [
+          "suv"
+        ],
+        "av_feature": [
+          "heated-seats",
+          "blind-spot",
+          "smartphone-integration"
+        ]
+      },
+      "fields": {
+        "av_kind": "car",
+        "av_stock_no": "SG-24019",
+        "av_condition": "used",
+        "av_status": "available",
+        "av_year": 2023,
+        "av_trim": "2.5 S Preferred AWD",
+        "av_price": 27300,
+        "av_mileage": 18900,
+        "av_fuel": "gasoline",
+        "av_transmission": "automatic",
+        "av_drivetrain": "awd",
+        "av_engine": "2.5L 4-cylinder",
+        "av_ext_color": "Red",
+        "av_int_color": "Black synthetic leather",
+        "av_seats": 5,
+        "av_vin": "",
+        "av_gallery": [
+          "dl-img-09b",
+          "dl-img-09c"
+        ]
+      },
+      "featured_image": "dl-img-09a",
+      "dates": {
+        "posted_days_ago": 6
+      },
+      "flags": {}
+    },
+    {
+      "id": "v10",
+      "type": "av_vehicle",
+      "title": "2018 BMW 330i Sedan",
+      "slug": "2018-bmw-330i-sedan",
+      "excerpt": "62,100 miles, sunroof, leather seats.",
+      "content": "330i sedan with a sunroof, leather seats and navigation. Recent brake service.\n\nSold as inspected; ask us for the inspection report.",
+      "terms": {
+        "av_make": [
+          "bmw-3-series"
+        ],
+        "av_body": [
+          "sedan"
+        ],
+        "av_feature": [
+          "sunroof",
+          "leather-seats",
+          "navigation"
+        ]
+      },
+      "fields": {
+        "av_kind": "car",
+        "av_stock_no": "SG-23997",
+        "av_condition": "used",
+        "av_status": "available",
+        "av_year": 2018,
+        "av_trim": "330i",
+        "av_price": 21400,
+        "av_mileage": 62100,
+        "av_fuel": "gasoline",
+        "av_transmission": "automatic",
+        "av_drivetrain": "rwd",
+        "av_engine": "2.0L 4-cylinder turbo",
+        "av_ext_color": "White",
+        "av_int_color": "Black leather",
+        "av_seats": 5,
+        "av_vin": "",
+        "av_gallery": [
+          "dl-img-10b",
+          "dl-img-10c"
+        ]
+      },
+      "featured_image": "dl-img-10a",
+      "dates": {
+        "posted_days_ago": 30
+      },
+      "flags": {}
+    }
+  ],
+  "woo_products": [],
+  "forms": [
+    {
+      "id": "vehicle-inquiry",
+      "template": "contact",
+      "form_name": "Vehicle question",
+      "heading": "Ask about this vehicle",
+      "description": "A sales consultant replies the same working day.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "tel",
+          "label": "Phone",
+          "name": "phone",
+          "required": false,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "I would like to",
+          "name": "intent",
+          "required": true,
+          "options": [
+            "Ask a question",
+            "Make an offer",
+            "Ask about financing",
+            "Check availability"
+          ],
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "hidden",
+          "label": "Vehicle",
+          "name": "vehicle",
+          "hidden_source": "page_title"
+        },
+        {
+          "type": "hidden",
+          "label": "Vehicle address",
+          "name": "vehicle_url",
+          "hidden_source": "page_url"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Saltgrove Motor & Marine stores this message to answer it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "success_heading": "Thank you",
+      "success_message": "We have your message.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "yes"
+    },
+    {
+      "id": "test-drive",
+      "template": "contact",
+      "form_name": "Test drive request",
+      "heading": "Book a test drive",
+      "description": "Choose a day and time of day; we confirm by phone or e-mail. Bring your driver's license.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "tel",
+          "label": "Phone",
+          "name": "phone",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "date",
+          "label": "Preferred day",
+          "name": "day",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Time of day",
+          "name": "time",
+          "required": true,
+          "options": [
+            "Morning (9-12)",
+            "Afternoon (12-4)",
+            "Evening (4-7)"
+          ]
+        },
+        {
+          "type": "hidden",
+          "label": "Vehicle",
+          "name": "vehicle",
+          "hidden_source": "page_title"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Saltgrove Motor & Marine stores this request to arrange the test drive, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Request test drive",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "yes"
+    },
+    {
+      "id": "contact",
+      "template": "contact",
+      "form_name": "Contact",
+      "heading": "Send us a message",
+      "description": "",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "options": [
+            "Cars",
+            "Boats",
+            "Financing",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Saltgrove Motor & Marine stores this message to answer it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "yes"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "new:listing-search",
+          "texts": {
+            "eyebrow": "Tampa Bay",
+            "heading": "Used cars and trucks, checked before sale",
+            "description": "Search our stock by make, body style and price.",
+            "button": "Search inventory"
+          },
+          "settings": {
+            "post_type": "av_vehicle",
+            "fields": [
+              "av_make",
+              "av_body",
+              "av_price"
+            ],
+            "background_image": "dl-hero"
+          }
+        },
+        {
+          "free_source": "new:listing-results",
+          "texts": {
+            "heading": "Just arrived",
+            "button": "See all inventory"
+          },
+          "settings": {
+            "post_type": "av_vehicle",
+            "filters": [
+              [
+                "vendix:av_kind",
+                "=",
+                "car"
+              ],
+              [
+                "vendix:av_status",
+                "!=",
+                "sold"
+              ]
+            ],
+            "order_by": "date",
+            "per_page": 8,
+            "item_template": "listing-item:av_vehicle"
+          }
+        },
+        {
+          "free_source": "new:term-cards",
+          "texts": {
+            "heading": "Shop by body style"
+          },
+          "settings": {
+            "taxonomy": "av_body",
+            "parent": "cars",
+            "icons": true,
+            "image": false
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Buying with us",
+            "cards": [
+              {
+                "title": "Payment calculator",
+                "text": "Try different down payments and terms before you visit.",
+                "button": "Open calculator"
+              },
+              {
+                "title": "Test drive",
+                "text": "Pick a day and we have the car ready.",
+                "button": "Book a test drive"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Visit the showroom"
+          },
+          "settings": {
+            "from": "Company Data",
+            "map": "OSM, city centre"
+          }
+        }
+      ]
+    },
+    {
+      "key": "inventory",
+      "slug": "cars",
+      "title": "Cars",
+      "sections": [
+        {
+          "free_source": "new:listing-results",
+          "texts": {
+            "heading": "Cars and trucks"
+          },
+          "settings": {
+            "post_type": "av_vehicle",
+            "preset": {
+              "av_kind": "car"
+            },
+            "sort": [
+              "newest",
+              "price_asc",
+              "price_desc",
+              "mileage_asc",
+              "year_desc"
+            ],
+            "views": [
+              "grid",
+              "list"
+            ],
+            "filters": [
+              "av_make",
+              "av_body",
+              "av_year",
+              "av_price",
+              "av_mileage",
+              "av_fuel",
+              "av_transmission",
+              "av_drivetrain",
+              "dependent make to model"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "compare",
+      "slug": "compare",
+      "title": "Compare",
+      "sections": [
+        {
+          "free_source": "new:listing-compare",
+          "texts": {
+            "heading": "Compare vehicles"
+          },
+          "settings": {
+            "max": 3,
+            "rows": [
+              "av_price",
+              "av_year",
+              "av_mileage",
+              "av_fuel",
+              "av_transmission",
+              "av_drivetrain",
+              "av_engine",
+              "av_seats"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "favorites",
+      "slug": "favorites",
+      "title": "Saved Vehicles",
+      "sections": [
+        {
+          "free_source": "new:favorites",
+          "texts": {
+            "heading": "Saved vehicles",
+            "empty": "Tap the heart on a vehicle to save it here."
+          },
+          "settings": {
+            "post_type": "av_vehicle"
+          }
+        }
+      ]
+    },
+    {
+      "key": "payment-calculator",
+      "slug": "payment-calculator",
+      "title": "Payment Calculator",
+      "sections": [
+        {
+          "free_source": "new:finance-calculator",
+          "texts": {
+            "heading": "Estimate a monthly payment",
+            "disclaimer": "For illustration only, not a credit offer. Rates depend on the lender and your credit."
+          },
+          "settings": {
+            "defaults": "listing_settings.finance_calculator_defaults"
+          }
+        }
+      ]
+    },
+    {
+      "key": "test-drive",
+      "slug": "test-drive",
+      "title": "Book a Test Drive",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "test-drive",
+          "texts": {
+            "intro": "Not sure which car? Name two or three in the message and we will have them ready."
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "eyebrow": "About us",
+            "heading": "A used car and boat dealer in Tampa Bay",
+            "body": "Saltgrove Motor & Marine sells used cars and trucks from its Tampa showroom. Every vehicle page shows its real status: available, reserved or sold."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "What to expect",
+            "items": [
+              {
+                "title": "Checked before sale",
+                "text": "Each car goes through our inspection checklist before it is listed."
+              },
+              {
+                "title": "Clear prices",
+                "text": "The listed price is the vehicle price; taxes and fees are shown at the showroom before you sign."
+              },
+              {
+                "title": "Honest photos",
+                "text": "Scratches and wear are shown in the gallery."
+              },
+              {
+                "title": "Your data",
+                "text": "Form messages are kept only to answer you."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact and Locations",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-contact-cards",
+          "texts": {
+            "heading": "Locations",
+            "cards": [
+              {
+                "title": "Tampa Showroom",
+                "subtitle": "Cars and trucks",
+                "address": "4810 Wexmoor Boulevard\nTampa, FL 33607",
+                "phone": "+1 555 0135",
+                "hours": "Mon-Fri 9:00-19:00, Sat 9:00-17:00",
+                "image": "dl-branch-tampa"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "contact",
+          "texts": {}
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Cars",
+        "link": {
+          "page": "inventory"
+        },
+        "children": [
+          {
+            "label": "SUVs",
+            "link": {
+              "term": [
+                "av_body",
+                "suv"
+              ]
+            }
+          },
+          {
+            "label": "Sedans",
+            "link": {
+              "term": [
+                "av_body",
+                "sedan"
+              ]
+            }
+          },
+          {
+            "label": "Pickups",
+            "link": {
+              "term": [
+                "av_body",
+                "pickup"
+              ]
+            }
+          },
+          {
+            "label": "Compare",
+            "link": {
+              "page": "compare"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Payment Calculator",
+        "link": {
+          "page": "payment-calculator"
+        }
+      },
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Book a Test Drive",
+        "link": {
+          "page": "test-drive"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Cars",
+        "link": {
+          "page": "inventory"
+        }
+      },
+      {
+        "label": "Saved Vehicles",
+        "link": {
+          "page": "favorites"
+        }
+      },
+      {
+        "label": "Contact and Locations",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "media": {
+    "pack": {
+      "name": "vendix-demo-media-auto-dealer",
+      "root": "auto-dealer/",
+      "manifest": "manifest.json"
+    }
+  },
+  "images": [
+    {
+      "id": "dl-hero",
+      "kind": "hero_wide",
+      "pack_path": "auto-dealer/dl-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Bright dealer lot with a row of mixed used cars and a center-console boat on a trailer, Florida light, palm trees"
+    },
+    {
+      "id": "dl-branch-tampa",
+      "kind": "card",
+      "pack_path": "auto-dealer/dl-branch-tampa.webp",
+      "width": 600,
+      "height": 400,
+      "alt": "Small modern car showroom front with glass wall"
+    },
+    {
+      "id": "dl-img-01a",
+      "kind": "listing",
+      "pack_path": "auto-dealer/dl-img-01a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Silver compact SUV, front three-quarter, lot background"
+    },
+    {
+      "id": "dl-img-01b",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-01b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Compact SUV dashboard and center screen (screen neutral)"
+    },
+    {
+      "id": "dl-img-01c",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-01c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Compact SUV rear cargo area"
+    },
+    {
+      "id": "dl-img-02a",
+      "kind": "listing",
+      "pack_path": "auto-dealer/dl-img-02a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Blue full-size pickup, crew cab, front three-quarter"
+    },
+    {
+      "id": "dl-img-02b",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-02b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Pickup bed with spray-in liner and tow hitch"
+    },
+    {
+      "id": "dl-img-02c",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-02c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Pickup cab interior, grey cloth seats"
+    },
+    {
+      "id": "dl-img-03a",
+      "kind": "listing",
+      "pack_path": "auto-dealer/dl-img-03a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Grey compact sport sedan, side-front view"
+    },
+    {
+      "id": "dl-img-03b",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-03b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Sport sedan front seats"
+    },
+    {
+      "id": "dl-img-03c",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-03c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Sport sedan rear three-quarter"
+    },
+    {
+      "id": "dl-img-04a",
+      "kind": "listing",
+      "pack_path": "auto-dealer/dl-img-04a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Green all-wheel-drive wagon with roof bars"
+    },
+    {
+      "id": "dl-img-04b",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-04b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Wagon rear seats folded"
+    },
+    {
+      "id": "dl-img-04c",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-04c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Wagon dashboard"
+    },
+    {
+      "id": "dl-img-05a",
+      "kind": "listing",
+      "pack_path": "auto-dealer/dl-img-05a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "White electric crossover with angular design, side view"
+    },
+    {
+      "id": "dl-img-05b",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-05b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Electric car charging port with cable plugged in"
+    },
+    {
+      "id": "dl-img-05c",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-05c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Electric crossover interior, flat floor"
+    },
+    {
+      "id": "dl-img-06a",
+      "kind": "listing",
+      "pack_path": "auto-dealer/dl-img-06a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Red four-door off-road SUV with hard top"
+    },
+    {
+      "id": "dl-img-06b",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-06b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Off-road SUV interior"
+    },
+    {
+      "id": "dl-img-06c",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-06c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Off-road SUV rear with spare wheel"
+    },
+    {
+      "id": "dl-img-07a",
+      "kind": "listing",
+      "pack_path": "auto-dealer/dl-img-07a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Black midsize sedan, front three-quarter"
+    },
+    {
+      "id": "dl-img-07b",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-07b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Midsize sedan interior with synthetic leather seats"
+    },
+    {
+      "id": "dl-img-07c",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-07c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Midsize sedan trunk"
+    },
+    {
+      "id": "dl-img-08a",
+      "kind": "listing",
+      "pack_path": "auto-dealer/dl-img-08a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Dark grey full-size eight-seat SUV"
+    },
+    {
+      "id": "dl-img-08b",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-08b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Third-row seats of a full-size SUV"
+    },
+    {
+      "id": "dl-img-08c",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-08c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Small scuff on a rear bumper, close-up"
+    },
+    {
+      "id": "dl-img-09a",
+      "kind": "listing",
+      "pack_path": "auto-dealer/dl-img-09a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Red compact crossover, front three-quarter"
+    },
+    {
+      "id": "dl-img-09b",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-09b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Crossover power liftgate open"
+    },
+    {
+      "id": "dl-img-09c",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-09c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Crossover front seats"
+    },
+    {
+      "id": "dl-img-10a",
+      "kind": "listing",
+      "pack_path": "auto-dealer/dl-img-10a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "White compact luxury sedan, side view"
+    },
+    {
+      "id": "dl-img-10b",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-10b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Black leather seats"
+    },
+    {
+      "id": "dl-img-10c",
+      "kind": "gallery",
+      "pack_path": "auto-dealer/dl-img-10c.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Open sunroof from inside"
+    }
+  ],
+  "user_decisions": [
+    "Finance calculator rate (7.9% APR) stays as a visible example input. Example text kept by user decision 2026-11-23: the wizard inserts it as an editable sample with an \"Example: edit before publishing\" notice; it is not a promise of the product."
+  ]
+}

@@ -11,7 +11,17 @@
  * entry after the "retention_days" setting (0 keeps them). One cron event does
  * it, planned only while there are entries: at the time the oldest one expires,
  * and again five minutes later while a time-boxed run left expired ones. A
- * submission plans it when none is planned (or brings it forward for spam).
+ * submission plans it when none is planned (or brings a later one forward).
+ * 4.0.0: an entry that got a keeping time of its own from its form in ARN Smart
+ * Vendix (the column expires_gmt of its schema 4) is deleted at that time, not
+ * after the setting. This plugin writes the column only for a form that Vendix
+ * gave such a time (ARNSMESU_Forms_Submit), and reads and writes it only while
+ * the table has it; its other rows get NULL, which follows the setting. Once a
+ * day an admin page plans the event again from the table (check_cleanup()): a
+ * run that came while Vendix ran the forms found no handler and was dropped.
+ *
+ * Encrypted values (4.0.0, ARNSMESU_Forms_Sealed): decode() gives every reader
+ * the placeholder in their place, never the stored value.
  *
  * @package ARN_Smart_Elementor_Site_Utilities
  */
@@ -36,32 +46,36 @@ final class ARNSMESU_Forms_Entries {
 	/**
 	 * Stores an entry (ARNSMESU_Forms_Submit).
 	 *
-	 * @param array $entry Columns of the table; fields as a list.
+	 * @param array $entry Columns of the table; fields as a list; expires_gmt '' (or
+	 *                     missing) for the setting, a time only while the table has
+	 *                     the column (has_expiry()).
 	 * @return int Entry ID, 0 when it could not be stored.
 	 */
 	public static function insert( array $entry ) {
 		global $wpdb;
-		$stored = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- The own table; insert() prepares the values.
-			ARNSMESU_Forms_Schema::entries_table(),
-			array(
-				'form_key'     => $entry['form_key'],
-				'post_id'      => $entry['post_id'],
-				'form_type'    => $entry['form_type'],
-				'form_name'    => $entry['form_name'],
-				'status'       => $entry['status'],
-				'spam_reason'  => $entry['spam_reason'],
-				'email'        => $entry['email'],
-				'fields'       => wp_json_encode( $entry['fields'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ),
-				'page_url'     => $entry['page_url'],
-				'ip_hash'      => $entry['ip_hash'],
-				'content_hash' => $entry['content_hash'],
-				'created_gmt'  => $entry['created_gmt'],
-				'notify_status' => isset( $entry['notify_status'] ) ? $entry['notify_status'] : '',
-				'notified_to'   => '',
-				'lang'          => isset( $entry['lang'] ) ? substr( (string) $entry['lang'], 0, 20 ) : '',
-			),
-			array( '%s', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
+		$columns = array(
+			'form_key'     => $entry['form_key'],
+			'post_id'      => $entry['post_id'],
+			'form_type'    => $entry['form_type'],
+			'form_name'    => $entry['form_name'],
+			'status'       => $entry['status'],
+			'spam_reason'  => $entry['spam_reason'],
+			'email'        => $entry['email'],
+			'fields'       => wp_json_encode( $entry['fields'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ),
+			'page_url'     => $entry['page_url'],
+			'ip_hash'      => $entry['ip_hash'],
+			'content_hash' => $entry['content_hash'],
+			'created_gmt'  => $entry['created_gmt'],
+			'notify_status' => isset( $entry['notify_status'] ) ? $entry['notify_status'] : '',
+			'notified_to'   => '',
+			'lang'          => isset( $entry['lang'] ) ? substr( (string) $entry['lang'], 0, 20 ) : '',
 		);
+		$formats = array( '%s', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' );
+		if ( isset( $entry['expires_gmt'] ) && '' !== (string) $entry['expires_gmt'] ) {
+			$columns['expires_gmt'] = (string) $entry['expires_gmt'];
+			$formats[]              = '%s';
+		}
+		$stored = $wpdb->insert( ARNSMESU_Forms_Schema::entries_table(), $columns, $formats ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- The own table; insert() prepares the values.
 		return $stored ? (int) $wpdb->insert_id : 0;
 	}
 
@@ -105,6 +119,18 @@ final class ARNSMESU_Forms_Entries {
 				return __( 'not sent (spam)', 'arn-smart-site-utilities-for-elementor' );
 		}
 		return '';
+	}
+
+	/**
+	 * How many entries of the last days have a notification that could not be sent (wp_mail() refused it), for
+	 * the warning of the Forms screen (01-22).
+	 *
+	 * @param int $days Days back from now.
+	 * @return int
+	 */
+	public static function failed_notifications( $days ) {
+		global $wpdb;
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE notify_status = %s AND created_gmt >= %s', ARNSMESU_Forms_Schema::entries_table(), 'failed', gmdate( 'Y-m-d H:i:s', time() - (int) $days * DAY_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The own table.
 	}
 
 	/**
@@ -358,12 +384,21 @@ final class ARNSMESU_Forms_Entries {
 	 * After a stored message: plans the cleanup for the time this entry expires
 	 * when none is planned, or brings a later one forward.
 	 *
-	 * @param bool $spam Whether the entry is spam.
+	 * @param bool $spam      Whether the entry is spam.
+	 * @param int  $form_days The form's own keeping time in days, kept as the entry's expires_gmt (0: the setting).
 	 * @return void
 	 */
-	public static function plan_cleanup( $spam ) {
-		$settings = ARNSMESU_Forms::settings();
-		$days     = $spam ? ARNSMESU_Forms::SPAM_DAYS : (int) $settings['retention_days'];
+	public static function plan_cleanup( $spam, $form_days = 0 ) {
+		$form_days = (int) $form_days;
+		if ( $spam ) {
+			// Spam goes after SPAM_DAYS, or earlier when its form keeps entries for a shorter time.
+			$days = $form_days > 0 ? min( $form_days, ARNSMESU_Forms::SPAM_DAYS ) : ARNSMESU_Forms::SPAM_DAYS;
+		} elseif ( $form_days > 0 ) {
+			$days = $form_days;
+		} else {
+			$settings = ARNSMESU_Forms::settings();
+			$days     = (int) $settings['retention_days'];
+		}
 		if ( $days <= 0 ) {
 			return;
 		}
@@ -377,9 +412,10 @@ final class ARNSMESU_Forms_Entries {
 	}
 
 	/**
-	 * The cron event: removes expired spam, then the entries older than the
-	 * keeping time, CLEANUP_BATCH at a time, for at most CLEANUP_BUDGET seconds,
-	 * then plans the next run.
+	 * The cron event: removes expired spam, then the entries past their own
+	 * expires_gmt (while the table has the column), then the other entries older
+	 * than the keeping time, CLEANUP_BATCH at a time, for at most CLEANUP_BUDGET
+	 * seconds, then plans the next run.
 	 *
 	 * @return void
 	 */
@@ -388,6 +424,8 @@ final class ARNSMESU_Forms_Entries {
 		$table       = ARNSMESU_Forms_Schema::entries_table();
 		$settings    = ARNSMESU_Forms::settings();
 		$retention   = (int) $settings['retention_days'];
+		$expiry      = self::has_expiry();
+		$now         = gmdate( 'Y-m-d H:i:s' );
 		$spam_before = gmdate( 'Y-m-d H:i:s', time() - ARNSMESU_Forms::SPAM_DAYS * DAY_IN_SECONDS );
 		$kept_before = $retention > 0 ? gmdate( 'Y-m-d H:i:s', time() - $retention * DAY_IN_SECONDS ) : '';
 		$started     = microtime( true );
@@ -395,8 +433,17 @@ final class ARNSMESU_Forms_Entries {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Cleanup of the own table (cron).
 		do {
 			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM %i WHERE status = 'spam' AND created_gmt < %s ORDER BY id ASC LIMIT %d", $table, $spam_before, self::CLEANUP_BATCH ) );
+			if ( ! $ids && $expiry ) {
+				// The keeping time an entry got from its form (index expires_gmt); NULL never matches.
+				$ids = $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i WHERE expires_gmt < %s ORDER BY id ASC LIMIT %d', $table, $now, self::CLEANUP_BATCH ) );
+			}
 			if ( ! $ids && '' !== $kept_before ) {
-				$ids = $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i WHERE created_gmt < %s ORDER BY id ASC LIMIT %d', $table, $kept_before, self::CLEANUP_BATCH ) );
+				if ( $expiry ) {
+					// An entry with a keeping time of its own keeps it, shorter or longer than the setting.
+					$ids = $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i WHERE expires_gmt IS NULL AND created_gmt < %s ORDER BY id ASC LIMIT %d', $table, $kept_before, self::CLEANUP_BATCH ) );
+				} else {
+					$ids = $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i WHERE created_gmt < %s ORDER BY id ASC LIMIT %d', $table, $kept_before, self::CLEANUP_BATCH ) );
+				}
 			}
 			if ( ! $ids ) {
 				break;
@@ -409,8 +456,10 @@ final class ARNSMESU_Forms_Entries {
 	}
 
 	/**
-	 * Plans the next cleanup: when the oldest entry expires (ten minutes after),
-	 * in five minutes while expired entries remain, none for an empty table.
+	 * Plans the next cleanup: when the first entry expires (oldest spam, the
+	 * nearest expires_gmt while the table has the column, the oldest entry of the
+	 * keeping time; ten minutes after), in five minutes while expired entries
+	 * remain, none for an empty table.
 	 *
 	 * @param int|null $retention Keeping time in days (null: the saved setting).
 	 * @return void
@@ -422,17 +471,30 @@ final class ARNSMESU_Forms_Entries {
 			$settings  = ARNSMESU_Forms::settings();
 			$retention = (int) $settings['retention_days'];
 		}
-		$table    = ARNSMESU_Forms_Schema::entries_table();
-		$suppress = $wpdb->suppress_errors( true );
+		$table       = ARNSMESU_Forms_Schema::entries_table();
+		$expiry      = self::has_expiry();
+		$next_expiry = null;
+		$oldest      = null;
+		$suppress    = $wpdb->suppress_errors( true );
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The own table, no input.
 		$oldest_spam = $wpdb->get_var( $wpdb->prepare( "SELECT MIN(created_gmt) FROM %i WHERE status = 'spam'", $table ) );
-		$oldest      = $retention > 0 ? $wpdb->get_var( $wpdb->prepare( "SELECT MIN(created_gmt) FROM %i WHERE status <> 'spam'", $table ) ) : null;
+		if ( $expiry ) {
+			$next_expiry = $wpdb->get_var( $wpdb->prepare( 'SELECT MIN(expires_gmt) FROM %i', $table ) );
+		}
+		if ( $retention > 0 && $expiry ) {
+			$oldest = $wpdb->get_var( $wpdb->prepare( "SELECT MIN(created_gmt) FROM %i WHERE status <> 'spam' AND expires_gmt IS NULL", $table ) );
+		} elseif ( $retention > 0 ) {
+			$oldest = $wpdb->get_var( $wpdb->prepare( "SELECT MIN(created_gmt) FROM %i WHERE status <> 'spam'", $table ) );
+		}
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$wpdb->suppress_errors( $suppress );
 
 		$due = array();
 		if ( $oldest_spam ) {
 			$due[] = strtotime( $oldest_spam . ' UTC' ) + ARNSMESU_Forms::SPAM_DAYS * DAY_IN_SECONDS;
+		}
+		if ( $next_expiry ) {
+			$due[] = strtotime( $next_expiry . ' UTC' );
 		}
 		if ( $oldest ) {
 			$due[] = strtotime( $oldest . ' UTC' ) + $retention * DAY_IN_SECONDS;
@@ -444,10 +506,46 @@ final class ARNSMESU_Forms_Entries {
 		wp_schedule_single_event( $next <= time() ? time() + 5 * MINUTE_IN_SECONDS : $next + 10 * MINUTE_IN_SECONDS, ARNSMESU_Forms::CRON_CLEANUP );
 	}
 
+	/**
+	 * admin_init, at most once a day (ARNSMESU_Forms::CLEANUP_CHECKED): plans the
+	 * cleanup again from the table (schedule_next()). While ARN Smart Vendix ran
+	 * the forms, a planned run found no handler and was dropped, and a submission
+	 * plans only when none is planned or a later one is: without this, an entry
+	 * past its own expires_gmt would wait for the next message, or for ever.
+	 *
+	 * @return void
+	 */
+	public static function check_cleanup() {
+		if ( ! ARNSMESU_Forms_Schema::ready() || false !== get_transient( ARNSMESU_Forms::CLEANUP_CHECKED ) ) {
+			return;
+		}
+		set_transient( ARNSMESU_Forms::CLEANUP_CHECKED, 1, DAY_IN_SECONDS );
+		self::schedule_next();
+	}
+
+	/**
+	 * Whether the entries table has the column expires_gmt of ARN Smart Vendix's
+	 * schema 4. Asked by the cleanup (the cron event, a new keeping time, the
+	 * daily check) and by a submission of a form with a keeping time of its own,
+	 * never on another visitor request.
+	 *
+	 * @return bool
+	 */
+	public static function has_expiry() {
+		global $wpdb;
+		$suppress = $wpdb->suppress_errors( true );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Schema check of the own table on the cleanup path.
+		$columns = $wpdb->get_results( $wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', ARNSMESU_Forms_Schema::entries_table(), 'expires_gmt' ) );
+		$wpdb->suppress_errors( $suppress );
+		return ! empty( $columns );
+	}
+
 	/* Helpers ---------------------------------------------------------------- */
 
 	/**
-	 * An entry as the screens and tools read it (the hashes stay inside).
+	 * An entry as the screens and tools read it (the hashes stay inside). An
+	 * encrypted value is the placeholder of ARNSMESU_Forms_Sealed, never the
+	 * stored one.
 	 *
 	 * @param array $row Table row.
 	 * @return array
@@ -463,12 +561,14 @@ final class ARNSMESU_Forms_Entries {
 			'status'      => (string) $row['status'],
 			'spam_reason' => (string) $row['spam_reason'],
 			'email'       => (string) $row['email'],
-			'fields'      => is_array( $fields ) ? $fields : array(),
+			'fields'      => is_array( $fields ) ? ARNSMESU_Forms_Sealed::mask( $fields ) : array(),
 			'page_url'    => (string) $row['page_url'],
 			'created_gmt' => (string) $row['created_gmt'],
 			'notify_status' => (string) $row['notify_status'],
 			'notified_to'   => (string) $row['notified_to'],
 			'lang'          => (string) $row['lang'],
+			// The keeping time an entry got from its form in ARN Smart Vendix; '' without one.
+			'expires_gmt'   => isset( $row['expires_gmt'] ) ? (string) $row['expires_gmt'] : '',
 		);
 	}
 

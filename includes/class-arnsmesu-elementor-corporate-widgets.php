@@ -17,9 +17,13 @@ abstract class ARNSMESU_Elementor_Corporate_Base extends ARNSMESU_Elementor_Widg
 		return array( 'arn-smart-site-utilities' );
 	}
 
-	/** The section heading styles are in frontend-core.css (every widget loads it), the widget styles in frontend-corporate.css. */
+	/**
+	 * The section heading styles are in frontend-core.css (every widget loads it), the widget
+	 * styles in frontend-corporate.css, the Pricing Table's in frontend-pricing-table.css.
+	 */
 	public function get_style_depends() {
-		return array_merge( array( 'arnsmesu-corporate' ), ARNSMESU_Icon_Library::style_handles() );
+		$handle = 'arnsmesu-pricing-table' === $this->get_name() ? 'arnsmesu-pricing-table' : 'arnsmesu-corporate';
+		return array_merge( array( $handle ), ARNSMESU_Icon_Library::style_handles() );
 	}
 
 	protected function safe_layout( $value, $allowed, $fallback ) {
@@ -36,6 +40,20 @@ abstract class ARNSMESU_Elementor_Corporate_Base extends ARNSMESU_Elementor_Widg
 	 */
 	protected static function demo_media( $folder, $name ) {
 		return array( 'url' => ARNSMESU_URL . 'assets/img/demo/' . $folder . '/' . $name . '.svg' );
+	}
+
+	/**
+	 * The script of the Pricing Table's monthly / yearly switch and the Plan
+	 * Comparison's plan switcher (assets/js/frontend-interactions.js), registered the
+	 * first time a page asks for one of them.
+	 *
+	 * @return string Script handle.
+	 */
+	protected static function interactions_runtime() {
+		if ( ! wp_script_is( 'arnsmesu-interactions-runtime', 'registered' ) ) {
+			wp_register_script( 'arnsmesu-interactions-runtime', ARNSMESU_URL . 'assets/js/frontend-interactions.js', array( 'elementor-frontend', 'arnsmesu-frontend' ), ARNSMESU_VERSION, true );
+		}
+		return 'arnsmesu-interactions-runtime';
 	}
 
 	protected function add_intro_controls( $default_title = '' ) {
@@ -220,7 +238,9 @@ abstract class ARNSMESU_Elementor_Corporate_Base extends ARNSMESU_Elementor_Widg
 			. esc_attr( $class )
 			. '" src="'
 			. esc_url( $item[ $key ]['url'] )
-			. '" alt="'
+			. '"'
+			. ARNSMESU_Image_Loading::size_attributes( $item[ $key ], 'full', 'lazy' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Whole numbers.
+			. ' alt="'
 			. esc_attr( $alt )
 			. '" loading="lazy" decoding="async">';
 	}
@@ -432,11 +452,29 @@ final class ARNSMESU_Elementor_Team_Members extends ARNSMESU_Elementor_Corporate
 					'auto'   => __( 'Original photo (no cropping)', 'arn-smart-site-utilities-for-elementor' ),
 				),
 				'description' => __(
-					'Layout default: 4:3. Square portraits stay whole with Square or Original.',
+					'Layout default: 4:3, Compact List 1:1. Square portraits stay whole with Square or Original.',
 					'arn-smart-site-utilities-for-elementor'
 				),
 				'selectors'   => array( '{{WRAPPER}} .arnsmesu-team__photo' => 'aspect-ratio: {{VALUE}};' ),
-				'condition'   => array( 'layout' => array( 'classic' ) ),
+				'condition'   => array( 'layout' => array( 'classic', 'compact' ) ),
+			)
+		);
+		// The width of the photo beside the text of the compact list (VDX-P-268).
+		$this->add_responsive_control(
+			'photo_size',
+			array(
+				'label'       => __( 'Photo Size', 'arn-smart-site-utilities-for-elementor' ),
+				'type'        => \Elementor\Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'range'       => array(
+					'px' => array(
+						'min' => 40,
+						'max' => 320,
+					),
+				),
+				'description' => __( 'Empty: 140px (112px on phones).', 'arn-smart-site-utilities-for-elementor' ),
+				'selectors'   => array( '{{WRAPPER}} .arnsmesu-team' => '--arnsmesu-team-photo-size: {{SIZE}}{{UNIT}};' ),
+				'condition'   => array( 'layout' => array( 'compact' ) ),
 			)
 		);
 		$this->add_item_title_tag_control(
@@ -669,6 +707,18 @@ final class ARNSMESU_Elementor_Pricing_Table extends ARNSMESU_Elementor_Corporat
 		return 'eicon-price-table';
 	}
 
+	/**
+	 * The script of the monthly / yearly switch, only where a table shows it. The
+	 * editor asks the type instance of the widget (no settings) and gets it for every
+	 * table.
+	 */
+	public function get_script_depends() {
+		if ( $this->is_type_instance() || 'yes' === $this->get_settings( 'toggle' ) ) {
+			return array( self::interactions_runtime() );
+		}
+		return array();
+	}
+
 	protected function register_controls() {
 		$this->start_controls_section(
 			'heading',
@@ -681,12 +731,12 @@ final class ARNSMESU_Elementor_Pricing_Table extends ARNSMESU_Elementor_Corporat
 			array( 'label' => __( 'Plans', 'arn-smart-site-utilities-for-elementor' ) )
 		);
 		$r = new \Elementor\Repeater();
-		// No Yearly Price field: it belongs to the monthly / yearly switch of ARN Smart Vendix.
 		$text_fields = array(
 			'name'        => __( 'Plan Name', 'arn-smart-site-utilities-for-elementor' ),
 			'subtitle'    => __( 'Subtitle', 'arn-smart-site-utilities-for-elementor' ),
 			'description' => __( 'Description', 'arn-smart-site-utilities-for-elementor' ),
 			'monthly'     => __( 'Monthly Price', 'arn-smart-site-utilities-for-elementor' ),
+			'yearly'      => __( 'Yearly Price', 'arn-smart-site-utilities-for-elementor' ),
 			'period'      => __( 'Period Text', 'arn-smart-site-utilities-for-elementor' ),
 			'features'    => __( 'Features (one per line)', 'arn-smart-site-utilities-for-elementor' ),
 			'button'      => __( 'Button Text', 'arn-smart-site-utilities-for-elementor' ),
@@ -740,8 +790,9 @@ final class ARNSMESU_Elementor_Pricing_Table extends ARNSMESU_Elementor_Corporat
 				'type'        => \Elementor\Controls_Manager::REPEATER,
 				'fields'      => $r->get_controls(),
 				'title_field' => '{{{ name || "Plan" }}}',
-				// The monthly retainers of a marketing consultancy. Elementor saves the list of
-				// every widget, so the list only fills new widgets.
+				// The monthly retainers of a marketing consultancy. The yearly price is the monthly
+				// price with yearly billing (15% less), so the period text stays "/ month". Elementor
+				// saves the list of every widget, so the list only fills new widgets.
 				'default'     => array(
 					array(
 						'name'        => __( 'Foundations', 'arn-smart-site-utilities-for-elementor' ),
@@ -751,6 +802,7 @@ final class ARNSMESU_Elementor_Pricing_Table extends ARNSMESU_Elementor_Corporat
 							'arn-smart-site-utilities-for-elementor'
 						),
 						'monthly'     => '950',
+						'yearly'      => '810',
 						'period'      => __( '/ month', 'arn-smart-site-utilities-for-elementor' ),
 						'features' => __(
 							"Marketing audit every quarter\nA channel plan for the year\nMonthly strategy call\nEmail replies within two working days",
@@ -767,6 +819,7 @@ final class ARNSMESU_Elementor_Pricing_Table extends ARNSMESU_Elementor_Corporat
 							'arn-smart-site-utilities-for-elementor'
 						),
 						'monthly'     => '2,400',
+						'yearly'      => '2,040',
 						'period'      => __( '/ month', 'arn-smart-site-utilities-for-elementor' ),
 						'features' => __(
 							"Everything in Foundations\nPaid search and social ads managed\nTwo email campaigns a month\nMonthly results report\nStrategy call every two weeks",
@@ -785,6 +838,7 @@ final class ARNSMESU_Elementor_Pricing_Table extends ARNSMESU_Elementor_Corporat
 							'arn-smart-site-utilities-for-elementor'
 						),
 						'monthly'     => '4,800',
+						'yearly'      => '4,080',
 						'period'      => __( '/ month', 'arn-smart-site-utilities-for-elementor' ),
 						'features' => __(
 							"Everything in Growth\nSenior consultant two days a week\nContent calendar and copywriting\nQuarterly board report\nSame-day replies",
@@ -804,15 +858,31 @@ final class ARNSMESU_Elementor_Pricing_Table extends ARNSMESU_Elementor_Corporat
 				'default' => '$',
 			)
 		);
-		// ARN Smart Vendix shows a monthly / yearly switch above the plans unless this is off.
-		// Elementor saves the value with every element, so a table built here keeps its look
-		// when Vendix draws it.
+		$this->add_control(
+			'monthly_label',
+			array(
+				'label'   => __( 'Monthly Label', 'arn-smart-site-utilities-for-elementor' ),
+				'type'    => \Elementor\Controls_Manager::TEXT,
+				'default' => __( 'Monthly', 'arn-smart-site-utilities-for-elementor' ),
+			)
+		);
+		$this->add_control(
+			'yearly_label',
+			array(
+				'label'   => __( 'Yearly Label', 'arn-smart-site-utilities-for-elementor' ),
+				'type'    => \Elementor\Controls_Manager::TEXT,
+				'default' => __( 'Yearly', 'arn-smart-site-utilities-for-elementor' ),
+			)
+		);
+		// On for a new table, as in ARN Smart Vendix. A table built before 4.0.0 saved the
+		// switch as off (a hidden setting kept with every element) and keeps it off.
 		$this->add_control(
 			'toggle',
 			array(
-				'type'         => \Elementor\Controls_Manager::HIDDEN,
-				'default'      => '',
-				'save_default' => true,
+				'label'        => __( 'Monthly / Yearly Toggle', 'arn-smart-site-utilities-for-elementor' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
 			)
 		);
 		$this->add_control(
@@ -1086,7 +1156,19 @@ final class ARNSMESU_Elementor_Pricing_Table extends ARNSMESU_Elementor_Corporat
 		$this->render_intro( $s );
 		// A design of ARN Smart Vendix that this edition does not have falls back to Clean Split.
 		$layout = $this->safe_layout( $s['layout'], self::LAYOUTS, 'clean-split' );
-		echo '<div class="arnsmesu-pricing arnsmesu-pricing--' . esc_attr( $layout ) . '">';
+		echo '<div class="arnsmesu-pricing arnsmesu-pricing--' . esc_attr( $layout ) . '" data-arnsmesu-pricing>';
+		if ( 'yes' === $s['toggle'] ) {
+			echo '<div class="arnsmesu-pricing__toggle" role="group" aria-label="'
+				. esc_attr__( 'Billing period', 'arn-smart-site-utilities-for-elementor' )
+				. '">';
+			echo '<button class="is-active" type="button" data-period="monthly" aria-pressed="true">'
+				. esc_html( $s['monthly_label'] )
+				. '</button>';
+			echo '<button type="button" data-period="yearly" aria-pressed="false">'
+				. esc_html( $s['yearly_label'] )
+				. '</button>';
+			echo '</div>';
+		}
 		echo '<div class="arnsmesu-pricing__grid">';
 		foreach ( $s['plans'] as $p ) {
 			$featured = 'yes' === ( isset( $p['featured'] ) ? $p['featured'] : '' );
@@ -1097,7 +1179,9 @@ final class ARNSMESU_Elementor_Pricing_Table extends ARNSMESU_Elementor_Corporat
 			if ( ! empty( $p['image']['url'] ) ) {
 				echo '<img class="arnsmesu-price__image" src="'
 					. esc_url( $p['image']['url'] )
-					. '" alt="" loading="lazy" decoding="async">';
+					. '"'
+					. ARNSMESU_Image_Loading::size_attributes( $p['image'], 'full', 'lazy' )
+					. ' alt="" loading="lazy" decoding="async">';
 			} elseif ( ! empty( $p['icon']['value'] ) ) {
 				echo '<div class="arnsmesu-price__icon">';
 				\Elementor\Icons_Manager::render_icon( $p['icon'], array( 'aria-hidden' => 'true' ) );
@@ -1118,9 +1202,16 @@ final class ARNSMESU_Elementor_Pricing_Table extends ARNSMESU_Elementor_Corporat
 				echo '<p>' . esc_html( $p['description'] ) . '</p>';
 			}
 			$monthly = isset( $p['monthly'] ) ? $p['monthly'] : '';
+			$yearly  = isset( $p['yearly'] ) ? $p['yearly'] : '';
 			echo '<div class="arnsmesu-price__amount">';
 			echo '<span>' . esc_html( $s['currency'] ) . '</span>';
-			echo '<strong>' . esc_html( $monthly ) . '</strong>';
+			echo '<strong data-monthly="'
+				. esc_attr( $monthly )
+				. '" data-yearly="'
+				. esc_attr( $yearly )
+				. '">'
+				. esc_html( $monthly )
+				. '</strong>';
 			echo '<small>'
 				. esc_html( ! empty( $p['period'] ) ? $p['period'] : __(
 					'/ month',
@@ -1129,7 +1220,7 @@ final class ARNSMESU_Elementor_Pricing_Table extends ARNSMESU_Elementor_Corporat
 				. '</small>';
 			echo '</div>';
 			echo '<ul>';
-			foreach ( preg_split( '/\R/', isset( $p['features'] ) ? $p['features'] : '' ) as $feature ) {
+			foreach ( preg_split( '/\r\n|\r|\n/', isset( $p['features'] ) ? $p['features'] : '' ) as $feature ) {
 				if ( trim( $feature ) ) {
 					echo '<li>' . esc_html( trim( $feature ) ) . '</li>';
 				}
@@ -2156,7 +2247,9 @@ final class ARNSMESU_Elementor_Process_Timeline extends ARNSMESU_Elementor_Corpo
 			if ( ! empty( $step['image']['url'] ) ) {
 				echo '<img class="arnsmesu-process__image" src="'
 					. esc_url( $step['image']['url'] )
-					. '" alt="" loading="lazy" decoding="async">';
+					. '"'
+					. ARNSMESU_Image_Loading::size_attributes( $step['image'], 'full', 'lazy' )
+					. ' alt="" loading="lazy" decoding="async">';
 			}
 			if ( ! empty( $step['title'] ) ) {
 				$step_tag = $this->item_title_tag( $s, 'step_title_tag' );

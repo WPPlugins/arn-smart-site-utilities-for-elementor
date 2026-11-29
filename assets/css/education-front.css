@@ -1,0 +1,343 @@
+/*
+ * ARN Smart Site Utilities education: the course box of a course page, the course catalogue with
+ * its filters, the instructor cards and an instructor page's details (ARNSMESU_Education_Front,
+ * _Catalog, _Instructors). Colours follow the theme where they can (currentColor, inherit);
+ * touch targets are at least 44px; right-to-left pages mirror with logical properties; one
+ * column from 390px up.
+ */
+
+.arnsmesu-ed-box,
+.arnsmesu-ed-profile {
+	margin: 2em 0;
+	padding: 1.25em;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 8px;
+}
+
+.arnsmesu-ed-box__title {
+	margin: 0 0 0.75em;
+	font-size: 1.4em;
+}
+
+.arnsmesu-ed-box__subtitle {
+	margin: 1.25em 0 0.5em;
+	font-size: 1.15em;
+}
+
+/* The trial lesson (ARNSMESU_Education_Trial): its item opens the booking form of the bookings module. */
+.arnsmesu-ed-booking__summary {
+	padding-block: 0.75em;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.arnsmesu-ed-details {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 14em), 1fr));
+	gap: 0.75em 1.5em;
+	margin: 0;
+}
+
+.arnsmesu-ed-details__row {
+	min-width: 0;
+}
+
+.arnsmesu-ed-details dt {
+	font-size: 0.85em;
+	font-weight: 600;
+	opacity: 0.75;
+}
+
+.arnsmesu-ed-details dd {
+	margin: 0.15em 0 0;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-ed-intakes {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-ed-intake {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.75em 1.5em;
+	padding: 1em 0;
+	border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.arnsmesu-ed-intake__text {
+	display: flex;
+	flex: 1 1 14em;
+	flex-direction: column;
+	gap: 0.2em;
+	min-width: 0;
+}
+
+.arnsmesu-ed-intake__name {
+	font-weight: 600;
+}
+
+.arnsmesu-ed-intake__dates,
+.arnsmesu-ed-intake__schedule {
+	font-size: 0.9em;
+	opacity: 0.8;
+	white-space: pre-line;
+}
+
+.arnsmesu-ed-intake__price {
+	font-weight: 600;
+}
+
+.arnsmesu-ed-status,
+.arnsmesu-ed-card__price {
+	font-weight: 600;
+}
+
+.arnsmesu-ed-status {
+	display: inline-block;
+	padding: 0.25em 0.75em;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	font-size: 0.85em;
+}
+
+.arnsmesu-ed-form {
+	flex: 1 1 18em;
+	min-width: 0;
+}
+
+.arnsmesu-ed-form fieldset {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.arnsmesu-ed-form legend {
+	margin-bottom: 0.5em;
+	font-weight: 600;
+}
+
+.arnsmesu-ed-form__row {
+	display: grid;
+	gap: 0.35em;
+	margin-bottom: 0.75em;
+}
+
+.arnsmesu-ed-form__row input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+}
+
+.arnsmesu-ed-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0.5em 1.25em;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.arnsmesu-ed-button:focus-visible,
+.arnsmesu-ed-filters select:focus-visible,
+.arnsmesu-ed-filters input:focus-visible,
+.arnsmesu-ed-form__row input:focus-visible,
+.arnsmesu-ed-card__title a:focus-visible,
+.arnsmesu-ed-person__name:focus-visible,
+.arnsmesu-ed-booking__summary:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.arnsmesu-ed-join {
+	margin: 0.5em 0 0;
+}
+
+.arnsmesu-ed-hp {
+	position: absolute;
+	inset-inline-start: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.arnsmesu-ed-notice {
+	margin: 0 0 1em;
+	padding: 0.75em 1em;
+	border-inline-start: 4px solid currentColor;
+	background: rgba(0, 0, 0, 0.04);
+}
+
+.arnsmesu-ed-notice.is-error {
+	border-color: #b32d2e;
+}
+
+.arnsmesu-ed-notice p {
+	margin: 0;
+}
+
+/* Catalogue */
+
+.arnsmesu-ed-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 0.75em 1em;
+	margin: 0 0 1.5em;
+}
+
+.arnsmesu-ed-filters__field {
+	display: grid;
+	flex: 1 1 10em;
+	gap: 0.35em;
+	min-width: 0;
+}
+
+.arnsmesu-ed-filters select,
+.arnsmesu-ed-filters input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+}
+
+.arnsmesu-ed-filters__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5em 1em;
+}
+
+.arnsmesu-ed-filters__reset {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+
+.arnsmesu-ed-cards,
+.arnsmesu-ed-people {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 16em), 1fr));
+	gap: 1.25em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-ed-card {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	overflow: hidden;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 8px;
+}
+
+.arnsmesu-ed-card__image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+}
+
+.arnsmesu-ed-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.5em;
+	padding: 1em;
+}
+
+.arnsmesu-ed-card__title {
+	margin: 0;
+	font-size: 1.15em;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-ed-card__facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 0.75em;
+	margin: 0;
+	padding: 0;
+	font-size: 0.9em;
+	list-style: none;
+	opacity: 0.8;
+}
+
+.arnsmesu-ed-card__next {
+	margin: 0;
+	font-size: 0.9em;
+}
+
+.arnsmesu-ed-card__price {
+	margin: auto 0 0;
+}
+
+.arnsmesu-ed-empty {
+	margin: 1em 0;
+}
+
+.arnsmesu-ed-pages {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5em 1em;
+	margin: 1.5em 0 0;
+}
+
+.arnsmesu-ed-pages a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+
+/* Instructors */
+
+.arnsmesu-ed-person {
+	display: flex;
+	align-items: flex-start;
+	gap: 1em;
+	min-width: 0;
+}
+
+.arnsmesu-ed-person__photo img {
+	display: block;
+	width: 5em;
+	height: 5em;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.arnsmesu-ed-person__text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2em;
+	min-width: 0;
+}
+
+.arnsmesu-ed-person__name {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-ed-person__job,
+.arnsmesu-ed-person__expertise {
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+.arnsmesu-ed-profile__courses {
+	margin: 0;
+	padding-inline-start: 1.25em;
+}
+
+.arnsmesu-ed-profile__courses li {
+	margin: 0.35em 0;
+}

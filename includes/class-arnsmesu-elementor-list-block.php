@@ -895,7 +895,7 @@ final class ARNSMESU_Elementor_List_Block extends ARNSMESU_Elementor_Widget_Base
 			if ( $image_id ) {
 				echo wp_get_attachment_image( $image_id, 'thumbnail', false, array( 'class' => 'arnsmesu-list-block__marker-image', 'alt' => '' ) );
 			} else {
-				echo '<img class="arnsmesu-list-block__marker-image" src="' . esc_url( $image['url'] ) . '" alt="" loading="lazy">';
+				echo '<img class="arnsmesu-list-block__marker-image" src="' . esc_url( $image['url'] ) . '"' . ARNSMESU_Image_Loading::size_attributes( $image, 'full', 'lazy' ) . ' alt="" loading="lazy">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Whole numbers.
 			}
 		} else {
 			$icon = ! empty( $item['icon']['value'] ) ? $item['icon'] : $settings['default_icon'];

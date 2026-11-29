@@ -43,7 +43,7 @@ final class ARNSMESU_Elementor_Site_Logo extends ARNSMESU_Elementor_Widget_Base 
 		if ( '' === $alt ) { $alt = get_bloginfo( 'name' ); }
 		echo '<div class="arnsmesu-site-logo">';
 		if ( 'yes' === ( $s['link_home'] ?? '' ) ) { echo '<a href="' . esc_url( home_url( '/' ) ) . '" rel="home">'; }
-		if ( $url ) { echo '<img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '">'; } else { echo '<span class="arnsmesu-site-logo__text">' . esc_html( get_bloginfo( 'name' ) ) . '</span>'; }
+		if ( $url ) { echo '<img src="' . esc_url( $url ) . '"' . ARNSMESU_Image_Loading::size_attributes( array( 'id' => $id, 'url' => $url ), 'full', 'logo' ) . ' alt="' . esc_attr( $alt ) . '">'; } else { echo '<span class="arnsmesu-site-logo__text">' . esc_html( get_bloginfo( 'name' ) ) . '</span>'; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Whole numbers and fixed words.
 		if ( 'yes' === ( $s['link_home'] ?? '' ) ) { echo '</a>'; }
 		echo '</div>';
 	}
@@ -697,14 +697,15 @@ final class ARNSMESU_Elementor_Header_Tools extends ARNSMESU_Elementor_Widget_Ba
 		// Without WooCommerce there is no cart page: the icon would lead to a 404.
 		if ( function_exists( 'wc_get_cart_url' ) ) {
 			$items['cart'] = array( wc_get_cart_url(), __( 'Cart', 'arn-smart-site-utilities-for-elementor' ) );
-			// WooCommerce's cart fragments script keeps the count up to date (ARNSMESU_HF_Front::cart_fragment());
-			// WooCommerce loads it only with its own mini cart.
+			// The cart count script of the header cart keeps the count up to date from the Store API, also on a
+			// page from a page cache (ARNSMESU_HF_Front::enqueue_cart_count()); WooCommerce's own add to cart
+			// buttons and mini cart send the count with their cart fragments (ARNSMESU_HF_Front::cart_fragment()).
 			if ( 'yes' === ( $s['show_cart'] ?? '' ) ) {
-				wp_enqueue_script( 'wc-cart-fragments' );
+				ARNSMESU_HF_Front::enqueue_cart_count();
 			}
 		}
 		echo '<nav class="arnsmesu-header-tools" aria-label="' . esc_attr__( 'Header actions', 'arn-smart-site-utilities-for-elementor' ) . '">';
-		foreach ( $items as $key => $item ) { if ( 'yes' !== ( $s[ 'show_' . $key ] ?? '' ) ) { continue; } echo '<a class="arnsmesu-header-tool arnsmesu-header-tool--' . esc_attr( $key ) . '" href="' . esc_url( $item[0] ) . '" aria-label="' . esc_attr( $item[1] ) . '">' . wp_kses( $this->icon( $key ), array( 'svg' => array( 'viewbox' => true, 'aria-hidden' => true ), 'circle' => array( 'cx' => true, 'cy' => true, 'r' => true ), 'path' => array( 'd' => true ) ) ); if ( 'cart' === $key && function_exists( 'WC' ) && WC()->cart ) { echo ARNSMESU_HF_Front::header_tools_count(); } echo '</a>'; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- header_tools_count() escapes its markup.
+		foreach ( $items as $key => $item ) { if ( 'yes' !== ( $s[ 'show_' . $key ] ?? '' ) ) { continue; } echo '<a class="arnsmesu-header-tool arnsmesu-header-tool--' . esc_attr( $key ) . '" href="' . esc_url( $item[0] ) . '" aria-label="' . esc_attr( $item[1] ) . '">' . wp_kses( $this->icon( $key ), array( 'svg' => array( 'viewbox' => true, 'aria-hidden' => true ), 'circle' => array( 'cx' => true, 'cy' => true, 'r' => true ), 'path' => array( 'd' => true ) ) ); if ( 'cart' === $key && function_exists( 'WC' ) ) { echo ARNSMESU_HF_Front::header_tools_count(); } echo '</a>'; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- header_tools_count() escapes its markup.
 		echo '</nav>';
 	}
 }

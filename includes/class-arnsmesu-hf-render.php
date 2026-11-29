@@ -300,16 +300,27 @@ final class ARNSMESU_HF_Render {
 	 */
 	public static function placeholders( $html ) {
 		$company = self::company( 'company' );
-		$pairs   = array(
-			'{company}' => esc_html( '' !== $company ? $company : get_bloginfo( 'name' ) ),
-			'{site}'    => esc_html( get_bloginfo( 'name' ) ),
+		$names   = array(
+			'{company}' => '' !== $company ? $company : get_bloginfo( 'name' ),
+			'{site}'    => get_bloginfo( 'name' ),
+		);
+		$html    = (string) $html;
+		foreach ( $names as $placeholder => $name ) {
+			// A name that ends with a full stop ("Example Ltd.") gets no second one from the end of a sentence ("© 2026 {company}.", VDX-P-231 #4).
+			if ( '.' === substr( $name, -1 ) ) {
+				$html = (string) preg_replace( '/' . preg_quote( $placeholder, '/' ) . '\.(?=\s|<|$)/', $placeholder, $html );
+			}
+		}
+		$pairs = array(
+			'{company}' => esc_html( $names['{company}'] ),
+			'{site}'    => esc_html( $names['{site}'] ),
 			'{year}'    => esc_html( wp_date( 'Y' ) ),
 		);
 		foreach ( array( 'phone', 'phone2', 'email', 'address' ) as $field ) {
 			$value                       = self::company( $field );
 			$pairs[ '{' . $field . '}' ] = '' !== $value ? self::company_html( $field, $value ) : self::company_missing();
 		}
-		return strtr( (string) $html, $pairs );
+		return strtr( $html, $pairs );
 	}
 
 	/* Icons -------------------------------------------------------------- */
@@ -352,22 +363,76 @@ final class ARNSMESU_HF_Render {
 		$name  = get_bloginfo( 'name' );
 		$image = '';
 		if ( 'site' === $s['source'] ) {
-			$attachment = (int) get_theme_mod( 'custom_logo' );
-			$image      = $attachment ? wp_get_attachment_image( $attachment, 'full', false, array( 'class' => 'arnsmesu-hf-logo__img', 'alt' => $name ) ) : '';
+			$image = self::logo_image( (int) get_theme_mod( 'custom_logo' ), $s, $name );
 		} elseif ( 'company' === $s['source'] ) {
 			$logo = class_exists( 'ARNSMESU_Global_Company_Information' ) ? ARNSMESU_Global_Company_Information::value( 'company_logo' ) : '';
 			if ( is_numeric( $logo ) ) {
-				$image = wp_get_attachment_image( (int) $logo, 'full', false, array( 'class' => 'arnsmesu-hf-logo__img', 'alt' => $name ) );
+				$image = self::logo_image( (int) $logo, $s, $name );
 			} elseif ( '' !== $logo ) {
-				$image = '<img class="arnsmesu-hf-logo__img" src="' . esc_url( $logo ) . '" alt="' . esc_attr( $name ) . '">';
+				// A logo given by its address is drawn from its Media Library file when it is one, with its size.
+				$image = self::logo_image( self::upload_attachment( $logo ), $s, $name );
+				if ( '' === $image ) {
+					$image = '<img class="arnsmesu-hf-logo__img" src="' . esc_url( $logo ) . '" alt="' . esc_attr( $name ) . '" decoding="async">';
+				}
 			}
 		} elseif ( 'custom' === $s['source'] && $s['image'] ) {
-			$image = wp_get_attachment_image( (int) $s['image'], 'full', false, array( 'class' => 'arnsmesu-hf-logo__img', 'alt' => $name ) );
+			$image = self::logo_image( (int) $s['image'], $s, $name );
 		}
 		self::rule( $id, '.arnsmesu-hf-logo__img', array( 'height' => $s['height'] . 'px' ) );
 		self::rule( $id, '.arnsmesu-hf-logo__text', array( 'color' => $s['color'], 'font-size' => max( 16, (int) round( $s['height'] / 2 ) ) . 'px' ) );
 		$inner = '' !== $image ? $image : '<span class="arnsmesu-hf-logo__text">' . esc_html( $name ) . '</span>';
 		return '<a class="arnsmesu-hf-logo" href="' . esc_url( home_url( '/' ) ) . '" rel="home">' . $inner . '</a>';
+	}
+
+	/**
+	 * The logo image of a Media Library file: its real width and height, "sizes"
+	 * for the height it is shown at, so the browser takes a fitting file of its
+	 * srcset instead of the full one, and no high fetch priority, which the main
+	 * image of the page keeps (fetchpriority="auto", VDX-P-230 proposal 2).
+	 *
+	 * @param int    $attachment_id Attachment ID.
+	 * @param array  $s             Element settings (height).
+	 * @param string $name          Site name (alt text).
+	 * @return string
+	 */
+	private static function logo_image( $attachment_id, array $s, $name ) {
+		if ( ! $attachment_id ) {
+			return '';
+		}
+		$attrs = array(
+			'class'         => 'arnsmesu-hf-logo__img',
+			'alt'           => $name,
+			'fetchpriority' => 'auto',
+			'decoding'      => 'async',
+		);
+		$meta  = wp_get_attachment_metadata( $attachment_id );
+		if ( is_array( $meta ) && ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ) {
+			$attrs['sizes'] = (int) ceil( (int) $s['height'] * (int) $meta['width'] / (int) $meta['height'] ) . 'px';
+		}
+		return wp_get_attachment_image( $attachment_id, 'full', false, $attrs );
+	}
+
+	/**
+	 * The Media Library file of an address under this site's uploads, 0 for
+	 * another address. Kept in the object cache for an hour (a persistent object
+	 * cache spares the query on later page views); no remote request.
+	 *
+	 * @param string $url Image address.
+	 * @return int
+	 */
+	private static function upload_attachment( $url ) {
+		$uploads = wp_get_upload_dir();
+		$base    = preg_replace( '#^https?:#i', '', (string) $uploads['baseurl'] ) . '/';
+		if ( 0 !== strpos( (string) preg_replace( '#^https?:#i', '', $url ), $base ) ) {
+			return 0;
+		}
+		$key = 'logo_' . md5( $url );
+		$id  = wp_cache_get( $key, 'arnsmesu_hf' );
+		if ( false === $id ) {
+			$id = (int) attachment_url_to_postid( $url );
+			wp_cache_set( $key, $id, 'arnsmesu_hf', HOUR_IN_SECONDS );
+		}
+		return (int) $id;
 	}
 
 	/** The menu chosen in the element, or the first menu given to a theme location. */
@@ -813,12 +878,11 @@ final class ARNSMESU_HF_Render {
 		}
 		$count = ( ! empty( $s['count'] ) && function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
 		$badge = ! empty( $s['count'] ) ? '<span class="arnsmesu-hf-badge arnsmesu-hf-cart-count"' . ( $count ? '' : ' hidden' ) . '>' . $count . '</span>' : '';
-		// WooCommerce's cart fragments script brings the count up to date (ARNSMESU_HF_Front::cart_fragment()),
-		// also on a page served from a page cache. WooCommerce loads it only with its own mini cart, so the
-		// count asks for it, as WooCommerce's cart widget does: a block theme draws the header before
-		// WooCommerce registers the script, and WordPress then queues it once it is registered.
+		// The cart count script brings the count up to date, also on a page served from a page cache, without
+		// WooCommerce's cart fragments script, jQuery and the mini cart styles (4.0.0). Where WooCommerce sends
+		// its fragments the count follows them too (ARNSMESU_HF_Front::cart_fragment()).
 		if ( '' !== $badge && '' === self::$scope ) {
-			wp_enqueue_script( 'wc-cart-fragments' );
+			ARNSMESU_HF_Front::enqueue_cart_count();
 		}
 		return self::icon_link( wc_get_cart_url(), $s['icon'], __( 'Cart', 'arn-smart-site-utilities-for-elementor' ), $s['style'], $badge );
 	}

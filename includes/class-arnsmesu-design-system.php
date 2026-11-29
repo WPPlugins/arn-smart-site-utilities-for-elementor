@@ -103,7 +103,7 @@ final class ARNSMESU_Design_System {
 		$output   = array(
 			'design_system_enabled' => empty( $input['design_system_enabled'] ) ? 0 : 1,
 			'design_apply_scope'    => isset( $input['design_apply_scope'] ) && in_array( $input['design_apply_scope'], array( 'vendix', 'site' ), true ) ? $input['design_apply_scope'] : 'vendix',
-			'design_font_fallback'  => isset( $input['design_font_fallback'] ) && is_string( $input['design_font_fallback'] ) ? sanitize_text_field( $input['design_font_fallback'] ) : $defaults['design_font_fallback'],
+			'design_font_fallback'  => isset( $input['design_font_fallback'] ) ? sanitize_text_field( self::single_value( $input['design_font_fallback'] ) ) : $defaults['design_font_fallback'],
 			'design_body_weight'    => self::weight( $input['design_body_weight'] ?? $defaults['design_body_weight'] ),
 			'design_heading_weight' => self::weight( $input['design_heading_weight'] ?? $defaults['design_heading_weight'] ),
 		);
@@ -160,9 +160,10 @@ final class ARNSMESU_Design_System {
 
 	/**
 	 * The output of a Design System that is on: the tokens on the front end and in
-	 * the Elementor editor, the mark class of this plugin's widgets and the site
-	 * class of the body. Nothing while ARN Smart Vendix has taken the Design System
-	 * over, since it prints the same tokens from its own settings.
+	 * the Elementor editor, the mark class of this plugin's widgets, the site class
+	 * of the body and the preload of the body font. Nothing while ARN Smart Vendix
+	 * has taken the Design System over, since it prints the same tokens from its own
+	 * settings.
 	 *
 	 * @return void
 	 */
@@ -171,6 +172,7 @@ final class ARNSMESU_Design_System {
 			return;
 		}
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_frontend_tokens' ), 2 );
+		add_filter( 'wp_preload_resources', array( __CLASS__, 'preload_font' ) );
 		add_action( 'elementor/editor/after_enqueue_styles', array( __CLASS__, 'enqueue_editor_tokens' ) );
 		add_action( 'elementor/frontend/widget/before_render', array( __CLASS__, 'mark_widget' ) );
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
@@ -211,6 +213,37 @@ final class ARNSMESU_Design_System {
 			$classes[] = 'arnsmesu-design-system-site';
 		}
 		return $classes;
+	}
+
+	/**
+	 * wp_preload_resources: the one font file the first text of a page needs, so
+	 * the browser asks for it with the page (VDX-P-230 proposal 3): the body font
+	 * of the Design System in the body weight, from the file downloaded to this
+	 * site (Latin; Arabic on a right-to-left page with its own font). Only while
+	 * the Design System applies to the whole site: there every page draws its text
+	 * with that font.
+	 *
+	 * @param array $resources Resources to preload.
+	 * @return array
+	 */
+	public static function preload_font( $resources ) {
+		$s = ARNSMESU_Admin::get_settings();
+		if ( empty( $s['design_system_enabled'] ) || 'site' !== $s['design_apply_scope'] ) {
+			return $resources;
+		}
+		$rtl    = is_rtl() && '' !== trim( (string) $s['design_font_rtl'] );
+		$family = trim( (string) ( $rtl ? $s['design_font_rtl'] : $s['design_font_ltr'] ) );
+		$url    = '' !== $family ? ARNSMESU_Google_Fonts::face_url( $family, (string) $s['design_body_weight'], $rtl ? 'arabic' : 'latin' ) : '';
+		if ( '' !== $url ) {
+			$resources   = is_array( $resources ) ? $resources : array();
+			$resources[] = array(
+				'href'        => $url,
+				'as'          => 'font',
+				'type'        => 'font/woff2',
+				'crossorigin' => 'anonymous',
+			);
+		}
+		return $resources;
 	}
 
 	public static function enqueue_frontend_tokens() {

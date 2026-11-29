@@ -6,6 +6,8 @@
  * dashboard and the setup address the Vendix theme asks for. The engine
  * (ARNSMESU_Setup_Wizard_Store, _Profiles, _Plugins, _Apply, _Pages) keeps the
  * choices and changes the site; its files load only for the wizard's requests.
+ * The site types come from the registry ARNSMESU_Setup_Wizard_Types (VDX-F-072 a),
+ * which the plugin loads on every request for the theme's site variant.
  *
  * While ARN Smart Vendix (Vendix Pro) is active, its own setup takes over: this
  * screen only points to it, and nothing here redirects, reminds or answers the
@@ -36,8 +38,18 @@ final class ARNSMESU_Setup_Wizard {
 	/** Name of the posted step fields; inside it the keys of the stored state. */
 	const FIELD = 'arnsmesu_setup';
 
+	/** Name of the parts ticked in the undo window (ARNSMESU_Setup_Wizard_Apply::PARTS); the form without it undoes every part. */
+	const UNDO_FIELD = 'arnsmesu_setup_undo';
+
 	/** Transient (per user, with the user ID) holding the message of a failed request for the next screen. */
 	const ERROR_TRANSIENT = 'arnsmesu_setup_error_';
+
+	/**
+	 * Error codes of an Apply step that stopped for its time budget, not for a choice: the
+	 * same step goes on where it stopped, so the script runs it again by itself (the sample
+	 * records of a demo, ARNSMESU_Setup_Demo_Content).
+	 */
+	const RETRY_CODES = array( 'arnsmesu_setup_demo_more' );
 
 	/** @var string Hook suffix of the wizard screen. */
 	private static $hook = '';
@@ -71,10 +83,10 @@ final class ARNSMESU_Setup_Wizard {
 	/**
 	 * Load the engine classes the wizard uses.
 	 *
-	 * @param string[] $parts store, profiles, plugins, apply, pages.
+	 * @param string[] $parts types, store, profiles, plugins, apply, pages.
 	 * @return void
 	 */
-	private static function engine( array $parts = array( 'store', 'profiles', 'plugins' ) ) {
+	private static function engine( array $parts = array( 'types', 'store', 'profiles', 'plugins' ) ) {
 		foreach ( $parts as $part ) {
 			if ( ! class_exists( 'ARNSMESU_Setup_Wizard_' . ucfirst( $part ), false ) ) {
 				require_once ARNSMESU_PATH . 'includes/class-arnsmesu-setup-wizard-' . $part . '.php';
@@ -157,10 +169,14 @@ final class ARNSMESU_Setup_Wizard {
 					'stepDone'    => __( 'Done', 'arn-smart-site-utilities-for-elementor' ),
 					'stepFailed'  => __( 'Failed', 'arn-smart-site-utilities-for-elementor' ),
 					'stopped'     => __( 'The setup stopped here.', 'arn-smart-site-utilities-for-elementor' ),
+					/* translators: 1: number of this try, 2: number of tries. */
+					'retrying'    => __( 'Trying again (%1$d of %2$d)…', 'arn-smart-site-utilities-for-elementor' ),
 					'replaceUndo' => __( 'Applying again replaces the undo point of the previous setup. Apply anyway?', 'arn-smart-site-utilities-for-elementor' ),
 					'leave'       => __( 'The setup is still being applied. Leave this page?', 'arn-smart-site-utilities-for-elementor' ),
 					'logoTitle'   => __( 'Choose your logo', 'arn-smart-site-utilities-for-elementor' ),
 					'logoUse'     => __( 'Use this logo', 'arn-smart-site-utilities-for-elementor' ),
+					'iconTitle'   => __( 'Choose your site icon', 'arn-smart-site-utilities-for-elementor' ),
+					'iconUse'     => __( 'Use this icon', 'arn-smart-site-utilities-for-elementor' ),
 				),
 			)
 		);
@@ -194,7 +210,7 @@ final class ARNSMESU_Setup_Wizard {
 		if ( self::pro_active() ) {
 			return $complete;
 		}
-		self::engine( array( 'store', 'profiles' ) );
+		self::engine( array( 'types', 'store', 'profiles' ) );
 		return ! empty( ARNSMESU_Setup_Wizard_Store::state()['completed'] ) || (bool) $complete;
 	}
 
@@ -366,7 +382,15 @@ final class ARNSMESU_Setup_Wizard {
 				}
 				return array( 'error', $text );
 			case 'undone':
-				return array( 'ok', __( 'The setup was undone. Your previous settings are back.', 'arn-smart-site-utilities-for-elementor' ) );
+				$text = __( 'The setup was undone. Your previous settings are back.', 'arn-smart-site-utilities-for-elementor' );
+				// The detail names what stayed because you changed it after the setup.
+				return array( 'ok', '' !== $detail ? $text . ' ' . $detail : $text );
+			case 'undone_settings':
+				$text = __( 'The settings and design of the setup were undone. The content it made stays; Undo setup can still remove it.', 'arn-smart-site-utilities-for-elementor' );
+				return array( 'ok', '' !== $detail ? $text . ' ' . $detail : $text );
+			case 'undone_content':
+				$text = __( 'The content the setup made was removed. Its settings and design stay; Undo setup can still put your previous ones back.', 'arn-smart-site-utilities-for-elementor' );
+				return array( 'ok', '' !== $detail ? $text . ' ' . $detail : $text );
 			case 'undo_failed':
 				if ( '' === $detail ) {
 					return array( 'error', __( 'The setup could not be undone.', 'arn-smart-site-utilities-for-elementor' ) );
@@ -423,13 +447,15 @@ final class ARNSMESU_Setup_Wizard {
 	 * @return array
 	 */
 	private static function step_data( $step, array $state, array $numbers ) {
-		$types = ARNSMESU_Setup_Wizard_Profiles::types();
-		$type  = (string) $state['type'];
-		$level = (string) $state['level'];
-		$data  = array(
-			'type'        => $type,
-			'type_label'  => isset( $types[ $type ]['label'] ) ? $types[ $type ]['label'] : '',
-			'level_label' => isset( $types[ $type ]['levels'][ $level ]['label'] ) ? $types[ $type ]['levels'][ $level ]['label'] : '',
+		$types   = ARNSMESU_Setup_Wizard_Profiles::types();
+		$type    = (string) $state['type'];
+		$variant = (string) $state['variant'];
+		$level   = (string) $state['level'];
+		$data    = array(
+			'type'          => $type,
+			'type_label'    => isset( $types[ $type ]['label'] ) ? $types[ $type ]['label'] : '',
+			'variant_label' => isset( $types[ $type ]['variants'][ $variant ]['label'] ) ? $types[ $type ]['variants'][ $variant ]['label'] : '',
+			'level_label'   => isset( $types[ $type ]['levels'][ $level ]['label'] ) ? $types[ $type ]['levels'][ $level ]['label'] : '',
 		);
 		switch ( $step ) {
 			case 'type':
@@ -439,10 +465,16 @@ final class ARNSMESU_Setup_Wizard {
 				$chosen           = '' !== $type ? $type : ARNSMESU_Setup_Wizard_Profiles::suggested_type();
 				$levels           = ARNSMESU_Setup_Wizard_Profiles::free_levels( $chosen );
 				$data['selected'] = $chosen . ':' . ( '' !== $level ? $level : (string) reset( $levels ) );
+				// The saved sub-option of the saved type; every other type starts with its own choice ('').
+				$data['variant'] = $variant;
+				// The picture in the demo's colours, "View demo" and what each level and sub-option brings (10-06).
+				$data['cards'] = self::type_cards( $types );
 				break;
 			case 'plugins':
-				$data['plugins'] = self::plugin_rows( $type );
-				$data['ready']   = self::plugins_ready( $type );
+				$definition            = ARNSMESU_Setup_Wizard_Types::get( $type );
+				$data['plugins_title'] = $definition && '' !== $definition['plugins_title'] ? $definition['plugins_title'] : __( 'Plugins for your site', 'arn-smart-site-utilities-for-elementor' );
+				$data['plugins']       = self::plugin_rows( $type, $variant );
+				$data['ready']         = self::plugins_ready( $type, $variant );
 				break;
 			case 'features':
 				$data['groups']     = self::feature_groups( $state );
@@ -450,23 +482,30 @@ final class ARNSMESU_Setup_Wizard {
 				$data['store_mode'] = (string) $state['store_mode'];
 				break;
 			case 'look':
-				$data['look']    = ARNSMESU_Setup_Wizard_Profiles::look();
+				$data['look']    = ARNSMESU_Setup_Wizard_Profiles::look( $type, $variant );
 				$data['choice']  = self::look_choice( $state );
 				$data['layouts'] = ARNSMESU_Setup_Wizard_Profiles::site_wide_layouts();
 				$data['vendix']  = 'vendix' === get_template();
 				break;
 			case 'company':
 				$data['values'] = self::company_values( $state );
+				// The site still has WordPress's default tagline: the empty tagline field removes it.
+				$data['default_tagline'] = ARNSMESU_Setup_Wizard_Profiles::is_default_tagline( (string) get_option( 'blogdescription' ) );
 				break;
 			case 'apply':
 				self::engine( array( 'apply' ) );
 				$data['steps']    = ARNSMESU_Setup_Wizard_Apply::steps( $state );
 				$data['summary']  = self::apply_summary( $state, $data['steps'] );
 				$data['company']  = self::company_values( $state );
-				$data['pages']    = ARNSMESU_Setup_Wizard_Profiles::sample_pages( $type );
+				$data['pages']    = ARNSMESU_Setup_Wizard_Profiles::sample_pages( $type, $level, $variant );
 				$data['replaces'] = self::replaces_undo_point();
 				// The company card says when Apply empties the administrator's address kept as the company e-mail.
 				$data['admin_email'] = ARNSMESU_Setup_Wizard_Apply::admin_email_kept( $state );
+				// And what it changes of the site title, tagline and site icon.
+				$data['identity'] = ARNSMESU_Setup_Wizard_Apply::identity_changes( $state );
+				// The parts of the demo content that can be left out, and what the server and plugins bring (PZ-TF-02).
+				$data['demo_parts'] = ARNSMESU_Setup_Wizard_Apply::demo_parts( $state );
+				$data['checks']     = ARNSMESU_Setup_Wizard_Plugins::system_check( $type, $variant );
 				break;
 			case 'done':
 				$data['results']   = self::done_rows( $numbers );
@@ -480,17 +519,117 @@ final class ARNSMESU_Setup_Wizard {
 	}
 
 	/**
-	 * Rows of the Plugins step: the plugins the chosen site type needs.
+	 * What the site type cards show besides their label (10-06): the own colours of the
+	 * type's demo for its picture (ARNSMESU_Setup_Wizard_Profiles::demo_look(); null shows
+	 * the icon alone), the address of its live demo for "View demo" ('' shows no link) and
+	 * what each level of Site Utilities brings with each sub-option ('' for the type's own
+	 * choice; a Vendix Pro level is not a choice here).
 	 *
-	 * @param string $type Site type.
+	 * @param array $types ARNSMESU_Setup_Wizard_Profiles::types().
+	 * @return array<string,array{look:array|null,demo_url:string,includes:array<string,array<string,string>>}>
+	 */
+	private static function type_cards( array $types ) {
+		$cards = array();
+		foreach ( $types as $type => $type_data ) {
+			/**
+			 * The address of a site type's live demo, for the "View demo" link of its card
+			 * (none by default: the card shows the link only with an address).
+			 *
+			 * @param string $url  Address ('').
+			 * @param string $type Site type.
+			 */
+			$url      = apply_filters( 'arnsmesu/setup/demo_url', '', (string) $type );
+			$includes = array();
+			foreach ( $type_data['levels'] as $level => $level_data ) {
+				if ( ! empty( $level_data['pro'] ) ) {
+					continue;
+				}
+				foreach ( array_merge( array( '' ), array_keys( $type_data['variants'] ) ) as $variant ) {
+					$includes[ $level ][ $variant ] = self::type_includes( (string) $type, (string) $variant, (string) $level );
+				}
+			}
+			$cards[ $type ] = array(
+				'look'     => ARNSMESU_Setup_Wizard_Profiles::demo_look( (string) $type ),
+				'demo_url' => is_string( $url ) ? esc_url_raw( $url, array( 'http', 'https' ) ) : '',
+				'includes' => $includes,
+			);
+		}
+
+		return $cards;
+	}
+
+	/**
+	 * What a level of a site type brings with a sub-option, for the summary under the cards:
+	 * the demo's pages, sample records and forms when it has a demo
+	 * (ARNSMESU_Setup_Wizard_Profiles::demo_contents()), otherwise the sample pages it can
+	 * add, then how many features it turns on.
+	 *
+	 * @param string $type    Site type.
+	 * @param string $variant Variant ('' for the type itself).
+	 * @param string $level   Level.
+	 * @return string '' when it brings nothing to name.
+	 */
+	private static function type_includes( $type, $variant, $level ) {
+		$parts = array();
+		$demo  = ARNSMESU_Setup_Wizard_Profiles::demo_contents( $type, $variant, $level );
+		if ( $demo ) {
+			if ( $demo['pages'] ) {
+				/* translators: 1: number of pages, 2: their titles, for example "Home, Rooms, Dining, …". */
+				$parts[] = sprintf( _n( '%1$d demo page (%2$s)', '%1$d demo pages (%2$s)', count( $demo['pages'] ), 'arn-smart-site-utilities-for-elementor' ), count( $demo['pages'] ), self::short_list( $demo['pages'] ) );
+			}
+			if ( $demo['records'] ) {
+				/* translators: %d: number of sample records and profiles. */
+				$parts[] = sprintf( _n( '%d sample record', '%d sample records', $demo['records'], 'arn-smart-site-utilities-for-elementor' ), $demo['records'] );
+			}
+			if ( $demo['forms'] ) {
+				/* translators: %d: number of forms. */
+				$parts[] = sprintf( _n( '%d form', '%d forms', $demo['forms'], 'arn-smart-site-utilities-for-elementor' ), $demo['forms'] );
+			}
+		} else {
+			$pages = ARNSMESU_Setup_Wizard_Profiles::sample_pages( $type, $level, $variant );
+			if ( $pages ) {
+				/* translators: %s: page titles, for example "Home, About, Contact". */
+				$parts[] = sprintf( __( 'sample pages if you want them (%s)', 'arn-smart-site-utilities-for-elementor' ), self::short_list( $pages ) );
+			}
+		}
+		$on = 0;
+		foreach ( ARNSMESU_Setup_Wizard_Profiles::features( $type, $level, $variant ) as $feature ) {
+			$on += $feature['on'] ? 1 : 0;
+		}
+		if ( $on ) {
+			/* translators: %d: number of features. */
+			$parts[] = sprintf( _n( '%d feature turned on', '%d features turned on', $on, 'arn-smart-site-utilities-for-elementor' ), $on );
+		}
+
+		/* translators: %s: what the level brings, for example "6 demo pages (Home, Rooms, …), 24 sample records and 9 features turned on". */
+		return $parts ? sprintf( __( 'Comes with %s.', 'arn-smart-site-utilities-for-elementor' ), wp_sprintf_l( '%l', $parts ) ) : '';
+	}
+
+	/**
+	 * The first titles of a list, then an ellipsis when there are more.
+	 *
+	 * @param string[] $titles Titles.
+	 * @return string
+	 */
+	private static function short_list( array $titles ) {
+		$shown = implode( ', ', array_slice( $titles, 0, 4 ) );
+
+		return count( $titles ) > 4 ? $shown . ', …' : $shown;
+	}
+
+	/**
+	 * Rows of the Plugins step: the plugins the chosen site type and variant need.
+	 *
+	 * @param string $type    Site type.
+	 * @param string $variant Variant.
 	 * @return array[]
 	 */
-	private static function plugin_rows( $type ) {
+	private static function plugin_rows( $type, $variant ) {
 		$descriptions = array(
 			'woocommerce' => __( 'Adds the shop, cart and checkout. Free, from WordPress.org.', 'arn-smart-site-utilities-for-elementor' ),
 		);
 		$rows         = array();
-		foreach ( (array) ARNSMESU_Setup_Wizard_Profiles::required_plugins( $type ) as $slug => $label ) {
+		foreach ( (array) ARNSMESU_Setup_Wizard_Profiles::required_plugins( $type, $variant ) as $slug => $label ) {
 			$status = ARNSMESU_Setup_Wizard_Plugins::status( $slug );
 			$rows[] = array(
 				'slug'   => (string) $slug,
@@ -505,13 +644,14 @@ final class ARNSMESU_Setup_Wizard {
 	}
 
 	/**
-	 * Whether every plugin the site type needs is active.
+	 * Whether every plugin the site type and variant need is active.
 	 *
-	 * @param string $type Site type.
+	 * @param string $type    Site type.
+	 * @param string $variant Variant.
 	 * @return bool
 	 */
-	private static function plugins_ready( $type ) {
-		foreach ( array_keys( (array) ARNSMESU_Setup_Wizard_Profiles::required_plugins( $type ) ) as $slug ) {
+	private static function plugins_ready( $type, $variant ) {
+		foreach ( array_keys( (array) ARNSMESU_Setup_Wizard_Profiles::required_plugins( $type, $variant ) ) as $slug ) {
 			if ( 'active' !== ARNSMESU_Setup_Wizard_Plugins::status( $slug ) ) {
 				return false;
 			}
@@ -532,7 +672,7 @@ final class ARNSMESU_Setup_Wizard {
 			'shop' => array(),
 			'site' => array(),
 		);
-		foreach ( ARNSMESU_Setup_Wizard_Profiles::features( (string) $state['type'], (string) $state['level'] ) as $id => $feature ) {
+		foreach ( ARNSMESU_Setup_Wizard_Profiles::features( (string) $state['type'], (string) $state['level'], (string) $state['variant'] ) as $id => $feature ) {
 			$missing = array();
 			foreach ( (array) $feature['requires'] as $slug ) {
 				if ( 'active' !== ARNSMESU_Setup_Wizard_Plugins::status( $slug ) ) {
@@ -553,8 +693,10 @@ final class ARNSMESU_Setup_Wizard {
 
 	/**
 	 * The chosen colors and fonts and the header and footer box as the state keeps
-	 * them; before the Look step is answered, the colors of a Design System that is
-	 * on already and the box as hf_default() starts it.
+	 * them; before the Look step is answered, the own colors and font pair of the
+	 * site type's demo (ARNSMESU_Setup_Wizard_Profiles::demo_look()), the colors of a
+	 * Design System that is on already over the demo's (the owner's own), and the box
+	 * as hf_default() starts it.
 	 *
 	 * @param array $state Stored state.
 	 * @return array
@@ -562,6 +704,13 @@ final class ARNSMESU_Setup_Wizard {
 	private static function look_choice( array $state ) {
 		$choice = (array) $state['look'];
 		if ( ! in_array( 'look', (array) $state['done'], true ) ) {
+			$demo = ARNSMESU_Setup_Wizard_Profiles::demo_look( (string) $state['type'], (string) $state['variant'] );
+			if ( $demo ) {
+				$choice['palette'] = 'demo';
+				if ( '' !== $demo['fonts'] ) {
+					$choice['fonts'] = $demo['fonts'];
+				}
+			}
 			$current = ARNSMESU_Setup_Wizard_Profiles::current_colors();
 			if ( $current ) {
 				$choice['palette'] = $current['id'];
@@ -575,7 +724,9 @@ final class ARNSMESU_Setup_Wizard {
 	/**
 	 * The company fields: the saved answer, otherwise Company Data. The e-mail
 	 * field never starts with the administrator's address (an older default of
-	 * the company e-mail): the administrator's address is not published.
+	 * the company e-mail): the administrator's address is not published. The site
+	 * title, tagline and site icon start as WordPress has them (not its default
+	 * tagline).
 	 *
 	 * @param array $state Stored state.
 	 * @return array<string,string>
@@ -586,7 +737,12 @@ final class ARNSMESU_Setup_Wizard {
 		}
 		self::engine( array( 'apply' ) );
 		$settings = ARNSMESU_Admin::get_settings();
-		$values   = array();
+		$tagline  = (string) get_option( 'blogdescription' );
+		$values   = array(
+			'site_title' => (string) get_option( 'blogname' ),
+			'tagline'    => ARNSMESU_Setup_Wizard_Profiles::is_default_tagline( $tagline ) ? '' : $tagline,
+			'site_icon'  => get_option( 'site_icon' ) ? (string) absint( get_option( 'site_icon' ) ) : '',
+		);
 		foreach ( ARNSMESU_Setup_Wizard_Apply::COMPANY_KEYS as $field => $setting ) {
 			$values[ $field ] = isset( $settings[ $setting ] ) ? trim( (string) $settings[ $setting ] ) : '';
 		}
@@ -606,7 +762,7 @@ final class ARNSMESU_Setup_Wizard {
 	 */
 	private static function apply_summary( array $state, array $steps ) {
 		$lines    = array();
-		$features = ARNSMESU_Setup_Wizard_Profiles::features( $state['type'], $state['level'] );
+		$features = ARNSMESU_Setup_Wizard_Profiles::features( $state['type'], $state['level'], $state['variant'] );
 		$modes    = ARNSMESU_Setup_Wizard_Profiles::store_modes();
 		$names    = array();
 		foreach ( ARNSMESU_Setup_Wizard_Store::features_on( $state ) as $id ) {
@@ -626,7 +782,7 @@ final class ARNSMESU_Setup_Wizard {
 			);
 		}
 		if ( isset( $steps['design'] ) ) {
-			$offer   = ARNSMESU_Setup_Wizard_Profiles::look();
+			$offer   = ARNSMESU_Setup_Wizard_Profiles::look( $state['type'], $state['variant'] );
 			$lines[] = sprintf(
 				/* translators: 1: color palette, 2: font pair. */
 				__( 'Design System: %1$s, %2$s', 'arn-smart-site-utilities-for-elementor' ),
@@ -644,7 +800,7 @@ final class ARNSMESU_Setup_Wizard {
 		}
 		if ( isset( $steps['theme'] ) ) {
 			/* translators: %s: site type, for example "Online Store". */
-			$lines[] = sprintf( __( 'Vendix theme site type: %s', 'arn-smart-site-utilities-for-elementor' ), ARNSMESU_Setup_Wizard_Profiles::types()[ $state['type'] ]['label'] );
+			$lines[] = sprintf( __( 'Vendix theme site type: %s', 'arn-smart-site-utilities-for-elementor' ), ARNSMESU_Setup_Wizard_Profiles::theme_type_label( $state['type'], $state['variant'] ) );
 		}
 
 		return $lines;
@@ -681,56 +837,130 @@ final class ARNSMESU_Setup_Wizard {
 	}
 
 	/**
-	 * The lines of the undo window: what comes back and what goes to the Trash.
+	 * What the undo window and the undo screen say: the intro, the parts Undo setup can still
+	 * undo (part => title and lines: what comes back, what goes to the Trash or is deleted,
+	 * what stays because the site owner changed it), whether the parts can be chosen (a
+	 * finished apply with both parts left; an apply that stopped half way goes back whole)
+	 * and the closing line.
 	 *
 	 * @param array $numbers undo_numbers().
-	 * @return string[]
+	 * @return array{intro:string,parts:array<string,array{title:string,lines:string[]}>,choose:bool,outro:string}|array Empty without a setup to undo.
 	 */
 	private static function undo_lines( array $numbers ) {
 		if ( ! $numbers ) {
 			return array();
 		}
-		$lines   = array();
 		$created = (int) $numbers['created'];
 		if ( $created ) {
-			$lines['intro'] = sprintf(
+			$intro = sprintf(
 				/* translators: 1: date, 2: time. */
 				__( 'This brings your site back to how it was before the setup on %1$s, %2$s.', 'arn-smart-site-utilities-for-elementor' ),
 				wp_date( get_option( 'date_format' ), $created ),
 				wp_date( get_option( 'time_format' ), $created )
 			);
 		} else {
-			$lines['intro'] = __( 'This brings your site back to how it was before the setup.', 'arn-smart-site-utilities-for-elementor' );
+			$intro = __( 'This brings your site back to how it was before the setup.', 'arn-smart-site-utilities-for-elementor' );
 		}
-		$lines[] = __( 'Site Utilities settings and company details are restored. Changes you made after the setup are lost.', 'arn-smart-site-utilities-for-elementor' );
-		// Only when the setup changed one of them.
-		if ( $numbers['theme'] || $numbers['front'] || $numbers['locations'] ) {
-			$lines[] = __( 'The theme site type, front page and menu locations are restored.', 'arn-smart-site-utilities-for-elementor' );
-		}
-		if ( $numbers['pages'] ) {
-			$lines[] = sprintf(
-				/* translators: %d: number of pages. */
-				_n( '%d page made by the setup goes to the Trash.', '%d pages made by the setup go to the Trash.', $numbers['pages'], 'arn-smart-site-utilities-for-elementor' ),
-				$numbers['pages']
-			);
-		}
-		if ( $numbers['menus'] ) {
-			$lines[] = sprintf(
-				/* translators: %d: number of menus. */
-				_n( '%d menu made by the setup is deleted.', '%d menus made by the setup are deleted.', $numbers['menus'], 'arn-smart-site-utilities-for-elementor' ),
-				$numbers['menus']
-			);
-		}
-		if ( $numbers['hf'] ) {
-			$lines[] = sprintf(
-				/* translators: %d: number of header and footer layouts. */
-				_n( '%d header & footer layout made by the setup goes to the Trash.', '%d header & footer layouts made by the setup go to the Trash.', $numbers['hf'], 'arn-smart-site-utilities-for-elementor' ),
-				$numbers['hf']
-			);
-		}
-		$lines[] = __( 'Plugins stay installed. Your posts, products and orders are not touched.', 'arn-smart-site-utilities-for-elementor' );
+		$choose = ! empty( $numbers['finished'] ) && count( $numbers['left'] ) > 1;
 
-		return $lines;
+		$settings = array( __( 'Site Utilities settings and company details are restored. Changes you made after the setup are lost.', 'arn-smart-site-utilities-for-elementor' ) );
+		if ( ! empty( $numbers['identity'] ) ) {
+			$settings[] = __( 'The site title, tagline and site icon are restored.', 'arn-smart-site-utilities-for-elementor' );
+		}
+		// Only when the setup changed it.
+		if ( $numbers['theme'] ) {
+			$settings[] = __( 'The theme site type is restored.', 'arn-smart-site-utilities-for-elementor' );
+		}
+		if ( $choose ) {
+			$settings[] = __( 'When the content stays, a feature it needs may be off until you turn it on again.', 'arn-smart-site-utilities-for-elementor' );
+		}
+
+		$content = array();
+		// Only when the setup changed one of them.
+		if ( $numbers['front'] || $numbers['locations'] ) {
+			$content[] = __( 'The front page and menu locations are restored.', 'arn-smart-site-utilities-for-elementor' );
+		}
+		// What the setup made, by kind (pages, header & footer layouts, images, …) and what Undo does with it;
+		// what the site owner changed since stays and is counted on its own, and so do the made posts Undo would
+		// delete for good but keeps (sales, donations, enrollments since).
+		$kinds  = ARNSMESU_Setup_Wizard_Apply::backup_kinds();
+		$edited = (int) $numbers['edited_menus'];
+		$menus  = (int) $numbers['menus'] - (int) $numbers['edited_menus'];
+		$kept   = 0;
+		foreach ( $numbers['kinds'] as $kind => $count ) {
+			$changed = isset( $numbers['edited'][ $kind ] ) ? (int) $numbers['edited'][ $kind ] : 0;
+			$records = isset( $numbers['kept'][ $kind ] ) ? (int) $numbers['kept'][ $kind ] : 0;
+			$edited += $changed;
+			$kept   += $records;
+			if ( $count - $changed - $records > 0 ) {
+				$content[] = self::undo_kind_line( $kinds, $kind, $count - $changed - $records );
+			}
+			// The menu lists the pages: its line comes right after theirs.
+			if ( 'pages' === $kind && $menus > 0 ) {
+				$content[] = sprintf(
+					/* translators: %d: number of menus. */
+					_n( '%d menu made by the setup is deleted.', '%d menus made by the setup are deleted.', $menus, 'arn-smart-site-utilities-for-elementor' ),
+					$menus
+				);
+			}
+		}
+		if ( $edited ) {
+			$content[] = sprintf(
+				/* translators: %d: number of pages, records, layouts, images and menus. */
+				_n( '%d item you changed after the setup stays, with the images it uses.', '%d items you changed after the setup stay, with the images they use.', $edited, 'arn-smart-site-utilities-for-elementor' ),
+				$edited
+			);
+		}
+		if ( $kept ) {
+			$content[] = sprintf(
+				/* translators: %d: number of sample items kept. */
+				_n( '%d sample item stays because it has sales, donations or enrollments.', '%d sample items stay because they have sales, donations or enrollments.', $kept, 'arn-smart-site-utilities-for-elementor' ),
+				$kept
+			);
+		}
+		if ( ! $content ) {
+			$content[] = __( 'The setup made no pages, layouts or menus to remove.', 'arn-smart-site-utilities-for-elementor' );
+		}
+
+		$parts = array(
+			'settings' => array(
+				'title' => __( 'Settings and design', 'arn-smart-site-utilities-for-elementor' ),
+				'lines' => $settings,
+			),
+			'content'  => array(
+				'title' => __( 'Content the setup made', 'arn-smart-site-utilities-for-elementor' ),
+				'lines' => $content,
+			),
+		);
+
+		return array(
+			'intro'  => $intro,
+			'parts'  => array_intersect_key( $parts, array_flip( $numbers['left'] ) ),
+			'choose' => $choose,
+			'outro'  => __( 'Plugins stay installed. Your posts, products and orders are not touched.', 'arn-smart-site-utilities-for-elementor' ),
+		);
+	}
+
+	/**
+	 * The Undo line of one kind of made posts: the kind's own sentence, otherwise
+	 * a general one by its policy (Trash or deleted).
+	 *
+	 * @param array  $kinds ARNSMESU_Setup_Wizard_Apply::backup_kinds().
+	 * @param string $kind  Kind.
+	 * @param int    $count How many the setup made.
+	 * @return string
+	 */
+	private static function undo_kind_line( array $kinds, $kind, $count ) {
+		if ( ! empty( $kinds[ $kind ]['undo'] ) ) {
+			$sentence = $kinds[ $kind ]['undo'];
+		} elseif ( isset( $kinds[ $kind ] ) && 'delete' === $kinds[ $kind ]['policy'] ) {
+			/* translators: %d: number of items. */
+			$sentence = _n_noop( '%d item made by the setup is deleted.', '%d items made by the setup are deleted.', 'arn-smart-site-utilities-for-elementor' );
+		} else {
+			/* translators: %d: number of items. */
+			$sentence = _n_noop( '%d item made by the setup goes to the Trash.', '%d items made by the setup go to the Trash.', 'arn-smart-site-utilities-for-elementor' );
+		}
+		return sprintf( translate_nooped_plural( $sentence, $count, 'arn-smart-site-utilities-for-elementor' ), $count );
 	}
 
 	/**
@@ -740,9 +970,11 @@ final class ARNSMESU_Setup_Wizard {
 	 * @return array[] Each [label, status].
 	 */
 	private static function done_rows( array $numbers ) {
-		$rows = array(
-			array( __( 'Settings and features', 'arn-smart-site-utilities-for-elementor' ), __( '✓ Applied', 'arn-smart-site-utilities-for-elementor' ) ),
-		);
+		$rows = array();
+		// Undo setup may have put the settings back on their own (the content stays).
+		if ( ! isset( $numbers['left'] ) || in_array( 'settings', $numbers['left'], true ) ) {
+			$rows[] = array( __( 'Settings and features', 'arn-smart-site-utilities-for-elementor' ), __( '✓ Applied', 'arn-smart-site-utilities-for-elementor' ) );
+		}
 		if ( ! empty( $numbers['hf'] ) ) {
 			$rows[] = array( __( 'Header & footer', 'arn-smart-site-utilities-for-elementor' ), __( '✓ Applied', 'arn-smart-site-utilities-for-elementor' ) );
 		}
@@ -755,6 +987,18 @@ final class ARNSMESU_Setup_Wizard {
 				$label = sprintf( _n( '%d page', '%d pages', $numbers['pages'], 'arn-smart-site-utilities-for-elementor' ), $numbers['pages'] );
 			}
 			$rows[] = array( $label, __( '✓ Created', 'arn-smart-site-utilities-for-elementor' ) );
+		}
+		// The other kinds the setup made (images, …), each with its own row text.
+		$counts = isset( $numbers['kinds'] ) ? $numbers['kinds'] : array();
+		$kinds  = $counts ? ARNSMESU_Setup_Wizard_Apply::backup_kinds() : array();
+		foreach ( $counts as $kind => $count ) {
+			if ( ! $count || in_array( $kind, array( 'pages', 'hf' ), true ) || empty( $kinds[ $kind ]['done'] ) ) {
+				continue;
+			}
+			$rows[] = array(
+				sprintf( translate_nooped_plural( $kinds[ $kind ]['done'], $count, 'arn-smart-site-utilities-for-elementor' ), $count ),
+				__( '✓ Created', 'arn-smart-site-utilities-for-elementor' ),
+			);
 		}
 
 		return $rows;
@@ -776,7 +1020,8 @@ final class ARNSMESU_Setup_Wizard {
 		}
 		$plugin    = ARNSMESU_Multilingual::plugin();
 		$languages = ARNSMESU_Multilingual::languages();
-		$pages     = ! empty( $numbers['pages'] );
+		// The demo of a site type makes its pages as its own kind (demo_pages, includes/setup-demo/wizard-steps.php).
+		$pages     = ! empty( $numbers['pages'] ) || ! empty( $numbers['kinds']['demo_pages'] );
 		$menu      = $pages && ! empty( $numbers['menus'] );
 		$hf        = ! empty( $numbers['hf'] );
 		if ( '' === $plugin || count( $languages ) < 2 || ( ! $pages && ! $hf ) ) {
@@ -911,8 +1156,9 @@ final class ARNSMESU_Setup_Wizard {
 	 * @return array[] Each [title, text, button, url].
 	 */
 	private static function next_cards( $type ) {
-		$cards = array();
-		if ( 'store' === $type && post_type_exists( 'product' ) ) {
+		$cards      = array();
+		$definition = ARNSMESU_Setup_Wizard_Types::get( $type );
+		if ( $definition && $definition['shop'] && post_type_exists( 'product' ) ) {
 			$counts  = wp_count_posts( 'product' );
 			$cards[] = array(
 				__( 'Add products', 'arn-smart-site-utilities-for-elementor' ),
@@ -1052,15 +1298,20 @@ final class ARNSMESU_Setup_Wizard {
 		$raw = self::posted_fields();
 		switch ( $step ) {
 			case 'type':
-				// One choice of type and level: "store:simple". A Vendix Pro level is not on the list.
-				$profile = isset( $raw['profile'] ) && is_string( $raw['profile'] ) ? explode( ':', $raw['profile'], 2 ) : array();
-				$raw     = array(
-					'type'  => isset( $profile[0] ) ? $profile[0] : '',
-					'level' => isset( $profile[1] ) ? $profile[1] : '',
+				// One choice of type and level: "store:simple". A Vendix Pro level is not on the list. Each type
+				// card has its own sub-option group (variant[type]).
+				$profile  = isset( $raw['profile'] ) && is_string( $raw['profile'] ) ? explode( ':', $raw['profile'], 2 ) : array();
+				$type     = isset( $profile[0] ) ? $profile[0] : '';
+				$variants = isset( $raw['variant'] ) && is_array( $raw['variant'] ) ? $raw['variant'] : array();
+				$raw      = array(
+					'type'    => $type,
+					'variant' => isset( $variants[ $type ] ) && is_string( $variants[ $type ] ) ? $variants[ $type ] : '',
+					'level'   => isset( $profile[1] ) ? $profile[1] : '',
 				);
 				break;
 			case 'plugins':
-				if ( ! self::plugins_ready( ARNSMESU_Setup_Wizard_Store::state()['type'] ) ) {
+				$state = ARNSMESU_Setup_Wizard_Store::state();
+				if ( ! self::plugins_ready( $state['type'], $state['variant'] ) ) {
 					self::go( 'plugins', 'plugins' );
 				}
 				$raw = array();
@@ -1090,8 +1341,8 @@ final class ARNSMESU_Setup_Wizard {
 		self::engine();
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verify() checked the nonce.
 		$slug     = isset( $_POST['slug'] ) ? sanitize_key( wp_unslash( $_POST['slug'] ) ) : '';
-		$type     = ARNSMESU_Setup_Wizard_Store::state()['type'];
-		$required = (array) ARNSMESU_Setup_Wizard_Profiles::required_plugins( $type );
+		$state    = ARNSMESU_Setup_Wizard_Store::state();
+		$required = (array) ARNSMESU_Setup_Wizard_Profiles::required_plugins( $state['type'], $state['variant'] );
 		$ajax     = wp_doing_ajax();
 		if ( ! isset( $required[ $slug ] ) ) {
 			if ( $ajax ) {
@@ -1113,7 +1364,7 @@ final class ARNSMESU_Setup_Wizard {
 			wp_send_json_success(
 				array(
 					'status' => ARNSMESU_Setup_Wizard_Plugins::status( $slug ),
-					'ready'  => self::plugins_ready( $type ),
+					'ready'  => self::plugins_ready( $state['type'], $state['variant'] ),
 				)
 			);
 		}
@@ -1137,14 +1388,18 @@ final class ARNSMESU_Setup_Wizard {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verify() checked the nonce.
 		$run  = isset( $_POST['run'] ) ? sanitize_key( wp_unslash( $_POST['run'] ) ) : '';
 		$ajax = wp_doing_ajax();
+		// The memory of WordPress's own wp-admin screens for every Apply request (a large demo, PZ-TF-02).
+		wp_raise_memory_limit( 'admin' );
 		if ( '' === $run ) {
-			$raw   = self::posted_fields();
-			$state = ARNSMESU_Setup_Wizard_Store::save_step(
-				'apply',
-				array(
-					'sample_pages' => empty( $raw['sample_pages'] ) ? 0 : 1,
-				)
+			$raw    = self::posted_fields();
+			$fields = array(
+				'sample_pages' => empty( $raw['sample_pages'] ) ? 0 : 1,
 			);
+			// The demo boxes come only for a site type with a demo; without them every part stays chosen.
+			if ( isset( $raw['demo_scope'] ) && is_array( $raw['demo_scope'] ) ) {
+				$fields['demo_scope'] = $raw['demo_scope'];
+			}
+			$state = ARNSMESU_Setup_Wizard_Store::save_step( 'apply', $fields );
 			if ( ! ARNSMESU_Setup_Wizard_Apply::steps( $state ) ) {
 				if ( $ajax ) {
 					wp_send_json_error( array( 'message' => __( 'Choose what you are building first.', 'arn-smart-site-utilities-for-elementor' ) ), 400 );
@@ -1174,9 +1429,12 @@ final class ARNSMESU_Setup_Wizard {
 			}
 			$result = ARNSMESU_Setup_Wizard_Apply::run( $run, $state );
 			if ( is_wp_error( $result ) ) {
+				// "retry": the step stopped for its time or resources, not for a choice; the script runs it again by itself.
 				wp_send_json_error(
 					array(
 						'message' => $result->get_error_message(),
+						'code'    => (string) $result->get_error_code(),
+						'retry'   => in_array( $result->get_error_code(), self::RETRY_CODES, true ),
 						'undo'    => self::can_undo(),
 					),
 					500
@@ -1198,18 +1456,30 @@ final class ARNSMESU_Setup_Wizard {
 	}
 
 	/**
-	 * Undo the last setup (admin-post.php, action arnsmesu_setup_undo).
+	 * Undo the last setup (admin-post.php, action arnsmesu_setup_undo): the parts ticked in
+	 * the undo window (UNDO_FIELD; a form that offers no choice undoes every part left). The
+	 * message names what stayed because the site owner changed it; after one part the wizard
+	 * opens where it was, Undo setup offering the other part.
 	 *
 	 * @return void
 	 */
 	public static function handle_undo() {
 		self::verify( 'arnsmesu_setup_undo' );
 		self::engine( array( 'store', 'profiles', 'apply', 'pages' ) );
-		$result = ARNSMESU_Setup_Wizard_Apply::undo();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verify() checked the nonce.
+		$chosen = isset( $_POST[ self::UNDO_FIELD . '_choice' ] );
+		$posted = isset( $_POST[ self::UNDO_FIELD ] ) && is_array( $_POST[ self::UNDO_FIELD ] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST[ self::UNDO_FIELD ] ) ) : array();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		$parts  = $chosen ? array_values( array_intersect( ARNSMESU_Setup_Wizard_Apply::PARTS, $posted ) ) : ARNSMESU_Setup_Wizard_Apply::PARTS;
+		$result = ARNSMESU_Setup_Wizard_Apply::undo( $parts );
 		if ( is_wp_error( $result ) ) {
-			self::go( 'done', 'undo_failed', $result->get_error_message() );
+			self::go( 'arnsmesu_setup_undo_parts' === $result->get_error_code() ? 'undo' : 'done', 'undo_failed', $result->get_error_message() );
 		}
-		self::go( 'welcome', 'undone' );
+		$notes = implode( ' ', $result['notes'] );
+		if ( null !== ARNSMESU_Setup_Wizard_Store::backup() ) {
+			self::go( '', in_array( 'settings', $result['undone'], true ) ? 'undone_settings' : 'undone_content', $notes );
+		}
+		self::go( 'welcome', 'undone', $notes );
 	}
 
 	/**

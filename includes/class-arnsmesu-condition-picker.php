@@ -389,16 +389,17 @@ final class ARNSMESU_Condition_Picker {
 	 * others" capability of the type, scheduled ones of others with "edit others" and
 	 * "edit published" (they count as published), private ones of others with its
 	 * "read private" capability (WordPress's read_post); the user's own ones. Never the
-	 * Trash, auto drafts or revisions. '' without a post type.
+	 * Trash, auto drafts or revisions. The SQL holds only placeholders; the values come
+	 * separately, in their order. array( '', array() ) without a post type.
 	 *
 	 * @param string[] $post_types Post types.
-	 * @return string
+	 * @return array{0: string, 1: array} The SQL and its values.
 	 */
 	private static function readable_sql( array $post_types ) {
-		global $wpdb;
 		$user    = get_current_user_id();
 		$drafts  = "p.post_status IN ('draft', 'pending')";
 		$clauses = array();
+		$values  = array();
 		foreach ( $post_types as $post_type ) {
 			$object = get_post_type_object( $post_type );
 			if ( ! $object ) {
@@ -407,59 +408,79 @@ final class ARNSMESU_Condition_Picker {
 			$others    = current_user_can( $object->cap->edit_others_posts );
 			// A post type without map_meta_cap has no "edit published" capability (Elementor's floating buttons): only the user's own scheduled ones.
 			$published = isset( $object->cap->edit_published_posts ) && current_user_can( $object->cap->edit_published_posts );
-			$statuses  = array(
-				"p.post_status = 'publish'",
-				$others ? $drafts : $wpdb->prepare( "( {$drafts} AND p.post_author = %d )", $user ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- A fixed status list.
-				$others && $published ? "p.post_status = 'future'" : $wpdb->prepare( "( p.post_status = 'future' AND p.post_author = %d )", $user ),
-				current_user_can( $object->cap->read_private_posts ) ? "p.post_status = 'private'" : $wpdb->prepare( "( p.post_status = 'private' AND p.post_author = %d )", $user ),
-			);
-			$clauses[] = $wpdb->prepare( 'p.post_type = %s', $post_type ) . ' AND ( ' . implode( ' OR ', $statuses ) . ' )';
+			$statuses  = array( "p.post_status = 'publish'" );
+			$values[]  = $post_type;
+			if ( $others ) {
+				$statuses[] = $drafts;
+			} else {
+				$statuses[] = "( {$drafts} AND p.post_author = %d )";
+				$values[]   = $user;
+			}
+			if ( $others && $published ) {
+				$statuses[] = "p.post_status = 'future'";
+			} else {
+				$statuses[] = "( p.post_status = 'future' AND p.post_author = %d )";
+				$values[]   = $user;
+			}
+			if ( current_user_can( $object->cap->read_private_posts ) ) {
+				$statuses[] = "p.post_status = 'private'";
+			} else {
+				$statuses[] = "( p.post_status = 'private' AND p.post_author = %d )";
+				$values[]   = $user;
+			}
+			$clauses[] = 'p.post_type = %s AND ( ' . implode( ' OR ', $statuses ) . ' )';
 		}
-		return $clauses ? '( ( ' . implode( ' ) OR ( ', $clauses ) . ' ) )' : '';
+		return array( $clauses ? '( ( ' . implode( ' ) OR ( ', $clauses ) . ' ) )' : '', $values );
 	}
 
 	private static function post_results( $search, $page ) {
 		global $wpdb;
-		$where = self::readable_sql( self::post_types() );
+		list( $where, $values ) = self::readable_sql( self::post_types() );
 		if ( '' === $where ) {
 			return self::page_of( array(), 0, $page, '' );
 		}
-		$heading = '';
-		$order   = 'p.post_date DESC, p.ID DESC';
-		$limit   = self::MOST_USED;
-		$offset  = 0;
+		$heading      = '';
+		$order        = 'p.post_date DESC, p.ID DESC';
+		$order_values = array();
+		$limit        = self::MOST_USED;
+		$offset       = 0;
 		if ( '' === $search ) {
 			$heading = __( 'Latest', 'arn-smart-site-utilities-for-elementor' );
 		} else {
 			list( $id, $only ) = self::id_search( $search );
 			$matches           = array();
 			if ( $id ) {
-				$matches[] = $wpdb->prepare( 'p.ID = %d', $id );
+				$matches[] = 'p.ID = %d';
+				$values[]  = $id;
 			}
 			if ( ! $only && self::searchable_text( $search ) ) {
 				$like      = '%' . $wpdb->esc_like( $search ) . '%';
-				$matches[] = $wpdb->prepare( 'p.post_title LIKE %s', $like );
+				$matches[] = 'p.post_title LIKE %s';
+				$values[]  = $like;
 				// Products also by SKU (WooCommerce).
-				$matches[] = $wpdb->prepare( "p.ID IN ( SELECT sku.post_id FROM {$wpdb->postmeta} sku WHERE sku.meta_key = '_sku' AND sku.meta_value LIKE %s )", $like );
+				$matches[] = "p.ID IN ( SELECT sku.post_id FROM %i sku WHERE sku.meta_key = '_sku' AND sku.meta_value LIKE %s )";
+				$values[]  = $wpdb->postmeta;
+				$values[]  = $like;
 			}
 			if ( ! $matches ) {
 				return self::page_of( array(), 0, $page, '' );
 			}
 			$where .= ' AND ( ' . implode( ' OR ', $matches ) . ' )';
 			// The ID first, then the titles that start with the text, then the newest.
-			$order  = $wpdb->prepare( 'CASE WHEN p.ID = %d THEN 0 WHEN p.post_title LIKE %s THEN 1 ELSE 2 END, p.post_date DESC, p.ID DESC', $id, $wpdb->esc_like( $search ) . '%' );
-			$limit  = self::PER_PAGE;
-			$offset = ( $page - 1 ) * self::PER_PAGE;
+			$order        = 'CASE WHEN p.ID = %d THEN 0 WHEN p.post_title LIKE %s THEN 1 ELSE 2 END, p.post_date DESC, p.ID DESC';
+			$order_values = array( $id, $wpdb->esc_like( $search ) . '%' );
+			$limit        = self::PER_PAGE;
+			$offset       = ( $page - 1 ) * self::PER_PAGE;
 		}
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Every part of $where and $order is prepared above; screens only.
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $where and $order hold only fixed SQL and placeholders; every value is bound by prepare(); screens only.
 		// One line more than the page tells whether there are more; a first page without more needs no count.
-		$ids  = array_map( 'intval', (array) $wpdb->get_col( "SELECT p.ID FROM {$wpdb->posts} p WHERE {$where} ORDER BY {$order} " . $wpdb->prepare( 'LIMIT %d OFFSET %d', $limit + 1, $offset ) ) );
+		$ids  = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT p.ID FROM %i p WHERE {$where} ORDER BY {$order} LIMIT %d OFFSET %d", array_merge( array( $wpdb->posts ), $values, $order_values, array( $limit + 1, $offset ) ) ) ) );
 		$more = count( $ids ) > $limit;
 		$ids  = array_slice( $ids, 0, $limit );
 		if ( '' !== $search && 0 === $offset && ! $more ) {
 			$total = count( $ids );
 		} else {
-			$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} p WHERE {$where}" );
+			$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i p WHERE {$where}", array_merge( array( $wpdb->posts ), $values ) ) );
 		}
 		// phpcs:enable
 		return self::page_of( self::post_items( $ids ), $total, '' === $search ? 1 : $page, $heading );

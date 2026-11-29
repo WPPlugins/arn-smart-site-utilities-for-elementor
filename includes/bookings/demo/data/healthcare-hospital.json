@@ -1,0 +1,1109 @@
+{
+  "demo": {
+    "id": "healthcare-hospital",
+    "site_type": "healthcare",
+    "sub_option": "hospital",
+    "title": "Healthcare — Hospital",
+    "brand": "Kestrelmoor Hospital",
+    "tagline": "Hospital care for Spokane and the surrounding area",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Kestrelmoor Hospital",
+    "email": "kestrelmoor.info@example.com",
+    "phone": "+1 555 0170",
+    "phones": [
+      {
+        "label": "Main switchboard",
+        "number": "+1 555 0170"
+      },
+      {
+        "label": "Appointments line",
+        "number": "+1 555 0171"
+      }
+    ],
+    "emails": [
+      {
+        "label": "General enquiries",
+        "address": "kestrelmoor.info@example.com"
+      },
+      {
+        "label": "Appointments",
+        "address": "kestrelmoor.appointments@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "2400 Larkspur Ridge Drive",
+      "city": "Spokane",
+      "region": "WA",
+      "postal_code": "99201",
+      "country": "US"
+    },
+    "map": {
+      "lat": 47.66,
+      "lng": -117.43,
+      "precision": "city centre, 2 decimals; does not point at a building",
+      "embed": false,
+      "directions_link": true
+    },
+    "hours": [
+      {
+        "days": "Mon-Sun",
+        "open": "07:00",
+        "close": "21:00"
+      }
+    ],
+    "hours_extra": [
+      {
+        "label": "Emergency Department",
+        "text": "Open 24 hours, every day"
+      },
+      {
+        "label": "Outpatient clinics",
+        "hours": [
+          {
+            "days": "Mon-Fri",
+            "open": "08:00",
+            "close": "18:00"
+          },
+          {
+            "days": "Sat",
+            "open": "09:00",
+            "close": "13:00"
+          },
+          {
+            "days": "Sun",
+            "open": "",
+            "close": ""
+          }
+        ]
+      },
+      {
+        "label": "Visiting hours (wards)",
+        "hours": [
+          {
+            "days": "Mon-Sun",
+            "open": "11:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      {
+        "label": "Blood tests (walk-in)",
+        "hours": [
+          {
+            "days": "Mon-Fri",
+            "open": "07:30",
+            "close": "12:00"
+          },
+          {
+            "days": "Sat-Sun",
+            "open": "",
+            "close": ""
+          }
+        ]
+      }
+    ],
+    "getting_here": [
+      "By car: follow the signs for the hospital from the main road. The Emergency Department has its own entrance on the east side.",
+      "By bus: several local bus routes stop at the main entrance. Check your local timetable.",
+      "Parking: visitor parking is next to the Main Building. Spaces for blue badge holders are closest to the entrance."
+    ],
+    "buildings": [
+      {
+        "name": "Main Building"
+      },
+      {
+        "name": "Outpatient Building"
+      },
+      {
+        "name": "Emergency entrance"
+      }
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#0e6672",
+      "accent": "#e0a63a"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#0e6672",
+      "design_color_secondary": "#0b3a4a",
+      "design_color_accent": "#e0a63a",
+      "design_color_heading": "#10242c",
+      "design_color_text": "#33454d",
+      "design_color_link": "#0e6672",
+      "design_color_link_hover": "#0b3a4a",
+      "design_color_muted": "#56666d",
+      "design_color_border": "#d6e2e5",
+      "design_color_bg_light": "#f1f6f7",
+      "design_color_bg_dark": "#0b2a33"
+    }
+  },
+  "content_model": {
+    "types": [],
+    "taxonomies": []
+  },
+  "terms": {},
+  "profiles": [],
+  "records": [],
+  "forms": [
+    {
+      "id": "hc-contact",
+      "form_name": "General enquiry",
+      "heading": "Send us a message",
+      "description": "For general questions only, such as opening hours, parking or paperwork. Please do not send medical questions or symptoms through this form. To book, use the appointment page or call us.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "width": "100",
+          "options": [
+            "Opening hours and directions",
+            "Appointments and paperwork",
+            "Feedback",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that my details are stored to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Thank you",
+      "success_message": "We usually reply within our opening hours. For anything urgent, please call us.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "new:widget-arnsmesu-announcement-bar",
+          "texts": {
+            "text": "In an emergency, call your local emergency number now. Our Emergency Department is open 24 hours.",
+            "link": "Emergency care"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Kestrelmoor Hospital",
+            "heading": "Hospital care for Spokane and the surrounding area",
+            "description": "Outpatient clinics, diagnostic imaging and a 24-hour Emergency Department on one campus. Book an outpatient appointment online, or call our appointments line on +1 555 0171.",
+            "button": "Book an appointment",
+            "second_button": "Find a doctor"
+          },
+          "image": "hc-hero-hospital"
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "items": [
+              {
+                "title": "Book an appointment",
+                "text": "Choose a service and a time that suits you.",
+                "button": "Book now"
+              },
+              {
+                "title": "Find a doctor",
+                "text": "See our doctors, the languages they speak and when they work.",
+                "button": "Find a doctor"
+              },
+              {
+                "title": "Patients & visitors",
+                "text": "What to bring, visiting hours, parking and how to cancel.",
+                "button": "Read before you come"
+              },
+              {
+                "title": "Getting here",
+                "text": "Address, entrances and step-free routes on the campus.",
+                "button": "Directions"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "heading": "Our departments",
+            "description": "Outpatient clinics are in the Outpatient Building; tests and the Emergency Department are in the Main Building.",
+            "button": "All departments",
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "Emergency Department",
+                    "text": "Open 24 hours for urgent and life-threatening problems. No appointment is needed or possible."
+                  },
+                  {
+                    "title": "Internal Medicine",
+                    "text": "Outpatient care for adults with long-term or complex conditions, and follow-up after a hospital stay."
+                  },
+                  {
+                    "title": "Cardiology",
+                    "text": "Heart and circulation clinic with consultations and resting ECG tests."
+                  },
+                  {
+                    "title": "Orthopedics",
+                    "text": "Outpatient clinic for bones, joints and muscles."
+                  },
+                  {
+                    "title": "Children's Health",
+                    "text": "Check-ups, vaccination visits and appointments for babies, children and teenagers."
+                  },
+                  {
+                    "title": "Women's Health",
+                    "text": "Consultations and planned check-ups for women at every stage of life."
+                  },
+                  {
+                    "title": "Diagnostic Imaging",
+                    "text": "X-ray and ultrasound with a referral from a doctor."
+                  },
+                  {
+                    "title": "Laboratory and Blood Tests",
+                    "text": "Blood tests during walk-in hours with a test request from your doctor."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "Booking an outpatient appointment",
+            "steps": [
+              {
+                "title": "Choose a service",
+                "text": "Pick the department and the type of visit. Some tests need a referral; we tell you before you book."
+              },
+              {
+                "title": "Pick a time",
+                "text": "You see only free times, so two people can never book the same slot."
+              },
+              {
+                "title": "Get your confirmation",
+                "text": "We email you the date, time and the entrance to use."
+              },
+              {
+                "title": "Come to the clinic",
+                "text": "Arrive 10 minutes early and check in at the Outpatient Building reception."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "items": [
+              {
+                "title": "Emergency Department — open 24 hours",
+                "text": "If someone is seriously ill or injured, call your local emergency number. For urgent problems you can come to the Emergency Department at the east entrance without an appointment. A nurse sees everyone first and the most urgent patients are treated first.",
+                "button": "How the Emergency Department works"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-business-hours + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Opening and visiting hours",
+            "items": [
+              "Visitor parking is next to the Main Building.",
+              "Wheelchairs are available at the main reception.",
+              "Call us before your visit to ask for an interpreter."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Need an outpatient appointment?",
+            "description": "Book online in a few steps, or call the appointments line on weekdays.",
+            "second_button": "Call +1 555 0171",
+            "button": "Book an appointment"
+          }
+        }
+      ]
+    },
+    {
+      "key": "departments",
+      "slug": "departments",
+      "title": "Departments",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Departments",
+            "description": "Outpatient clinics are in the Outpatient Building. Diagnostic Imaging, the Laboratory and the Emergency Department are in the Main Building."
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "Emergency Department",
+                    "text": "Open 24 hours for urgent and life-threatening problems. No appointment is needed or possible."
+                  },
+                  {
+                    "title": "Internal Medicine",
+                    "text": "Outpatient care for adults with long-term or complex conditions, and follow-up after a hospital stay."
+                  },
+                  {
+                    "title": "Cardiology",
+                    "text": "Heart and circulation clinic with consultations and resting ECG tests."
+                  },
+                  {
+                    "title": "Orthopedics",
+                    "text": "Outpatient clinic for bones, joints and muscles."
+                  },
+                  {
+                    "title": "Children's Health",
+                    "text": "Check-ups, vaccination visits and appointments for babies, children and teenagers."
+                  },
+                  {
+                    "title": "Women's Health",
+                    "text": "Consultations and planned check-ups for women at every stage of life."
+                  },
+                  {
+                    "title": "Diagnostic Imaging",
+                    "text": "X-ray and ultrasound with a referral from a doctor."
+                  },
+                  {
+                    "title": "Laboratory and Blood Tests",
+                    "text": "Blood tests during walk-in hours with a test request from your doctor."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Not sure which department you need?",
+            "description": "Call the appointments line on +1 555 0171. We will help you choose, and tell you if you need a referral first.",
+            "button": "Call +1 555 0171"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "The information on this website is general. It does not replace advice from a qualified health professional who knows your situation."
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "slug": "services",
+      "title": "Services",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Services and appointments",
+            "description": "Outpatient appointments you can book online, and tests that we arrange with you after a referral."
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "Follow-up Visit",
+                    "text": "A short visit to continue care you have already started with us."
+                  },
+                  {
+                    "title": "Well-child Visit",
+                    "text": "Planned growth and development check for babies and children."
+                  },
+                  {
+                    "title": "Internal Medicine Consultation",
+                    "text": "First outpatient appointment with the Internal Medicine team."
+                  },
+                  {
+                    "title": "Cardiology Consultation",
+                    "text": "Outpatient appointment with the Cardiology clinic."
+                  },
+                  {
+                    "title": "Resting ECG",
+                    "text": "A short recording of your heart's electrical activity while you lie still."
+                  },
+                  {
+                    "title": "Orthopedic Consultation",
+                    "text": "Outpatient appointment for bones, joints and muscles."
+                  },
+                  {
+                    "title": "Women's Health Consultation",
+                    "text": "Consultation or planned check-up with the Women's Health team."
+                  },
+                  {
+                    "title": "X-ray",
+                    "text": "X-ray examination with a referral. Send your request and we will call you."
+                  },
+                  {
+                    "title": "Ultrasound",
+                    "text": "Ultrasound examination with a referral. Some examinations need preparation."
+                  },
+                  {
+                    "title": "Blood Tests",
+                    "text": "Walk-in blood tests with a test request from your doctor."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Common questions",
+            "items": [
+              {
+                "q": "Do I need a referral?",
+                "a": "Most appointments can be booked directly. Tests such as an ECG, an X-ray or an ultrasound need a referral from a doctor; the service card tells you when."
+              },
+              {
+                "q": "How long will my appointment take?",
+                "a": "Each card shows the time we set aside. Please arrive 10 minutes early to check in."
+              },
+              {
+                "q": "Can I bring someone with me?",
+                "a": "Yes. You are welcome to bring a family member, a friend or a carer. You can also call us before your visit to ask for a chaperone or an interpreter."
+              },
+              {
+                "q": "What does a visit cost?",
+                "a": "[Explain your fees, or how insurance and payment work, here. If you take payment online, say so.]"
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "The information on this website is general. It does not replace advice from a qualified health professional who knows your situation."
+          }
+        }
+      ]
+    },
+    {
+      "key": "doctors",
+      "slug": "doctors",
+      "title": "Find a doctor",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Find a doctor",
+            "description": "See who works in each department, the languages they speak and when they hold clinics."
+          }
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "members": [
+              {
+                "name": "Dr. Samuel Achterberg",
+                "role": "Physician, Children's Health",
+                "bio": "Dr. Achterberg sees babies, children and teenagers for check-ups, vaccination visits and appointments when something is worrying you. He talks to children as well as to their parents, and keeps the room calm for younger patients.",
+                "photo": "hc-portrait-achterberg"
+              },
+              {
+                "name": "Dr. Lena Brightwater",
+                "role": "Physician, Women's Health",
+                "bio": "Dr. Brightwater offers consultations and planned check-ups for women. You are welcome to bring someone with you, and you can call us before your visit to ask for a chaperone or an interpreter.",
+                "photo": "hc-portrait-brightwater"
+              },
+              {
+                "name": "Dr. Amira Castellane",
+                "role": "Physician, Internal Medicine",
+                "bio": "Dr. Castellane sees adults in the Internal Medicine outpatient clinic, including follow-up visits after a hospital stay. She likes to leave time at the end of each visit for questions, and she will write down the next steps for you if that helps.",
+                "photo": "hc-portrait-castellane"
+              },
+              {
+                "name": "Dr. Tobias Wrenhall",
+                "role": "Physician, Cardiology",
+                "bio": "Dr. Wrenhall runs the outpatient Cardiology clinic and reviews resting ECG tests. He explains test results in plain words and sends a summary to your family doctor after each visit.",
+                "photo": "hc-portrait-wrenhall"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Not sure who to see?",
+            "description": "Call the appointments line on +1 555 0171 and we will help you choose.",
+            "button": "Call +1 555 0171"
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About the hospital",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "About Kestrelmoor Hospital",
+            "description": "Kestrelmoor Hospital provides outpatient clinics, diagnostic imaging, laboratory tests and a 24-hour Emergency Department on one campus in Spokane. Our aim is simple: clear information before you come, short and well-signposted routes on the campus, and appointments you can book and change without waiting on the phone.",
+            "items": [
+              "Outpatient clinics in the Outpatient Building, Levels 1 to 3",
+              "Diagnostic Imaging and Laboratory in the Main Building",
+              "Emergency Department at the east entrance, open 24 hours"
+            ]
+          },
+          "image": "hc-about-hospital"
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "How we work",
+            "items": [
+              {
+                "title": "Clear information",
+                "text": "Every service page says how long the visit takes, whether you need a referral and what to bring."
+              },
+              {
+                "title": "Your time matters",
+                "text": "Book online at any hour, or call us during opening hours."
+              },
+              {
+                "title": "Privacy by default",
+                "text": "We only ask for the details we need to book your appointment."
+              },
+              {
+                "title": "Access for everyone",
+                "text": "Step-free access, interpreters on request and a quiet space if you need one."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "heading": "Some of our doctors",
+            "button": "See all",
+            "members": [
+              {
+                "name": "Dr. Amira Castellane",
+                "role": "Physician, Internal Medicine",
+                "bio": "Dr. Castellane sees adults in the Internal Medicine outpatient clinic, including follow-up visits after a hospital stay. She likes to leave time at the end of each visit for questions, and she will write down the next steps for you if that helps.",
+                "photo": "hc-portrait-castellane"
+              },
+              {
+                "name": "Dr. Tobias Wrenhall",
+                "role": "Physician, Cardiology",
+                "bio": "Dr. Wrenhall runs the outpatient Cardiology clinic and reviews resting ECG tests. He explains test results in plain words and sends a summary to your family doctor after each visit.",
+                "photo": "hc-portrait-wrenhall"
+              },
+              {
+                "name": "Dr. Samuel Achterberg",
+                "role": "Physician, Children's Health",
+                "bio": "Dr. Achterberg sees babies, children and teenagers for check-ups, vaccination visits and appointments when something is worrying you. He talks to children as well as to their parents, and keeps the room calm for younger patients.",
+                "photo": "hc-portrait-achterberg"
+              },
+              {
+                "name": "Dr. Lena Brightwater",
+                "role": "Physician, Women's Health",
+                "bio": "Dr. Brightwater offers consultations and planned check-ups for women. You are welcome to bring someone with you, and you can call us before your visit to ask for a chaperone or an interpreter.",
+                "photo": "hc-portrait-brightwater"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Tell us how we are doing",
+            "description": "We read every message. Use the contact form for feedback about your visit, our building or this website. Please do not include medical details.",
+            "button": "Send feedback"
+          }
+        }
+      ]
+    },
+    {
+      "key": "book",
+      "slug": "book",
+      "title": "Book an appointment",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Book an appointment",
+            "description": "Choose a service, then a time. It takes about two minutes. You will get a confirmation by email."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Not for emergencies",
+            "body": "Online booking and messages are not checked around the clock. If you need urgent help, call your local emergency number."
+          }
+        },
+        {
+          "free_source": "new:hc-booking",
+          "texts": {
+            "button": "Confirm appointment"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "If you cannot come",
+            "body": "Please let us know at least 24 hours before your appointment so we can offer the time to someone else. Call us or reply to your confirmation email."
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "We use your details only to manage your appointment or answer your message. We do not use them for marketing. You can ask us to see or delete them at any time. Read our privacy notice for details."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-company-information",
+          "texts": {
+            "heading": "Prefer to call?",
+            "description": "Appointments line +1 555 0171, Mon–Fri 08:00–18:00, Sat 09:00–13:00."
+          }
+        }
+      ]
+    },
+    {
+      "key": "patient-information",
+      "slug": "patient-information",
+      "title": "Patients & visitors",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Patients & visitors",
+            "description": "Everything you need to know before you come: what to bring, how to cancel, and how we look after your information."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Before your appointment",
+            "items": [
+              "Bring a photo ID.",
+              "Bring your insurance details, if you have any.",
+              "Bring a list of the medicines you take, including any you buy without a prescription.",
+              "Bring any letters, referral forms or results from other doctors.",
+              "Children: bring the child's health record book or vaccination record if you have one."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "On the day",
+            "items": [
+              "Please arrive 10 minutes early to check in.",
+              "Outpatient clinics check in at the Outpatient Building reception. The Emergency Department has its own entrance on the east side.",
+              "If you are running late, call us. We will try to see you, but we may need to offer you another time."
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "If you cannot come",
+            "body": "Please let us know at least 24 hours before your appointment so we can offer the time to someone else. Call us or reply to your confirmation email."
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-business-hours + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Visiting",
+            "description": "Visiting hours: daily 11:00–20:00. Some wards have their own visiting rules. Please check with the ward before you come.",
+            "items": [
+              "Please do not visit if you feel unwell.",
+              "Children are welcome when they are with an adult.",
+              "Flowers and food may not be allowed on some wards; ask the ward team."
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "How we look after your information",
+            "items": [
+              {
+                "q": "What do you ask for when I book?",
+                "a": "Your name, email and phone number. We do not ask about symptoms or medical history online."
+              },
+              {
+                "q": "How long do you keep it?",
+                "a": "We keep booking details only as long as we need them to manage your appointments. You can ask us to delete them at any time."
+              },
+              {
+                "q": "Do reminders say why I am coming?",
+                "a": "We only send a confirmation email, with the date, time and address."
+              },
+              {
+                "q": "Can I see or delete my details?",
+                "a": "Yes. Contact us and we will send you a copy or delete them, unless we must keep them by law. Read our privacy notice for details."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Accessibility",
+            "items": [
+              "Step-free access from the car park to the Main Building and the Outpatient Building.",
+              "Wheelchairs are available at the main reception.",
+              "Call us before your visit if you need an interpreter or other support."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "The information on this website is general. It does not replace advice from a qualified health professional who knows your situation."
+          }
+        }
+      ]
+    },
+    {
+      "key": "emergency",
+      "slug": "emergency",
+      "title": "Emergency care",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Emergency care",
+            "description": "If someone is seriously ill or injured, call your local emergency number now. If you are unwell, do not drive yourself to the hospital."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Kestrelmoor Emergency Department",
+            "items": [
+              "Open: 24 hours, every day",
+              "Entrance: east side of the campus, signposted from the main road",
+              "No appointment: you cannot book the Emergency Department online",
+              "Phone: main switchboard +1 555 0170"
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "What happens when you arrive",
+            "steps": [
+              {
+                "title": "Check in",
+                "text": "Give your name and the reason for your visit at the Emergency reception."
+              },
+              {
+                "title": "First assessment",
+                "text": "A nurse sees you to decide how urgently you need care."
+              },
+              {
+                "title": "Waiting",
+                "text": "People with the most serious problems are seen first, so waiting times change through the day."
+              },
+              {
+                "title": "Treatment or referral",
+                "text": "A doctor sees you. You may be treated, admitted, or referred to another service."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Not an emergency?",
+            "items": [
+              {
+                "title": "Book an outpatient appointment",
+                "text": "For problems that can wait for a planned visit.",
+                "button": "Book an appointment"
+              },
+              {
+                "title": "Out of hours",
+                "text": "[Add your local out-of-hours service or nurse advice line here.]"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "If you can, bring",
+            "items": [
+              "A photo ID and your insurance details",
+              "A list of the medicines you take",
+              "A phone charger and something to read",
+              "For a child: their health record book and a favourite toy"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact and directions",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Contact and directions",
+            "description": "How to reach us, where to park and how to send us a general question."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "button": "Get directions"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Getting here",
+            "items": [
+              "By car: follow the signs for the hospital from the main road. The Emergency Department has its own entrance on the east side.",
+              "By bus: several local bus routes stop at the main entrance. Check your local timetable.",
+              "Parking: visitor parking is next to the Main Building. Spaces for blue badge holders are closest to the entrance.",
+              "Step-free access from the car park to the Main Building and the Outpatient Building.",
+              "Wheelchairs are available at the main reception.",
+              "Call us before your visit if you need an interpreter or other support."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "hc-contact"
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "We use your details only to manage your appointment or answer your message. We do not use them for marketing. You can ask us to see or delete them at any time. Read our privacy notice for details."
+          }
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Find a doctor",
+        "link": {
+          "page": "doctors"
+        }
+      },
+      {
+        "label": "Departments",
+        "link": {
+          "page": "departments"
+        }
+      },
+      {
+        "label": "Patients & visitors",
+        "link": {
+          "page": "patient-information"
+        }
+      },
+      {
+        "label": "Emergency",
+        "link": {
+          "page": "emergency"
+        }
+      },
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Book an appointment",
+        "link": {
+          "page": "book"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Book an appointment",
+        "link": {
+          "page": "book"
+        }
+      },
+      {
+        "label": "Patient information",
+        "link": {
+          "page": "patient-information"
+        }
+      },
+      {
+        "label": "Visiting hours",
+        "link": {
+          "page": "patient-information"
+        }
+      },
+      {
+        "label": "Departments",
+        "link": {
+          "page": "departments"
+        }
+      },
+      {
+        "label": "Services",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Find a doctor",
+        "link": {
+          "page": "doctors"
+        }
+      },
+      {
+        "label": "Emergency care",
+        "link": {
+          "page": "emergency"
+        }
+      },
+      {
+        "label": "About us",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact and directions",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "hc-hero-hospital",
+      "kind": "hero",
+      "pack_path": "healthcare-hospital/hc-hero-hospital.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Main entrance of a hospital with a wide step-free path and automatic doors"
+    },
+    {
+      "id": "hc-about-hospital",
+      "kind": "hero",
+      "pack_path": "healthcare-hospital/hc-about-hospital.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Hospital corridor with clear wayfinding signs and handrails"
+    },
+    {
+      "id": "hc-portrait-castellane",
+      "kind": "portrait",
+      "pack_path": "healthcare-hospital/hc-portrait-castellane.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Dr. Amira Castellane"
+    },
+    {
+      "id": "hc-portrait-wrenhall",
+      "kind": "portrait",
+      "pack_path": "healthcare-hospital/hc-portrait-wrenhall.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Dr. Tobias Wrenhall"
+    },
+    {
+      "id": "hc-portrait-achterberg",
+      "kind": "portrait",
+      "pack_path": "healthcare-hospital/hc-portrait-achterberg.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Dr. Samuel Achterberg"
+    },
+    {
+      "id": "hc-portrait-brightwater",
+      "kind": "portrait",
+      "pack_path": "healthcare-hospital/hc-portrait-brightwater.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Dr. Lena Brightwater"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies (cancellation notice, arrival time, reply times, visiting rules, sample closure day, exam fee amount) stay as editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (marked example_notice in this file)."
+  ]
+}

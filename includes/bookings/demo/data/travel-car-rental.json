@@ -1,0 +1,1176 @@
+{
+  "demo": {
+    "id": "travel-car-rental",
+    "site_type": "travel",
+    "sub_option": "car-rental",
+    "title": "Travel — Car rental",
+    "brand": "Pinderly Car Rental",
+    "tagline": "Cars, SUVs and vans for the mountains and the canyons",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Pinderly Car Rental",
+    "email": "rentals.pinderly@example.com",
+    "phone": "+1 555 0164",
+    "phones": [
+      {
+        "label": "Rental desk",
+        "number": "+1 555 0164"
+      }
+    ],
+    "emails": [
+      {
+        "label": "Reservations",
+        "address": "rentals.pinderly@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "2200 Cinderfield Avenue",
+      "city": "Flagstaff",
+      "region": "AZ",
+      "postal_code": "86001",
+      "country": "US"
+    },
+    "map": {
+      "lat": 35.2,
+      "lng": -111.65,
+      "precision": "city centre, 2 decimals; does not point at a building",
+      "embed": "on click (new:tr-map)",
+      "directions_link": true
+    },
+    "hours": [
+      {
+        "days": "Mon-Fri",
+        "open": "08:00",
+        "close": "18:00"
+      },
+      {
+        "days": "Sat",
+        "open": "09:00",
+        "close": "16:00"
+      },
+      {
+        "days": "Sun",
+        "open": "10:00",
+        "close": "14:00"
+      }
+    ],
+    "getting_here": [
+      "The rental desk is on Cinderfield Avenue, with customer parking in front.",
+      "Returning outside opening hours: park in the marked bays and drop the key in the key box by the door."
+    ]
+  },
+  "booking_settings": {
+    "engine": "4.0.0-d rentals on the 4.0.0-c Bookings engine: each car class is one resource of kind \"vehicle\" with a quantity (cars of the class) and one service with unit \"day\" (24-hour periods from the pickup time). Keys are proposals; Hat 2 sets the real ones.",
+    "module_label": "Rentals",
+    "unit": "day",
+    "resource_kind": "vehicle",
+    "time_zone": "site",
+    "day_length_hours": 24,
+    "pickup_return": "within the opening hours of the location (company.hours); time picker in 30-minute steps",
+    "min_notice_hours": 4,
+    "max_advance_days": 330,
+    "hold_minutes": 15,
+    "turnaround_minutes": 90,
+    "weekend_days": [
+      "sat",
+      "sun"
+    ],
+    "free": {
+      "mode": "instant",
+      "payment": "full_payment",
+      "without_woocommerce": "request",
+      "locations": "one (the desk): pickup and return at the same place"
+    },
+    "locations": [
+      {
+        "id": "desk",
+        "name": "Rental desk, Cinderfield Avenue",
+        "address": "company",
+        "hours": "company.hours"
+      }
+    ],
+    "units": [
+      {
+        "id": "economy",
+        "record": "car-economy",
+        "label": "Economy hatchback",
+        "quantity": 4,
+        "capacity": {
+          "seats": 5,
+          "bags": 2
+        },
+        "price": {
+          "base": 49,
+          "weekend": 59
+        },
+        "extras": [
+          "child-seat",
+          "booster",
+          "additional-driver"
+        ]
+      },
+      {
+        "id": "midsize",
+        "record": "car-midsize",
+        "label": "Midsize sedan",
+        "quantity": 5,
+        "capacity": {
+          "seats": 5,
+          "bags": 3
+        },
+        "price": {
+          "base": 58,
+          "weekend": 68
+        },
+        "extras": [
+          "child-seat",
+          "booster",
+          "additional-driver"
+        ]
+      },
+      {
+        "id": "compact-suv",
+        "record": "car-compact-suv",
+        "label": "Compact SUV, AWD",
+        "quantity": 6,
+        "capacity": {
+          "seats": 5,
+          "bags": 3
+        },
+        "price": {
+          "base": 74,
+          "weekend": 89
+        },
+        "extras": [
+          "child-seat",
+          "booster",
+          "additional-driver",
+          "ski-rack",
+          "snow-chains"
+        ]
+      },
+      {
+        "id": "fullsize-suv",
+        "record": "car-fullsize-suv",
+        "label": "Full-size SUV, 7 seats, 4WD",
+        "quantity": 3,
+        "capacity": {
+          "seats": 7,
+          "bags": 4
+        },
+        "price": {
+          "base": 109,
+          "weekend": 129
+        },
+        "extras": [
+          "child-seat",
+          "booster",
+          "additional-driver",
+          "ski-rack",
+          "snow-chains"
+        ]
+      },
+      {
+        "id": "minivan",
+        "record": "car-minivan",
+        "label": "Minivan, 7 seats",
+        "quantity": 2,
+        "capacity": {
+          "seats": 7,
+          "bags": 5
+        },
+        "price": {
+          "base": 99,
+          "weekend": 115
+        },
+        "extras": [
+          "child-seat",
+          "booster",
+          "additional-driver"
+        ]
+      },
+      {
+        "id": "pickup",
+        "record": "car-pickup",
+        "label": "Pickup truck, crew cab, 4WD",
+        "quantity": 2,
+        "capacity": {
+          "seats": 5,
+          "bags": 4
+        },
+        "price": {
+          "base": 95,
+          "weekend": 110
+        },
+        "extras": [
+          "additional-driver",
+          "snow-chains"
+        ]
+      }
+    ],
+    "seasons": [],
+    "rules": [
+      {
+        "id": "min-age",
+        "kind": "min_age",
+        "age": 21
+      }
+    ],
+    "extras": [],
+    "taxes_fees": {
+      "lodging_tax": [],
+      "cleaning_fee": null
+    },
+    "deposit": {
+      "enabled": true,
+      "amount": "fixed",
+      "fixed": 50,
+      "balance": "paid at the desk at pickup",
+      "example_notice": "Example: edit before publishing"
+    },
+    "security_deposit": {
+      "amount": 250,
+      "refundable": true,
+      "collect": "at pickup, as a hold on the driver's card at the desk (outside the site)",
+      "online_option": "setting, off in the demo (see the holiday home demo)",
+      "example_notice": "Example: edit before publishing"
+    },
+    "coupons": [],
+    "cancellation": {
+      "example_notice": "Example: edit before publishing",
+      "text": "Cancel up to 48 hours before pickup and we refund you in full. Later cancellations are refunded minus one day of rental. If you do not come, one day of rental is charged."
+    },
+    "search": {
+      "fields": [
+        "pickup_date",
+        "pickup_time",
+        "return_date",
+        "return_time"
+      ],
+      "results_page": "cars"
+    },
+    "calendar": {
+      "months": 2,
+      "states": [
+        "available",
+        "few left",
+        "sold out",
+        "closed"
+      ],
+      "few_left_at": 1
+    },
+    "ical": "none",
+    "admin": [
+      "pickups and returns for a day",
+      "add and edit a rental by hand",
+      "block cars (service, repair)"
+    ],
+    "emails": {
+      "confirmation": {
+        "body": "Hello {first_name},\n\nThank you for booking with {site_name}.\n\nBooking: {booking_ref}\nCar class: {unit}\nPickup: {start_date} {start_time}\nReturn: {end_date} {end_time}\nPickup at: {pickup_location}\nReturn at: {return_location}\n\nTotal: {total}\nPaid: {paid}\n\nPlease bring your driving licence and a credit card in the driver's name.\n\nTo see or cancel your booking, use this link: {manage_url}\n\nQuestions? Call us on {company_phone}.\n\n{site_name}"
+      },
+      "request_received": {
+        "body": "Hello {first_name},\n\nThank you for your request. Nothing is booked or charged yet.\n\nCar class: {unit}\nPickup: {start_date} {start_time}\nReturn: {end_date} {end_time}\nPickup at: {pickup_location}\nReturn at: {return_location}\n\n\nWe will answer by e-mail within [one working day]. The dates are held for you until {hold_until}.\n\n{site_name}",
+        "example_notice": "Example: edit before publishing"
+      },
+      "request_accepted": {
+        "body": "Hello {first_name},\n\nGood news: your request is accepted and your booking is confirmed.\n\nCar class: {unit}\nPickup: {start_date} {start_time}\nReturn: {end_date} {end_time}\n\nTotal: {total}\n\n{payment_line}\n\nTo see or cancel your booking: {manage_url}\n\n{site_name}"
+      },
+      "request_declined": {
+        "body": "Hello {first_name},\n\nThank you for asking. We are sorry: we cannot accept this request for these dates.\n\n{staff_message}\n\nYou are welcome to try other dates on our website.\n\n{site_name}"
+      },
+      "cancellation": {
+        "body": "Hello {first_name},\n\nYour booking {booking_ref} is cancelled.\n\n{refund_line}\n\n{site_name}"
+      },
+      "reminder": {
+        "days_before": 2,
+        "body": "Hello {first_name},\n\nThis is a reminder of your booking at {site_name}.\n\nPickup: {start_date} {start_time}\nReturn: {end_date} {end_time}\n\nWhere: {location_address}\n\nBring your driving licence and a credit card in the driver's name. The security deposit is held on the card at pickup.\n\nTo see or cancel your booking: {manage_url}\n\n{site_name}"
+      },
+      "balance_due": {
+        "body": "Hello {first_name},\n\nThe balance of {balance} for your booking {booking_ref} is due on {balance_due_date}.\n\nPay it here: {balance_url}\n\n{site_name}"
+      },
+      "reminder_sms": {
+        "item": "VDX-NEW-24",
+        "enabled": false,
+        "text": "{site_name}: reminder of your booking {booking_ref}, pickup {start_date} at {start_time}. Details: {manage_url_short}. Reply STOP to opt out.",
+        "opt_in_label": "Send me a text message reminder (optional)"
+      },
+      "owner_new_booking": {
+        "body": "{kind_label}: {booking_ref}\nCar class: {unit}\nPickup: {start_date} {start_time}\nReturn: {end_date} {end_time}\nPickup at: {pickup_location}\nReturn at: {return_location}\n\nGuest: {first_name} {last_name}, {email}, {phone}\nTotal: {total}, paid {paid}\n\nOpen it in the bookings screen: {admin_url}"
+      },
+      "ical_sync_failed": {
+        "to": "site owner",
+        "body": "The calendar feed \"{feed_name}\" for {unit} could not be read twice in a row (last success: {last_sync}). Bookings from that site may be missing, so double bookings are possible. Check the link in the unit's calendar settings.\n\n{admin_url}"
+      }
+    },
+    "notices": {
+      "prices": "Prices are per day (24 hours) in US dollars.",
+      "model_varies": "You book a car class. The make and model may vary within the class.",
+      "reviews_placeholder": {
+        "show": false,
+        "text": "Customers can review a rental after they return the car. Reviews appear here once real customers have written them."
+      }
+    }
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#1f4e79",
+      "accent": "#f2a541"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#1f4e79",
+      "design_color_secondary": "#163a5a",
+      "design_color_accent": "#f2a541",
+      "design_color_heading": "#14212e",
+      "design_color_text": "#334250",
+      "design_color_link": "#1f4e79",
+      "design_color_link_hover": "#163a5a",
+      "design_color_muted": "#566573",
+      "design_color_border": "#dde4eb",
+      "design_color_bg_light": "#f3f6f9",
+      "design_color_bg_dark": "#111e2b"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "tr_unit",
+        "plural": "Car classes",
+        "singular": "Car class",
+        "slug": "car"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "tr_amenity",
+        "plural": "Car features",
+        "singular": "Car feature",
+        "slug": "car-feature",
+        "types": [
+          "tr_unit"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "tr_car_details",
+        "title": "Car Class Details",
+        "types": [
+          "tr_unit"
+        ],
+        "fields": [
+          {
+            "key": "tr_booking_id",
+            "label": "Booking unit",
+            "type": "text",
+            "system": true
+          },
+          {
+            "key": "tr_class",
+            "label": "Class",
+            "type": "choice",
+            "choices": {
+              "economy": "Economy",
+              "midsize": "Midsize",
+              "suv": "SUV",
+              "van": "Van",
+              "pickup": "Pickup truck"
+            }
+          },
+          {
+            "key": "tr_seats",
+            "label": "Seats",
+            "type": "number"
+          },
+          {
+            "key": "tr_bags",
+            "label": "Large bags",
+            "type": "number"
+          },
+          {
+            "key": "tr_doors",
+            "label": "Doors",
+            "type": "number"
+          },
+          {
+            "key": "tr_transmission",
+            "label": "Transmission",
+            "type": "choice",
+            "choices": {
+              "automatic": "Automatic",
+              "manual": "Manual"
+            }
+          },
+          {
+            "key": "tr_drive",
+            "label": "Drive",
+            "type": "choice",
+            "choices": {
+              "fwd": "Front-wheel drive",
+              "awd": "All-wheel drive",
+              "4wd": "Four-wheel drive"
+            }
+          },
+          {
+            "key": "tr_fuel",
+            "label": "Fuel",
+            "type": "choice",
+            "choices": {
+              "gasoline": "Gasoline",
+              "hybrid": "Hybrid",
+              "electric": "Electric"
+            }
+          },
+          {
+            "key": "tr_model_note",
+            "label": "Model note",
+            "type": "text"
+          },
+          {
+            "key": "tr_price_from",
+            "label": "Price from",
+            "type": "number",
+            "system": true
+          },
+          {
+            "key": "tr_gallery",
+            "label": "Gallery",
+            "type": "gallery"
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "tr_amenity": [
+      {
+        "name": "Air conditioning",
+        "slug": "air-conditioning"
+      },
+      {
+        "name": "Phone connection (car play)",
+        "slug": "phone-connection"
+      },
+      {
+        "name": "Backup camera",
+        "slug": "backup-camera"
+      },
+      {
+        "name": "All-season tires",
+        "slug": "all-season-tires"
+      },
+      {
+        "name": "Third row",
+        "slug": "third-row"
+      },
+      {
+        "name": "Tow hitch",
+        "slug": "tow-hitch"
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "car-economy",
+      "type": "tr_unit",
+      "title": "Economy hatchback",
+      "slug": "economy-hatchback",
+      "excerpt": "Small and easy to park, for two people and light luggage.",
+      "menu_order": 1,
+      "content": "<p>A five-door hatchback for town and highway driving. Room for two adults with suitcases, or four with small bags.</p>\n<p>Automatic, front-wheel drive.</p>",
+      "terms": {
+        "tr_amenity": [
+          "air-conditioning",
+          "phone-connection",
+          "backup-camera"
+        ]
+      },
+      "featured_image": "tr-cr-economy",
+      "fields": {
+        "tr_booking_id": "economy",
+        "tr_class": "economy",
+        "tr_seats": 5,
+        "tr_bags": 2,
+        "tr_doors": 5,
+        "tr_transmission": "automatic",
+        "tr_drive": "fwd",
+        "tr_fuel": "gasoline",
+        "tr_model_note": "You book a class; the make and model may vary within it.",
+        "tr_price_from": 49,
+        "tr_gallery": []
+      }
+    },
+    {
+      "id": "car-midsize",
+      "type": "tr_unit",
+      "title": "Midsize sedan",
+      "slug": "midsize-sedan",
+      "excerpt": "A comfortable sedan for four with a large trunk.",
+      "menu_order": 2,
+      "content": "<p>A four-door sedan with room for four adults and their luggage. A good choice for the long drives to the canyons.</p>\n<p>Automatic, front-wheel drive.</p>",
+      "terms": {
+        "tr_amenity": [
+          "air-conditioning",
+          "phone-connection",
+          "backup-camera"
+        ]
+      },
+      "featured_image": "tr-cr-midsize",
+      "fields": {
+        "tr_booking_id": "midsize",
+        "tr_class": "midsize",
+        "tr_seats": 5,
+        "tr_bags": 3,
+        "tr_doors": 4,
+        "tr_transmission": "automatic",
+        "tr_drive": "fwd",
+        "tr_fuel": "gasoline",
+        "tr_model_note": "You book a class; the make and model may vary within it.",
+        "tr_price_from": 58,
+        "tr_gallery": []
+      }
+    },
+    {
+      "id": "car-compact-suv",
+      "type": "tr_unit",
+      "title": "Compact SUV, AWD",
+      "slug": "compact-suv-awd",
+      "excerpt": "All-wheel drive for mountain roads and winter weather.",
+      "menu_order": 3,
+      "content": "<p>A compact SUV with all-wheel drive and all-season tires. It suits forest roads in summer and snowy days in winter.</p>\n<p>Ask us for a ski rack or snow chains at the desk.</p>",
+      "terms": {
+        "tr_amenity": [
+          "air-conditioning",
+          "phone-connection",
+          "backup-camera",
+          "all-season-tires"
+        ]
+      },
+      "featured_image": "tr-cr-compact-suv",
+      "fields": {
+        "tr_booking_id": "compact-suv",
+        "tr_class": "suv",
+        "tr_seats": 5,
+        "tr_bags": 3,
+        "tr_doors": 5,
+        "tr_transmission": "automatic",
+        "tr_drive": "awd",
+        "tr_fuel": "gasoline",
+        "tr_model_note": "You book a class; the make and model may vary within it.",
+        "tr_price_from": 74,
+        "tr_gallery": [
+          "tr-cr-compact-suv-2"
+        ]
+      }
+    },
+    {
+      "id": "car-fullsize-suv",
+      "type": "tr_unit",
+      "title": "Full-size SUV, 7 seats, 4WD",
+      "slug": "full-size-suv-4wd",
+      "excerpt": "Seven seats and four-wheel drive for families and groups.",
+      "menu_order": 4,
+      "content": "<p>A large SUV with a third row of seats and four-wheel drive. With all seven seats in use there is room for small bags only.</p>\n<p>Ask us for child seats, a ski rack or snow chains at the desk.</p>",
+      "terms": {
+        "tr_amenity": [
+          "air-conditioning",
+          "phone-connection",
+          "backup-camera",
+          "all-season-tires",
+          "third-row"
+        ]
+      },
+      "featured_image": "tr-cr-fullsize-suv",
+      "fields": {
+        "tr_booking_id": "fullsize-suv",
+        "tr_class": "suv",
+        "tr_seats": 7,
+        "tr_bags": 4,
+        "tr_doors": 5,
+        "tr_transmission": "automatic",
+        "tr_drive": "4wd",
+        "tr_fuel": "gasoline",
+        "tr_model_note": "You book a class; the make and model may vary within it.",
+        "tr_price_from": 109,
+        "tr_gallery": []
+      }
+    },
+    {
+      "id": "car-minivan",
+      "type": "tr_unit",
+      "title": "Minivan, 7 seats",
+      "slug": "minivan-7-seats",
+      "excerpt": "Sliding doors, seven seats and space for luggage.",
+      "menu_order": 5,
+      "content": "<p>A minivan with sliding doors, seven seats and a deep luggage space behind the third row. Easy for families with car seats.</p>\n<p>Automatic, front-wheel drive.</p>",
+      "terms": {
+        "tr_amenity": [
+          "air-conditioning",
+          "phone-connection",
+          "backup-camera",
+          "third-row"
+        ]
+      },
+      "featured_image": "tr-cr-minivan",
+      "fields": {
+        "tr_booking_id": "minivan",
+        "tr_class": "van",
+        "tr_seats": 7,
+        "tr_bags": 5,
+        "tr_doors": 5,
+        "tr_transmission": "automatic",
+        "tr_drive": "fwd",
+        "tr_fuel": "gasoline",
+        "tr_model_note": "You book a class; the make and model may vary within it.",
+        "tr_price_from": 99,
+        "tr_gallery": [
+          "tr-cr-minivan-2"
+        ]
+      }
+    },
+    {
+      "id": "car-pickup",
+      "type": "tr_unit",
+      "title": "Pickup truck, crew cab, 4WD",
+      "slug": "pickup-truck-4wd",
+      "excerpt": "Four-wheel drive and an open bed for bikes and gear.",
+      "menu_order": 6,
+      "content": "<p>A crew-cab pickup with four doors, five seats and an open bed for bikes, camping gear or skis. Four-wheel drive and a tow hitch.</p>\n<p>Towing needs our written OK before your rental.</p>",
+      "terms": {
+        "tr_amenity": [
+          "air-conditioning",
+          "phone-connection",
+          "backup-camera",
+          "all-season-tires",
+          "tow-hitch"
+        ]
+      },
+      "featured_image": "tr-cr-pickup",
+      "fields": {
+        "tr_booking_id": "pickup",
+        "tr_class": "pickup",
+        "tr_seats": 5,
+        "tr_bags": 4,
+        "tr_doors": 4,
+        "tr_transmission": "automatic",
+        "tr_drive": "4wd",
+        "tr_fuel": "gasoline",
+        "tr_model_note": "You book a class; the make and model may vary within it.",
+        "tr_price_from": 95,
+        "tr_gallery": []
+      }
+    }
+  ],
+  "forms": [
+    {
+      "id": "tr-cr-contact",
+      "form_name": "General enquiry",
+      "heading": "Send us a message",
+      "description": "General questions. To book a car, choose your dates on the cars page.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "width": "100",
+          "options": [
+            "A question before I book",
+            "A rental I have booked",
+            "Longer rentals",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Pinderly Car Rental stores these details to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Thank you",
+      "success_message": "We reply within opening hours, usually the same day.",
+      "notify": "yes",
+      "email_to": "rentals.pinderly@example.com",
+      "email_subject": "Website message: {topic}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "new:tr-search",
+          "texts": {
+            "eyebrow": "Flagstaff, Arizona",
+            "heading": "A car for the mountains and the canyons",
+            "description": "Economy cars, AWD and 4WD SUVs, minivans and pickups. Choose your dates to see the price.",
+            "button": "Find a car"
+          },
+          "settings": {
+            "fields": [
+              "pickup_date",
+              "pickup_time",
+              "return_date",
+              "return_time"
+            ],
+            "results_page": "cars",
+            "background_image": "tr-cr-hero"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {
+            "heading": "Our cars",
+            "button": "All car classes"
+          },
+          "settings": {
+            "post_type": "tr_unit",
+            "per_page": 6
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "With every rental",
+            "items": [
+              {
+                "title": "200 miles a day",
+                "text": "Extra miles are charged at return."
+              },
+              {
+                "title": "Automatic cars",
+                "text": "Every car in our fleet is automatic."
+              },
+              {
+                "title": "Roadside help line",
+                "text": "[Write how customers reach help on the road.]"
+              },
+              {
+                "title": "Child seats",
+                "text": "Ask us for child or booster seats."
+              },
+              {
+                "title": "Winter ready",
+                "text": "AWD and 4WD classes for snowy days."
+              },
+              {
+                "title": "Easy pickup",
+                "text": "Customer parking at the desk on Cinderfield Avenue."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How renting works",
+            "steps": [
+              {
+                "title": "Choose your dates",
+                "text": "See which car classes are free and the total price."
+              },
+              {
+                "title": "Book online",
+                "text": "You get an e-mail with your booking and a link to manage it."
+              },
+              {
+                "title": "Pick up the car",
+                "text": "Bring your driving licence and a credit card in the driver's name."
+              },
+              {
+                "title": "Return it",
+                "text": "At the desk, or in the key box outside opening hours."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:tr-map",
+          "texts": {
+            "heading": "Where to find us",
+            "description": "The rental desk is on Cinderfield Avenue, with customer parking in front.",
+            "button": "Get directions"
+          },
+          "settings": {
+            "markers": [
+              "company"
+            ],
+            "load": "on click (\"Show map\"); OpenStreetMap tiles through the 4.0.0-b map part, declared in the readme External services",
+            "fallback": "directions link only"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Renting for a week or more?",
+            "description": "Call us about longer rentals.",
+            "second_button": "Call the desk",
+            "button": "Contact us"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cars",
+      "slug": "cars",
+      "title": "Cars",
+      "sections": [
+        {
+          "free_source": "new:tr-search",
+          "texts": {
+            "heading": "Cars",
+            "description": "Choose your pickup and return to see the free car classes and the total price.",
+            "button": "Search"
+          },
+          "settings": {
+            "fields": [
+              "pickup_date",
+              "pickup_time",
+              "return_date",
+              "return_time"
+            ],
+            "compact": true
+          }
+        },
+        {
+          "free_source": "new:tr-results",
+          "texts": {
+            "empty": "No car of these classes is free for the whole period. Try other times or call the desk.",
+            "price_label": "Total for {days} days",
+            "from_label": "From {price} per day",
+            "button": "Choose this car"
+          },
+          "settings": {
+            "post_type": "tr_unit",
+            "show": [
+              "image",
+              "title",
+              "seats",
+              "bags",
+              "drive",
+              "price",
+              "few left"
+            ],
+            "filters": [
+              "tr_class",
+              "tr_seats",
+              "tr_drive"
+            ],
+            "sort": [
+              "price_asc",
+              "seats"
+            ],
+            "item_template": "listing-item:tr_unit"
+          }
+        }
+      ]
+    },
+    {
+      "key": "policies",
+      "slug": "rental-terms",
+      "title": "Rental terms",
+      "sections": [
+        {
+          "free_source": "new:tr-policy",
+          "texts": {
+            "heading": "Rental terms",
+            "description": "Please read these before you book.",
+            "blocks": [
+              {
+                "title": "Drivers",
+                "text": "Drivers must be 21 or over and bring a valid driving licence and a credit card in their own name. [Write any young driver fee you charge at the desk.]"
+              },
+              {
+                "title": "Payment",
+                "text": "You pay the full price when you book. [Name the payment methods you accept.]"
+              },
+              {
+                "title": "Security deposit",
+                "text": "[Write the deposit you hold on the card at pickup.]"
+              },
+              {
+                "title": "Fuel and mileage",
+                "text": "Return the car with the same fuel level. 200 miles a day are included; extra miles cost $0.35 each and are charged at return."
+              },
+              {
+                "title": "Cover and damage",
+                "text": "[Explain what insurance cover the rental includes and what customers can add at the desk.]"
+              },
+              {
+                "title": "Cancellation",
+                "source": "booking_settings.cancellation"
+              },
+              {
+                "title": "Winter driving",
+                "text": "From December to March choose an AWD or 4WD car for mountain roads. Snow chains can be added to SUVs and pickups."
+              }
+            ]
+          },
+          "example_notice": true,
+          "settings": {
+            "from": "booking_settings (cancellation, deposit, security_deposit, rules, taxes_fees)"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions",
+            "button": "Contact us",
+            "items": [
+              {
+                "q": "Can I choose the exact model?",
+                "a": "You book a class. We tell you the car you get at pickup."
+              },
+              {
+                "q": "Can I return the car late?",
+                "a": "Call us. A late return can add a day of rental."
+              },
+              {
+                "q": "Can I drive on dirt roads?",
+                "a": "[Write your rule for unpaved roads here.]"
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "eyebrow": "Contact",
+            "heading": "Rental desk",
+            "description": "Call the desk or write to us."
+          }
+        },
+        {
+          "free_source": "new:tr-map",
+          "texts": {
+            "heading": "Getting here",
+            "button": "Get directions"
+          },
+          "settings": {
+            "markers": [
+              "company"
+            ],
+            "load": "on click",
+            "getting_here": "company.getting_here"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {
+            "intro": "We reply within opening hours."
+          },
+          "example_notice": true,
+          "form": "tr-cr-contact"
+        }
+      ]
+    },
+    {
+      "key": "manage-booking",
+      "slug": "manage-booking",
+      "title": "Manage your booking",
+      "noindex": true,
+      "sections": [
+        {
+          "free_source": "new:tr-manage",
+          "texts": {
+            "heading": "Your booking",
+            "description": "Check your dates and details. Cancelling here follows the cancellation rules shown below.",
+            "invalid_link": "This link has expired or is not valid. Please use the link in your latest e-mail, or contact us.",
+            "button": "Cancel this booking",
+            "confirm": "Do you want to cancel this booking? This cannot be undone."
+          },
+          "settings": {
+            "shows": [
+              "unit",
+              "dates and times",
+              "guests or passengers",
+              "price breakdown, paid, balance",
+              "cancellation rule that applies today"
+            ],
+            "no_login": true
+          }
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Cars",
+        "link": {
+          "page": "cars"
+        }
+      },
+      {
+        "label": "Rental terms",
+        "link": {
+          "page": "policies"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Book a car",
+        "link": {
+          "page": "cars"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Compact SUV, AWD",
+        "link": {
+          "record": "car-compact-suv"
+        }
+      },
+      {
+        "label": "Minivan, 7 seats",
+        "link": {
+          "record": "car-minivan"
+        }
+      },
+      {
+        "label": "Rental terms",
+        "link": {
+          "page": "policies"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "tr-cr-hero",
+      "kind": "hero",
+      "pack_path": "travel-car-rental/tr-cr-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "An SUV on a mountain road through pine forest"
+    },
+    {
+      "id": "tr-cr-economy",
+      "kind": "card",
+      "pack_path": "travel-car-rental/tr-cr-economy.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "A small white hatchback"
+    },
+    {
+      "id": "tr-cr-midsize",
+      "kind": "card",
+      "pack_path": "travel-car-rental/tr-cr-midsize.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "A silver midsize sedan"
+    },
+    {
+      "id": "tr-cr-compact-suv",
+      "kind": "card",
+      "pack_path": "travel-car-rental/tr-cr-compact-suv.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "A compact SUV on a snowy forest road"
+    },
+    {
+      "id": "tr-cr-compact-suv-2",
+      "kind": "card",
+      "pack_path": "travel-car-rental/tr-cr-compact-suv-2.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Cargo area of an SUV with suitcases"
+    },
+    {
+      "id": "tr-cr-fullsize-suv",
+      "kind": "card",
+      "pack_path": "travel-car-rental/tr-cr-fullsize-suv.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "A large seven-seat SUV at a scenic pullout"
+    },
+    {
+      "id": "tr-cr-minivan",
+      "kind": "card",
+      "pack_path": "travel-car-rental/tr-cr-minivan.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "A white minivan with the sliding door open"
+    },
+    {
+      "id": "tr-cr-minivan-2",
+      "kind": "card",
+      "pack_path": "travel-car-rental/tr-cr-minivan-2.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Minivan interior with a child seat"
+    },
+    {
+      "id": "tr-cr-pickup",
+      "kind": "card",
+      "pack_path": "travel-car-rental/tr-cr-pickup.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "A pickup truck with bikes in the bed"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies (cancellation rules, deposits, fees, taxes, reply times, house and rental rules, sample coupon) stay as editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (marked example_notice in this file)."
+  ]
+}

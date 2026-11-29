@@ -39,6 +39,9 @@ final class ARNSMESU_HF_Front {
 
 	const PREVIEW_ARG = 'arnsmesu_hf_preview';
 
+	/** Handle of the cart count script (assets/js/cart-count.js). */
+	const CART_COUNT = 'arnsmesu-cart-count';
+
 	/** @var array<string,array{id:string,model:array,css:string,rule:string,post:int}> Layouts shown on this page. */
 	private static $active = array();
 
@@ -160,6 +163,9 @@ final class ARNSMESU_HF_Front {
 			);
 			self::$preview_type = $model['type'];
 			nocache_headers();
+			if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+				define( 'DONOTCACHEPAGE', true );
+			}
 			add_filter( 'show_admin_bar', '__return_false' );
 			add_action( 'wp_footer', array( __CLASS__, 'preview_note' ), 99 );
 		}
@@ -263,8 +269,27 @@ final class ARNSMESU_HF_Front {
 	 */
 	public static function canvas_header() {
 		if ( ! did_action( 'get_header' ) && self::canvas_due( 'header' ) ) {
-			echo self::markup( 'header' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts in ARNSMESU_HF_Render.
+			echo self::with_skip_link( self::markup( 'header' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts in ARNSMESU_HF_Render and with_skip_link().
 		}
+	}
+
+	/**
+	 * A header printed without the theme's templates (Elementor Canvas, and
+	 * Elementor Full Width in a block theme) has no "Skip to content" link of the
+	 * theme's header.php or of the block theme's template: the link goes before it,
+	 * hidden until it has the keyboard focus (arnsmesu-hf.css), and its target right
+	 * after it, so the next Tab goes into the page's content (PZ-TF-28).
+	 *
+	 * @param string $header The header's markup.
+	 * @return string
+	 */
+	private static function with_skip_link( $header ) {
+		if ( '' === $header ) {
+			return '';
+		}
+		return '<a class="arnsmesu-hf-skip-link" href="#arnsmesu-hf-content">' . esc_html__( 'Skip to content', 'arn-smart-site-utilities-for-elementor' ) . '</a>'
+			. $header
+			. '<div id="arnsmesu-hf-content" class="arnsmesu-hf-skip-target" tabindex="-1"></div>';
 	}
 
 	public static function canvas_footer() {
@@ -440,9 +465,9 @@ final class ARNSMESU_HF_Front {
 		return $module->get_template_path( \Elementor\Modules\PageTemplates\Module::TEMPLATE_CANVAS );
 	}
 
-	/** Elementor Full Width in a block theme (block_full_width()): the header above the content. */
+	/** Elementor Full Width in a block theme (block_full_width()): the header above the content, with its skip link. */
 	public static function full_width_header() {
-		echo self::full_width_part( 'header' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts in ARNSMESU_HF_Render, or rendered blocks of the theme.
+		echo self::with_skip_link( self::full_width_part( 'header' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts in ARNSMESU_HF_Render and with_skip_link(), or rendered blocks of the theme.
 	}
 
 	/** Elementor Full Width in a block theme (block_full_width()): the footer below the content. */
@@ -519,8 +544,10 @@ final class ARNSMESU_HF_Front {
 	}
 
 	/**
-	 * Keep the cart counts right after "add to cart" without a page reload: the cart
-	 * item of the header layouts and the cart icon of the ARN Header Tools widget.
+	 * Keep the cart counts right after "add to cart" without a page reload, where
+	 * WooCommerce sends its cart fragments (its add to cart buttons, a mini cart):
+	 * the cart item of the header layouts and the cart icon of the ARN Header Tools
+	 * widget.
 	 */
 	public static function cart_fragment( $fragments ) {
 		if ( function_exists( 'WC' ) && WC()->cart ) {
@@ -535,5 +562,30 @@ final class ARNSMESU_HF_Front {
 	public static function header_tools_count() {
 		$count = function_exists( 'WC' ) && WC()->cart ? (int) WC()->cart->get_cart_contents_count() : 0;
 		return '<span class="arnsmesu-header-tool__count"' . ( $count ? '' : ' hidden' ) . '>' . $count . '</span>';
+	}
+
+	/**
+	 * The cart count script of the header cart (assets/js/cart-count.js, 4.0.0): it
+	 * brings the count up to date on a page from a page cache, from the Store API
+	 * and only while the visitor has a cart, and after an add to cart of the
+	 * WooCommerce blocks. WooCommerce's cart fragments script (with jQuery) and the
+	 * mini cart styles no longer come to every page with the count. A layout drawn
+	 * after the head prints the script in the footer.
+	 */
+	public static function enqueue_cart_count() {
+		if ( wp_script_is( self::CART_COUNT, 'enqueued' ) ) {
+			return;
+		}
+		wp_enqueue_script(
+			self::CART_COUNT,
+			ARNSMESU_URL . 'assets/js/cart-count.js',
+			array(),
+			ARNSMESU_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_add_inline_script( self::CART_COUNT, 'window.arnsmesuCartCount = ' . wp_json_encode( array( 'url' => esc_url_raw( rest_url( 'wc/store/v1/cart' ) ) ) ) . ';', 'before' );
 	}
 }

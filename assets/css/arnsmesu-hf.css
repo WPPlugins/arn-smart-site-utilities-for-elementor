@@ -254,22 +254,62 @@ html:has(.arnsmesu-hf--sticky) {
 	padding-block: 8px;
 }
 
+/*
+ * The arrow of an item with a sub-menu points where the sub-menu opens: down in
+ * the bar; in a dropdown at the end of the item, towards the inline end (right on
+ * LTR pages, left on RTL pages), and back when the sub-menu opens on the other
+ * side (arnsmesu-hf-sub--end, arnsmesu-hf.js). --arnsmesu-hf-arrow-turn turns the
+ * right-pointing arrow.
+ */
+.arnsmesu-hf-menu__list .menu-item-has-children > a {
+	--arnsmesu-hf-arrow-turn: 90deg;
+	--arnsmesu-hf-arrow-lift: -2px;
+}
+
 .arnsmesu-hf-menu__list .menu-item-has-children > a::after {
 	content: "";
+	flex: none;
 	width: 6px;
 	height: 6px;
 	margin-inline-start: 7px;
+	border-top: 1.5px solid currentColor;
 	border-right: 1.5px solid currentColor;
-	border-bottom: 1.5px solid currentColor;
-	transform: translateY(-2px) rotate(45deg);
+	transform: translateY(var(--arnsmesu-hf-arrow-lift)) rotate(calc(45deg + var(--arnsmesu-hf-arrow-turn)));
 }
 
+.arnsmesu-hf-menu__list .sub-menu .menu-item-has-children > a {
+	--arnsmesu-hf-arrow-turn: 0deg;
+	--arnsmesu-hf-arrow-lift: 0px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.arnsmesu-hf-menu__list .sub-menu .menu-item-has-children > a::after {
+	margin-inline-start: auto;
+}
+
+[dir="rtl"] .arnsmesu-hf-menu__list .sub-menu .menu-item-has-children > a {
+	--arnsmesu-hf-arrow-turn: 180deg;
+}
+
+.arnsmesu-hf-menu__list .sub-menu .menu-item-has-children:has(> .arnsmesu-hf-sub--end) > a {
+	--arnsmesu-hf-arrow-turn: 180deg;
+}
+
+[dir="rtl"] .arnsmesu-hf-menu__list .sub-menu .menu-item-has-children:has(> .arnsmesu-hf-sub--end) > a {
+	--arnsmesu-hf-arrow-turn: 0deg;
+}
+
+/* A dropdown grows with its longest item (long names keep one line) up to 360px, never wider than the window. */
 .arnsmesu-hf-menu__list .sub-menu {
 	position: absolute;
 	top: 100%;
 	inset-inline-start: -16px;
 	z-index: 10;
+	width: max-content;
 	min-width: 220px;
+	max-width: min(360px, calc(100vw - 32px));
 	margin: 0;
 	padding: 8px 0;
 	list-style: none;
@@ -707,6 +747,42 @@ body.arnsmesu-hf-locked {
 .arnsmesu-hf-spacer {
 	display: block;
 	flex: none;
+}
+
+/* Skip link on blank page templates (ARNSMESU_HF_Front::with_skip_link()) -- */
+
+/* Hidden until it has the keyboard focus; then it shows at the start edge above the header and the admin bar. */
+.arnsmesu-hf-skip-link {
+	position: absolute;
+	top: 8px;
+	inset-inline-start: 8px;
+	z-index: 100000;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.arnsmesu-hf-skip-link:focus {
+	width: auto;
+	height: auto;
+	padding: 12px 18px;
+	overflow: visible;
+	clip-path: none;
+	border-radius: 6px;
+	background: #ffffff;
+	color: #1d2327;
+	font: 600 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	text-decoration: underline;
+	outline: 2px solid #1d2327;
+	outline-offset: 2px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+}
+
+/* The skip link's target only moves the keyboard to the content after the header; it draws nothing. */
+.arnsmesu-hf-skip-target:focus {
+	outline: none;
 }
 
 /* Builder preview note (only inside the builder's preview frame) ------- */

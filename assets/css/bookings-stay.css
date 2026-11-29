@@ -1,0 +1,697 @@
+/*
+ * Stays and rentals (templates/bookings/stay-*.php): the search, the results
+ * list, the availability calendar and the booking form. Colors come from the
+ * Vendix Design System (--vendix-color-*) with fallbacks; logical properties
+ * keep the widgets right in RTL. Nothing is wider than its column: the search
+ * fields and the cards wrap, the calendar's months stack and its table keeps
+ * fixed columns, so a phone never scrolls sideways. A calendar day's state is
+ * told by text (for screen readers), a pattern and a color (the legend). Loaded
+ * only on a page with one of the widgets.
+ */
+
+.arnsmesu-stay {
+	--arnsmesu-stay-gap: 16px;
+	--arnsmesu-stay-radius: 8px;
+	--arnsmesu-stay-border: var(--vendix-color-border, #d6dae1);
+	--arnsmesu-stay-text: var(--vendix-color-text, #1f2933);
+	--arnsmesu-stay-muted: var(--vendix-color-muted, #5f6b7a);
+	--arnsmesu-stay-accent: var(--vendix-color-primary, #d71920);
+	--arnsmesu-stay-danger: var(--vendix-color-danger, #c62828);
+	--arnsmesu-stay-success: var(--vendix-color-success, #1e7a46);
+	--arnsmesu-stay-warning: var(--vendix-color-warning, #8f5600);
+	--arnsmesu-stay-surface: var(--vendix-color-bg-light, #f6f7f9);
+	/* The white of the fields, the calendar's days and the result cards keeps dark text, also where a
+	   dark Design System palette makes the page's text light. */
+	--arnsmesu-stay-paper: #fff;
+	--arnsmesu-stay-ink: #1f2933;
+	--arnsmesu-stay-ink-muted: #5f6b7a;
+	box-sizing: border-box;
+	max-width: 100%;
+	color: var(--arnsmesu-stay-text);
+}
+
+.arnsmesu-stay *,
+.arnsmesu-stay *::before,
+.arnsmesu-stay *::after {
+	box-sizing: inherit;
+}
+
+.arnsmesu-stay__heading {
+	margin: 0 0 var(--arnsmesu-stay-gap);
+	color: var(--vendix-color-heading, inherit);
+}
+
+.arnsmesu-stay__description {
+	margin: 0 0 var(--arnsmesu-stay-gap);
+	color: var(--arnsmesu-stay-muted);
+}
+
+.arnsmesu-stay__noscript,
+.arnsmesu-stay-missing {
+	margin: 0 0 var(--arnsmesu-stay-gap);
+	padding: 12px 14px;
+	border: 1px solid var(--arnsmesu-stay-border);
+	border-radius: var(--arnsmesu-stay-radius);
+}
+
+/* Fields ------------------------------------------------------------------------ */
+
+.arnsmesu-stay__group {
+	min-width: 0;
+	margin: 0 0 var(--arnsmesu-stay-gap);
+	padding: 0;
+	border: 0;
+}
+
+.arnsmesu-stay__legend {
+	margin: 0 0 10px;
+	padding: 0;
+	font-weight: 700;
+	font-size: 1.05em;
+	color: var(--vendix-color-heading, inherit);
+}
+
+.arnsmesu-stay__field {
+	min-width: 0;
+	margin-block-end: 12px;
+}
+
+.arnsmesu-stay__label {
+	display: block;
+	margin: 0 0 6px;
+	font-weight: 600;
+	font-size: 0.95em;
+}
+
+.arnsmesu-stay__required {
+	color: var(--arnsmesu-stay-danger);
+}
+
+.arnsmesu-stay__control {
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 12px;
+	border: 1px solid var(--arnsmesu-stay-border);
+	border-radius: var(--arnsmesu-stay-radius);
+	background: var(--arnsmesu-stay-paper);
+	color: var(--arnsmesu-stay-ink);
+	font: inherit;
+}
+
+.arnsmesu-stay__help {
+	margin: 4px 0 0;
+	font-size: 0.875em;
+	color: var(--arnsmesu-stay-muted);
+}
+
+.arnsmesu-stay__error {
+	flex-basis: 100%;
+	margin: 4px 0 0;
+	font-size: 0.875em;
+	color: var(--arnsmesu-stay-danger);
+}
+
+.arnsmesu-stay__error[hidden] {
+	display: none;
+}
+
+.is-error .arnsmesu-stay__control {
+	border-color: var(--arnsmesu-stay-danger);
+}
+
+.arnsmesu-stay__field--check {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: start;
+	column-gap: 10px;
+}
+
+.arnsmesu-stay__field--check .arnsmesu-stay__error {
+	grid-column: 2;
+}
+
+.arnsmesu-stay__check {
+	width: 20px;
+	height: 20px;
+	margin: 2px 0 0;
+	accent-color: var(--arnsmesu-stay-accent);
+}
+
+.arnsmesu-stay__submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 12px 24px;
+	border: 0;
+	border-radius: var(--arnsmesu-stay-radius);
+	background: var(--arnsmesu-stay-accent);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.arnsmesu-stay__submit:disabled {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+.arnsmesu-stay__link {
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	color: var(--vendix-color-link, var(--arnsmesu-stay-accent));
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+/* A theme's button colours on hover and focus do not fill a button drawn as a link. */
+button.arnsmesu-stay__link:hover,
+button.arnsmesu-stay__link:focus {
+	background: none;
+	color: var(--vendix-color-link-hover, var(--vendix-color-link, var(--arnsmesu-stay-accent)));
+}
+
+.arnsmesu-stay__link[hidden],
+.arnsmesu-stay__submit[hidden] {
+	display: none;
+}
+
+.arnsmesu-stay__control:focus-visible,
+.arnsmesu-stay__check:focus-visible,
+.arnsmesu-stay__link:focus-visible,
+.arnsmesu-stay__submit:focus-visible,
+.arnsmesu-stay__done:focus-visible,
+.arnsmesu-stay-calendar__day:focus-visible {
+	outline: 2px solid var(--arnsmesu-stay-accent);
+	outline-offset: 2px;
+}
+
+.arnsmesu-stay__status {
+	min-height: 1.5em;
+	margin: 0;
+	color: var(--arnsmesu-stay-muted);
+}
+
+/* Text for screen readers only. */
+.arnsmesu-stay__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* The honeypot: out of sight and out of the keyboard order, still in the form. */
+.arnsmesu-stay__trap {
+	position: absolute;
+	inset-inline-start: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.arnsmesu-stay__done {
+	padding: var(--arnsmesu-stay-gap);
+	border: 1px solid var(--arnsmesu-stay-border);
+	border-radius: var(--arnsmesu-stay-radius);
+	background: var(--arnsmesu-stay-surface);
+}
+
+.arnsmesu-stay__done[hidden],
+.arnsmesu-stay-booking__form[hidden] {
+	display: none;
+}
+
+.arnsmesu-stay__done p {
+	margin: 0 0 8px;
+}
+
+.arnsmesu-stay__done-title {
+	font-weight: 700;
+	font-size: 1.1em;
+}
+
+/* Search ------------------------------------------------------------------------ */
+
+.arnsmesu-stay-search__form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+}
+
+.arnsmesu-stay-search__form .arnsmesu-stay__field {
+	flex: 1 1 160px;
+	margin: 0;
+}
+
+.arnsmesu-stay-search__form .arnsmesu-stay__field--small {
+	flex: 0 1 110px;
+}
+
+.arnsmesu-stay__actions {
+	flex: 1 1 160px;
+}
+
+.arnsmesu-stay__actions .arnsmesu-stay__submit {
+	width: 100%;
+}
+
+/* The stacked layout: one field under another (the bar's row wraps instead). */
+.arnsmesu-stay-search--stacked .arnsmesu-stay__field,
+.arnsmesu-stay-search--stacked .arnsmesu-stay__actions {
+	flex-basis: 100%;
+}
+
+/* The range picker above the dates: a disclosure with two months of the availability calendar's days. */
+
+.arnsmesu-stay-range {
+	flex: 1 1 100%;
+}
+
+.arnsmesu-stay-range__panel {
+	margin-block-start: 8px;
+	padding: 12px;
+	border: 1px solid var(--arnsmesu-stay-border);
+	border-radius: 8px;
+	background: var(--arnsmesu-stay-paper);
+	color: var(--arnsmesu-stay-ink);
+}
+
+.arnsmesu-stay-range__panel[hidden] {
+	display: none;
+}
+
+.arnsmesu-stay-range__head {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.arnsmesu-stay-range__head .arnsmesu-stay__link:last-child {
+	margin-inline-start: auto;
+}
+
+.arnsmesu-stay-range__months {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px;
+}
+
+/* The picker's live region under the panel: it stays when the panel shuts and takes no room while empty. */
+.arnsmesu-stay-range__status {
+	margin: 0;
+	color: var(--arnsmesu-stay-muted);
+}
+
+/* The guest window: the adults and children fields in a panel under the button that sums them up. */
+
+.arnsmesu-stay-guests {
+	position: relative;
+}
+
+.arnsmesu-stay-guests__toggle {
+	text-align: start;
+	cursor: pointer;
+}
+
+/* A theme's button colours on hover and focus do not paint the field-like button over. */
+.arnsmesu-stay-guests__toggle:is(:hover, :focus) {
+	background-color: var(--arnsmesu-stay-paper);
+	color: var(--arnsmesu-stay-ink);
+}
+
+.arnsmesu-stay-guests__panel {
+	position: absolute;
+	inset-inline: 0;
+	inset-block-start: calc(100% + 4px);
+	z-index: 10;
+	display: grid;
+	gap: 12px;
+	padding: 12px;
+	border: 1px solid var(--arnsmesu-stay-border);
+	border-radius: var(--arnsmesu-stay-radius);
+	background: var(--arnsmesu-stay-paper);
+	color: var(--arnsmesu-stay-ink);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.arnsmesu-stay-guests__panel[hidden] {
+	display: none;
+}
+
+/* Results ----------------------------------------------------------------------- */
+
+.arnsmesu-stay-results__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: var(--arnsmesu-stay-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-stay-results__list[aria-busy="true"] {
+	opacity: 0.6;
+}
+
+.arnsmesu-stay-results__empty {
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid var(--arnsmesu-stay-border);
+	border-radius: var(--arnsmesu-stay-radius);
+}
+
+.arnsmesu-stay-results__empty[hidden] {
+	display: none;
+}
+
+.arnsmesu-stay-card {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	border: 1px solid var(--arnsmesu-stay-border);
+	border-radius: var(--arnsmesu-stay-radius);
+	background: var(--arnsmesu-stay-paper);
+	color: var(--arnsmesu-stay-ink);
+}
+
+.arnsmesu-stay-card__media {
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background: var(--arnsmesu-stay-surface);
+}
+
+.arnsmesu-stay-card__media[hidden] {
+	display: none;
+}
+
+.arnsmesu-stay-card__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.arnsmesu-stay-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	padding: 14px;
+}
+
+/* The card's dark text also for its title: a heading color of the Design System or the Elementor Kit is the page's. */
+.arnsmesu-stay-card .arnsmesu-stay-card__title {
+	margin: 0;
+	color: inherit;
+	font-size: 1.1em;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-stay-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.arnsmesu-stay-card__title a:hover,
+.arnsmesu-stay-card__title a:focus-visible {
+	text-decoration: underline;
+}
+
+.arnsmesu-stay-card__few {
+	margin: 0;
+	font-weight: 600;
+	color: var(--arnsmesu-stay-warning);
+}
+
+.arnsmesu-stay-card__few[hidden] {
+	display: none;
+}
+
+.arnsmesu-stay-card__price {
+	margin: 0;
+	font-weight: 600;
+}
+
+.arnsmesu-stay-card__button {
+	margin-block-start: auto;
+}
+
+/* Calendar ---------------------------------------------------------------------- */
+
+.arnsmesu-stay-calendar__pager {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.arnsmesu-stay-calendar__pager [data-later] {
+	margin-inline-start: auto;
+}
+
+.arnsmesu-stay-calendar__months {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+	gap: var(--arnsmesu-stay-gap);
+	min-height: 280px;
+}
+
+.arnsmesu-stay-calendar__months[aria-busy="true"] {
+	opacity: 0.6;
+}
+
+.arnsmesu-stay-calendar__month {
+	width: 100%;
+	margin: 0;
+	border-collapse: separate;
+	border-spacing: 2px;
+	table-layout: fixed;
+}
+
+.arnsmesu-stay-calendar__month caption {
+	padding: 0 0 8px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.arnsmesu-stay-calendar__month th {
+	padding: 0 0 4px;
+	font-weight: 600;
+	font-size: 0.8em;
+	color: var(--arnsmesu-stay-muted);
+	text-align: center;
+}
+
+.arnsmesu-stay-calendar__month td {
+	padding: 0;
+}
+
+.arnsmesu-stay-calendar__day {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 44px;
+	padding: 2px;
+	border: 1px solid var(--arnsmesu-stay-border);
+	border-radius: 4px;
+	background: var(--arnsmesu-stay-paper);
+	color: var(--arnsmesu-stay-ink);
+	font: inherit;
+	line-height: 1.2;
+}
+
+button.arnsmesu-stay-calendar__day {
+	cursor: pointer;
+}
+
+/* A theme's button colours on hover and focus do not paint a day over: the states below keep theirs. */
+.arnsmesu-stay-calendar__day:is(:hover, :focus) {
+	background-color: var(--arnsmesu-stay-paper);
+	color: var(--arnsmesu-stay-ink);
+}
+
+.arnsmesu-stay-calendar__day small {
+	max-width: 100%;
+	overflow: hidden;
+	font-size: 0.65em;
+	color: var(--arnsmesu-stay-ink-muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.arnsmesu-stay-calendar__day.is-available,
+.arnsmesu-stay-calendar__swatch.is-available {
+	border-color: var(--arnsmesu-stay-success);
+}
+
+.arnsmesu-stay-calendar__day.is-few,
+.arnsmesu-stay-calendar__swatch.is-few {
+	border: 2px dashed var(--arnsmesu-stay-warning);
+}
+
+.arnsmesu-stay-calendar__day.is-full,
+.arnsmesu-stay-calendar__swatch.is-full {
+	background: repeating-linear-gradient(135deg, var(--arnsmesu-stay-paper) 0 4px, #e3e6eb 4px 8px);
+	color: var(--arnsmesu-stay-ink-muted);
+	text-decoration: line-through;
+}
+
+.arnsmesu-stay-calendar__day.is-closed,
+.arnsmesu-stay-calendar__swatch.is-closed {
+	background: repeating-linear-gradient(45deg, transparent 0 4px, #d3d7de 4px 5px), repeating-linear-gradient(-45deg, var(--arnsmesu-stay-paper) 0 4px, #d3d7de 4px 5px);
+	color: var(--arnsmesu-stay-ink-muted);
+}
+
+.arnsmesu-stay-calendar__day.is-past {
+	border-color: transparent;
+	color: var(--arnsmesu-stay-ink-muted);
+	opacity: 0.6;
+}
+
+/* The nights between the chosen dates take the surface of the Design System and its text color. */
+.arnsmesu-stay-calendar__day.is-in-range {
+	background: var(--arnsmesu-stay-surface);
+	color: var(--arnsmesu-stay-text);
+	box-shadow: inset 0 0 0 2px var(--arnsmesu-stay-accent);
+}
+
+.arnsmesu-stay-calendar__day.is-selected {
+	border-color: var(--arnsmesu-stay-accent);
+	background: var(--arnsmesu-stay-accent);
+	color: #fff;
+}
+
+.arnsmesu-stay-calendar__day.is-in-range small,
+.arnsmesu-stay-calendar__day.is-selected small {
+	color: inherit;
+}
+
+.arnsmesu-stay-calendar__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.875em;
+}
+
+.arnsmesu-stay-calendar__legend li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.arnsmesu-stay-calendar__swatch {
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	border: 1px solid var(--arnsmesu-stay-border);
+	border-radius: 4px;
+	background: var(--arnsmesu-stay-paper);
+}
+
+/* Booking ----------------------------------------------------------------------- */
+
+.arnsmesu-stay-booking {
+	max-width: 640px;
+}
+
+.arnsmesu-stay-booking__dates,
+.arnsmesu-stay-booking__guests {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 12px;
+}
+
+.arnsmesu-stay-booking__dates .arnsmesu-stay__field {
+	flex: 1 1 150px;
+}
+
+/* A rental's date and time side by side, the pickup above the return: four in a row leave a date field too narrow. */
+.arnsmesu-stay-booking[data-unit="day"] .arnsmesu-stay-booking__dates .arnsmesu-stay__field {
+	flex-basis: calc(50% - 6px);
+}
+
+.arnsmesu-stay-booking__guests .arnsmesu-stay__field {
+	flex: 0 1 120px;
+}
+
+/* The check-in and check-out times under the dates keep a field's space before the guests. */
+.arnsmesu-stay-booking__dates + .arnsmesu-stay__help {
+	margin-block-end: 12px;
+}
+
+.arnsmesu-stay-booking__price {
+	margin: 0 0 var(--arnsmesu-stay-gap);
+	padding: 12px 14px;
+	border-radius: var(--arnsmesu-stay-radius);
+	background: var(--arnsmesu-stay-surface);
+}
+
+.arnsmesu-stay-booking__price-note {
+	margin: 0;
+}
+
+.arnsmesu-stay-booking__price-note[hidden],
+.arnsmesu-stay-booking__lines[hidden],
+.arnsmesu-stay-booking__total[hidden] {
+	display: none;
+}
+
+.arnsmesu-stay-booking__lines {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 4px 16px;
+	margin: 0 0 8px;
+}
+
+.arnsmesu-stay-booking__lines dt {
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-stay-booking__lines dd {
+	margin: 0;
+	text-align: end;
+	white-space: nowrap;
+}
+
+.arnsmesu-stay-booking__total {
+	margin: 0;
+	padding-block-start: 8px;
+	border-top: 1px solid var(--arnsmesu-stay-border);
+	font-weight: 700;
+	font-size: 1.1em;
+}
+
+@media (max-width: 480px) {
+	.arnsmesu-stay-search__form .arnsmesu-stay__field,
+	.arnsmesu-stay__actions {
+		flex-basis: 100%;
+	}
+
+	.arnsmesu-stay-search__form .arnsmesu-stay__field--small {
+		flex: 1 1 calc(50% - 6px);
+	}
+
+	.arnsmesu-stay-booking .arnsmesu-stay__submit {
+		width: 100%;
+	}
+
+	.arnsmesu-stay-calendar__day small {
+		display: none;
+	}
+}

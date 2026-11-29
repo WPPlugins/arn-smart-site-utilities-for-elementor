@@ -1,0 +1,1004 @@
+{
+  "demo": {
+    "id": "law-firm",
+    "site_type": "law",
+    "sub_option": "firm",
+    "title": "Law Firm — Law firm",
+    "brand": "Hollis & Vane",
+    "tagline": "Lawyers for businesses and the people who run them",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Hollis & Vane",
+    "email": "hollisvane.enquiries@example.com",
+    "phone": "+1 555 0174",
+    "emails": [
+      {
+        "label": "New enquiries",
+        "address": "hollisvane.enquiries@example.com"
+      },
+      {
+        "label": "Office",
+        "address": "hollisvane.office@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "900 Cobalt Crossing, Floor 9",
+      "city": "Minneapolis",
+      "region": "MN",
+      "postal_code": "55402",
+      "country": "US"
+    },
+    "map": {
+      "lat": 44.98,
+      "lng": -93.27,
+      "precision": "city centre, 2 decimals; does not point at a building",
+      "embed": false,
+      "directions_link": true
+    },
+    "hours": [
+      {
+        "days": "Mon-Thu",
+        "open": "09:00",
+        "close": "17:30"
+      },
+      {
+        "days": "Fri",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "days": "Sat-Sun",
+        "open": "",
+        "close": ""
+      }
+    ],
+    "getting_here": [
+      "Reception is on Floor 9. Take the lifts from the main lobby of Cobalt Crossing.",
+      "Paid parking is available in the building's garage; visitors' spaces are on Level 1.",
+      "Several local bus routes stop outside Cobalt Crossing. Check your local timetable."
+    ],
+    "branches": []
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#1f3354",
+      "accent": "#b08d4a"
+    },
+    "font_pair": "playfair",
+    "design_tokens": {
+      "design_color_primary": "#1f3354",
+      "design_color_secondary": "#0f1a2c",
+      "design_color_accent": "#b08d4a",
+      "design_color_heading": "#141a24",
+      "design_color_text": "#39404c",
+      "design_color_link": "#1f3f73",
+      "design_color_link_hover": "#0f1a2c",
+      "design_color_muted": "#5a6270",
+      "design_color_border": "#dcdfe5",
+      "design_color_bg_light": "#f6f4ef",
+      "design_color_bg_dark": "#111a29"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "post",
+        "plural": "Posts",
+        "singular": "Post"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "category",
+        "plural": "Categories",
+        "singular": "Category",
+        "types": [
+          "post"
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "category": [
+      {
+        "name": "Insights",
+        "slug": "insights"
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "post-first-consultation",
+      "type": "post",
+      "title": "What to bring to a first consultation",
+      "slug": "what-to-bring-to-a-first-consultation",
+      "excerpt": "A short checklist so your first meeting with a lawyer is useful from the first minute.",
+      "content": "<p>A first consultation is short. The more prepared you are, the more of it goes into your questions instead of the background.</p>\n<h2>Before the meeting</h2>\n<p>Write down, in a few lines, what has happened and what you would like to achieve. Dates matter, so put events in order and mark any deadline you know about, such as a closing date or a date on a letter you received.</p>\n<h2>What to bring</h2>\n<ul><li>A photo ID.</li><li>The names of the other people or companies involved.</li><li>The key documents: a contract, a letter, a notice or an email that started the matter. Bring copies, not originals.</li><li>Your questions, written down.</li></ul>\n<h2>What happens in the meeting</h2>\n<p>The lawyer listens, asks questions and explains the options for working together, including how fees would work. You do not have to decide anything on the day.</p>\n<h2>Before you send documents</h2>\n<p>Please wait until the office has confirmed that it can act for you. It first checks that it is not already acting for the other side.</p>\n<p><em>The information on this website is general and is not legal advice. Laws differ between places and change over time. Ask a lawyer about your own situation.</em></p>",
+      "terms": {
+        "category": [
+          "insights"
+        ]
+      },
+      "featured_image": "lf-post-first-consultation",
+      "dates": {
+        "posted_days_ago": 12
+      }
+    },
+    {
+      "id": "post-request-handling",
+      "type": "post",
+      "title": "What happens after you send a consultation request",
+      "slug": "what-happens-after-you-send-a-consultation-request",
+      "excerpt": "From the conflict check to the first meeting: the steps behind the form.",
+      "content": "<p>When you send a consultation request through this website, a few things happen before anyone calls you.</p>\n<h2>1. We confirm we received it</h2>\n<p>The page confirms your request when you send it. We do not email back what you wrote, so nothing sensitive sits in your inbox.</p>\n<h2>2. We check for conflicts</h2>\n<p>We compare the names of the other people or companies you gave us with our records. We do not act for both sides of the same matter, so this check comes first.</p>\n<h2>3. We contact you</h2>\n<p>We call or email you, as you asked, within two working days. If you picked a time for a first conversation, we confirm it or suggest another one.</p>\n<h2>4. The first conversation</h2>\n<p>We listen, ask questions and explain the options, including how fees would work. If you decide to go ahead, we send an engagement letter that sets out the work.</p>\n<h2>How we look after what you send</h2>\n<p>We only ask for what we need for the first conversation and the conflict check.</p>\n<p><em>The information on this website is general and is not legal advice. Laws differ between places and change over time. Ask a lawyer about your own situation.</em></p>",
+      "terms": {
+        "category": [
+          "insights"
+        ]
+      },
+      "featured_image": "lf-post-request-handling",
+      "dates": {
+        "posted_days_ago": 5
+      }
+    }
+  ],
+  "forms": [
+    {
+      "id": "lf-consultation-request",
+      "form_name": "Consultation request",
+      "heading": "Tell us briefly what it is about",
+      "description": "A few lines are enough. Please do not send documents or confidential details until we have confirmed that we can act for you.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Full name",
+          "name": "full_name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50",
+          "placeholder": "name@example.com"
+        },
+        {
+          "type": "tel",
+          "label": "Phone",
+          "name": "phone",
+          "required": true,
+          "width": "50",
+          "placeholder": "Your phone number"
+        },
+        {
+          "type": "radio",
+          "label": "How should we contact you?",
+          "name": "contact_pref",
+          "required": true,
+          "width": "50",
+          "options": [
+            "Phone",
+            "Email"
+          ]
+        },
+        {
+          "type": "select",
+          "label": "What is it about?",
+          "name": "practice_area",
+          "required": true,
+          "width": "100",
+          "options": [
+            "Business and contracts",
+            "Employment",
+            "Property and real estate",
+            "Disputes and litigation",
+            "Wills and estates",
+            "Family law",
+            "Something else"
+          ]
+        },
+        {
+          "type": "text",
+          "label": "Names of the other people or companies involved",
+          "name": "other_parties",
+          "required": false,
+          "width": "100"
+        },
+        {
+          "type": "textarea",
+          "label": "Short summary",
+          "name": "summary",
+          "required": true,
+          "width": "100",
+          "placeholder": "Two or three sentences are enough."
+        },
+        {
+          "type": "radio",
+          "label": "Is there a deadline or a court date?",
+          "name": "deadline",
+          "required": true,
+          "width": "100",
+          "options": [
+            "Yes, within the next 30 days",
+            "Yes, later",
+            "No",
+            "I am not sure"
+          ]
+        },
+        {
+          "type": "acceptance",
+          "label": "I understand that sending this form does not make Hollis & Vane my lawyer, and that I should not send confidential information until Hollis & Vane confirms in writing that it can act for me.",
+          "name": "no_relationship_ack",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that my details are stored to answer my request and to check for conflicts, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send request",
+      "success_heading": "Thank you, we have your request",
+      "success_message": "We will check that we are free to act for you and contact you by your preferred method within two working days. If there is a deadline in the next few days, please also call us.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "email_subject": "New consultation request: {field:practice_area}",
+      "example_notice": "Example: edit before publishing"
+    },
+    {
+      "id": "lf-contact",
+      "form_name": "General message",
+      "heading": "General questions",
+      "description": "For questions about the office, directions or an existing appointment. To ask about a new matter, use the consultation request.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that my details are stored to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Thank you",
+      "success_message": "We will reply during office hours.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Hollis & Vane",
+            "heading": "Lawyers for businesses and the people who run them",
+            "description": "Contracts, employment, property and disputes for businesses, and wills, estates and family matters for the people behind them. Tell us briefly what it is about and we will get back to you.",
+            "button": "Request a consultation",
+            "second_button": "Our practice areas"
+          },
+          "image": "lf-hero-firm"
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "heading": "How we can help",
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "Business and Contracts",
+                    "text": "Drafting, reviewing and negotiating the contracts a business relies on."
+                  },
+                  {
+                    "title": "Employment",
+                    "text": "Advice for employers and employees on contracts, policies and workplace disputes."
+                  },
+                  {
+                    "title": "Property and Real Estate",
+                    "text": "Buying, selling and leasing property, from the first offer to the closing."
+                  },
+                  {
+                    "title": "Disputes and Litigation",
+                    "text": "Resolving disagreements through negotiation, mediation and, when needed, the courts."
+                  },
+                  {
+                    "title": "Wills and Estates",
+                    "text": "Wills, powers of attorney and help for families dealing with an estate."
+                  },
+                  {
+                    "title": "Family Law",
+                    "text": "Separation, divorce, arrangements for children and financial agreements."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "What to expect",
+            "steps": [
+              {
+                "title": "First conversation",
+                "text": "A short meeting or call to understand your situation and explain how we could help."
+              },
+              {
+                "title": "Conflict check",
+                "text": "Before we discuss details, we check that we are free to act for you."
+              },
+              {
+                "title": "Agreeing the work",
+                "text": "We confirm in writing what we will do, who will do it and how fees work."
+              },
+              {
+                "title": "Working on your matter",
+                "text": "Regular updates in plain language, and a named person you can always reach."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "heading": "Our lawyers",
+            "button": "Meet the team",
+            "members": [
+              {
+                "name": "Adair Hollis",
+                "role": "Partner",
+                "photo": "lf-portrait-hollis"
+              },
+              {
+                "name": "Martin Vane",
+                "role": "Partner",
+                "photo": "lf-portrait-vane"
+              },
+              {
+                "name": "Priya Lindqvist",
+                "role": "Associate",
+                "photo": "lf-portrait-lindqvist"
+              },
+              {
+                "name": "Callum Ferrand",
+                "role": "Associate",
+                "photo": "lf-portrait-ferrand"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {
+            "heading": "Insights"
+          },
+          "settings": {
+            "post_type": "post",
+            "per_page": 2
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Not sure if we can help?",
+            "description": "Send us a few lines about your matter. We will tell you whether it is something we handle and what the next step would be.",
+            "badge": "Hollis & Vane",
+            "button_text": "Request a consultation",
+            "second_button_text": "Call +1 555 0174"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "Contacting us or sending a form does not create a lawyer-client relationship. Please do not send confidential information until we have confirmed in writing that we can act for you."
+          }
+        }
+      ]
+    },
+    {
+      "key": "practice-areas",
+      "slug": "practice-areas",
+      "title": "Practice areas",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Practice areas",
+            "description": "We act for businesses and for individuals. Choose an area to see the kind of matters we take on and who you would work with."
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "Business and Contracts",
+                    "text": "Drafting, reviewing and negotiating the contracts a business relies on."
+                  },
+                  {
+                    "title": "Employment",
+                    "text": "Advice for employers and employees on contracts, policies and workplace disputes."
+                  },
+                  {
+                    "title": "Property and Real Estate",
+                    "text": "Buying, selling and leasing property, from the first offer to the closing."
+                  },
+                  {
+                    "title": "Disputes and Litigation",
+                    "text": "Resolving disagreements through negotiation, mediation and, when needed, the courts."
+                  },
+                  {
+                    "title": "Wills and Estates",
+                    "text": "Wills, powers of attorney and help for families dealing with an estate."
+                  },
+                  {
+                    "title": "Family Law",
+                    "text": "Separation, divorce, arrangements for children and financial agreements."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Your matter is not listed?",
+            "description": "Send a short request anyway. If it is not something we handle, we will tell you quickly so you can look elsewhere.",
+            "button": "Request a consultation"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "The information on this website is general and is not legal advice. Laws differ between places and change over time. Ask a lawyer about your own situation."
+          }
+        }
+      ]
+    },
+    {
+      "key": "attorneys",
+      "slug": "attorneys",
+      "title": "Our lawyers",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Our lawyers",
+            "description": "Each lawyer with their role and a short introduction. To book a first conversation, send a consultation request."
+          }
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "members": [
+              {
+                "name": "Adair Hollis",
+                "role": "Partner",
+                "bio": "Adair advises businesses on the contracts they rely on every day and on buying, selling and leasing commercial property. Clients usually come to her before they sign something important, and she likes it that way: a short conversation early can save a long one later.",
+                "photo": "lf-portrait-hollis"
+              },
+              {
+                "name": "Martin Vane",
+                "role": "Partner",
+                "bio": "Martin handles disputes and workplace matters. He starts every case by asking what a good result would look like for the client, and looks at negotiation and mediation before going to court.",
+                "photo": "lf-portrait-vane"
+              },
+              {
+                "name": "Priya Lindqvist",
+                "role": "Associate",
+                "bio": "Priya works with individuals and families on wills, powers of attorney, estates and family matters. She explains each document line by line and makes sure clients leave a meeting knowing exactly what happens next.",
+                "photo": "lf-portrait-lindqvist"
+              },
+              {
+                "name": "Callum Ferrand",
+                "role": "Associate",
+                "bio": "Callum works with small and growing businesses on employment contracts, staff handbooks and commercial agreements, and with employees who want to understand their contract or a change at work.",
+                "photo": "lf-portrait-ferrand"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Not sure who to ask?",
+            "description": "Send a short request. We will pass it to the lawyer who handles that kind of matter.",
+            "button": "Request a consultation"
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About the firm",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "About Hollis & Vane",
+            "description": "Hollis & Vane is a law firm for businesses and for the people who run them. We handle contracts, employment, property and disputes for companies, and wills, estates and family matters for individuals. We are small enough that you will know who is working on your matter, and we put the plan and the fees in writing before any work starts.",
+            "items": [
+              "Lawyers who speak English, French, German, Swedish, Hindi and Spanish"
+            ]
+          },
+          "image": "lf-about-firm"
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "How we work",
+            "description": "[Describe your fee arrangements: hourly rates, fixed fees or other terms your rules allow.]",
+            "items": [
+              {
+                "title": "First conversation",
+                "text": "We listen, ask the questions we need and explain the options for working together. You decide afterwards whether you want to go ahead."
+              },
+              {
+                "title": "Conflict check",
+                "text": "We check the names of the other people or companies involved against our records, so we never act for both sides of the same matter. This is why the request form asks for the other party's name."
+              },
+              {
+                "title": "Agreeing the work",
+                "text": "If you want us to act for you, we send an engagement letter that sets out the work, the people who will handle it and the fee arrangement. Work starts once you have signed it."
+              },
+              {
+                "title": "Working on your matter",
+                "text": "You will have a named lawyer for your matter. We explain each step in plain language and tell you before anything happens that would change the cost or the timetable."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "heading": "The team",
+            "button": "Our lawyers",
+            "members": [
+              {
+                "name": "Adair Hollis",
+                "role": "Partner",
+                "bio": "Adair advises businesses on the contracts they rely on every day and on buying, selling and leasing commercial property. Clients usually come to her before they sign something important, and she likes it that way: a short conversation early can save a long one later.",
+                "photo": "lf-portrait-hollis"
+              },
+              {
+                "name": "Martin Vane",
+                "role": "Partner",
+                "bio": "Martin handles disputes and workplace matters. He starts every case by asking what a good result would look like for the client, and looks at negotiation and mediation before going to court.",
+                "photo": "lf-portrait-vane"
+              },
+              {
+                "name": "Priya Lindqvist",
+                "role": "Associate",
+                "bio": "Priya works with individuals and families on wills, powers of attorney, estates and family matters. She explains each document line by line and makes sure clients leave a meeting knowing exactly what happens next.",
+                "photo": "lf-portrait-lindqvist"
+              },
+              {
+                "name": "Callum Ferrand",
+                "role": "Associate",
+                "bio": "Callum works with small and growing businesses on employment contracts, staff handbooks and commercial agreements, and with employees who want to understand their contract or a change at work.",
+                "photo": "lf-portrait-ferrand"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Talk to us about your matter",
+            "button": "Request a consultation"
+          }
+        }
+      ]
+    },
+    {
+      "key": "case-examples",
+      "slug": "case-examples",
+      "title": "Examples of our work",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Examples of our work",
+            "description": "A few matters described with our clients' permission, to show how we work."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "Past results do not guarantee a similar outcome. Every matter depends on its own facts."
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "[Example layout] A contract matter",
+                    "text": "[Describe the client's situation in two or three sentences, without details that could identify them unless they agreed in writing.]"
+                  },
+                  {
+                    "title": "[Example layout] A workplace dispute",
+                    "text": "[Describe the client's situation in two or three sentences, without details that could identify them unless they agreed in writing.]"
+                  },
+                  {
+                    "title": "[Example layout] An estate plan",
+                    "text": "[Describe the client's situation in two or three sentences, without details that could identify them unless they agreed in writing.]"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "request-consultation",
+      "slug": "request-consultation",
+      "title": "Request a consultation",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Request a consultation",
+            "description": "Tell us briefly what your matter is about and, if you like, pick a time for a first conversation. We check that we are free to act for you before we confirm."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Before you write",
+            "body": "A few lines are enough. Please do not send documents or confidential details yet.\n\nSending this form does not create a lawyer-client relationship.\n\nIf there is a deadline in the next few days, please also call: +1 555 0174.\n\nIf you are worried about your safety or someone else's, contact your local emergency number or support services first."
+          }
+        },
+        {
+          "free_source": "new:lf-booking",
+          "texts": {}
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "lf-consultation-request"
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "We use your details only to answer your request and to check for conflicts. We do not use them for marketing. You can ask us to see or delete them at any time. Read the privacy notice for details."
+          }
+        }
+      ]
+    },
+    {
+      "key": "insights",
+      "slug": "insights",
+      "title": "Insights",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Insights",
+            "description": "Short articles about how we work and how to prepare for a meeting with a lawyer."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {},
+          "settings": {
+            "post_type": "post",
+            "per_page": 12
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact and offices",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Contact and offices",
+            "description": "To ask about a new matter, please use the consultation request: it asks for what we need for the conflict check. For anything else, call, email or use the short form below."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-contact-cards",
+          "texts": {
+            "cards": [
+              {
+                "title": "Minneapolis office",
+                "phone": "+1 555 0174",
+                "email": "hollisvane.enquiries@example.com",
+                "address": "900 Cobalt Crossing, Floor 9, Minneapolis, MN 55402",
+                "hours": "Mon-Thu 09:00–17:30; Fri 09:00–17:00; Sat-Sun Closed"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Getting here",
+            "items": [
+              "Reception is on Floor 9. Take the lifts from the main lobby of Cobalt Crossing.",
+              "Paid parking is available in the building's garage; visitors' spaces are on Level 1.",
+              "Several local bus routes stop outside Cobalt Crossing. Check your local timetable.",
+              "Step-free entrance and lifts to all floors.",
+              "Meeting rooms are on the same floor as reception.",
+              "Tell us if you need an interpreter or other support for your meeting."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "lf-contact"
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "Contacting us or sending a form does not create a lawyer-client relationship. Please do not send confidential information until we have confirmed in writing that we can act for you."
+          }
+        }
+      ]
+    },
+    {
+      "key": "legal-notices",
+      "slug": "legal-notices",
+      "title": "Legal notices",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Legal notices",
+            "description": "Please read these notices before you contact us or rely on anything on this website."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "No lawyer-client relationship",
+            "body": "Contacting us or sending a form does not create a lawyer-client relationship. Please do not send confidential information until we have confirmed in writing that we can act for you."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "General information only",
+            "body": "The information on this website is general and is not legal advice. Laws differ between places and change over time. Ask a lawyer about your own situation."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Past results",
+            "body": "Past results do not guarantee a similar outcome. Every matter depends on its own facts."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Advertising and regulation",
+            "body": "[Add the advertising or regulatory notice your professional rules require, for example that this website may be considered advertising, the name of the lawyer responsible for it, and the bar or regulator you belong to. Delete this text if your rules require none.]"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Your information",
+            "body": "We use your details only to answer your request and to check for conflicts. We do not use them for marketing. You can ask us to see or delete them at any time. Read the privacy notice for details."
+          }
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Practice areas",
+        "link": {
+          "page": "practice-areas"
+        }
+      },
+      {
+        "label": "Our lawyers",
+        "link": {
+          "page": "attorneys"
+        }
+      },
+      {
+        "label": "Case examples",
+        "link": {
+          "page": "case-examples"
+        }
+      },
+      {
+        "label": "Insights",
+        "link": {
+          "page": "insights"
+        }
+      },
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Request a consultation",
+        "link": {
+          "page": "request-consultation"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Our lawyers",
+        "link": {
+          "page": "attorneys"
+        }
+      },
+      {
+        "label": "Case examples",
+        "link": {
+          "page": "case-examples"
+        }
+      },
+      {
+        "label": "Insights",
+        "link": {
+          "page": "insights"
+        }
+      },
+      {
+        "label": "Contact and offices",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Request a consultation",
+        "link": {
+          "page": "request-consultation"
+        }
+      },
+      {
+        "label": "Legal notices",
+        "link": {
+          "page": "legal-notices"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "lf-hero-firm",
+      "kind": "hero",
+      "pack_path": "law-firm/lf-hero-firm.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Meeting room with a long wooden table, bookshelves and a window"
+    },
+    {
+      "id": "lf-about-firm",
+      "kind": "hero",
+      "pack_path": "law-firm/lf-about-firm.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Reception of a law office with a desk, armchairs and framed prints"
+    },
+    {
+      "id": "lf-portrait-hollis",
+      "kind": "portrait",
+      "pack_path": "law-firm/lf-portrait-hollis.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Adair Hollis"
+    },
+    {
+      "id": "lf-portrait-vane",
+      "kind": "portrait",
+      "pack_path": "law-firm/lf-portrait-vane.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Martin Vane"
+    },
+    {
+      "id": "lf-portrait-lindqvist",
+      "kind": "portrait",
+      "pack_path": "law-firm/lf-portrait-lindqvist.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Priya Lindqvist"
+    },
+    {
+      "id": "lf-portrait-ferrand",
+      "kind": "portrait",
+      "pack_path": "law-firm/lf-portrait-ferrand.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Callum Ferrand"
+    },
+    {
+      "id": "lf-post-first-consultation",
+      "kind": "post",
+      "pack_path": "law-firm/lf-post-first-consultation.webp",
+      "width": 1200,
+      "height": 675,
+      "alt": "Notebook with a handwritten list, a pen and a folder of papers on a desk"
+    },
+    {
+      "id": "lf-post-request-handling",
+      "kind": "post",
+      "pack_path": "law-firm/lf-post-request-handling.webp",
+      "width": 1200,
+      "height": 675,
+      "alt": "Laptop showing a simple form beside a phone and a cup on an office desk"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies (reply times, the sample closure day, the paid consultation amount) stay as editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (marked example_notice in this file)."
+  ]
+}

@@ -1,0 +1,577 @@
+{
+  "demo": {
+    "id": "education-center",
+    "title": "Education — Course center",
+    "site_type": "education",
+    "site_type_label": "Education",
+    "sub_option": "",
+    "sub_option_label": "Course center (language school, coding school, tutoring center)",
+    "stage": "4.0.0-e",
+    "items": [
+      "VDX-NEW-16",
+      "VDX-P-225",
+      "VDX-P-241"
+    ],
+    "edition": "free",
+    "levels": {
+      "simple": "the whole data (made from the Pro data's free tier)"
+    },
+    "brand": "Maplestone Learning Center",
+    "tagline": "Language and computer courses for adults and teens, in small groups",
+    "site_description": "Maplestone Learning Center teaches languages and computing in small evening, weekend and online groups.",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Maplestone Learning Center",
+    "email": "courses.maplestone@example.com",
+    "phone": "+1 555 0151",
+    "address": {
+      "street": "75 Linden Avenue, 2nd floor",
+      "city": "Madison",
+      "region": "WI",
+      "postal_code": "53703",
+      "country": "US"
+    },
+    "hours": [
+      {
+        "days": "Mon-Thu",
+        "open": "12:00",
+        "close": "20:30"
+      },
+      {
+        "days": "Sat",
+        "open": "09:00",
+        "close": "14:00"
+      }
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#1e4f8a",
+      "accent": "#f0a830"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#1e4f8a",
+      "design_color_secondary": "#143760",
+      "design_color_accent": "#f0a830",
+      "design_color_heading": "#141d2b",
+      "design_color_text": "#2d3542",
+      "design_color_link": "#1e4f8a",
+      "design_color_link_hover": "#143760",
+      "design_color_muted": "#58606e",
+      "design_color_border": "#dde3ec",
+      "design_color_bg_light": "#f4f7fb",
+      "design_color_bg_dark": "#131a26"
+    }
+  },
+  "module_terms": {
+    "arnsmesu_course_subject": [
+      {
+        "slug": "languages",
+        "name": "Languages"
+      },
+      {
+        "slug": "computing",
+        "name": "Computing"
+      }
+    ],
+    "arnsmesu_course_level": [
+      {
+        "slug": "beginner",
+        "name": "Beginner"
+      },
+      {
+        "slug": "intermediate",
+        "name": "Intermediate"
+      }
+    ],
+    "arnsmesu_course_format": [
+      {
+        "slug": "evening",
+        "name": "Evening"
+      },
+      {
+        "slug": "weekend",
+        "name": "Weekend"
+      },
+      {
+        "slug": "online",
+        "name": "Online"
+      }
+    ]
+  },
+  "instructors": [
+    {
+      "id": "ed-c-elena",
+      "title": "Elena Marchetti",
+      "slug": "elena-marchetti",
+      "image": "ed-c-portrait-elena",
+      "job_title": "Spanish teacher",
+      "expertise": "Spanish for beginners, conversation groups",
+      "content": "Elena has taught Spanish to adult groups for many years. Her classes are built around everyday conversations, so you speak from the first evening."
+    },
+    {
+      "id": "ed-c-tomas",
+      "title": "Tomas Lindqvist",
+      "slug": "tomas-lindqvist",
+      "image": "ed-c-portrait-tomas",
+      "job_title": "Programming teacher",
+      "expertise": "Python, web development",
+      "content": "Tomas worked as a software developer before he started teaching. He keeps groups small so that everyone gets help with their own code."
+    },
+    {
+      "id": "ed-c-amara",
+      "title": "Amara Osei",
+      "slug": "amara-osei",
+      "image": "ed-c-portrait-amara",
+      "job_title": "English teacher",
+      "expertise": "Conversation, English for work",
+      "content": "Amara teaches English conversation and English for work, in the classroom and online."
+    }
+  ],
+  "courses": [
+    {
+      "id": "ed-c-spanish-a1",
+      "title": "Spanish for Beginners",
+      "slug": "spanish-for-beginners",
+      "image": "ed-c-spanish",
+      "excerpt": "Ten evenings of everyday Spanish for complete beginners, in a group of up to twelve.",
+      "content": "You learn to introduce yourself, order in a café, ask for directions and talk about your week. Every evening is half conversation, half new words and grammar.\n\nNo book to buy: the handouts are included.",
+      "terms": {
+        "arnsmesu_course_subject": [
+          "languages"
+        ],
+        "arnsmesu_course_level": [
+          "beginner"
+        ],
+        "arnsmesu_course_format": [
+          "evening"
+        ]
+      },
+      "duration": "10 weeks, two evenings a week",
+      "language": "Spanish and English",
+      "location": "Maplestone Learning Center, room 2",
+      "price": 320,
+      "age_min": 16,
+      "instructors": [
+        "ed-c-elena"
+      ],
+      "intakes": [
+        {
+          "label": "Spring group",
+          "start_days": 21,
+          "end_days": 91,
+          "schedule": "Tuesdays and Thursdays, 18:30–20:00"
+        },
+        {
+          "label": "Summer group",
+          "start_days": 98,
+          "end_days": 168,
+          "schedule": "Mondays and Wednesdays, 18:30–20:00"
+        }
+      ]
+    },
+    {
+      "id": "ed-c-python",
+      "title": "Python Basics",
+      "slug": "python-basics",
+      "image": "ed-c-python",
+      "excerpt": "Six Saturday mornings to write your first small programs in Python.",
+      "content": "Bring your laptop: we install Python together in the first session. You write small programs every week, from a shopping list to a simple game, and finish with a project of your own.\n\nNo experience needed, only a laptop you can install programs on.",
+      "terms": {
+        "arnsmesu_course_subject": [
+          "computing"
+        ],
+        "arnsmesu_course_level": [
+          "beginner"
+        ],
+        "arnsmesu_course_format": [
+          "weekend"
+        ]
+      },
+      "duration": "6 Saturdays",
+      "language": "English",
+      "location": "Maplestone Learning Center, computer room",
+      "price": 390,
+      "age_min": 14,
+      "instructors": [
+        "ed-c-tomas"
+      ],
+      "intakes": [
+        {
+          "label": "Saturday group",
+          "start_days": 28,
+          "end_days": 63,
+          "schedule": "Saturdays, 09:30–12:30"
+        }
+      ]
+    },
+    {
+      "id": "ed-c-english-online",
+      "title": "English Conversation Online",
+      "slug": "english-conversation-online",
+      "image": "ed-c-english",
+      "excerpt": "Eight weeks of conversation practice in a small online group.",
+      "content": "Practise speaking English in a group of up to eight, online. Each week has a topic, from work and travel to news and films, and you get notes on your mistakes after every class.\n\nFor learners who can already hold a simple conversation.",
+      "terms": {
+        "arnsmesu_course_subject": [
+          "languages"
+        ],
+        "arnsmesu_course_level": [
+          "intermediate"
+        ],
+        "arnsmesu_course_format": [
+          "online"
+        ]
+      },
+      "duration": "8 weeks, one evening a week",
+      "language": "English",
+      "location": "Online (video call)",
+      "price": 240,
+      "age_min": 16,
+      "instructors": [
+        "ed-c-amara"
+      ],
+      "intakes": [
+        {
+          "label": "Wednesday group",
+          "start_days": 14,
+          "end_days": 63,
+          "schedule": "Wednesdays, 19:00–20:15 (online)"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "ed-c-contact",
+      "template": "contact",
+      "form_name": "Contact Maplestone Learning Center",
+      "placement": "Contact page",
+      "heading": "Ask us about a course",
+      "description": "Not sure which level fits? Tell us a little about what you know and we suggest a course.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Subject",
+          "name": "subject",
+          "required": false,
+          "width": "50",
+          "options": [
+            "Languages",
+            "Computing",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Your message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Maplestone Learning Center keeps my message to answer it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "success_heading": "Thank you",
+      "success_message": "We will answer within two working days.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "no",
+      "example_notice": true
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Maplestone Learning Center · Madison",
+            "heading": "Languages and computing in small groups, evenings, weekends and online",
+            "description": "Choose a course and an intake, see how many places are left and book your place online.",
+            "button": "Course catalog",
+            "second_button": "Our teachers"
+          },
+          "links": {
+            "button": {
+              "page": "catalog"
+            },
+            "second_button": {
+              "page": "teachers"
+            }
+          },
+          "image": "ed-c-hero"
+        },
+        {
+          "free_source": "new:ed-catalog",
+          "texts": {
+            "heading": "Starting soon",
+            "description": "The next intakes with places left."
+          },
+          "settings": {
+            "limit": 3,
+            "filters": false
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "How we teach",
+            "cards": [
+              {
+                "title": "Small groups",
+                "text": "Eight to fourteen people, so everyone speaks and everyone gets help.",
+                "button": "Course catalog"
+              },
+              {
+                "title": "Your time",
+                "text": "Evening, Saturday and online groups for the same courses.",
+                "button": "Course catalog"
+              },
+              {
+                "title": "Teachers you can ask",
+                "text": "Each course has one teacher from the first class to the last.",
+                "button": "Our teachers"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How to join a course",
+            "steps": [
+              {
+                "title": "Choose an intake",
+                "text": "Each course page lists its intakes with dates, times and places left."
+              },
+              {
+                "title": "Book your place",
+                "text": "Pay online and your place is yours."
+              },
+              {
+                "title": "Come to the first class",
+                "text": "You get your order confirmation by e-mail. The course page shows where to go and what to bring."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Not sure which level is yours?",
+            "description": "Write to us with a few lines about what you already know.",
+            "button": "Contact"
+          },
+          "links": {
+            "button": {
+              "page": "contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "catalog",
+      "slug": "course-catalog",
+      "title": "Course catalog",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Course catalog",
+            "description": "Filter by subject, level and format. Every course shows its next intakes and the places left."
+          },
+          "settings": {
+            "breadcrumbs": true
+          }
+        },
+        {
+          "free_source": "new:ed-catalog",
+          "settings": {
+            "limit": 12,
+            "filters": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "teachers",
+      "slug": "teachers",
+      "title": "Our teachers",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Our teachers",
+            "description": "Each course has one teacher from the first class to the last."
+          },
+          "settings": {
+            "breadcrumbs": true
+          }
+        },
+        {
+          "free_source": "new:ed-instructors",
+          "settings": {
+            "limit": 12
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Find us",
+            "description": "Second floor, lift from the street entrance. Bike racks in the courtyard."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "ed-c-contact"
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Course catalog",
+        "link": {
+          "page": "catalog"
+        }
+      },
+      {
+        "label": "Our teachers",
+        "link": {
+          "page": "teachers"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Book a course",
+        "link": {
+          "page": "catalog"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "All courses",
+        "link": {
+          "archive": "arnsmesu_course"
+        }
+      },
+      {
+        "label": "Our teachers",
+        "link": {
+          "page": "teachers"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "ed-c-hero",
+      "kind": "hero",
+      "use": "Home hero (LCP)",
+      "alt": "A small group of adults around a table in a bright classroom with a teacher",
+      "lcp": true
+    },
+    {
+      "id": "ed-c-spanish",
+      "kind": "card",
+      "use": "Course: Spanish for Beginners (featured image)",
+      "alt": "A notebook with Spanish words and a cup of coffee on a classroom desk",
+      "lcp": false
+    },
+    {
+      "id": "ed-c-python",
+      "kind": "card",
+      "use": "Course: Python Basics (featured image)",
+      "alt": "Two learners looking at code on a laptop screen",
+      "lcp": false
+    },
+    {
+      "id": "ed-c-english",
+      "kind": "card",
+      "use": "Course: English Conversation Online (featured image)",
+      "alt": "A video call with several learners on a laptop screen",
+      "lcp": false
+    },
+    {
+      "id": "ed-c-portrait-elena",
+      "kind": "portrait",
+      "use": "Instructor: Elena Marchetti",
+      "alt": "Portrait of Elena Marchetti",
+      "lcp": false
+    },
+    {
+      "id": "ed-c-portrait-tomas",
+      "kind": "portrait",
+      "use": "Instructor: Tomas Lindqvist",
+      "alt": "Portrait of Tomas Lindqvist",
+      "lcp": false
+    },
+    {
+      "id": "ed-c-portrait-amara",
+      "kind": "portrait",
+      "use": "Instructor: Amara Osei",
+      "alt": "Portrait of Amara Osei",
+      "lcp": false
+    }
+  ],
+  "user_decisions": [
+    "Example texts, dates, prices and policies stay editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (user decision 2026-11-23 for b, applied to every stage).",
+    "No testimonials, stats, logos or ratings; no sample application or enrollment is made (b decision, applied to every stage).",
+    "Instructor portraits are photographs of new demo people, as for the staff portraits of 4.0.0-c.",
+    "Demo images are not part of the plugin; they come with the demo media pack (user decision 2026-11-23 10:1x)."
+  ]
+}

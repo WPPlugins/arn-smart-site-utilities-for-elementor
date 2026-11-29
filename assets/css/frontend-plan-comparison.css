@@ -1,0 +1,482 @@
+/**
+ * ARN Plan Comparison (4.0.0): the plans side by side, one row per feature, with
+ * the plan switcher, a horizontal scroll or feature cards on phones. Loaded only
+ * on pages that use the widget. The rules are those of ARN Smart Vendix
+ * (frontend-plan-comparison.css, and the title wrapping of frontend-core.css); its
+ * grouped rows, sticky header, feature reveal button and plan card layouts stay
+ * in Vendix.
+ */
+
+/* The plan name wraps inside its column instead of widening it. */
+.arnsmesu-plan-compare__plan-name {
+	max-width: 100%;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-plan-compare {
+	--arnsmesu-pc-bg: #fff;
+	--arnsmesu-pc-alt: var(--vendix-color-bg-light, #f7f8fa);
+	--arnsmesu-pc-line: var(--vendix-color-border, #d9dde5);
+	--arnsmesu-pc-text: var(--vendix-color-text, #374151);
+	--arnsmesu-pc-pro: color-mix(in srgb, var(--vendix-color-primary, var(--vt-accent, #d71920)) 6%, #fff);
+	--arnsmesu-pc-accent: var(--vendix-color-primary, var(--vt-accent, #d71920));
+	--arnsmesu-pc-pad: 18px;
+	--arnsmesu-pc-head-pad: 22px;
+	--arnsmesu-pc-head-gap: 10px;
+	--arnsmesu-pc-highlight-bg: #fff7d6;
+	--arnsmesu-pc-highlight-text: var(--vendix-color-text, #374151);
+	--arnsmesu-pc-highlight-value: #b45309;
+	--arnsmesu-pc-featured-border-color: var(--arnsmesu-pc-accent);
+	--arnsmesu-pc-featured-border-width: 2px;
+	--arnsmesu-pc-featured-border-style: solid;
+	color: var(--arnsmesu-pc-text);
+}
+
+.arnsmesu-plan-compare__table {
+	overflow: hidden;
+	background: var(--arnsmesu-pc-bg);
+	border: 1px solid var(--arnsmesu-pc-line);
+}
+
+.arnsmesu-plan-compare__row {
+	display: grid;
+	grid-template-columns: minmax(230px, 1.35fr) repeat(var(--arnsmesu-pc-plans, 2), minmax(150px, 1fr));
+	border-bottom: 1px solid var(--arnsmesu-pc-line);
+}
+
+.arnsmesu-plan-compare__row:last-child {
+	border-bottom: 0;
+}
+
+.arnsmesu-plan-compare__row>div {
+	padding: var(--arnsmesu-pc-pad);
+	display: flex;
+	align-items: center;
+}
+
+.arnsmesu-plan-compare__row>div+div {
+	justify-content: center;
+	text-align: center;
+	border-inline-start: 1px solid var(--arnsmesu-pc-line);
+}
+
+.arnsmesu-plan-compare__head {
+	font-weight: 700;
+	align-items: stretch;
+}
+
+.arnsmesu-plan-compare__head>div {
+	box-sizing: border-box;
+	padding: var(--arnsmesu-pc-head-pad);
+	align-items: center;
+	flex-direction: column;
+	gap: var(--arnsmesu-pc-head-gap);
+}
+
+.arnsmesu-plan-compare__feature-heading {
+	justify-content: flex-end;
+	font-size: .78em;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+.arnsmesu-plan-compare__head .arnsmesu-plan-compare__plan {
+	--arnsmesu-pc-plan-align: center;
+	display: flex;
+	align-items: var(--arnsmesu-pc-plan-align);
+	justify-content: flex-start;
+	text-align: var(--arnsmesu-pc-plan-align);
+}
+
+.arnsmesu-plan-compare__plan-overview {
+	display: flex;
+	align-items: var(--arnsmesu-pc-plan-align);
+	justify-content: var(--arnsmesu-pc-plan-align);
+	flex-direction: column;
+	gap: 8px 14px;
+	width: 100%;
+}
+
+.arnsmesu-plan-compare__plan-name {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	font-size: 1.2em;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+	text-align: inherit;
+	white-space: pre-line;
+}
+
+.arnsmesu-plan-compare__description {
+	display: block;
+	max-width: 42ch;
+	min-height: 0;
+	font-weight: 400;
+	line-height: 1.55;
+	opacity: .7;
+}
+
+.arnsmesu-plan-compare__details {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: var(--arnsmesu-pc-plan-align);
+	justify-content: center;
+	gap: var(--arnsmesu-pc-head-gap);
+	min-width: 0;
+	width: 100%;
+}
+
+.arnsmesu-plan-compare__price {
+	display: inline-flex;
+	align-items: baseline;
+	justify-content: var(--arnsmesu-pc-plan-align);
+	gap: 4px;
+	width: 100%;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.arnsmesu-plan-compare__price b {
+	font-size: clamp(2rem, 3vw, 3rem);
+	line-height: 1;
+}
+
+.arnsmesu-plan-compare__currency,
+.arnsmesu-plan-compare__period {
+	font-size: .72em;
+	font-weight: 400;
+	opacity: 0.72;
+}
+
+.arnsmesu-plan-compare__badge-slot,
+.arnsmesu-plan-compare__button-slot {
+	display: flex;
+	align-items: center;
+	justify-content: var(--arnsmesu-pc-plan-align);
+	min-width: 0;
+	width: 100%;
+}
+
+.arnsmesu-plan-compare__button-slot {
+	margin-top: auto;
+	padding-top: 2px;
+}
+
+/* Unified pricing layouts. Every plan uses the same semantic header regions so
+ * names, prices, badges, descriptions and CTAs stay aligned across columns. */
+.arnsmesu-plan-compare[class*="arnsmesu-plan-compare--preset-"] {
+	--arnsmesu-pc-overview-min: 132px;
+	--arnsmesu-pc-price-slot-min: 58px;
+	--arnsmesu-pc-badge-slot-min: 34px;
+	--arnsmesu-pc-description-min: 5.5em;
+}
+
+.arnsmesu-plan-compare[class*="arnsmesu-plan-compare--preset-"] .arnsmesu-plan-compare__head .arnsmesu-plan-compare__plan {
+	display: grid;
+	grid-template-rows: minmax(var(--arnsmesu-pc-overview-min), auto) minmax(0, 1fr) auto;
+	align-items: stretch;
+	justify-content: stretch;
+}
+
+.arnsmesu-plan-compare[class*="arnsmesu-plan-compare--preset-"] .arnsmesu-plan-compare__plan-overview {
+	display: grid;
+	grid-template-rows: auto minmax(var(--arnsmesu-pc-price-slot-min), auto);
+	align-content: center;
+	justify-items: var(--arnsmesu-pc-plan-align);
+	gap: 8px;
+	min-height: var(--arnsmesu-pc-overview-min);
+}
+
+.arnsmesu-plan-compare[class*="arnsmesu-plan-compare--preset-"] .arnsmesu-plan-compare__plan.has-no-price .arnsmesu-plan-compare__plan-overview {
+	grid-template-rows: 1fr;
+	align-items: center;
+}
+
+.arnsmesu-plan-compare[class*="arnsmesu-plan-compare--preset-"] .arnsmesu-plan-compare__price-slot {
+	display: flex;
+	align-items: center;
+	justify-content: var(--arnsmesu-pc-plan-align);
+	min-height: var(--arnsmesu-pc-price-slot-min);
+	width: 100%;
+}
+
+.arnsmesu-plan-compare[class*="arnsmesu-plan-compare--preset-"] .arnsmesu-plan-compare__plan.has-no-price .arnsmesu-plan-compare__price-slot {
+	display: none;
+}
+
+.arnsmesu-plan-compare[class*="arnsmesu-plan-compare--preset-"] .arnsmesu-plan-compare__details {
+	display: grid;
+	grid-template-rows: var(--arnsmesu-pc-badge-slot-min) minmax(var(--arnsmesu-pc-description-min), auto);
+	align-content: start;
+	align-items: start;
+	justify-items: var(--arnsmesu-pc-plan-align);
+	gap: var(--arnsmesu-pc-head-gap);
+	width: 100%;
+}
+
+.arnsmesu-plan-compare[class*="arnsmesu-plan-compare--preset-"] .arnsmesu-plan-compare__badge-slot {
+	min-height: var(--arnsmesu-pc-badge-slot-min);
+}
+
+.arnsmesu-plan-compare[class*="arnsmesu-plan-compare--preset-"] .arnsmesu-plan-compare__description {
+	align-self: start;
+	min-height: var(--arnsmesu-pc-description-min);
+}
+
+.arnsmesu-plan-compare[class*="arnsmesu-plan-compare--preset-"] .arnsmesu-plan-compare__button-slot {
+	align-self: end;
+	min-height: 42px;
+	margin-top: 0;
+}
+
+/* A header region is reserved in every column only when at least one plan uses it. */
+.arnsmesu-plan-compare[class*="arnsmesu-plan-compare--preset-"]:not(:has(.arnsmesu-plan-compare__head .arnsmesu-plan-compare__badge)) {
+	--arnsmesu-pc-badge-slot-min: auto;
+}
+
+.arnsmesu-plan-compare[class*="arnsmesu-plan-compare--preset-"]:not(:has(.arnsmesu-plan-compare__head .arnsmesu-plan-compare__description)) {
+	--arnsmesu-pc-description-min: 0px;
+}
+
+.arnsmesu-plan-compare:not(:has(.arnsmesu-plan-compare__head .arnsmesu-plan-compare__badge)) .arnsmesu-plan-compare__head .arnsmesu-plan-compare__badge-slot,
+.arnsmesu-plan-compare:not(:has(.arnsmesu-plan-compare__head .arnsmesu-plan-compare__button)) .arnsmesu-plan-compare__head .arnsmesu-plan-compare__button-slot {
+	display: none;
+}
+
+.arnsmesu-plan-compare--many-plans .arnsmesu-plan-compare__table {
+	overflow-x: auto;
+}
+
+.arnsmesu-plan-compare--many-plans .arnsmesu-plan-compare__row {
+	min-width: calc(230px + (var(--arnsmesu-pc-plans) * 180px));
+}
+
+.arnsmesu-plan-compare__pro,
+.arnsmesu-plan-compare .is-featured {
+	background: var(--arnsmesu-pc-pro);
+}
+
+.arnsmesu-plan-compare__badge {
+	display: inline-flex;
+	padding: 4px 9px;
+	border-radius: 999px;
+	background: var(--arnsmesu-pc-accent);
+	color: #fff;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+}
+
+/* Two classes keep the text color above theme link rules such as
+ * ".entry-content a" and "a:hover" without !important. */
+.arnsmesu-plan-compare .arnsmesu-plan-compare__button {
+	display: inline-flex;
+	padding: 8px 14px;
+	border-radius: 7px;
+	background: var(--arnsmesu-pc-accent);
+	color: #fff;
+	text-decoration: none;
+}
+
+.arnsmesu-plan-compare__footer>div {
+	min-height: 74px;
+}
+
+.arnsmesu-plan-compare__footer-label {
+	font-weight: 700;
+}
+
+.arnsmesu-plan-compare__footer .arnsmesu-plan-compare__button {
+	justify-content: center;
+}
+
+.arnsmesu-plan-compare__yes {
+	color: var(--vendix-color-success, #16a34a);
+	font-size: 1.25em;
+	font-weight: 800;
+}
+
+.arnsmesu-plan-compare__no {
+	color: var(--vendix-color-muted, #6b7280);
+	font-size: 1.2em;
+}
+
+/* Shown only by the mobile card layout, where the plan header row is not above the cells. */
+.arnsmesu-plan-compare__cell-plan {
+	display: none;
+}
+
+.arnsmesu-plan-compare--zebra .arnsmesu-plan-compare__row:nth-of-type(even)>div:not(.arnsmesu-plan-compare__pro) {
+	background: var(--arnsmesu-pc-alt);
+}
+
+.arnsmesu-plan-compare__row.is-highlighted.arnsmesu-plan-compare__row--highlight-row > div,
+.arnsmesu-plan-compare__row.is-highlighted.arnsmesu-plan-compare__row--highlight-feature > .arnsmesu-plan-compare__feature {
+	background: var(--arnsmesu-pc-highlight-bg);
+}
+
+.arnsmesu-plan-compare__row.is-highlighted .arnsmesu-plan-compare__feature {
+	color: var(--arnsmesu-pc-highlight-text);
+	font-weight: 700;
+}
+
+.arnsmesu-plan-compare__row.is-highlighted.arnsmesu-plan-compare__row--highlight-row .arnsmesu-plan-compare__value,
+.arnsmesu-plan-compare__row.is-highlighted.arnsmesu-plan-compare__row--highlight-row .arnsmesu-plan-compare__yes,
+.arnsmesu-plan-compare__row.is-highlighted.arnsmesu-plan-compare__row--highlight-row .arnsmesu-plan-compare__no,
+.arnsmesu-plan-compare__row.is-highlighted.arnsmesu-plan-compare__row--highlight-row .arnsmesu-plan-compare__text {
+	color: var(--arnsmesu-pc-highlight-value);
+}
+
+.arnsmesu-featured-border-left .arnsmesu-plan-compare [data-plan-cell].is-featured,
+.arnsmesu-featured-border-both .arnsmesu-plan-compare [data-plan-cell].is-featured {
+	box-sizing: border-box;
+	border-left: var(--arnsmesu-pc-featured-border-width) var(--arnsmesu-pc-featured-border-style) var(--arnsmesu-pc-featured-border-color);
+}
+
+.arnsmesu-featured-border-right .arnsmesu-plan-compare [data-plan-cell].is-featured,
+.arnsmesu-featured-border-both .arnsmesu-plan-compare [data-plan-cell].is-featured {
+	box-sizing: border-box;
+	border-right: var(--arnsmesu-pc-featured-border-width) var(--arnsmesu-pc-featured-border-style) var(--arnsmesu-pc-featured-border-color);
+}
+
+.arnsmesu-plan-compare__switcher {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.arnsmesu-plan-compare--mobile-scroll .arnsmesu-plan-compare__table {
+		overflow-x: auto;
+	}
+
+	.arnsmesu-plan-compare--mobile-scroll .arnsmesu-plan-compare__row {
+		min-width: calc(300px + (var(--arnsmesu-pc-plans, 2) * 180px));
+	}
+
+	.arnsmesu-plan-compare--mobile-switcher .arnsmesu-plan-compare__switcher {
+		display: grid;
+		grid-template-columns: repeat(var(--arnsmesu-pc-plans, 2), minmax(0, 1fr));
+		margin-bottom: 14px;
+		padding: 4px;
+		border-radius: 10px;
+		background: var(--vendix-color-bg-light, #f7f8fa);
+	}
+
+	.arnsmesu-plan-compare .arnsmesu-plan-compare__switcher button {
+		border: 0;
+		border-radius: 8px;
+		padding: 11px;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		white-space: normal;
+	}
+
+	.arnsmesu-plan-compare__switcher button[aria-selected=true] {
+		background: #fff;
+		box-shadow: 0 2px 8px rgba(15,23,42,.1);
+	}
+
+	/* One plan header is visible at a time (switcher) or the headers are
+		 * stacked (cards): column alignment placeholders are not needed. */
+	.arnsmesu-plan-compare--mobile-switcher[class*="arnsmesu-plan-compare--preset-"],
+	.arnsmesu-plan-compare--mobile-cards[class*="arnsmesu-plan-compare--preset-"] {
+		--arnsmesu-pc-overview-min: 0px;
+		--arnsmesu-pc-price-slot-min: 0px;
+		--arnsmesu-pc-badge-slot-min: auto;
+		--arnsmesu-pc-description-min: 0px;
+	}
+
+	.arnsmesu-plan-compare--mobile-switcher .arnsmesu-plan-compare__head .arnsmesu-plan-compare__badge-slot:empty,
+	.arnsmesu-plan-compare--mobile-switcher .arnsmesu-plan-compare__head .arnsmesu-plan-compare__button-slot:empty,
+	.arnsmesu-plan-compare--mobile-cards .arnsmesu-plan-compare__head .arnsmesu-plan-compare__badge-slot:empty,
+	.arnsmesu-plan-compare--mobile-cards .arnsmesu-plan-compare__head .arnsmesu-plan-compare__button-slot:empty {
+		display: none;
+	}
+
+	.arnsmesu-plan-compare--mobile-switcher .arnsmesu-plan-compare__row {
+		grid-template-columns: minmax(0, 1.6fr) minmax(100px, 1fr);
+	}
+
+	/* The switcher above the table names the plans; the header shows the chosen one across the row. */
+	.arnsmesu-plan-compare--mobile-switcher .arnsmesu-plan-compare__head {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.arnsmesu-plan-compare--mobile-switcher .arnsmesu-plan-compare__head .arnsmesu-plan-compare__feature-heading {
+		display: none;
+	}
+
+	.arnsmesu-plan-compare--mobile-switcher .arnsmesu-plan-compare__row>[data-plan-cell],
+	.arnsmesu-plan-compare--mobile-switcher:not(.arnsmesu-plan-compare--single) .arnsmesu-plan-compare__head .arnsmesu-plan-compare__plan:not(.is-active-plan) {
+		display: none;
+	}
+
+	.arnsmesu-plan-compare--mobile-switcher .arnsmesu-plan-compare__head>[data-plan-cell] {
+		border-inline-start: 0;
+	}
+
+	.arnsmesu-plan-compare--mobile-switcher [data-plan-cell].is-active-plan,
+	.arnsmesu-plan-compare--single.arnsmesu-plan-compare--mobile-switcher [data-plan-cell] {
+		display: flex;
+	}
+
+	.arnsmesu-plan-compare--mobile-switcher[class*="arnsmesu-plan-compare--preset-"] .arnsmesu-plan-compare__head [data-plan-cell].is-active-plan,
+	.arnsmesu-plan-compare--single.arnsmesu-plan-compare--mobile-switcher[class*="arnsmesu-plan-compare--preset-"] .arnsmesu-plan-compare__head [data-plan-cell] {
+		display: grid;
+	}
+
+	/* Cards: the plan headers stack above one card per feature; every line names its plan. */
+	.arnsmesu-plan-compare--mobile-cards .arnsmesu-plan-compare__head .arnsmesu-plan-compare__feature-heading,
+	.arnsmesu-plan-compare--mobile-cards .arnsmesu-plan-compare__footer-label {
+		display: none;
+	}
+
+	.arnsmesu-plan-compare--mobile-cards .arnsmesu-plan-compare__row {
+		margin-bottom: 12px;
+		border: 1px solid var(--arnsmesu-pc-line);
+		border-radius: 10px;
+		overflow: hidden;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.arnsmesu-plan-compare--mobile-cards .arnsmesu-plan-compare__row>div+div {
+		gap: 12px;
+		border-inline-start: 0;
+		border-top: 1px solid var(--arnsmesu-pc-line);
+	}
+
+	.arnsmesu-plan-compare--mobile-cards .arnsmesu-plan-compare__head>div:first-child+div,
+	.arnsmesu-plan-compare--mobile-cards .arnsmesu-plan-compare__footer>div:first-child+div {
+		border-top: 0;
+	}
+
+	.arnsmesu-plan-compare--mobile-cards .arnsmesu-plan-compare__row:not(.arnsmesu-plan-compare__head)>div+div {
+		justify-content: space-between;
+		text-align: start;
+	}
+
+	.arnsmesu-plan-compare--mobile-cards .arnsmesu-plan-compare__cell-plan {
+		display: block;
+		min-width: 0;
+		font-weight: 600;
+		overflow-wrap: anywhere;
+	}
+
+	.arnsmesu-plan-compare--mobile-cards .arnsmesu-plan-compare__feature {
+		font-weight: 700;
+		background: var(--arnsmesu-pc-alt);
+	}
+
+	.arnsmesu-plan-compare--mobile-cards .arnsmesu-plan-compare__table {
+		border: 0;
+		background: transparent;
+	}
+}
+
+.arnsmesu-plan-compare__button {
+	transition: color .2s,background-color .2s,border-color .2s,transform .2s;
+}

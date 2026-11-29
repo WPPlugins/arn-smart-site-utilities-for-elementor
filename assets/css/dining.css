@@ -1,0 +1,466 @@
+/*
+ * Menu & Orders (VDX-F-080 f1a): the menu block — filters, menus and sections, dishes with
+ * their diet marks and allergen lines, the sold-out badge, the option window — and the
+ * choices on a dish's classic product page. Colors come from the Design System tokens
+ * (--vendix-color-*) and the Vendix theme (--vt-*) with fallbacks that keep AA contrast on
+ * white. Logical properties keep the layout right in RTL. Loaded only on pages that show the
+ * menu or a dish with options.
+ */
+
+.arnsmesu-dn-menu,
+.arnsmesu-dn-options,
+.arnsmesu-dn-dialog {
+	--arnsmesu-dn-text: var(--vendix-color-text, var(--vt-text, #1f2933));
+	--arnsmesu-dn-heading: var(--vendix-color-heading, var(--vt-heading, #111827));
+	--arnsmesu-dn-muted: var(--vendix-color-muted, var(--vt-muted, #5b6573));
+	--arnsmesu-dn-border: var(--vendix-color-border, var(--vt-border, #d6dae1));
+	--arnsmesu-dn-accent: var(--vendix-color-primary, var(--vt-accent, #1d4ed8));
+	--arnsmesu-dn-accent-text: var(--vt-accent-contrast, #ffffff);
+	--arnsmesu-dn-surface: var(--vendix-color-bg-light, var(--vt-surface, #f4f5f7));
+	--arnsmesu-dn-danger: #b32d2e;
+	--arnsmesu-dn-radius: var(--vt-radius, 8px);
+	--arnsmesu-dn-gap: 16px;
+	color: var(--arnsmesu-dn-text);
+	box-sizing: border-box;
+}
+
+.arnsmesu-dn-menu *,
+.arnsmesu-dn-menu *::before,
+.arnsmesu-dn-menu *::after,
+.arnsmesu-dn-dialog *,
+.arnsmesu-dn-dialog *::before,
+.arnsmesu-dn-dialog *::after {
+	box-sizing: inherit;
+}
+
+.arnsmesu-dn-sr {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.arnsmesu-dn-menu :focus-visible,
+.arnsmesu-dn-options :focus-visible,
+.arnsmesu-dn-dialog :focus-visible {
+	outline: 3px solid var(--arnsmesu-dn-accent);
+	outline-offset: 2px;
+}
+
+.arnsmesu-dn-menu [hidden],
+.arnsmesu-dn-dialog [hidden] {
+	display: none;
+}
+
+.arnsmesu-dn-empty-state,
+.arnsmesu-dn-no-match {
+	margin: 0 0 var(--arnsmesu-dn-gap);
+	color: var(--arnsmesu-dn-muted);
+}
+
+/* Buttons ------------------------------------------------------------------------ */
+
+.arnsmesu-dn-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-block-size: 44px;
+	padding-block: 8px;
+	padding-inline: 20px;
+	border: 1px solid var(--arnsmesu-dn-accent);
+	border-radius: var(--arnsmesu-dn-radius);
+	background: var(--arnsmesu-dn-accent);
+	color: var(--arnsmesu-dn-accent-text);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.arnsmesu-dn-button:hover,
+.arnsmesu-dn-button:focus-visible {
+	filter: brightness(0.92);
+	color: var(--arnsmesu-dn-accent-text);
+}
+
+.arnsmesu-dn-button--secondary {
+	background: transparent;
+	color: var(--arnsmesu-dn-accent);
+}
+
+.arnsmesu-dn-button--secondary:hover,
+.arnsmesu-dn-button--secondary:focus-visible {
+	color: var(--arnsmesu-dn-accent);
+}
+
+.arnsmesu-dn-button:disabled {
+	border-color: var(--arnsmesu-dn-border);
+	background: var(--arnsmesu-dn-surface);
+	color: var(--arnsmesu-dn-muted);
+	cursor: not-allowed;
+	filter: none;
+}
+
+/* Filters ------------------------------------------------------------------------ */
+
+.arnsmesu-dn-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin: 0 0 var(--arnsmesu-dn-gap);
+	padding: var(--arnsmesu-dn-gap);
+	border: 1px solid var(--arnsmesu-dn-border);
+	border-radius: var(--arnsmesu-dn-radius);
+	background: var(--arnsmesu-dn-surface);
+}
+
+.arnsmesu-dn-filter {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.arnsmesu-dn-filter legend {
+	margin-block-end: 4px;
+	padding: 0;
+	font-weight: 600;
+	color: var(--arnsmesu-dn-heading);
+}
+
+.arnsmesu-dn-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-block-size: 44px;
+	margin-inline-end: 16px;
+}
+
+.arnsmesu-dn-filter-actions,
+.arnsmesu-dn-filter-help {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+.arnsmesu-dn-filter-help {
+	font-size: 0.875em;
+	color: var(--arnsmesu-dn-muted);
+}
+
+.arnsmesu-dn-print-link {
+	margin: 0 0 var(--arnsmesu-dn-gap);
+}
+
+/* Ordering paused or closed: the menu stays visible under this line. */
+.arnsmesu-dn-banner {
+	margin: 0 0 var(--arnsmesu-dn-gap);
+	padding: 12px var(--arnsmesu-dn-gap);
+	border-inline-start: 4px solid var(--arnsmesu-dn-danger);
+	border-radius: var(--arnsmesu-dn-radius);
+	background: var(--arnsmesu-dn-surface);
+	color: var(--arnsmesu-dn-heading);
+	font-weight: 600;
+}
+
+/* Menus and sections ------------------------------------------------------------- */
+
+.arnsmesu-dn-menu-part {
+	margin-block-end: calc(var(--arnsmesu-dn-gap) * 2);
+}
+
+.arnsmesu-dn-section {
+	margin-block-start: calc(var(--arnsmesu-dn-gap) * 1.5);
+}
+
+.arnsmesu-dn-title {
+	margin: 0 0 4px;
+	color: var(--arnsmesu-dn-heading);
+}
+
+.arnsmesu-dn-part-note {
+	margin: 0 0 var(--arnsmesu-dn-gap);
+	color: var(--arnsmesu-dn-muted);
+}
+
+.arnsmesu-dn-part-image {
+	display: block;
+	max-inline-size: 100%;
+	block-size: auto;
+	margin-block-end: 8px;
+	border-radius: var(--arnsmesu-dn-radius);
+}
+
+/* Dishes -------------------------------------------------------------------------- */
+
+.arnsmesu-dn-items {
+	display: grid;
+	gap: var(--arnsmesu-dn-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-dn-layout-grid .arnsmesu-dn-items {
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.arnsmesu-dn-item {
+	margin: 0;
+}
+
+.arnsmesu-dn-item-card {
+	display: flex;
+	gap: var(--arnsmesu-dn-gap);
+	block-size: 100%;
+	padding-block-end: var(--arnsmesu-dn-gap);
+	border-block-end: 1px solid var(--arnsmesu-dn-border);
+}
+
+.arnsmesu-dn-layout-grid .arnsmesu-dn-item-card {
+	flex-direction: column;
+	padding: var(--arnsmesu-dn-gap);
+	border: 1px solid var(--arnsmesu-dn-border);
+	border-radius: var(--arnsmesu-dn-radius);
+}
+
+.arnsmesu-dn-item-image {
+	flex: 0 0 auto;
+	inline-size: 96px;
+	block-size: 96px;
+	object-fit: cover;
+	border-radius: var(--arnsmesu-dn-radius);
+}
+
+.arnsmesu-dn-layout-grid .arnsmesu-dn-item-image {
+	inline-size: 100%;
+	block-size: auto;
+	aspect-ratio: 4 / 3;
+}
+
+.arnsmesu-dn-item-text {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 4px;
+	min-inline-size: 0;
+}
+
+.arnsmesu-dn-item-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 16px;
+}
+
+.arnsmesu-dn-item-name {
+	margin: 0;
+	font-size: 1.125em;
+	color: var(--arnsmesu-dn-heading);
+}
+
+.arnsmesu-dn-price {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.arnsmesu-dn-description > :first-child {
+	margin-block-start: 0;
+}
+
+.arnsmesu-dn-description > :last-child {
+	margin-block-end: 0;
+}
+
+.arnsmesu-dn-diets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.arnsmesu-dn-diet {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding-block: 2px;
+	padding-inline: 8px;
+	border: 1px solid var(--arnsmesu-dn-border);
+	border-radius: 999px;
+	font-size: 0.875em;
+}
+
+.arnsmesu-dn-icon {
+	inline-size: 1em;
+	block-size: 1em;
+}
+
+.arnsmesu-dn-allergens,
+.arnsmesu-dn-may-contain,
+.arnsmesu-dn-has-options,
+.arnsmesu-dn-option-allergens {
+	margin: 0;
+	font-size: 0.875em;
+	color: var(--arnsmesu-dn-muted);
+}
+
+.arnsmesu-dn-item-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-block-start: auto;
+	padding-block-start: 8px;
+}
+
+.arnsmesu-dn-badge {
+	padding-block: 2px;
+	padding-inline: 8px;
+	border-radius: 999px;
+	background: var(--arnsmesu-dn-danger);
+	color: #ffffff;
+	font-size: 0.875em;
+	font-weight: 600;
+}
+
+.arnsmesu-dn-allergen-notice {
+	margin: var(--arnsmesu-dn-gap) 0 0;
+	padding: var(--arnsmesu-dn-gap);
+	border-inline-start: 4px solid var(--arnsmesu-dn-accent);
+	background: var(--arnsmesu-dn-surface);
+}
+
+/* Choices (option window and product page) --------------------------------------- */
+
+.arnsmesu-dn-options {
+	display: grid;
+	gap: var(--arnsmesu-dn-gap);
+	margin-block-end: var(--arnsmesu-dn-gap);
+}
+
+.arnsmesu-dn-group {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 12px;
+	border: 1px solid var(--arnsmesu-dn-border);
+	border-radius: var(--arnsmesu-dn-radius);
+}
+
+.arnsmesu-dn-group.is-invalid {
+	border-color: var(--arnsmesu-dn-danger);
+}
+
+.arnsmesu-dn-group legend {
+	padding-inline: 4px;
+	font-weight: 600;
+	color: var(--arnsmesu-dn-heading);
+}
+
+.arnsmesu-dn-required,
+.arnsmesu-dn-rule,
+.arnsmesu-dn-choice-sold-out {
+	font-size: 0.875em;
+	font-weight: 400;
+	color: var(--arnsmesu-dn-muted);
+}
+
+.arnsmesu-dn-rule {
+	margin: 0 0 8px;
+}
+
+.arnsmesu-dn-choice {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-block-size: 44px;
+}
+
+.arnsmesu-dn-choice-name {
+	flex: 1 1 auto;
+}
+
+.arnsmesu-dn-choice-price {
+	white-space: nowrap;
+}
+
+.arnsmesu-dn-choice.is-sold-out {
+	color: var(--arnsmesu-dn-muted);
+}
+
+.arnsmesu-dn-field {
+	display: grid;
+	gap: 4px;
+	margin: 0;
+}
+
+.arnsmesu-dn-field label {
+	font-weight: 600;
+}
+
+.arnsmesu-dn-field textarea {
+	inline-size: 100%;
+}
+
+.arnsmesu-dn-quantity input {
+	inline-size: 6em;
+	min-block-size: 44px;
+}
+
+/* Option window ------------------------------------------------------------------ */
+
+.arnsmesu-dn-dialog {
+	inline-size: min(560px, calc(100vw - 32px));
+	max-block-size: calc(100vh - 32px);
+	padding: 0;
+	border: 0;
+	border-radius: var(--arnsmesu-dn-radius);
+	background: #ffffff;
+}
+
+.arnsmesu-dn-dialog::backdrop {
+	background: rgba(17, 24, 39, 0.6);
+}
+
+.arnsmesu-dn-dialog-form {
+	display: grid;
+	gap: var(--arnsmesu-dn-gap);
+	padding: calc(var(--arnsmesu-dn-gap) * 1.5);
+}
+
+.arnsmesu-dn-dialog-title {
+	margin: 0;
+	font-size: 1.25em;
+	color: var(--arnsmesu-dn-heading);
+}
+
+.arnsmesu-dn-dialog-error {
+	margin: 0;
+	color: var(--arnsmesu-dn-danger);
+	font-weight: 600;
+}
+
+.arnsmesu-dn-total {
+	margin: 0;
+	font-weight: 600;
+}
+
+.arnsmesu-dn-dialog-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.arnsmesu-dn-button {
+		transition: filter 0.15s ease;
+	}
+}

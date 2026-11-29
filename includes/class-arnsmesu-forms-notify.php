@@ -187,7 +187,9 @@ final class ARNSMESU_Forms_Notify {
 	}
 
 	/**
-	 * "Label: value" for each field with a value; a long text starts on its own line.
+	 * "Label: value" for each field with a value; a long text starts on its own line;
+	 * a check box label's inline links show as their text with the address in
+	 * brackets (research item 01-30).
 	 *
 	 * @param array[] $fields Stored fields.
 	 * @return string
@@ -199,7 +201,8 @@ final class ARNSMESU_Forms_Notify {
 			if ( '' === $value ) {
 				continue;
 			}
-			$label   = self::line_label( '' !== $field['label'] ? $field['label'] : $field['name'] );
+			$label   = '' !== $field['label'] ? $field['label'] : $field['name'];
+			$label   = self::line_label( ARNSMESU_Forms_Definition::is_single_check( $field ) ? ARNSMESU_Forms_Definition::check_label_text( $label ) : $label );
 			$lines[] = 'textarea' === $field['type'] ? $label . "\n" . $value : $label . ' ' . $value;
 		}
 		return implode( "\n", $lines );
@@ -222,12 +225,17 @@ final class ARNSMESU_Forms_Notify {
 	}
 
 	/**
-	 * The text of a stored value: options joined, a ticked box as "Yes".
+	 * The text of a stored value: options joined, a ticked box as "Yes"; an
+	 * encrypted value (4.0.0, ARNSMESU_Forms_Sealed) as the placeholder, never
+	 * the value itself.
 	 *
 	 * @param array $field Stored field.
 	 * @return string
 	 */
 	private static function value_text( array $field ) {
+		if ( ARNSMESU_Forms_Sealed::is_sealed( $field ) ) {
+			return ARNSMESU_Forms_Sealed::placeholder();
+		}
 		if ( is_array( $field['value'] ) ) {
 			return implode( ', ', $field['value'] );
 		}

@@ -86,16 +86,29 @@ textarea.arnsmesu-form__input {
 	resize: vertical;
 }
 
-/* Addresses and numbers read left to right also on right-to-left pages. */
+/*
+ * iPhone Safari zooms the page into a field whose text is smaller than 16px
+ * when it gets the focus. On touch screens the field text is at least 16px;
+ * pinch zoom stays allowed (the viewport sets no maximum scale).
+ */
+@media (hover: none) and (pointer: coarse) {
+	.arnsmesu-form__input {
+		font-size: max(16px, 1em);
+	}
+}
+
+/* Addresses, numbers and times read left to right also on right-to-left pages. */
 .arnsmesu-form__input[type="email"],
 .arnsmesu-form__input[type="tel"],
-.arnsmesu-form__input[type="url"] {
+.arnsmesu-form__input[type="url"],
+.arnsmesu-form__input[type="time"] {
 	direction: ltr;
 }
 
 [dir="rtl"] .arnsmesu-form__input[type="email"],
 [dir="rtl"] .arnsmesu-form__input[type="tel"],
-[dir="rtl"] .arnsmesu-form__input[type="url"] {
+[dir="rtl"] .arnsmesu-form__input[type="url"],
+[dir="rtl"] .arnsmesu-form__input[type="time"] {
 	text-align: right;
 }
 
@@ -193,6 +206,29 @@ textarea.arnsmesu-form__input {
 	margin: 6px 0 0;
 	color: var(--arnsmesu-form-danger);
 	font-size: 0.875rem;
+}
+
+/* A section between the fields: its heading and text over the whole row. */
+.arnsmesu-form__section {
+	flex: 1 1 100%;
+	min-width: 0;
+}
+
+.arnsmesu-form__section:not(:first-child) {
+	margin-block-start: 8px;
+}
+
+.arnsmesu-form__section-title {
+	margin: 0;
+	color: var(--vendix-color-heading, inherit);
+	font-size: 1.1em;
+	line-height: 1.3;
+}
+
+.arnsmesu-form__section-text {
+	margin: 4px 0 0;
+	color: var(--arnsmesu-form-muted);
+	white-space: pre-line;
 }
 
 .arnsmesu-form__hp {

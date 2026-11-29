@@ -1,4 +1,4 @@
-/* ARN Free AI settings screen. Loaded on Settings → ARN Free AI only. */
+/* ARN Free AI settings screen. Loaded on Settings → ARN Free AI and Network Admin → Settings → ARN Free AI only. */
 
 .arn-free-ai {
 	max-width: 1100px;
@@ -114,6 +114,17 @@
 .arn-free-ai__limits label {
 	display: inline-block;
 	margin-right: 16px;
+}
+
+/* The network screen's site list (1.0.8): one site per line, scrolling on large networks. */
+.arn-free-ai__sites {
+	max-height: 320px;
+	overflow-y: auto;
+}
+
+.arn-free-ai__sites label {
+	display: block;
+	margin: 6px 0;
 }
 
 .arn-free-ai__danger {

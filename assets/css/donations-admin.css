@@ -1,0 +1,121 @@
+/*
+ * ARN Smart Site Utilities donations: the "Campaign details" box of the campaign edit screen and
+ * the Donations screen (after admin.css, whose header, panels, fields and notices it uses).
+ */
+
+.arnsmesu-don-editor fieldset,
+.arnsmesu-don-form fieldset {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.arnsmesu-don-editor legend,
+.arnsmesu-don-form legend {
+	padding: 0 4px;
+	font-weight: 600;
+}
+
+.arnsmesu-don-editor label,
+.arnsmesu-don-form label {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0 16px 12px 0;
+	vertical-align: top;
+}
+
+.arnsmesu-don-editor label.arnsmesu-don-check,
+.arnsmesu-don-form label.arnsmesu-don-check {
+	flex-direction: row;
+	align-items: flex-start;
+}
+
+.arnsmesu-don-amounts {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	gap: 0 12px;
+}
+
+.arnsmesu-don-filters form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+}
+
+.arnsmesu-don-filters label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.arnsmesu-don-table-wrap {
+	overflow-x: auto;
+}
+
+.arnsmesu-don-list td {
+	vertical-align: top;
+}
+
+.arnsmesu-don-badge {
+	display: inline-block;
+	padding: 0 6px;
+	border-radius: 3px;
+	background: #f0f0f1;
+	font-size: 12px;
+}
+
+.arnsmesu-don-actions form {
+	display: inline-block;
+	margin: 0 4px 4px 0;
+}
+
+.arnsmesu-don-pages {
+	margin-top: 12px;
+}
+
+.arnsmesu-don-cancel {
+	margin-top: 24px;
+	padding-top: 16px;
+	border-top: 1px solid #dcdcde;
+}
+
+.arnsmesu-don-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 16px 0;
+	padding: 6px;
+	border: 1px solid var(--arnsmesu-line, #dfe3e7);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.arnsmesu-don-tabs__item {
+	padding: 8px 14px;
+	border-radius: 8px;
+	color: var(--arnsmesu-ink, #16202a);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.arnsmesu-don-tabs__item:hover,
+.arnsmesu-don-tabs__item:focus {
+	background: #f6f7f7;
+	color: var(--arnsmesu-ink, #16202a);
+}
+
+.arnsmesu-don-tabs__item[aria-current="page"] {
+	background: var(--arnsmesu-orange, #ff8a00);
+	color: #fff;
+}
+
+.arnsmesu-don-card {
+	margin-bottom: 16px;
+}
+
+.arnsmesu-don-card h2 {
+	margin-top: 0;
+}

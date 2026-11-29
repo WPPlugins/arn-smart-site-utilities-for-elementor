@@ -58,7 +58,8 @@ final class ARNSMESU_Elementor_Rating_Badge extends ARNSMESU_Elementor_Widget_Ba
 
 	/**
 	 * The output depends only on the widget's own settings, except for the
-	 * structured data without a name, which takes the page title.
+	 * structured data: without a name it takes the page title, and on a product
+	 * page with WooCommerce's own rating it is left out (store_rating_shown()).
 	 */
 	protected function is_dynamic_content(): bool {
 		// Elementor also asks the type instance of the widget (its editor config), which has no settings.
@@ -66,7 +67,7 @@ final class ARNSMESU_Elementor_Rating_Badge extends ARNSMESU_Elementor_Widget_Ba
 			return false;
 		}
 
-		return 'yes' === $this->get_settings( 'schema' ) && '' === trim( (string) $this->get_settings( 'schema_name' ) );
+		return 'yes' === $this->get_settings( 'schema' );
 	}
 
 	protected function register_controls() {
@@ -160,7 +161,7 @@ final class ARNSMESU_Elementor_Rating_Badge extends ARNSMESU_Elementor_Widget_Ba
 				'label'        => __( 'Add Rating Schema', 'arn-smart-site-utilities-for-elementor' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
-				'description'  => __( 'Off by default. Google does not show stars for ratings a business publishes about itself on its own site; turn this on only on a product or software page, for ratings collected from customers. It uses Score, Out of and Review Count above.', 'arn-smart-site-utilities-for-elementor' ),
+				'description'  => __( 'Off by default. Google does not show stars for ratings a business publishes about itself on its own site; turn this on only on a product or software page, for ratings collected from customers. It uses Score, Out of and Review Count above. On a WooCommerce product page with rated reviews it is left out: the page keeps one rating, WooCommerce\'s own.', 'arn-smart-site-utilities-for-elementor' ),
 			)
 		);
 		$this->add_control(
@@ -422,14 +423,29 @@ final class ARNSMESU_Elementor_Rating_Badge extends ARNSMESU_Elementor_Widget_Ba
 	}
 
 	/**
-	 * AggregateRating structured data, only when it is turned on and the score
-	 * and count are numbers.
+	 * Whether this is a WooCommerce product page whose own structured data has
+	 * an AggregateRating (rated reviews, ratings on), as WooCommerce decides it.
+	 *
+	 * @return bool
+	 */
+	private static function store_rating_shown() {
+		if ( ! function_exists( 'wc_get_product' ) || ! function_exists( 'wc_review_ratings_enabled' ) || ! is_singular( 'product' ) ) {
+			return false;
+		}
+		$product = wc_get_product( get_queried_object_id() );
+
+		return $product && $product->get_rating_count() > 0 && wc_review_ratings_enabled();
+	}
+
+	/**
+	 * AggregateRating structured data, only when it is turned on, the score and
+	 * count are numbers and the page has no rating of WooCommerce already.
 	 *
 	 * @param array $s Settings.
 	 * @return void
 	 */
 	private function render_schema( $s ) {
-		if ( 'yes' !== ( $s['schema'] ?? '' ) ) {
+		if ( 'yes' !== ( $s['schema'] ?? '' ) || self::store_rating_shown() ) {
 			return;
 		}
 		// As in ARN FAQ: with the Visibility Engine on, its Schema settings decide too (the global switch,

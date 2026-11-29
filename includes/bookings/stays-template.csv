@@ -1,0 +1,4 @@
+﻿import_id,booking_ref,status,unit,check_in,check_out,start,end,timezone,resource,resource_type,unit_number,adults,children,persons,client_first_name,client_last_name,client_email,client_phone,accommodation_total,total,paid_amount,payment_status,channel,channel_ref
+EX-S-0001,EX-B-0001,confirmed,night,2026-12-18,2026-12-21,,,Europe/Rome,Example: Garden Double,unit,101,2,0,2,Alex,Example,alex@example.com,+1 555 0142,360,438,200,partially_paid,direct,
+EX-S-0002,EX-B-0001,confirmed,night,2026-12-18,2026-12-21,,,Europe/Rome,Example: Garden Single,unit,104,1,0,1,Alex,Example,alex@example.com,+1 555 0142,270,309,,,direct,
+EX-S-0003,,confirmed,day,,,2027-01-05T10:00:00+00:00,2027-01-08T10:00:00+00:00,Europe/Lisbon,Example: Compact car,vehicle,,2,0,2,Sam,Sample,sam@example.com,+1 555 0187,135,170,0,unpaid,direct,

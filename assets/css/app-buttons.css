@@ -1,0 +1,113 @@
+/**
+ * ARN App Buttons (4.0.0): App Store and Google Play buttons. Loaded only on
+ * pages that use the widget. The rules are those of ARN Smart Vendix, without its
+ * QR code.
+ */
+
+.arnsmesu-app-buttons {
+	--arnsmesu-app-height: 52px;
+	--arnsmesu-app-gap: 12px;
+	--arnsmesu-app-align: flex-start;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: var(--arnsmesu-app-align);
+	gap: var(--arnsmesu-app-gap);
+}
+
+.arnsmesu-app-buttons__badges {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: var(--arnsmesu-app-align);
+	gap: var(--arnsmesu-app-gap);
+}
+
+.arnsmesu-app-buttons--stack .arnsmesu-app-buttons__badges {
+	flex-direction: column;
+	align-items: var(--arnsmesu-app-align);
+}
+
+.arnsmesu-app-buttons__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 156px;
+	height: var(--arnsmesu-app-height);
+	padding-inline: 16px 20px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	line-height: 1.1;
+	text-decoration: none;
+	transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.arnsmesu-app-buttons__badge:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 16px rgba(17, 24, 39, .16);
+}
+
+.arnsmesu-app-buttons__badge:focus-visible {
+	outline: 2px solid var(--vendix-color-primary, var(--vt-accent, #d71920));
+	outline-offset: 3px;
+}
+
+.arnsmesu-app-buttons--dark .arnsmesu-app-buttons__badge {
+	background: var(--vendix-color-bg-dark, #111827);
+	color: #ffffff;
+}
+
+.arnsmesu-app-buttons--light .arnsmesu-app-buttons__badge {
+	border-color: var(--vendix-color-border, #d9dde5);
+	background: #ffffff;
+	color: var(--vendix-color-heading, #111827);
+}
+
+.arnsmesu-app-buttons--outline .arnsmesu-app-buttons__badge {
+	border-color: currentColor;
+	background: transparent;
+	color: var(--vendix-color-heading, #111827);
+}
+
+.arnsmesu-app-buttons__mark {
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+
+.arnsmesu-app-buttons__icon {
+	width: 26px;
+	height: 26px;
+}
+
+.arnsmesu-app-buttons__text {
+	display: flex;
+	flex-direction: column;
+	text-align: start;
+}
+
+.arnsmesu-app-buttons__text small {
+	font-size: 11px;
+	opacity: .9;
+}
+
+.arnsmesu-app-buttons__text strong {
+	font-size: 17px;
+	font-weight: 600;
+}
+
+.arnsmesu-app-buttons__empty {
+	margin: 0;
+	padding: 12px 16px;
+	border: 1px dashed var(--vendix-color-border, #d9dde5);
+	border-radius: 8px;
+	color: var(--vendix-color-text, #4b5563);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.arnsmesu-app-buttons__badge {
+		transition: none;
+	}
+
+	.arnsmesu-app-buttons__badge:hover {
+		transform: none;
+	}
+}

@@ -342,9 +342,10 @@
 
 /* Cards, rows and statuses ------------------------------------------------------ */
 
+/* As many columns of at least 240 px as fit (three on a wide screen, one on a phone): the site types and the next steps. */
 .arnsmesu-setup__cards {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
 	gap: 14px;
 }
 
@@ -355,8 +356,8 @@
 	background: #fff;
 }
 
-/* The chosen card and option: the strong orange (3:1 and more on white for a state), the light one as a halo. */
-.arnsmesu-setup__card:has(input:checked) {
+/* The chosen card (its level) and option: the strong orange (3:1 and more on white for a state), the light one as a halo. */
+.arnsmesu-setup__card:has(.arnsmesu-setup__level input:checked) {
 	border-color: var(--arnsmesu-setup-vx-strong);
 	box-shadow: 0 0 0 2px var(--arnsmesu-setup-vx-soft);
 }
@@ -398,13 +399,58 @@
 	font-size: 32px;
 }
 
+/* A site type with a demo: a sketch of the demo's home page in its own colours beside the icon. */
+.arnsmesu-setup__thumb.has-demo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+}
+
+.rtl .arnsmesu-setup__sketch {
+	transform: scaleX(-1);
+}
+
 .arnsmesu-setup__levels {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
 }
 
+/* The sub-options (variants) of a site type: a group of their own under the levels. */
+.arnsmesu-setup__variants {
+	min-inline-size: 0;
+	margin: 12px 0 0;
+	padding: 10px 0 0;
+	border: 0;
+	border-block-start: 1px solid var(--arnsmesu-setup-border);
+}
+
+.arnsmesu-setup__variants-title {
+	margin: 0 0 6px;
+	padding: 0;
+	color: var(--arnsmesu-setup-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.arnsmesu-setup__variant-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+/* The heading of a group of sub-options (a variant's 'group'), after the choices before it. */
+.arnsmesu-setup__variant-options + .arnsmesu-setup__variants-title {
+	margin-block-start: 10px;
+}
+
+.arnsmesu-setup__variants .arnsmesu-setup__desc {
+	margin-block-start: 6px;
+}
+
 .arnsmesu-setup__level,
+.arnsmesu-setup__variant,
 .arnsmesu-setup__option,
 .arnsmesu-setup__toggle,
 .arnsmesu-setup__check {
@@ -412,7 +458,8 @@
 	cursor: pointer;
 }
 
-.arnsmesu-setup__level > span {
+.arnsmesu-setup__level > span,
+.arnsmesu-setup__variant > span {
 	display: inline-block;
 	padding: 4px 10px;
 	border: 1px solid var(--arnsmesu-setup-border);
@@ -421,7 +468,8 @@
 	font-size: 12px;
 }
 
-.arnsmesu-setup__level input:checked + span {
+.arnsmesu-setup__level input:checked + span,
+.arnsmesu-setup__variant input:checked + span {
 	border-color: var(--arnsmesu-setup-vx-strong);
 	background: var(--arnsmesu-setup-vx-strong);
 	color: #fff;
@@ -439,6 +487,7 @@
 }
 
 .arnsmesu-setup__level input:focus-visible + span,
+.arnsmesu-setup__variant input:focus-visible + span,
 .arnsmesu-setup__option input:focus-visible + span,
 .arnsmesu-setup__toggle input:focus-visible + .arnsmesu-setup__track,
 .arnsmesu-setup__check input:focus-visible + .arnsmesu-setup__box {
@@ -619,6 +668,17 @@
 	margin-block-start: 18px;
 }
 
+/* Apply: what the server and the plugins bring, open while something needs a look. */
+.arnsmesu-setup__checks {
+	margin-block: 18px 14px;
+}
+
+.arnsmesu-setup__checks > summary {
+	margin-block-end: 8px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
 /* Notes ------------------------------------------------------------------------- */
 
 .arnsmesu-setup__callout {
@@ -642,6 +702,11 @@
 .arnsmesu-setup__callout.is-error {
 	border-color: var(--arnsmesu-setup-red-line);
 	background: var(--arnsmesu-setup-red-soft);
+}
+
+/* "Try this step again" beside "Undo what was applied" in the error box of Apply. */
+.arnsmesu-setup__retry {
+	margin-inline-end: 8px;
 }
 
 .arnsmesu-setup__check + .arnsmesu-setup__callout,
@@ -863,6 +928,23 @@
 	list-style: disc;
 }
 
+/* Undo setup of a finished setup: a box for each part, its lines under its title. */
+.arnsmesu-setup__undo-parts {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.arnsmesu-setup__undo-parts .arnsmesu-setup__check {
+	margin-block-end: 4px;
+}
+
+.arnsmesu-setup__undo-parts .arnsmesu-setup__undo-list {
+	margin-block-start: 0;
+	padding-inline-start: 44px;
+}
+
 .arnsmesu-setup__dialog-actions {
 	display: flex;
 	justify-content: flex-end;
@@ -898,7 +980,6 @@
 		display: block;
 	}
 
-	.arnsmesu-setup__cards,
 	.arnsmesu-setup__fields,
 	.arnsmesu-setup__summary {
 		grid-template-columns: minmax(0, 1fr);
@@ -931,9 +1012,10 @@
 
 /* High contrast mode: the chosen options and switches keep a visible mark in system colors. */
 @media (forced-colors: active) {
-	.arnsmesu-setup__card:has(input:checked),
+	.arnsmesu-setup__card:has(.arnsmesu-setup__level input:checked),
 	.arnsmesu-setup__option input:checked + span,
-	.arnsmesu-setup__level input:checked + span {
+	.arnsmesu-setup__level input:checked + span,
+	.arnsmesu-setup__variant input:checked + span {
 		outline: 3px solid Highlight;
 	}
 

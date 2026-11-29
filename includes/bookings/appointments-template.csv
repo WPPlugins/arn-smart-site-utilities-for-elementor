@@ -1,0 +1,3 @@
+import_id,session_ref,status,start,end,duration_minutes,timezone,service,persons,client_first_name,client_last_name,client_email,client_phone,price,paid_amount,payment_status
+EX-A-0001,,completed,2026-10-14T10:00:00+01:00,2026-10-14T10:45:00+01:00,45,Europe/London,Example: Haircut and style,1,Alex,Example,alex@example.com,+1 555 0142,30,30,paid
+EX-A-0002,EX-S-0002,confirmed,2026-12-03T15:30:00-05:00,,30,America/New_York,Example: Initial consultation,1,Sam,Sample,sam@example.com,+1 555 0187,120,,unpaid

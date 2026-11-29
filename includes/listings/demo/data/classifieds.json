@@ -1,0 +1,1818 @@
+{
+  "demo": {
+    "id": "classifieds",
+    "site_type": "classifieds",
+    "sub_option": "general",
+    "title": "Classifieds portal",
+    "brand": "Brambleboard",
+    "tagline": "Local classifieds for Oregon and Washington",
+    "locale": "en_US",
+    "currency": "USD",
+    "units": {
+      "area": "sq_ft",
+      "area_alternative": "m2",
+      "distance": "mi",
+      "length": "ft"
+    }
+  },
+  "company": {
+    "name": "Brambleboard",
+    "email": "hello@example.com",
+    "phone": "+1 555 0100",
+    "whatsapp": "",
+    "address": {
+      "street": "1120 Larkwood Avenue, Suite 300",
+      "city": "Portland",
+      "region": "OR",
+      "postal_code": "97205",
+      "country": "US"
+    },
+    "map": {
+      "lat": 45.52,
+      "lng": -122.68,
+      "precision": "city centre, 2 decimals; does not point at a building"
+    },
+    "hours": [
+      {
+        "days": "Mon-Fri",
+        "open": "09:00",
+        "close": "17:00"
+      }
+    ]
+  },
+  "listing_settings": {
+    "submission": {
+      "members": true,
+      "guests": false
+    },
+    "approval": "every new listing waits for approval",
+    "expiry_days": {
+      "free_listing": 30,
+      "paid_listing": 60
+    },
+    "expiry_reminder_days_before": 3,
+    "renew": true,
+    "mark_sold": true,
+    "photos_max": 8,
+    "report_link": "on",
+    "spam_protection": "form_guard",
+    "contact_channel": "ARN Form to the seller's e-mail (address never shown)",
+    "map": {
+      "provider": "OpenStreetMap",
+      "api_key": false,
+      "marker": "approximate circle, coordinates rounded to 2 decimals"
+    }
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#1d4ed8",
+      "accent": "#f59e0b"
+    },
+    "font_pair": "inter",
+    "design_tokens": {
+      "design_color_primary": "#1d4ed8",
+      "design_color_secondary": "#0f172a",
+      "design_color_accent": "#f59e0b",
+      "design_color_heading": "#0f172a",
+      "design_color_text": "#334155",
+      "design_color_link": "",
+      "design_color_link_hover": "",
+      "design_color_muted": "#64748b",
+      "design_color_border": "#e2e8f0",
+      "design_color_bg_light": "#f8fafc",
+      "design_color_bg_dark": "#0f172a"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "cl_listing",
+        "plural": "Listings",
+        "singular": "Listing"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "cl_category",
+        "plural": "Listing Categories",
+        "singular": "Listing Category",
+        "types": [
+          "cl_listing"
+        ],
+        "filter": "select"
+      },
+      {
+        "key": "cl_location",
+        "plural": "Locations",
+        "singular": "Location",
+        "types": [
+          "cl_listing"
+        ],
+        "filter": "select"
+      }
+    ]
+  },
+  "terms": {
+    "cl_category": [
+      {
+        "name": "Vehicles",
+        "slug": "vehicles"
+      },
+      {
+        "name": "Cars & Trucks",
+        "slug": "cars-trucks",
+        "parent": "vehicles"
+      },
+      {
+        "name": "Motorcycles",
+        "slug": "motorcycles",
+        "parent": "vehicles"
+      },
+      {
+        "name": "Boats & Watercraft",
+        "slug": "boats-watercraft",
+        "parent": "vehicles"
+      },
+      {
+        "name": "Parts & Accessories",
+        "slug": "vehicle-parts",
+        "parent": "vehicles"
+      },
+      {
+        "name": "Property",
+        "slug": "property"
+      },
+      {
+        "name": "Homes for Sale",
+        "slug": "homes-for-sale",
+        "parent": "property"
+      },
+      {
+        "name": "Apartments for Rent",
+        "slug": "apartments-for-rent",
+        "parent": "property"
+      },
+      {
+        "name": "Rooms & Shared",
+        "slug": "rooms-shared",
+        "parent": "property"
+      },
+      {
+        "name": "Commercial Space",
+        "slug": "commercial-space",
+        "parent": "property"
+      },
+      {
+        "name": "Local Services",
+        "slug": "local-services",
+        "description": "Directory listings of local businesses and freelancers."
+      },
+      {
+        "name": "Home Repair",
+        "slug": "home-repair",
+        "parent": "local-services"
+      },
+      {
+        "name": "Cleaning",
+        "slug": "cleaning",
+        "parent": "local-services"
+      },
+      {
+        "name": "Moving & Hauling",
+        "slug": "moving-hauling",
+        "parent": "local-services"
+      },
+      {
+        "name": "Lessons & Tutoring",
+        "slug": "lessons-tutoring",
+        "parent": "local-services"
+      },
+      {
+        "name": "Home & Garden",
+        "slug": "home-garden"
+      },
+      {
+        "name": "Furniture",
+        "slug": "furniture",
+        "parent": "home-garden"
+      },
+      {
+        "name": "Appliances",
+        "slug": "appliances",
+        "parent": "home-garden"
+      },
+      {
+        "name": "Garden & Outdoor",
+        "slug": "garden-outdoor",
+        "parent": "home-garden"
+      },
+      {
+        "name": "Electronics",
+        "slug": "electronics"
+      },
+      {
+        "name": "Computers",
+        "slug": "computers",
+        "parent": "electronics"
+      },
+      {
+        "name": "Phones",
+        "slug": "phones",
+        "parent": "electronics"
+      },
+      {
+        "name": "Audio & Video",
+        "slug": "audio-video",
+        "parent": "electronics"
+      },
+      {
+        "name": "Sports & Outdoors",
+        "slug": "sports-outdoors"
+      },
+      {
+        "name": "Bikes",
+        "slug": "bikes",
+        "parent": "sports-outdoors"
+      },
+      {
+        "name": "Camping",
+        "slug": "camping",
+        "parent": "sports-outdoors"
+      },
+      {
+        "name": "Fitness",
+        "slug": "fitness",
+        "parent": "sports-outdoors"
+      },
+      {
+        "name": "Kids & Baby",
+        "slug": "kids-baby"
+      },
+      {
+        "name": "Free Stuff",
+        "slug": "free-stuff"
+      }
+    ],
+    "cl_location": [
+      {
+        "name": "Oregon",
+        "slug": "oregon"
+      },
+      {
+        "name": "Portland",
+        "slug": "portland",
+        "parent": "oregon"
+      },
+      {
+        "name": "Beaverton",
+        "slug": "beaverton",
+        "parent": "oregon"
+      },
+      {
+        "name": "Salem",
+        "slug": "salem",
+        "parent": "oregon"
+      },
+      {
+        "name": "Eugene",
+        "slug": "eugene",
+        "parent": "oregon"
+      },
+      {
+        "name": "Washington",
+        "slug": "washington"
+      },
+      {
+        "name": "Seattle",
+        "slug": "seattle",
+        "parent": "washington"
+      },
+      {
+        "name": "Tacoma",
+        "slug": "tacoma",
+        "parent": "washington"
+      },
+      {
+        "name": "Vancouver",
+        "slug": "vancouver-wa",
+        "parent": "washington"
+      },
+      {
+        "name": "Spokane",
+        "slug": "spokane",
+        "parent": "washington"
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "cl01",
+      "type": "cl_listing",
+      "title": "2016 Toyota Tacoma SR5 Double Cab 4x4",
+      "slug": "2016-toyota-tacoma-sr5-double-cab",
+      "excerpt": "One owner, regular oil changes, new all-terrain tires last spring.",
+      "content": "Selling my 2016 Tacoma SR5 Double Cab with the 3.5 V6 and automatic. One owner since new, garage kept, oil changed every 5,000 miles. New all-terrain tires last spring and new front brake pads in the fall.\n\nSmall scratch on the rear bumper, otherwise clean inside and out. Bed liner and tow hitch included. Clean title in hand.",
+      "terms": {
+        "cl_category": [
+          "cars-trucks"
+        ],
+        "cl_location": [
+          "portland"
+        ]
+      },
+      "fields": {
+        "cl_price": 25900,
+        "cl_price_type": "negotiable",
+        "cl_price_period": "once",
+        "cl_condition": "good",
+        "cl_area_name": "Sellwood",
+        "cl_lat": 45.47,
+        "cl_lng": -122.65,
+        "cl_show_phone": "",
+        "cl_ref": "BB-10231",
+        "cl_make": "Toyota",
+        "cl_model": "Tacoma SR5",
+        "cl_year": 2016,
+        "cl_mileage": 89400,
+        "cl_fuel": "gasoline",
+        "cl_transmission": "automatic",
+        "cl_gallery": [
+          "cl-img-01b"
+        ]
+      },
+      "featured_image": "cl-img-01a",
+      "dates": {
+        "posted_days_ago": 2,
+        "expires_in_days": 58
+      },
+      "flags": {
+        "featured": true
+      }
+    },
+    {
+      "id": "cl02",
+      "type": "cl_listing",
+      "title": "2014 Honda CB500X, Low Miles",
+      "slug": "2014-honda-cb500x",
+      "excerpt": "11,200 miles, two helmets and a tank bag included.",
+      "content": "Reliable commuter and weekend bike. 11,200 miles, chain and sprockets replaced at 10,000. Comes with two helmets (M and L) and a magnetic tank bag.\n\nNever dropped. Happy to show it running; serious buyers only, please.",
+      "terms": {
+        "cl_category": [
+          "motorcycles"
+        ],
+        "cl_location": [
+          "tacoma"
+        ]
+      },
+      "fields": {
+        "cl_price": 4500,
+        "cl_price_type": "fixed",
+        "cl_price_period": "once",
+        "cl_condition": "good",
+        "cl_area_name": "North End",
+        "cl_lat": 47.27,
+        "cl_lng": -122.48,
+        "cl_ref": "BB-10228",
+        "cl_make": "Honda",
+        "cl_model": "CB500X",
+        "cl_year": 2014,
+        "cl_mileage": 11200,
+        "cl_fuel": "gasoline",
+        "cl_transmission": "manual",
+        "cl_gallery": [
+          "cl-img-02b"
+        ]
+      },
+      "featured_image": "cl-img-02a",
+      "dates": {
+        "posted_days_ago": 4,
+        "expires_in_days": 56
+      },
+      "flags": {}
+    },
+    {
+      "id": "cl03",
+      "type": "cl_listing",
+      "title": "16 ft Aluminum Fishing Boat with Trailer and 25 hp Outboard",
+      "slug": "16-ft-aluminum-fishing-boat-trailer",
+      "excerpt": "Ready for the lake: boat, outboard, trailer and two life jackets.",
+      "content": "16 ft aluminum boat, 2009, with a 25 hp four-stroke tiller outboard and a galvanized trailer. Motor serviced this year. Includes two adult life jackets, anchor and oars.\n\nTrailer lights work; spare tire included. Title for boat and trailer.",
+      "terms": {
+        "cl_category": [
+          "boats-watercraft"
+        ],
+        "cl_location": [
+          "eugene"
+        ]
+      },
+      "fields": {
+        "cl_price": 5500,
+        "cl_price_type": "negotiable",
+        "cl_price_period": "once",
+        "cl_condition": "good",
+        "cl_area_name": "Santa Clara",
+        "cl_lat": 44.11,
+        "cl_lng": -123.13,
+        "cl_ref": "BB-10219",
+        "cl_year": 2009,
+        "cl_length_ft": 16,
+        "cl_fuel": "gasoline",
+        "cl_gallery": [
+          "cl-img-03b"
+        ]
+      },
+      "featured_image": "cl-img-03a",
+      "dates": {
+        "posted_days_ago": 6,
+        "expires_in_days": 54
+      },
+      "flags": {}
+    },
+    {
+      "id": "cl04",
+      "type": "cl_listing",
+      "title": "Two-Bedroom Apartment in Northeast Portland",
+      "slug": "two-bedroom-apartment-northeast-portland",
+      "excerpt": "Second-floor unit with in-unit laundry, one parking space, cats welcome.",
+      "content": "Bright second-floor apartment in a small fourplex. Two bedrooms, one bathroom, about 880 sq ft. In-unit washer and dryer, gas range, and one off-street parking space.\n\nTwelve-month lease. Cats welcome with a deposit; no dogs. Tenant pays electricity and internet; water and garbage included.",
+      "terms": {
+        "cl_category": [
+          "apartments-for-rent"
+        ],
+        "cl_location": [
+          "portland"
+        ]
+      },
+      "fields": {
+        "cl_price": 1750,
+        "cl_price_type": "fixed",
+        "cl_price_period": "month",
+        "cl_area_name": "Northeast Portland",
+        "cl_lat": 45.55,
+        "cl_lng": -122.64,
+        "cl_ref": "BB-10226",
+        "cl_bedrooms": 2,
+        "cl_bathrooms": 1,
+        "cl_area": 880,
+        "cl_furnished": "",
+        "cl_available_from": {
+          "days_from_install": 21
+        },
+        "cl_gallery": [
+          "cl-img-04b"
+        ]
+      },
+      "featured_image": "cl-img-04a",
+      "dates": {
+        "posted_days_ago": 3,
+        "expires_in_days": 57
+      },
+      "flags": {}
+    },
+    {
+      "id": "cl05",
+      "type": "cl_listing",
+      "title": "Room for Rent in a Shared House",
+      "slug": "room-for-rent-shared-house-eugene",
+      "excerpt": "Furnished room in a quiet three-person house, utilities included.",
+      "content": "Furnished bedroom available in a three-person house. Shared kitchen, two bathrooms and a back yard with a vegetable garden. Utilities and internet included in the rent.\n\nWe are looking for a tidy, non-smoking housemate. Month-to-month after the first three months.",
+      "terms": {
+        "cl_category": [
+          "rooms-shared"
+        ],
+        "cl_location": [
+          "eugene"
+        ]
+      },
+      "fields": {
+        "cl_price": 700,
+        "cl_price_type": "fixed",
+        "cl_price_period": "month",
+        "cl_area_name": "Friendly area",
+        "cl_lat": 44.03,
+        "cl_lng": -123.11,
+        "cl_ref": "BB-10233",
+        "cl_bedrooms": 1,
+        "cl_bathrooms": 2,
+        "cl_furnished": "1",
+        "cl_available_from": {
+          "days_from_install": 7
+        },
+        "cl_gallery": [
+          "cl-img-05b"
+        ]
+      },
+      "featured_image": "cl-img-05a",
+      "dates": {
+        "posted_days_ago": 1,
+        "expires_in_days": 29
+      },
+      "flags": {}
+    },
+    {
+      "id": "cl06",
+      "type": "cl_listing",
+      "title": "Three-Bedroom Ranch House, For Sale by Owner",
+      "slug": "three-bedroom-ranch-house-vancouver",
+      "excerpt": "Single-level home on a quarter-acre lot with a fenced back yard.",
+      "content": "Single-level ranch house, about 1,450 sq ft, three bedrooms and two bathrooms, on a quarter-acre lot. New roof two years ago, heat pump, and a fenced back yard with a shed.\n\nOpen houses on weekends by appointment. Buyer's agents welcome.",
+      "terms": {
+        "cl_category": [
+          "homes-for-sale"
+        ],
+        "cl_location": [
+          "vancouver-wa"
+        ]
+      },
+      "fields": {
+        "cl_price": 475000,
+        "cl_price_type": "fixed",
+        "cl_price_period": "once",
+        "cl_area_name": "East Vancouver",
+        "cl_lat": 45.63,
+        "cl_lng": -122.57,
+        "cl_ref": "BB-10208",
+        "cl_bedrooms": 3,
+        "cl_bathrooms": 2,
+        "cl_area": 1450,
+        "cl_gallery": [
+          "cl-img-06b"
+        ]
+      },
+      "featured_image": "cl-img-06a",
+      "dates": {
+        "posted_days_ago": 9,
+        "expires_in_days": 51
+      },
+      "flags": {}
+    },
+    {
+      "id": "cl07",
+      "type": "cl_listing",
+      "title": "Handyman Services: Repairs, Drywall and Small Remodels",
+      "slug": "handyman-services-repairs-drywall",
+      "excerpt": "Drywall, doors, trim, fixtures and small remodels in Washington County.",
+      "content": "We fix the jobs that pile up: drywall patches, sticking doors, trim and baseboards, light fixtures, faucets and small bathroom updates. Free written quotes; hourly rate for small jobs, fixed price for larger ones.\n\nWe work weekdays and Saturday mornings. Send a few photos with your message and we will reply with a first estimate.",
+      "terms": {
+        "cl_category": [
+          "home-repair"
+        ],
+        "cl_location": [
+          "beaverton"
+        ]
+      },
+      "fields": {
+        "cl_price": 75,
+        "cl_price_type": "fixed",
+        "cl_price_period": "hour",
+        "cl_area_name": "Beaverton and nearby",
+        "cl_lat": 45.49,
+        "cl_lng": -122.8,
+        "cl_show_phone": "1",
+        "cl_phone": "+1 555 0101",
+        "cl_ref": "BB-10175",
+        "cl_service_area": "Beaverton, Hillsboro, Tigard and west Portland",
+        "cl_hours": "Mon-Fri 8:00-17:00\nSat 8:00-12:00",
+        "cl_gallery": [
+          "cl-img-07b"
+        ]
+      },
+      "featured_image": "cl-img-07a",
+      "dates": {
+        "posted_days_ago": 12,
+        "expires_in_days": 48
+      },
+      "flags": {
+        "featured": true
+      }
+    },
+    {
+      "id": "cl08",
+      "type": "cl_listing",
+      "title": "Math and Physics Tutoring, Grades 8 to 12",
+      "slug": "math-physics-tutoring-grades-8-12",
+      "excerpt": "One-to-one sessions in north Seattle or online.",
+      "content": "One-to-one tutoring in algebra, geometry, precalculus, calculus and physics. Sessions are 60 or 90 minutes, in person in north Seattle or online.\n\nThe first meeting is a short talk with the student and a parent to agree on goals. Evening and weekend times available.",
+      "terms": {
+        "cl_category": [
+          "lessons-tutoring"
+        ],
+        "cl_location": [
+          "seattle"
+        ]
+      },
+      "fields": {
+        "cl_price": 55,
+        "cl_price_type": "fixed",
+        "cl_price_period": "hour",
+        "cl_area_name": "North Seattle",
+        "cl_lat": 47.69,
+        "cl_lng": -122.34,
+        "cl_show_phone": "",
+        "cl_ref": "BB-10190",
+        "cl_service_area": "North Seattle and online",
+        "cl_hours": "Mon-Thu 15:30-20:00\nSat-Sun 10:00-16:00",
+        "cl_gallery": [
+          "cl-img-08b"
+        ]
+      },
+      "featured_image": "cl-img-08a",
+      "dates": {
+        "posted_days_ago": 10,
+        "expires_in_days": 20
+      },
+      "flags": {}
+    },
+    {
+      "id": "cl09",
+      "type": "cl_listing",
+      "title": "Solid Oak Dining Table with Six Chairs",
+      "slug": "solid-oak-dining-table-six-chairs",
+      "excerpt": "72 in table with one leaf, six chairs, light wear on the top.",
+      "content": "Solid oak dining table, 72 in long (92 in with the leaf), with six matching chairs. Light wear on the table top, chairs are sturdy with no loose joints.\n\nPickup only; you will need a van or a truck. The table comes apart into the top and the base.",
+      "terms": {
+        "cl_category": [
+          "furniture"
+        ],
+        "cl_location": [
+          "beaverton"
+        ]
+      },
+      "fields": {
+        "cl_price": 600,
+        "cl_price_type": "negotiable",
+        "cl_price_period": "once",
+        "cl_condition": "good",
+        "cl_area_name": "Central Beaverton",
+        "cl_lat": 45.49,
+        "cl_lng": -122.81,
+        "cl_ref": "BB-10235",
+        "cl_delivery": [
+          "pickup"
+        ],
+        "cl_gallery": [
+          "cl-img-09b"
+        ]
+      },
+      "featured_image": "cl-img-09a",
+      "dates": {
+        "posted_days_ago": 1,
+        "expires_in_days": 29
+      },
+      "flags": {}
+    },
+    {
+      "id": "cl10",
+      "type": "cl_listing",
+      "title": "Front-Load Washer and Dryer Set",
+      "slug": "front-load-washer-dryer-set",
+      "excerpt": "Both units working; moving to an apartment with laundry included.",
+      "content": "Front-load washer and electric dryer, bought together six years ago. Both work well; the washer door seal was replaced last year.\n\nPickup only, ground floor garage. Sold.",
+      "terms": {
+        "cl_category": [
+          "appliances"
+        ],
+        "cl_location": [
+          "tacoma"
+        ]
+      },
+      "fields": {
+        "cl_price": 500,
+        "cl_price_type": "fixed",
+        "cl_price_period": "once",
+        "cl_condition": "good",
+        "cl_area_name": "South Tacoma",
+        "cl_lat": 47.21,
+        "cl_lng": -122.47,
+        "cl_ref": "BB-10197",
+        "cl_delivery": [
+          "pickup"
+        ],
+        "cl_gallery": []
+      },
+      "featured_image": "cl-img-10a",
+      "dates": {
+        "posted_days_ago": 15,
+        "expires_in_days": 15
+      },
+      "flags": {
+        "status": "sold"
+      }
+    },
+    {
+      "id": "cl11",
+      "type": "cl_listing",
+      "title": "13-inch Laptop, 16 GB RAM, 512 GB SSD",
+      "slug": "13-inch-laptop-16gb-512gb",
+      "excerpt": "Two years old, battery holds a full day, charger and sleeve included.",
+      "content": "Lightweight 13-inch laptop, 16 GB memory and 512 GB storage. Two years old, no dents, screen without scratches. Battery still lasts a full work day.\n\nReset to factory settings. Comes with the original charger and a padded sleeve. Meet in a public place or at a cafe near the station.",
+      "terms": {
+        "cl_category": [
+          "computers"
+        ],
+        "cl_location": [
+          "seattle"
+        ]
+      },
+      "fields": {
+        "cl_price": 700,
+        "cl_price_type": "fixed",
+        "cl_price_period": "once",
+        "cl_condition": "like_new",
+        "cl_area_name": "Capitol Hill",
+        "cl_lat": 47.62,
+        "cl_lng": -122.32,
+        "cl_ref": "BB-10237",
+        "cl_delivery": [
+          "pickup"
+        ],
+        "cl_gallery": [
+          "cl-img-11b"
+        ]
+      },
+      "featured_image": "cl-img-11a",
+      "dates": {
+        "posted_days_ago": 0,
+        "expires_in_days": 30
+      },
+      "flags": {}
+    },
+    {
+      "id": "cl12",
+      "type": "cl_listing",
+      "title": "Road Bike, 56 cm Aluminum Frame, 22-Speed",
+      "slug": "road-bike-56cm-aluminum-22-speed",
+      "excerpt": "Fits riders about 5 ft 9 in to 6 ft; new chain and bar tape.",
+      "content": "Aluminum road bike with a carbon fork, 56 cm frame, 2x11 gearing. New chain, cables and bar tape this season. Tires have plenty of tread left.\n\nFits riders about 5 ft 9 in to 6 ft. Pedals not included. Test rides welcome with ID left with me.",
+      "terms": {
+        "cl_category": [
+          "bikes"
+        ],
+        "cl_location": [
+          "portland"
+        ]
+      },
+      "fields": {
+        "cl_price": 600,
+        "cl_price_type": "negotiable",
+        "cl_price_period": "once",
+        "cl_condition": "good",
+        "cl_area_name": "Hawthorne",
+        "cl_lat": 45.51,
+        "cl_lng": -122.63,
+        "cl_ref": "BB-10224",
+        "cl_delivery": [
+          "pickup"
+        ],
+        "cl_gallery": [
+          "cl-img-12b"
+        ]
+      },
+      "featured_image": "cl-img-12a",
+      "dates": {
+        "posted_days_ago": 5,
+        "expires_in_days": 25
+      },
+      "flags": {}
+    },
+    {
+      "id": "cl13",
+      "type": "cl_listing",
+      "title": "Wooden Toddler Bed with Mattress",
+      "slug": "wooden-toddler-bed-with-mattress",
+      "excerpt": "Low pine bed with side rails, fits a standard crib mattress.",
+      "content": "Low pine toddler bed with two side rails. Uses a standard crib mattress, which is included and was always used with a waterproof cover.\n\nSmoke-free, pet-free home. Comes apart with an Allen key; instructions included.",
+      "terms": {
+        "cl_category": [
+          "kids-baby"
+        ],
+        "cl_location": [
+          "beaverton"
+        ]
+      },
+      "fields": {
+        "cl_price": 80,
+        "cl_price_type": "fixed",
+        "cl_price_period": "once",
+        "cl_condition": "good",
+        "cl_area_name": "Central Beaverton",
+        "cl_lat": 45.49,
+        "cl_lng": -122.81,
+        "cl_ref": "BB-10236",
+        "cl_delivery": [
+          "pickup"
+        ],
+        "cl_gallery": []
+      },
+      "featured_image": "cl-img-13a",
+      "dates": {
+        "posted_days_ago": 1,
+        "expires_in_days": 29
+      },
+      "flags": {}
+    },
+    {
+      "id": "cl14",
+      "type": "cl_listing",
+      "title": "Free: Lumber from Raised Garden Beds",
+      "slug": "free-lumber-raised-garden-beds",
+      "excerpt": "Untreated cedar boards from two taken-apart garden beds. Pickup only.",
+      "content": "We took apart two raised garden beds. About twenty untreated cedar boards, 2 x 6 in, mostly 4 to 8 ft long. Some have screws left in them.\n\nFree to anyone who can pick them up from the driveway this week.",
+      "terms": {
+        "cl_category": [
+          "free-stuff"
+        ],
+        "cl_location": [
+          "eugene"
+        ]
+      },
+      "fields": {
+        "cl_price_type": "free",
+        "cl_price_period": "once",
+        "cl_condition": "fair",
+        "cl_area_name": "Friendly area",
+        "cl_lat": 44.03,
+        "cl_lng": -123.11,
+        "cl_ref": "BB-10238",
+        "cl_delivery": [
+          "pickup"
+        ],
+        "cl_gallery": []
+      },
+      "featured_image": "cl-img-14a",
+      "dates": {
+        "posted_days_ago": 0,
+        "expires_in_days": 14
+      },
+      "flags": {}
+    }
+  ],
+  "woo_products": [
+    {
+      "id": "cl-prod-paid",
+      "name": "Paid category listing",
+      "price": 9
+    }
+  ],
+  "forms": [
+    {
+      "id": "contact-seller",
+      "template": "contact",
+      "form_name": "Message to seller",
+      "heading": "Contact the seller",
+      "description": "Your message goes to the seller by e-mail. Your address is shared with the seller only when you send it.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "tel",
+          "label": "Phone (optional)",
+          "name": "phone",
+          "required": false,
+          "width": "100"
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "placeholder": "Hi, is this still available?"
+        },
+        {
+          "type": "hidden",
+          "label": "Listing",
+          "name": "listing",
+          "hidden_source": "page_title"
+        },
+        {
+          "type": "hidden",
+          "label": "Listing address",
+          "name": "listing_url",
+          "hidden_source": "page_url"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Brambleboard stores this message and passes it to the seller, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Message sent",
+      "success_message": "The seller has your message and can reply to your e-mail.",
+      "notify": "yes",
+      "email_to": "{listing_author_email}",
+      "email_subject": "Brambleboard: a message about {field:listing}",
+      "autoreply": "no"
+    },
+    {
+      "id": "report-listing",
+      "template": "contact",
+      "form_name": "Listing report",
+      "heading": "Report this listing",
+      "description": "Tell us what is wrong. We look at every report and let you know what we decided.",
+      "fields": [
+        {
+          "type": "select",
+          "label": "Reason",
+          "name": "reason",
+          "required": true,
+          "options": [
+            "Prohibited item or service",
+            "Scam or fraud",
+            "Wrong category or location",
+            "Duplicate listing",
+            "Offensive or hateful content",
+            "Copyright or trademark",
+            "Other"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "What is the problem?",
+          "name": "details",
+          "required": true,
+          "placeholder": "Explain why this listing breaks the posting rules or the law."
+        },
+        {
+          "type": "hidden",
+          "label": "Listing address",
+          "name": "listing_url",
+          "hidden_source": "query",
+          "default_value": "listing"
+        },
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "acceptance",
+          "label": "I confirm in good faith that the information in this report is accurate and complete.",
+          "name": "good_faith",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Brambleboard stores this report to handle it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send report",
+      "success_heading": "Report received",
+      "success_message": "Thank you. We will review the listing and e-mail you our decision.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "email_subject": "Listing report: {field:reason}",
+      "autoreply": "yes"
+    },
+    {
+      "id": "contact",
+      "template": "contact",
+      "form_name": "Contact",
+      "heading": "Send us a message",
+      "description": "Questions about your account, a payment or a listing.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "options": [
+            "My account",
+            "A payment",
+            "A listing",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Brambleboard stores this message to answer it, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "autoreply": "yes"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "new:listing-search",
+          "texts": {
+            "eyebrow": "Oregon and Washington",
+            "heading": "Buy, sell and find local services",
+            "description": "Free listings for your neighborhood. New ads are checked before they go live.",
+            "button": "Search",
+            "secondary_link": "Post an ad"
+          },
+          "settings": {
+            "fields": [
+              "keyword",
+              "cl_category",
+              "cl_location"
+            ],
+            "background": "design_color_bg_light"
+          }
+        },
+        {
+          "free_source": "new:listing-categories",
+          "texts": {
+            "heading": "Browse by category"
+          },
+          "settings": {
+            "taxonomy": "cl_category",
+            "depth": 1,
+            "show_count": true
+          }
+        },
+        {
+          "free_source": "new:listing-results",
+          "texts": {
+            "heading": "Latest listings",
+            "button": "See all listings"
+          },
+          "settings": {
+            "post_type": "cl_listing",
+            "order_by": "date",
+            "order": "DESC",
+            "per_page": 8,
+            "layout": "cards",
+            "item_template": "listing-item:cl_listing"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "eyebrow": "Selling?",
+            "heading": "How it works",
+            "steps": [
+              {
+                "title": "Post your ad",
+                "text": "Add photos, a price and the details buyers ask for."
+              },
+              {
+                "title": "We check it",
+                "text": "A moderator looks at new ads before they go live."
+              },
+              {
+                "title": "Hear from buyers",
+                "text": "Messages reach your e-mail; your address stays private."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Meet safely",
+            "description": "A few habits that help on any classifieds site.",
+            "items": [
+              "Meet in a public place during the day.",
+              "Look at the item before you pay.",
+              "Never pay with gift cards or wire transfers to strangers.",
+              "Use Report this listing when something looks wrong."
+            ],
+            "button": "Read safety tips"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Have something to sell?",
+            "description": "Most categories are free to post in.",
+            "button": "Post an ad",
+            "second_button": "See pricing"
+          }
+        }
+      ]
+    },
+    {
+      "key": "post-an-ad",
+      "slug": "post-an-ad",
+      "title": "Post an Ad",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Post an ad",
+            "description": "Choose a category first; the form then asks only for the details that category needs."
+          }
+        },
+        {
+          "free_source": "new:listing-submit",
+          "texts": {
+            "terms_label": "I have read the posting rules and this listing follows them.",
+            "submit": "Send for review"
+          },
+          "settings": {
+            "post_type": "cl_listing",
+            "require_login": true,
+            "category_fields": true,
+            "map_pin": "approximate",
+            "paid_categories": [
+              "vehicles",
+              "property"
+            ],
+            "paid_product": "cl-prod-paid"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Before you post",
+            "items": [
+              "One item or service per listing.",
+              "Use your own photos.",
+              "Give a real price, or choose Free or Contact for price.",
+              "Listings stay live for 30 days; you can renew them."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "my-listings",
+      "slug": "my-listings",
+      "title": "My Listings",
+      "sections": [
+        {
+          "free_source": "new:listing-dashboard",
+          "texts": {
+            "heading": "My listings",
+            "empty": "You have no listings yet."
+          },
+          "settings": {
+            "tabs": [
+              "active",
+              "pending",
+              "expired",
+              "sold"
+            ],
+            "actions": [
+              "edit",
+              "renew",
+              "mark_sold",
+              "delete"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "favorites",
+      "slug": "favorites",
+      "title": "Favorites",
+      "sections": [
+        {
+          "free_source": "new:favorites",
+          "texts": {
+            "heading": "Favorites",
+            "empty": "Tap the heart on a listing to keep it here."
+          },
+          "settings": {
+            "post_type": "cl_listing",
+            "guests": "browser storage until login"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pricing",
+      "slug": "pricing",
+      "title": "Pricing",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-pricing-table",
+          "texts": {
+            "heading": "Simple prices",
+            "description": "Most categories are free. Vehicles and Property use a paid listing that stays live for 60 days.",
+            "plans": [
+              {
+                "name": "Free listing",
+                "price": "0",
+                "period": "30 days",
+                "features": [
+                  "Most categories",
+                  "Up to 8 photos",
+                  "Renew when it expires"
+                ],
+                "button": "Post an ad"
+              },
+              {
+                "name": "Paid category listing",
+                "price": "9",
+                "period": "60 days",
+                "features": [
+                  "Vehicles and Property",
+                  "Up to 8 photos",
+                  "Renew when it expires"
+                ],
+                "button": "Post an ad",
+                "product": "cl-prod-paid"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions about paying",
+            "items": [
+              {
+                "q": "Do I pay to answer a listing?",
+                "a": "No. Contacting sellers is free."
+              },
+              {
+                "q": "Can I get a refund if my listing is rejected?",
+                "a": "Yes. A paid listing that is not approved is refunded to the same payment method."
+              },
+              {
+                "q": "Which payment methods can I use?",
+                "a": "The ones this site offers at checkout through WooCommerce."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "safety-tips",
+      "slug": "safety-tips",
+      "title": "Safety Tips",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Buy and sell safely",
+            "body": "Most people on Brambleboard are neighbors selling things they no longer need. A few simple habits keep it that way."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Good habits",
+            "items": [
+              {
+                "q": "Where should we meet?",
+                "a": "In a busy public place during the day. Many police stations have a marked exchange spot."
+              },
+              {
+                "q": "How should I pay?",
+                "a": "Pay when you have the item in your hands. Do not send money in advance, and never use gift cards."
+              },
+              {
+                "q": "Someone asks me to move to another app. Is that fine?",
+                "a": "Be careful: keep the conversation where you can report it."
+              },
+              {
+                "q": "Something looks wrong",
+                "a": "Use Report this listing. Reports go to our moderators."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "posting-rules",
+      "slug": "posting-rules",
+      "title": "Posting Rules",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Posting rules",
+            "body": "Listings must describe a real item, property or service that you have the right to offer, with your own photos and an honest price."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "Not allowed",
+            "items": [
+              "Weapons, ammunition and explosives",
+              "Drugs and prescription medicine",
+              "Live animals",
+              "Stolen goods or counterfeit items",
+              "Adult services",
+              "Listings that ask for payment by gift card or wire transfer"
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Reports and removals",
+            "items": [
+              {
+                "q": "What happens when a listing is reported?",
+                "a": "A moderator checks it against these rules and the law. The reporter gets our decision by e-mail."
+              },
+              {
+                "q": "My listing was removed. Why?",
+                "a": "We e-mail the seller the reason and the rule it broke."
+              },
+              {
+                "q": "Can I appeal?",
+                "a": "Yes. Reply to the removal e-mail within 14 days and a different moderator looks at it again."
+              },
+              {
+                "q": "Repeated breaks",
+                "a": "Accounts that break the rules again and again may be suspended."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "report-a-listing",
+      "slug": "report-a-listing",
+      "title": "Report a Listing",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "report-listing",
+          "texts": {
+            "intro": "Paste the address of the listing in the details if you did not open this page from the listing."
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "eyebrow": "About Brambleboard",
+            "heading": "A local place to buy, sell and find help",
+            "body": "Brambleboard is a classifieds site for Oregon and Washington. Anyone with an account can post; a moderator looks at new listings before they go live, and every listing has a Report link."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "How we keep it useful",
+            "items": [
+              {
+                "title": "Checked before publishing",
+                "text": "New ads wait for a moderator."
+              },
+              {
+                "title": "Listings expire",
+                "text": "Old ads leave the site after 30 or 60 days unless renewed."
+              },
+              {
+                "title": "Private contact",
+                "text": "Buyers write through a form; seller addresses stay hidden."
+              },
+              {
+                "title": "Reports answered",
+                "text": "Every report gets a decision by e-mail."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-form",
+          "form": "contact",
+          "texts": {}
+        },
+        {
+          "free_source": "widget:arnsmesu-company-information + widget:arnsmesu-get-in-touch",
+          "texts": {
+            "heading": "Company details"
+          },
+          "settings": {
+            "from": "Company Data"
+          }
+        }
+      ]
+    },
+    {
+      "key": "terms",
+      "slug": "terms",
+      "title": "Terms of Use",
+      "sections": [
+        {
+          "free_source": "widget:text-editor",
+          "texts": {
+            "body_outline": [
+              "Who can use the site",
+              "Accounts and listings",
+              "Paid listings and refunds",
+              "Posting rules and removals",
+              "Reports and appeals",
+              "Limits of our responsibility",
+              "Changes to these terms",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Browse",
+        "link": {
+          "archive": "cl_listing"
+        },
+        "children": [
+          {
+            "label": "Vehicles",
+            "link": {
+              "term": [
+                "cl_category",
+                "vehicles"
+              ]
+            }
+          },
+          {
+            "label": "Property",
+            "link": {
+              "term": [
+                "cl_category",
+                "property"
+              ]
+            }
+          },
+          {
+            "label": "Local Services",
+            "link": {
+              "term": [
+                "cl_category",
+                "local-services"
+              ]
+            }
+          },
+          {
+            "label": "Home & Garden",
+            "link": {
+              "term": [
+                "cl_category",
+                "home-garden"
+              ]
+            }
+          },
+          {
+            "label": "Electronics",
+            "link": {
+              "term": [
+                "cl_category",
+                "electronics"
+              ]
+            }
+          },
+          {
+            "label": "Free Stuff",
+            "link": {
+              "term": [
+                "cl_category",
+                "free-stuff"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "label": "Pricing",
+        "link": {
+          "page": "pricing"
+        }
+      },
+      {
+        "label": "Safety Tips",
+        "link": {
+          "page": "safety-tips"
+        }
+      },
+      {
+        "label": "My Listings",
+        "link": {
+          "page": "my-listings"
+        }
+      },
+      {
+        "label": "Post an Ad",
+        "link": {
+          "page": "post-an-ad"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Posting Rules",
+        "link": {
+          "page": "posting-rules"
+        }
+      },
+      {
+        "label": "Report a Listing",
+        "link": {
+          "page": "report-a-listing"
+        }
+      },
+      {
+        "label": "Terms of Use",
+        "link": {
+          "page": "terms"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "media": {
+    "pack": {
+      "name": "vendix-demo-media-classifieds",
+      "root": "classifieds/",
+      "manifest": "manifest.json"
+    }
+  },
+  "images": [
+    {
+      "id": "cl-img-01a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-01a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Mid-size pickup truck, silver, three-quarter front view on a residential street"
+    },
+    {
+      "id": "cl-img-01b",
+      "kind": "gallery",
+      "pack_path": "classifieds/cl-img-01b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Clean pickup cab interior, dashboard and front seats"
+    },
+    {
+      "id": "cl-img-02a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-02a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Adventure-style 500cc motorcycle parked on a driveway, side view"
+    },
+    {
+      "id": "cl-img-02b",
+      "kind": "gallery",
+      "pack_path": "classifieds/cl-img-02b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Two helmets and a tank bag on a garage shelf"
+    },
+    {
+      "id": "cl-img-03a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-03a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "16 ft aluminum fishing boat with tiller outboard on a trailer in a driveway"
+    },
+    {
+      "id": "cl-img-03b",
+      "kind": "gallery",
+      "pack_path": "classifieds/cl-img-03b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Inside of the aluminum boat: bench seats, oars, two life jackets"
+    },
+    {
+      "id": "cl-img-04a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-04a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Bright apartment living room, empty, wood floor, two windows"
+    },
+    {
+      "id": "cl-img-04b",
+      "kind": "gallery",
+      "pack_path": "classifieds/cl-img-04b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Small apartment kitchen with gas range and stacked washer-dryer closet"
+    },
+    {
+      "id": "cl-img-05a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-05a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Furnished bedroom: bed, desk, window with garden view"
+    },
+    {
+      "id": "cl-img-05b",
+      "kind": "gallery",
+      "pack_path": "classifieds/cl-img-05b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Back yard of a house with raised vegetable beds"
+    },
+    {
+      "id": "cl-img-06a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-06a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Single-level ranch house front, lawn, no house number visible"
+    },
+    {
+      "id": "cl-img-06b",
+      "kind": "gallery",
+      "pack_path": "classifieds/cl-img-06b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Fenced back yard with a small shed"
+    },
+    {
+      "id": "cl-img-07a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-07a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Hands patching drywall with a putty knife"
+    },
+    {
+      "id": "cl-img-07b",
+      "kind": "gallery",
+      "pack_path": "classifieds/cl-img-07b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Newly installed interior door and trim"
+    },
+    {
+      "id": "cl-img-08a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-08a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Desk with a notebook of math problems, calculator and pencil"
+    },
+    {
+      "id": "cl-img-08b",
+      "kind": "gallery",
+      "pack_path": "classifieds/cl-img-08b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Physics worksheet and a small pendulum set on a table"
+    },
+    {
+      "id": "cl-img-09a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-09a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Oak dining table with six chairs in a dining room"
+    },
+    {
+      "id": "cl-img-09b",
+      "kind": "gallery",
+      "pack_path": "classifieds/cl-img-09b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Close-up of the oak table top showing light wear"
+    },
+    {
+      "id": "cl-img-10a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-10a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "White front-load washer and dryer side by side in a garage"
+    },
+    {
+      "id": "cl-img-11a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-11a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Closed silver 13-inch laptop with charger and sleeve"
+    },
+    {
+      "id": "cl-img-11b",
+      "kind": "gallery",
+      "pack_path": "classifieds/cl-img-11b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Open laptop showing a plain desktop"
+    },
+    {
+      "id": "cl-img-12a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-12a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Aluminum road bike leaning on a brick wall, side view"
+    },
+    {
+      "id": "cl-img-12b",
+      "kind": "gallery",
+      "pack_path": "classifieds/cl-img-12b.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Road bike drivetrain close-up: chainrings and rear cassette"
+    },
+    {
+      "id": "cl-img-13a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-13a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Low pine toddler bed with side rails and a mattress"
+    },
+    {
+      "id": "cl-img-14a",
+      "kind": "listing",
+      "pack_path": "classifieds/cl-img-14a.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Stack of weathered cedar boards on a driveway"
+    }
+  ],
+  "user_decisions": [
+    "The refund answer on the Pricing page stays. Example text kept by user decision 2026-11-23: the wizard inserts it as an editable sample with an \"Example: edit before publishing\" notice; it is not a promise of the product."
+  ]
+}

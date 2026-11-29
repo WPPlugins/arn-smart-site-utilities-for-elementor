@@ -1,0 +1,120 @@
+/*
+ * ARN Smart Site Utilities events: the "Event details" box of the event edit screen and the
+ * Events screen (after admin.css, whose header, panels, fields and notices it uses).
+ */
+
+.arnsmesu-tk-editor fieldset {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.arnsmesu-tk-editor legend {
+	padding: 0 4px;
+	font-weight: 600;
+}
+
+.arnsmesu-tk-editor label {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0 16px 12px 0;
+	vertical-align: top;
+}
+
+.arnsmesu-tk-editor label.arnsmesu-tk-check {
+	flex-direction: row;
+	align-items: center;
+}
+
+.arnsmesu-tk-types {
+	margin-top: 8px;
+}
+
+.arnsmesu-tk-types input {
+	width: 100%;
+	min-width: 6em;
+}
+
+.arnsmesu-tk-filters form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+}
+
+.arnsmesu-tk-filters label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.arnsmesu-tk-actions form {
+	display: inline-block;
+	margin: 0 4px 4px 0;
+}
+
+.arnsmesu-tk-pages {
+	margin-top: 12px;
+}
+
+.arnsmesu-tk-status-form {
+	display: grid;
+	gap: 8px;
+	max-width: 640px;
+	margin: 8px 0 16px;
+}
+
+.arnsmesu-tk-status-form label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.arnsmesu-tk-status-form label.arnsmesu-toggle-field {
+	flex-direction: row;
+	align-items: center;
+}
+
+.arnsmesu-tk-date details {
+	margin-top: 8px;
+}
+
+.arnsmesu-tk-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 16px 0;
+	padding: 6px;
+	border: 1px solid var(--arnsmesu-line, #dfe3e7);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.arnsmesu-tk-tabs__item {
+	padding: 8px 14px;
+	border-radius: 8px;
+	color: var(--arnsmesu-ink, #16202a);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.arnsmesu-tk-tabs__item:hover,
+.arnsmesu-tk-tabs__item:focus {
+	background: #f6f7f7;
+	color: var(--arnsmesu-ink, #16202a);
+}
+
+.arnsmesu-tk-tabs__item[aria-current="page"] {
+	background: var(--arnsmesu-orange, #ff8a00);
+	color: #fff;
+}
+
+.arnsmesu-tk-card {
+	margin-bottom: 16px;
+}
+
+.arnsmesu-tk-card h2 {
+	margin-top: 0;
+}

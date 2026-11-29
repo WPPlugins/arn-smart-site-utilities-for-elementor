@@ -1,0 +1,1203 @@
+{
+  "demo": {
+    "id": "restaurant-takeaway",
+    "site_type": "restaurant",
+    "sub_option": "takeaway",
+    "title": "Restaurant & Cafe — Takeaway pizzeria",
+    "brand": "Brickstoke Pizza",
+    "tagline": "Pizza for pickup and delivery in Pittsburgh",
+    "locale": "en_US"
+  },
+  "company": {
+    "name": "Brickstoke Pizza",
+    "email": "orders.brickstoke@example.com",
+    "phone": "+1 555 0169",
+    "phones": [
+      {
+        "label": "Orders",
+        "number": "+1 555 0169"
+      }
+    ],
+    "emails": [
+      {
+        "label": "Orders and questions",
+        "address": "orders.brickstoke@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "3712 Emberly Street",
+      "city": "Pittsburgh",
+      "region": "PA",
+      "postal_code": "15201",
+      "country": "US"
+    },
+    "map": {
+      "lat": 40.44,
+      "lng": -80,
+      "precision": "city centre, 2 decimals; does not point at a building",
+      "embed": "on click (new:dn-map)",
+      "directions_link": true
+    },
+    "hours": [
+      {
+        "days": "Mon",
+        "closed": true
+      },
+      {
+        "days": "Tue-Thu",
+        "open": "16:00",
+        "close": "22:00"
+      },
+      {
+        "days": "Fri-Sat",
+        "open": "12:00",
+        "close": "23:00"
+      },
+      {
+        "days": "Sun",
+        "open": "12:00",
+        "close": "21:00"
+      }
+    ],
+    "getting_here": [
+      "Pickup is at the counter by the door on Emberly Street. [Add where customers can stop or park for a few minutes.]"
+    ]
+  },
+  "dining_settings": {
+    "engine": "Dining module of 4.0.0-f (servis-f/PLAN.md); key names are proposals.",
+    "menu_page": "order",
+    "depends_on": "servis-f PLAN 7.2 (a) options in Free, 7.3 (a) Free kitchen list, 7.4 (a) items are WooCommerce products",
+    "modes": {
+      "pickup": {
+        "label": "Pickup"
+      },
+      "delivery": {
+        "label": "Delivery"
+      }
+    },
+    "ordering_hours": "company.hours; online orders until 30 minutes before closing; delivery from 17:00",
+    "last_order_minutes_before_close": 30,
+    "pickup": {
+      "choose_time": "as soon as possible or one later time today",
+      "lead_minutes": 20,
+      "step_minutes": 15
+    },
+    "delivery": {
+      "from": "17:00",
+      "free": {
+        "choose_time": "as soon as possible or one later time today",
+        "estimate_text": "about 45 minutes",
+        "lead_minutes": 45
+      },
+      "minimum_order": null,
+      "example_notice": true
+    },
+    "payment": {
+      "pay_now": {
+        "where": [
+          "pickup",
+          "delivery"
+        ]
+      },
+      "gateways": "not touched (woo_settings)"
+    },
+    "stations": [
+      {
+        "id": "oven",
+        "label": "Oven"
+      },
+      {
+        "id": "kitchen",
+        "label": "Kitchen"
+      },
+      {
+        "id": "counter",
+        "label": "Counter"
+      }
+    ],
+    "kitchen": "one list, sound for new orders, 80 mm ticket (servis-f PLAN 7.3 (a))",
+    "qr": {
+      "target": "page:order",
+      "formats": [
+        "png",
+        "svg"
+      ]
+    },
+    "print_menu": "print view of the order page",
+    "option_groups": {
+      "crust": {
+        "name": "Crust",
+        "type": "single",
+        "required": true,
+        "choices": [
+          {
+            "label": "Classic",
+            "price": "0.00"
+          },
+          {
+            "label": "Thin",
+            "price": "0.00"
+          }
+        ]
+      },
+      "extra-toppings": {
+        "name": "Extra toppings",
+        "type": "multi",
+        "required": false,
+        "max": 5,
+        "choices": [
+          {
+            "label": "Mushrooms",
+            "price": "1.50"
+          },
+          {
+            "label": "Red onion",
+            "price": "1.00"
+          },
+          {
+            "label": "Olives",
+            "price": "1.50"
+          },
+          {
+            "label": "Jalapeños",
+            "price": "1.00"
+          },
+          {
+            "label": "Pepperoni",
+            "price": "2.00"
+          },
+          {
+            "label": "Extra mozzarella (contains milk)",
+            "price": "2.00",
+            "allergens_proposal": [
+              "milk"
+            ]
+          }
+        ]
+      }
+    },
+    "sold_out": {
+      "free": "manual switch",
+      "reset_time": "04:00"
+    },
+    "pause_orders": false,
+    "item_note_max": 140,
+    "allergen_notice": "Please tell us about any allergy before you order. Our kitchen uses wheat flour, milk, eggs, fish, mustard and soy, so we cannot rule out traces in any item.",
+    "diet_notice": "Diet marks describe the item as listed; extra toppings can change them.",
+    "emails": {
+      "order": "WooCommerce order e-mails"
+    },
+    "retention_days": 90,
+    "example_notice": true
+  },
+  "woo_products": [
+    {
+      "id": "pz-margherita",
+      "name": "Margherita",
+      "type": "variable",
+      "attribute": "Size",
+      "variations": [
+        {
+          "value": "Small (serves 1)",
+          "price": "10.00"
+        },
+        {
+          "value": "Medium (serves 2)",
+          "price": "13.00"
+        },
+        {
+          "value": "Large (serves 3-4)",
+          "price": "16.00"
+        }
+      ],
+      "default_variation": "Small (serves 1)",
+      "short_description": "Tomato, mozzarella and basil.",
+      "menu": [
+        "pz-pizzas"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "oven",
+      "options": [
+        "crust",
+        "extra-toppings"
+      ],
+      "image": "dn-pz-margherita"
+    },
+    {
+      "id": "pz-pepperoni",
+      "name": "Pepperoni",
+      "type": "variable",
+      "attribute": "Size",
+      "variations": [
+        {
+          "value": "Small (serves 1)",
+          "price": "12.00"
+        },
+        {
+          "value": "Medium (serves 2)",
+          "price": "15.00"
+        },
+        {
+          "value": "Large (serves 3-4)",
+          "price": "18.00"
+        }
+      ],
+      "default_variation": "Small (serves 1)",
+      "short_description": "Tomato, mozzarella and crisp pepperoni.",
+      "menu": [
+        "pz-pizzas"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "diets": [],
+      "station": "oven",
+      "options": [
+        "crust",
+        "extra-toppings"
+      ],
+      "image": "dn-pz-pepperoni"
+    },
+    {
+      "id": "pz-mushroom",
+      "name": "Mushroom and roasted garlic",
+      "type": "variable",
+      "attribute": "Size",
+      "variations": [
+        {
+          "value": "Small (serves 1)",
+          "price": "12.00"
+        },
+        {
+          "value": "Medium (serves 2)",
+          "price": "15.00"
+        },
+        {
+          "value": "Large (serves 3-4)",
+          "price": "18.00"
+        }
+      ],
+      "default_variation": "Small (serves 1)",
+      "short_description": "White base of garlic cream, mozzarella, mushrooms and thyme.",
+      "menu": [
+        "pz-pizzas"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "oven",
+      "options": [
+        "crust",
+        "extra-toppings"
+      ]
+    },
+    {
+      "id": "pz-hot-honey",
+      "name": "Sausage and hot honey",
+      "type": "variable",
+      "attribute": "Size",
+      "variations": [
+        {
+          "value": "Small (serves 1)",
+          "price": "13.00"
+        },
+        {
+          "value": "Medium (serves 2)",
+          "price": "16.00"
+        },
+        {
+          "value": "Large (serves 3-4)",
+          "price": "19.00"
+        }
+      ],
+      "default_variation": "Small (serves 1)",
+      "short_description": "Tomato, mozzarella, fennel sausage, sliced chili and a drizzle of honey.",
+      "menu": [
+        "pz-pizzas"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "diets": [
+        "spicy"
+      ],
+      "station": "oven",
+      "options": [
+        "crust",
+        "extra-toppings"
+      ],
+      "image": "dn-pz-hothoney"
+    },
+    {
+      "id": "pz-garden",
+      "name": "Garden",
+      "type": "variable",
+      "attribute": "Size",
+      "variations": [
+        {
+          "value": "Small (serves 1)",
+          "price": "12.00"
+        },
+        {
+          "value": "Medium (serves 2)",
+          "price": "15.00"
+        },
+        {
+          "value": "Large (serves 3-4)",
+          "price": "18.00"
+        }
+      ],
+      "default_variation": "Small (serves 1)",
+      "short_description": "Tomato, plant-based cheese made from coconut oil, peppers, red onion and olives.",
+      "menu": [
+        "pz-pizzas"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "diets": [
+        "vegan",
+        "vegetarian"
+      ],
+      "station": "oven",
+      "options": [
+        "crust",
+        "extra-toppings"
+      ],
+      "image": "dn-pz-garden"
+    },
+    {
+      "id": "pz-four-cheese",
+      "name": "Four cheese",
+      "type": "variable",
+      "attribute": "Size",
+      "variations": [
+        {
+          "value": "Small (serves 1)",
+          "price": "13.00"
+        },
+        {
+          "value": "Medium (serves 2)",
+          "price": "16.00"
+        },
+        {
+          "value": "Large (serves 3-4)",
+          "price": "19.00"
+        }
+      ],
+      "default_variation": "Small (serves 1)",
+      "short_description": "Mozzarella, cheddar, blue cheese and ricotta, made with vegetarian rennet.",
+      "menu": [
+        "pz-pizzas"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "oven",
+      "options": [
+        "crust",
+        "extra-toppings"
+      ]
+    },
+    {
+      "id": "pz-garlic-knots",
+      "name": "Garlic knots (6)",
+      "price": "5.50",
+      "short_description": "Pizza dough knots baked with garlic butter and parsley.",
+      "menu": [
+        "pz-sides"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "oven",
+      "image": "dn-pz-knots"
+    },
+    {
+      "id": "pz-wings",
+      "name": "Chicken wings (8)",
+      "price": "9.00",
+      "short_description": "Baked wings with your choice of sauce and a blue cheese and mayonnaise dip.",
+      "menu": [
+        "pz-sides"
+      ],
+      "allergens": [
+        "milk",
+        "eggs"
+      ],
+      "diets": [],
+      "station": "kitchen",
+      "options": [
+        {
+          "name": "Sauce",
+          "type": "single",
+          "required": true,
+          "choices": [
+            {
+              "label": "Buffalo (spicy)",
+              "price": "0.00"
+            },
+            {
+              "label": "Barbecue",
+              "price": "0.00"
+            },
+            {
+              "label": "Lemon pepper",
+              "price": "0.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pz-caesar",
+      "name": "Caesar salad",
+      "price": "7.50",
+      "short_description": "Romaine, croutons, aged cheese and a dressing made with anchovy, egg and mustard.",
+      "menu": [
+        "pz-sides"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs",
+        "milk",
+        "fish",
+        "mustard"
+      ],
+      "diets": [],
+      "station": "kitchen",
+      "options": [
+        {
+          "name": "Add",
+          "type": "single",
+          "required": false,
+          "choices": [
+            {
+              "label": "Grilled chicken",
+              "price": "3.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pz-fries",
+      "name": "Fries",
+      "price": "4.00",
+      "short_description": "Skin-on fries with sea salt.",
+      "menu": [
+        "pz-sides"
+      ],
+      "allergens": [],
+      "diets": [
+        "vegan",
+        "vegetarian"
+      ],
+      "station": "kitchen"
+    },
+    {
+      "id": "pz-dough-bites",
+      "name": "Cinnamon dough bites",
+      "price": "5.00",
+      "short_description": "Fried pizza dough with cinnamon sugar and a milk chocolate sauce.",
+      "menu": [
+        "pz-desserts"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "soy"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "kitchen"
+    },
+    {
+      "id": "pz-ice-cream",
+      "name": "Vanilla ice cream, tub",
+      "price": "4.50",
+      "short_description": "A small tub of vanilla custard ice cream.",
+      "menu": [
+        "pz-desserts"
+      ],
+      "allergens": [
+        "milk",
+        "eggs"
+      ],
+      "diets": [
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "counter",
+      "stock": "outofstock"
+    },
+    {
+      "id": "pz-cola",
+      "name": "Cola, can",
+      "price": "2.00",
+      "short_description": "Chilled can. [Use the names of the drinks you sell.]",
+      "menu": [
+        "pz-drinks"
+      ],
+      "allergens": [],
+      "diets": [
+        "vegan",
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "counter"
+    },
+    {
+      "id": "pz-lemon-soda",
+      "name": "Lemon soda, can",
+      "price": "2.00",
+      "short_description": "Chilled can.",
+      "menu": [
+        "pz-drinks"
+      ],
+      "allergens": [],
+      "diets": [
+        "vegan",
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "counter"
+    },
+    {
+      "id": "pz-water",
+      "name": "Sparkling water, bottle",
+      "price": "1.80",
+      "short_description": "Chilled bottle.",
+      "menu": [
+        "pz-drinks"
+      ],
+      "allergens": [],
+      "diets": [
+        "vegan",
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "counter"
+    }
+  ],
+  "woo_settings": {
+    "currency": "unchanged",
+    "taxes": "unchanged; no tax rate or class is created",
+    "payment_gateways": "unchanged",
+    "shipping_zones": [
+      {
+        "name": "Brickstoke delivery: near",
+        "postcodes": [
+          "15201",
+          "15224"
+        ],
+        "methods": [
+          {
+            "type": "flat_rate",
+            "title": "Delivery",
+            "cost": "2.50"
+          },
+          {
+            "type": "local_pickup",
+            "title": "Pickup"
+          }
+        ]
+      },
+      {
+        "name": "Brickstoke delivery: further",
+        "postcodes": [
+          "15206",
+          "15213",
+          "15232"
+        ],
+        "methods": [
+          {
+            "type": "flat_rate",
+            "title": "Delivery",
+            "cost": "4.00"
+          },
+          {
+            "type": "local_pickup",
+            "title": "Pickup"
+          }
+        ]
+      },
+      {
+        "name": "Locations not covered by your other zones",
+        "methods": [
+          {
+            "type": "local_pickup",
+            "title": "Pickup"
+          }
+        ]
+      }
+    ],
+    "guest_checkout": "kept as WooCommerce has it (on by default)",
+    "example_notice": true
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#a8251d",
+      "accent": "#f2b134"
+    },
+    "font_pair": "poppins",
+    "design_tokens": {
+      "design_color_primary": "#a8251d",
+      "design_color_secondary": "#7f1a15",
+      "design_color_accent": "#f2b134",
+      "design_color_heading": "#1f1b1a",
+      "design_color_text": "#333030",
+      "design_color_link": "#a8251d",
+      "design_color_link_hover": "#7f1a15",
+      "design_color_muted": "#5f5a58",
+      "design_color_border": "#e5e0de",
+      "design_color_bg_light": "#fbf6f0",
+      "design_color_bg_dark": "#1f1a19"
+    }
+  },
+  "content_model": {
+    "types": [],
+    "taxonomies": []
+  },
+  "terms": {
+    "arnvx_menu": [
+      {
+        "name": "Menu",
+        "slug": "pizzeria-menu",
+        "order": 1,
+        "description": "During opening hours."
+      },
+      {
+        "name": "Pizzas",
+        "slug": "pz-pizzas",
+        "parent": "pizzeria-menu",
+        "order": 1
+      },
+      {
+        "name": "Sides",
+        "slug": "pz-sides",
+        "parent": "pizzeria-menu",
+        "order": 2
+      },
+      {
+        "name": "Desserts",
+        "slug": "pz-desserts",
+        "parent": "pizzeria-menu",
+        "order": 3
+      },
+      {
+        "name": "Drinks",
+        "slug": "pz-drinks",
+        "parent": "pizzeria-menu",
+        "order": 4
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [],
+  "forms": [
+    {
+      "id": "dn-pz-contact",
+      "form_name": "General enquiry",
+      "heading": "Send us a message",
+      "description": "For questions about an order, large orders and our delivery area. For an order today, please call us.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "width": "100",
+          "options": [
+            "An order I placed",
+            "A large order for an event",
+            "Our delivery area",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Brickstoke Pizza stores these details to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_message": "Thank you. We usually reply within one day.",
+      "email_to": "orders.brickstoke@example.com",
+      "email_subject": "Website message: {topic}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Pizza in Pittsburgh",
+            "heading": "Pizza from a hot oven, for pickup or delivery",
+            "description": "Order online. Collect in about 20 minutes, or have it delivered to nearby ZIP codes.",
+            "button": "Order now",
+            "second_button": "Delivery area"
+          },
+          "example_notice": true,
+          "image": "dn-pz-hero"
+        },
+        {
+          "free_source": "new:dn-menu",
+          "texts": {
+            "heading": "Our pizzas",
+            "description": "Three sizes, extra toppings and a thin crust if you like it.",
+            "button": "See the full menu"
+          },
+          "settings": {
+            "layout": "highlights",
+            "items": [
+              "pz-margherita",
+              "pz-pepperoni",
+              "pz-hot-honey",
+              "pz-garden"
+            ],
+            "ordering": false,
+            "link": "order"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "How ordering works",
+            "items": [
+              {
+                "title": "Pickup",
+                "text": "Choose a collection time and collect at the counter."
+              },
+              {
+                "title": "Delivery",
+                "text": "We deliver to the ZIP codes on the delivery page."
+              },
+              {
+                "title": "Pay online",
+                "text": "Pay when you order. No account needed."
+              },
+              {
+                "title": "Allergens",
+                "text": "Every item on the menu shows what it contains."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "One oven, a short menu",
+            "description": "We bake every pizza to order. The dough is made every day and rests for two days before it is baked.",
+            "button": "About us",
+            "items": [
+              "Six pizzas in three sizes",
+              "A vegan pizza with plant-based cheese",
+              "Allergens on every item"
+            ]
+          },
+          "example_notice": true,
+          "image": "dn-pz-oven"
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Hungry now?",
+            "description": "Order online for pickup or delivery.",
+            "second_button": "Call us",
+            "button": "Order now"
+          }
+        }
+      ]
+    },
+    {
+      "key": "order",
+      "slug": "order",
+      "title": "Order online",
+      "sections": [
+        {
+          "free_source": "new:dn-order-type",
+          "texts": {
+            "heading": "Pickup or delivery?",
+            "description": "Choose how you want your order, then add items from the menu."
+          },
+          "settings": {
+            "modes": [
+              "pickup",
+              "delivery"
+            ],
+            "times": "dining_settings.pickup and dining_settings.delivery"
+          }
+        },
+        {
+          "free_source": "new:dn-menu",
+          "texts": {
+            "heading": "Menu",
+            "description": "Every pizza comes in three sizes: small serves one, medium two, large three to four.",
+            "note_placeholder": "For example: cut into squares"
+          },
+          "settings": {
+            "menus": [
+              "pizzeria-menu"
+            ],
+            "layout": "full",
+            "tabs": false,
+            "section_nav": true,
+            "filter": {
+              "allergens": true,
+              "diets": true
+            },
+            "ordering": {
+              "pickup": true,
+              "delivery": true
+            }
+          }
+        },
+        {
+          "free_source": "new:dn-menu-print",
+          "texts": {
+            "heading": "Keep our menu by the phone",
+            "description": "Print the menu to keep or share."
+          },
+          "settings": {}
+        }
+      ]
+    },
+    {
+      "key": "delivery",
+      "slug": "delivery-and-pickup",
+      "title": "Delivery and pickup",
+      "sections": [
+        {
+          "free_source": "new:dn-order-info",
+          "texts": {
+            "heading": "Delivery and pickup",
+            "description": "Where we deliver, what it costs and when.",
+            "blocks": [
+              {
+                "title": "Delivery area and fee",
+                "source": "woo_settings.shipping_zones"
+              },
+              {
+                "title": "Delivery times",
+                "text": "We deliver from 17:00 until 30 minutes before closing. Most deliveries arrive in about 45 minutes."
+              },
+              {
+                "title": "Pickup",
+                "text": "Collect at the counter. Most orders are ready in about 20 minutes."
+              },
+              {
+                "title": "Paying",
+                "text": "You pay online when you order. [Name the payment methods you accept.]"
+              },
+              {
+                "title": "Allergies",
+                "source": "dining_settings.allergen_notice"
+              }
+            ]
+          },
+          "example_notice": true,
+          "settings": {
+            "from": "woo_settings.shipping_zones, dining_settings (pickup, delivery, allergen_notice)"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Delivery questions",
+            "items": [
+              {
+                "q": "Is there a minimum order for delivery?",
+                "a": "[Write your minimum order for delivery, if you have one.]"
+              },
+              {
+                "q": "Can I order for later today?",
+                "a": "Yes. Choose a later time when you order."
+              },
+              {
+                "q": "Do you deliver outside these ZIP codes?",
+                "a": "Not at the moment. You can order for pickup."
+              },
+              {
+                "q": "Can I change my order?",
+                "a": "Call us as soon as you can. Once a pizza is in the oven, we cannot change it."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "allergens",
+      "slug": "allergens",
+      "title": "Allergens",
+      "sections": [
+        {
+          "free_source": "new:dn-allergen-table",
+          "texts": {
+            "heading": "Allergens",
+            "description": "Everything on our menu and the major allergens it contains. When a recipe changes, this table changes with it."
+          },
+          "example_notice": true,
+          "settings": {}
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About us",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "About us",
+            "heading": "Dough first",
+            "description": "Our dough is made every day and rests for two days before it goes into the oven.",
+            "button": "Order now"
+          },
+          "example_notice": true,
+          "image": "dn-pz-dough"
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "How we make pizza"
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Ready to order?",
+            "description": "Pickup or delivery, every day except Monday.",
+            "button": "Order now"
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "eyebrow": "Contact",
+            "heading": "Find us",
+            "description": "For an order today, call us. For anything else, write to us."
+          }
+        },
+        {
+          "free_source": "new:dn-map",
+          "texts": {
+            "heading": "Getting here",
+            "description": "Pickup is at the counter on Emberly Street."
+          },
+          "settings": {
+            "markers": [
+              "company"
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {
+            "intro": "We usually reply within one day."
+          },
+          "example_notice": true,
+          "form": "dn-pz-contact"
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Order online",
+        "link": {
+          "page": "order"
+        }
+      },
+      {
+        "label": "Delivery and pickup",
+        "link": {
+          "page": "delivery"
+        }
+      },
+      {
+        "label": "About us",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Order now",
+        "link": {
+          "page": "order"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Order online",
+        "link": {
+          "page": "order"
+        }
+      },
+      {
+        "label": "Delivery and pickup",
+        "link": {
+          "page": "delivery"
+        }
+      },
+      {
+        "label": "Allergens",
+        "link": {
+          "page": "allergens"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "dn-pz-hero",
+      "kind": "split",
+      "pack_path": "restaurant-takeaway/dn-pz-hero.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A pizza coming out of a brick oven on a wooden peel"
+    },
+    {
+      "id": "dn-pz-dough",
+      "kind": "split",
+      "pack_path": "restaurant-takeaway/dn-pz-dough.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Pizza dough balls resting in floured trays"
+    },
+    {
+      "id": "dn-pz-oven",
+      "kind": "split",
+      "pack_path": "restaurant-takeaway/dn-pz-oven.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A pizza prep counter with toppings and the oven behind"
+    },
+    {
+      "id": "dn-pz-margherita",
+      "kind": "dish",
+      "pack_path": "restaurant-takeaway/dn-pz-margherita.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "A margherita pizza with basil"
+    },
+    {
+      "id": "dn-pz-pepperoni",
+      "kind": "dish",
+      "pack_path": "restaurant-takeaway/dn-pz-pepperoni.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "A pepperoni pizza on a metal tray"
+    },
+    {
+      "id": "dn-pz-hothoney",
+      "kind": "dish",
+      "pack_path": "restaurant-takeaway/dn-pz-hothoney.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "A sausage pizza with chili and honey"
+    },
+    {
+      "id": "dn-pz-garden",
+      "kind": "dish",
+      "pack_path": "restaurant-takeaway/dn-pz-garden.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "A vegetable pizza with peppers, onion and olives"
+    },
+    {
+      "id": "dn-pz-knots",
+      "kind": "dish",
+      "pack_path": "restaurant-takeaway/dn-pz-knots.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "Garlic knots in a paper-lined basket"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies stay as editable samples with the \"Example: edit before publishing\" notice (b decision 7 of 2026-11-23, applied to c, d and f)."
+  ]
+}

@@ -1,5 +1,20 @@
 == Changelog ==
 
+= 4.0.0 =
+
+* Fixed: Classic and block checkout refuse a zero-total cart when Quantity Discounts or Pricing Zones reduce positive product prices to zero before coupons. Saving a discount tier or zone that can do this shows an administrator warning; genuine free products and store-owner coupons keep their existing behavior.
+
+New site types, basic booking/menu/membership tools, Starter Sections and Checkout Steps. Review optional features and the private-storage protection result in Site Health before enabling uploads.
+
+= 3.1.2 =
+
+Security update: the plugin no longer uses the WordPress security keys. Draft preview links created before the update must be created again.
+
+== Changelog ==
+
+= 3.1.1 =
+* Added: Translations for German, Spanish, French, Italian, Japanese, Dutch, Polish, Brazilian Portuguese, Russian, Turkish and Arabic.
+
 = 3.1.0 =
 * Added: "Live results" for ARN Header Search (off by default): products, posts and pages appear under the field while the visitor types, found with WordPress's own search. The results work with the keyboard and screen readers (arrow keys, Home and End, Enter, Escape), and Enter without a chosen result still opens the search results page. "Number of results" sets how many are listed.
 * Changed: With "Live results" off, ARN Header Search draws the same form as before and loads no script.

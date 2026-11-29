@@ -849,7 +849,7 @@ final class ARNSMESU_Elementor_Feature_Block extends ARNSMESU_Elementor_Widget_B
 			if ( '' === trim( $alt ) && ! empty( $item['title'] ) ) {
 				$alt = wp_strip_all_tags( $item['title'] );
 			}
-			echo '<img src="' . esc_url( $item['image']['url'] ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
+			echo '<img src="' . esc_url( $item['image']['url'] ) . '"' . ARNSMESU_Image_Loading::size_attributes( $item['image'], 'full', 'lazy' ) . ' alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Whole numbers.
 		} elseif ( ! empty( $item['icon']['value'] ) ) {
 			\Elementor\Icons_Manager::render_icon( $item['icon'], array( 'aria-hidden' => 'true' ) );
 		}

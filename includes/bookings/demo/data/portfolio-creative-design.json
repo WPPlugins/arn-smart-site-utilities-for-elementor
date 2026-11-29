@@ -1,0 +1,672 @@
+{
+  "demo": {
+    "id": "portfolio-creative-design",
+    "site_type": "portfolio-creative",
+    "sub_option": "design",
+    "title": "Design studio",
+    "brand": "Plumb & Kerning",
+    "tagline": "Identity, packaging, signs and print for small organizations",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Plumb & Kerning",
+    "email": "studio.plumbkerning@example.com",
+    "phone": "+1 555 0193",
+    "whatsapp": "",
+    "address": {
+      "street": "Second floor, 912 Quillan Avenue",
+      "city": "Minneapolis",
+      "region": "MN",
+      "postal_code": "55401",
+      "country": "US"
+    },
+    "map": {
+      "lat": 44.98,
+      "lng": -93.27,
+      "precision": "city centre, 2 decimals; does not point at a building"
+    },
+    "hours": [
+      {
+        "days": "Mon-Thu",
+        "open": "09:30",
+        "close": "17:30"
+      },
+      {
+        "days": "Fri",
+        "open": "09:30",
+        "close": "15:00"
+      },
+      {
+        "days": "Sat-Sun",
+        "open": "",
+        "close": ""
+      }
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#2F3BA8",
+      "accent": "#F2C14E"
+    },
+    "font_pair": "poppins",
+    "design_tokens": {
+      "design_color_primary": "#2F3BA8",
+      "design_color_secondary": "#14162B",
+      "design_color_accent": "#F2C14E",
+      "design_color_heading": "#14162B",
+      "design_color_text": "#3B3F55",
+      "design_color_link": "",
+      "design_color_link_hover": "#14162B",
+      "design_color_muted": "#5E6278",
+      "design_color_border": "#DADCE6",
+      "design_color_bg_light": "#F6F6F1",
+      "design_color_bg_dark": "#14162B"
+    }
+  },
+  "content_model": {
+    "types": [],
+    "taxonomies": []
+  },
+  "terms": {},
+  "profiles": [],
+  "records": [],
+  "forms": [
+    {
+      "id": "brief",
+      "form_name": "Project brief",
+      "heading": "Start a project",
+      "description": "A few lines are enough. We will suggest a call to talk it through.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "E-mail",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "text",
+          "label": "Organization",
+          "name": "organization",
+          "required": false,
+          "width": "50"
+        },
+        {
+          "type": "checkbox",
+          "label": "What do you need?",
+          "name": "needs",
+          "required": false,
+          "options": [
+            "Identity",
+            "Packaging",
+            "Signs and wayfinding",
+            "Print and editorial",
+            "Not sure yet"
+          ]
+        },
+        {
+          "type": "date",
+          "label": "When do you need it?",
+          "name": "deadline",
+          "required": false,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Budget",
+          "name": "budget",
+          "required": false,
+          "width": "50",
+          "options": [
+            "Under $3,500",
+            "$3,500 to $8,000",
+            "Over $8,000",
+            "Not sure yet"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Tell us about the project",
+          "name": "brief",
+          "required": true
+        },
+        {
+          "type": "text",
+          "label": "Link to files (optional)",
+          "name": "files_link",
+          "required": false,
+          "placeholder": "A shared folder or a website"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Plumb & Kerning keeps this message to reply to me, as described in the Privacy Policy.",
+          "name": "consent",
+          "required": true
+        }
+      ],
+      "submit_text": "Send brief",
+      "success_heading": "Thank you",
+      "success_message": "We read every brief ourselves and reply within three working days.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "example_notice": true
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Plumb & Kerning · design studio",
+            "heading": "Identity, packaging, signs and print for small organizations",
+            "description": "Two designers, one table and a habit of starting with words before pictures. Clear identities and well-made print for shops, libraries, nonprofits and small businesses.",
+            "button": "See the work",
+            "second_button": "Start a project"
+          },
+          "image": "pc-ds-hero"
+        },
+        {
+          "free_source": "new:portfolio-grid",
+          "texts": {
+            "heading": "Recent work",
+            "button": "All work",
+            "projects": [
+              {
+                "title": "Identity and packaging for a neighborhood bakery",
+                "text": "A stamp-based identity that the bakers can print on bags and boxes themselves.",
+                "image": "pc-ds-bakery-1",
+                "details": "Identity, Packaging"
+              },
+              {
+                "title": "Wayfinding for a community library",
+                "text": "Signs, shelf ends and a floor plan for a library on three floors.",
+                "image": "pc-ds-lib-1",
+                "details": "Signs"
+              },
+              {
+                "title": "Annual report for a housing charity",
+                "text": "A 24-page report with simple charts, set to be read in print and as an accessible PDF.",
+                "image": "pc-ds-report-1",
+                "details": "Print"
+              },
+              {
+                "title": "Type specimen posters",
+                "text": "Three posters about the shapes of single letters, screen printed in two colors.",
+                "image": "pc-ds-type-1",
+                "details": "Personal work, Print"
+              }
+            ]
+          },
+          "settings": {
+            "columns": 2
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "What we do",
+            "button": "Services and starting prices",
+            "items": [
+              {
+                "title": "Identity",
+                "text": "A name in type, a mark, colors and a few rules that make them easy to use. Delivered with files for print and screen."
+              },
+              {
+                "title": "Packaging",
+                "text": "Boxes, bags, labels and stickers, designed with your printer's sizes and materials in mind."
+              },
+              {
+                "title": "Signs and wayfinding",
+                "text": "Signs that help people find their way in a building, from a site walk to drawings the sign maker can use."
+              },
+              {
+                "title": "Print and editorial",
+                "text": "Reports, booklets, menus and posters. We set the type, prepare the files and check the proofs."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How we work",
+            "steps": [
+              {
+                "title": "Words first",
+                "text": "A short workshop to write down who you are for and what has to change."
+              },
+              {
+                "title": "Two directions",
+                "text": "Two first ideas on paper, one chosen and developed with you."
+              },
+              {
+                "title": "Real tests",
+                "text": "Prints, paper models and signs taped to the wall before anything is final."
+              },
+              {
+                "title": "Files that work",
+                "text": "Artwork for your printer and sign maker, and a short guide for your team."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Have a project in mind?",
+            "description": "A few lines are enough. We will suggest a call to talk it through.",
+            "button": "Start a project"
+          }
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "slug": "work",
+      "title": "Work",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Work",
+            "description": "Identities, packaging, signs and print. Filter by the kind of work you need."
+          }
+        },
+        {
+          "free_source": "new:portfolio-grid",
+          "texts": {
+            "projects": [
+              {
+                "title": "Identity and packaging for a neighborhood bakery",
+                "text": "A stamp-based identity that the bakers can print on bags and boxes themselves.",
+                "image": "pc-ds-bakery-1",
+                "details": "Identity, Packaging"
+              },
+              {
+                "title": "Wayfinding for a community library",
+                "text": "Signs, shelf ends and a floor plan for a library on three floors.",
+                "image": "pc-ds-lib-1",
+                "details": "Signs"
+              },
+              {
+                "title": "Annual report for a housing charity",
+                "text": "A 24-page report with simple charts, set to be read in print and as an accessible PDF.",
+                "image": "pc-ds-report-1",
+                "details": "Print"
+              },
+              {
+                "title": "Type specimen posters",
+                "text": "Three posters about the shapes of single letters, screen printed in two colors.",
+                "image": "pc-ds-type-1",
+                "details": "Personal work, Print"
+              }
+            ]
+          },
+          "settings": {
+            "columns": 2
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Have a project in mind?",
+            "button": "Start a project"
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "Studio",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "A small studio with a big table",
+            "description": "Plumb & Kerning is Iris and Callum. We design identities, packaging, signs and printed matter, and we prefer projects where we can see the result in the real world: on a shelf, a wall or a doorway."
+          },
+          "image": "pc-ds-studio"
+        },
+        {
+          "free_source": "new:profile-cards",
+          "texts": {
+            "heading": "The studio",
+            "members": [
+              {
+                "name": "Iris N.",
+                "role": "Designer, identity and print",
+                "bio": "Iris leads the identity and print work. She starts every project with a page of words before any drawing.",
+                "photo": "pc-portrait-iris"
+              },
+              {
+                "name": "Callum F.",
+                "role": "Designer, packaging and signs",
+                "bio": "Callum looks after packaging and wayfinding. He makes paper models and walks the building before drawing a single sign.",
+                "photo": "pc-portrait-callum"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "How we work",
+            "items": [
+              "We write before we draw.",
+              "We test on paper, at real size, in the real place.",
+              "We hand over files your printer and sign maker can use straight away."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Have a project in mind?",
+            "button": "Start a project"
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "slug": "services",
+      "title": "Services",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Services",
+            "description": "Starting prices for the most common projects. Every project gets a written quote after a first call."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "items": [
+              {
+                "title": "Identity",
+                "text": "A name in type, a mark, colors and a few rules that make them easy to use. Delivered with files for print and screen.",
+                "button": "See examples"
+              },
+              {
+                "title": "Packaging",
+                "text": "Boxes, bags, labels and stickers, designed with your printer's sizes and materials in mind.",
+                "button": "See examples"
+              },
+              {
+                "title": "Signs and wayfinding",
+                "text": "Signs that help people find their way in a building, from a site walk to drawings the sign maker can use.",
+                "button": "See examples"
+              },
+              {
+                "title": "Print and editorial",
+                "text": "Reports, booklets, menus and posters. We set the type, prepare the files and check the proofs.",
+                "button": "See examples"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "heading": "Starting prices",
+            "description": "Prices in USD. Prices are starting points; your quote is fixed before work begins.",
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "Identity",
+                    "text": "For a new business or a fresh start. A short workshop Two first directions, one developed Logo, colors and type in files for print and screen A four-page guide",
+                    "details": "From $3,500",
+                    "button": "Ask for a quote"
+                  },
+                  {
+                    "title": "Packaging range",
+                    "text": "Up to five items that share one look. Templates checked with your printer Artwork for up to five items One round of printed proofs",
+                    "details": "From $4,500",
+                    "button": "Ask for a quote"
+                  },
+                  {
+                    "title": "Signs and print",
+                    "text": "Wayfinding, reports and booklets are priced after a first call.",
+                    "details": "Priced per project",
+                    "button": "Ask for a quote"
+                  }
+                ]
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Questions",
+            "items": [
+              {
+                "q": "Do you work with printers we already use?",
+                "a": "Yes. We send them the files and check the proofs."
+              },
+              {
+                "q": "Who owns the designs?",
+                "a": "You own the final artwork once the project is paid. We show it in our portfolio only with your permission."
+              },
+              {
+                "q": "How long does an identity take?",
+                "a": "Usually six to ten weeks, depending on how quickly we can meet."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Have a project in mind?",
+            "button": "Start a project"
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "heading": "Start a project",
+            "description": "Tell us a little about what you need. We read every brief ourselves."
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "brief"
+        }
+      ]
+    },
+    {
+      "key": "privacy",
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "free_source": "new:text-blocks",
+          "texts": {
+            "blocks": [
+              {
+                "heading": "Who we are",
+                "text": "Plumb & Kerning, [legal name and address]. Contact: studio.plumbkerning@example.com."
+              },
+              {
+                "heading": "What we keep and why",
+                "items": [
+                  "Inquiries and briefs: what you send through the contact form, to reply and to prepare a quote."
+                ]
+              },
+              {
+                "heading": "How long we keep it",
+                "items": [
+                  "Inquiries that do not become a project: [number] months.",
+                  "Bookings, orders and invoices: [number] years, for our accounts."
+                ]
+              },
+              {
+                "heading": "Using our pictures and designs",
+                "text": "You own the final artwork once the project is paid. We show the work in our portfolio only with your permission. Right-click saving is turned off on some pages to discourage copying; it does not stop screenshots, so please ask before using our images."
+              },
+              {
+                "heading": "Your rights",
+                "text": "You can ask for a copy of your data, ask us to correct it or delete it. Use the request form [link to the WordPress personal data request page] or write to us. We reply within [number] days."
+              },
+              {
+                "heading": "Changes",
+                "text": "Last updated: [date]."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Work",
+        "link": {
+          "page": "work"
+        }
+      },
+      {
+        "label": "Services",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Studio",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Start a Project",
+        "link": {
+          "page": "contact"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Work",
+        "link": {
+          "page": "work"
+        }
+      },
+      {
+        "label": "Services",
+        "link": {
+          "page": "services"
+        }
+      },
+      {
+        "label": "Studio",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Privacy Policy",
+        "link": {
+          "page": "privacy"
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "pc-ds-hero",
+      "kind": "hero_wide",
+      "pack_path": "portfolio-creative-design/pc-ds-hero.webp",
+      "width": 1600,
+      "height": 686
+    },
+    {
+      "id": "pc-ds-bakery-1",
+      "kind": "board",
+      "pack_path": "portfolio-creative-design/pc-ds-bakery-1.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "id": "pc-ds-lib-1",
+      "kind": "board",
+      "pack_path": "portfolio-creative-design/pc-ds-lib-1.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "id": "pc-ds-report-1",
+      "kind": "board",
+      "pack_path": "portfolio-creative-design/pc-ds-report-1.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "id": "pc-ds-type-1",
+      "kind": "board",
+      "pack_path": "portfolio-creative-design/pc-ds-type-1.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "id": "pc-ds-studio",
+      "kind": "wide",
+      "pack_path": "portfolio-creative-design/pc-ds-studio.webp",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "pc-portrait-iris",
+      "kind": "portrait",
+      "pack_path": "portfolio-creative-design/pc-portrait-iris.webp",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "pc-portrait-callum",
+      "kind": "portrait",
+      "pack_path": "portfolio-creative-design/pc-portrait-callum.webp",
+      "width": 400,
+      "height": 400
+    }
+  ],
+  "user_decisions": [
+    "Example texts (reply times, booking, deposit, delivery and return rules, license terms, commission times) stay. The wizard inserts it as an editable sample with an \"Example: edit before publishing\" notice; sections, forms and products that carry it have \"example_notice\": true. It is not a promise of the product."
+  ]
+}

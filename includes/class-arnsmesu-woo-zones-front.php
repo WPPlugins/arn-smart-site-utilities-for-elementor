@@ -386,14 +386,26 @@ final class ARNSMESU_Woo_Zones_Front {
 			$value,
 			array(
 				'expires'  => $expires,
-				'path'     => COOKIEPATH ? COOKIEPATH : '/',
-				'domain'   => COOKIE_DOMAIN,
+				'path'     => self::cookie_path(),
+				// Host-only, as the script writes it.
+				'domain'   => '',
 				'secure'   => is_ssl(),
 				'httponly' => false,
 				'samesite' => 'Lax',
 			)
 		);
 		$_COOKIE[ $name ] = $value;
+	}
+
+	/**
+	 * Path of the zone cookies: the path of the site's home address, so a site in a
+	 * subfolder keeps its own choice.
+	 *
+	 * @return string
+	 */
+	private static function cookie_path() {
+		$path = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		return is_string( $path ) && '' !== $path ? $path : '/';
 	}
 
 	/* Assets --------------------------------------------------------------------------- */
@@ -427,7 +439,7 @@ final class ARNSMESU_Woo_Zones_Front {
 				'main'     => function_exists( 'is_product' ) && is_product() ? (int) get_queried_object_id() : 0,
 				'cookie'   => ARNSMESU_Woo_Zones::COOKIE,
 				'auto'     => self::AUTO_COOKIE,
-				'path'     => COOKIEPATH ? COOKIEPATH : '/',
+				'path'     => self::cookie_path(),
 				'days'     => self::COOKIE_DAYS,
 			)
 		);

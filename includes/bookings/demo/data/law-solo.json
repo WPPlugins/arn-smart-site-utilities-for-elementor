@@ -1,0 +1,825 @@
+{
+  "demo": {
+    "id": "law-solo",
+    "site_type": "law",
+    "sub_option": "solo",
+    "title": "Law Firm — Solo lawyer",
+    "brand": "Quillan Law Office",
+    "tagline": "Family, estate and home-buying matters, handled personally by Mara Quillan",
+    "locale": "en_US",
+    "currency": "USD"
+  },
+  "company": {
+    "name": "Quillan Law Office",
+    "email": "quillan.law@example.com",
+    "phone": "+1 555 0176",
+    "emails": [
+      {
+        "label": "Office",
+        "address": "quillan.law@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "32 Fennimore Court, Suite 4",
+      "city": "Asheville",
+      "region": "NC",
+      "postal_code": "28801",
+      "country": "US"
+    },
+    "map": {
+      "lat": 35.6,
+      "lng": -82.55,
+      "precision": "city centre, 2 decimals; does not point at a building",
+      "embed": false,
+      "directions_link": true
+    },
+    "hours": [
+      {
+        "days": "Mon-Tue",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "days": "Wed",
+        "open": "09:00",
+        "close": "19:00"
+      },
+      {
+        "days": "Thu",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "days": "Fri",
+        "open": "09:00",
+        "close": "13:00"
+      },
+      {
+        "days": "Sat-Sun",
+        "open": "",
+        "close": ""
+      }
+    ],
+    "getting_here": [
+      "The office is on the second floor of Fennimore Court. Ring Suite 4 at the street door.",
+      "Street parking is available nearby."
+    ]
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#1f3354",
+      "accent": "#b08d4a"
+    },
+    "font_pair": "playfair",
+    "design_tokens": {
+      "design_color_primary": "#1f3354",
+      "design_color_secondary": "#0f1a2c",
+      "design_color_accent": "#b08d4a",
+      "design_color_heading": "#141a24",
+      "design_color_text": "#39404c",
+      "design_color_link": "#1f3f73",
+      "design_color_link_hover": "#0f1a2c",
+      "design_color_muted": "#5a6270",
+      "design_color_border": "#dcdfe5",
+      "design_color_bg_light": "#f6f4ef",
+      "design_color_bg_dark": "#111a29"
+    }
+  },
+  "content_model": {
+    "types": [
+      {
+        "key": "post",
+        "plural": "Posts",
+        "singular": "Post"
+      }
+    ],
+    "taxonomies": [
+      {
+        "key": "category",
+        "plural": "Categories",
+        "singular": "Category",
+        "types": [
+          "post"
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "category": [
+      {
+        "name": "Insights",
+        "slug": "insights"
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [
+    {
+      "id": "post-first-consultation",
+      "type": "post",
+      "title": "What to bring to a first consultation",
+      "slug": "what-to-bring-to-a-first-consultation",
+      "excerpt": "A short checklist so your first meeting with a lawyer is useful from the first minute.",
+      "content": "<p>A first consultation is short. The more prepared you are, the more of it goes into your questions instead of the background.</p>\n<h2>Before the meeting</h2>\n<p>Write down, in a few lines, what has happened and what you would like to achieve. Dates matter, so put events in order and mark any deadline you know about, such as a closing date or a date on a letter you received.</p>\n<h2>What to bring</h2>\n<ul><li>A photo ID.</li><li>The names of the other people or companies involved.</li><li>The key documents: a contract, a letter, a notice or an email that started the matter. Bring copies, not originals.</li><li>Your questions, written down.</li></ul>\n<h2>What happens in the meeting</h2>\n<p>The lawyer listens, asks questions and explains the options for working together, including how fees would work. You do not have to decide anything on the day.</p>\n<h2>Before you send documents</h2>\n<p>Please wait until the office has confirmed that it can act for you. It first checks that it is not already acting for the other side.</p>\n<p><em>The information on this website is general and is not legal advice. Laws differ between places and change over time. Ask a lawyer about your own situation.</em></p>",
+      "terms": {
+        "category": [
+          "insights"
+        ]
+      },
+      "featured_image": "lf-post-first-consultation",
+      "dates": {
+        "posted_days_ago": 12
+      }
+    },
+    {
+      "id": "post-request-handling",
+      "type": "post",
+      "title": "What happens after you send a consultation request",
+      "slug": "what-happens-after-you-send-a-consultation-request",
+      "excerpt": "From the conflict check to the first meeting: the steps behind the form.",
+      "content": "<p>When you send a consultation request through this website, a few things happen before anyone calls you.</p>\n<h2>1. We confirm we received it</h2>\n<p>The page confirms your request when you send it. We do not email back what you wrote, so nothing sensitive sits in your inbox.</p>\n<h2>2. We check for conflicts</h2>\n<p>We compare the names of the other people or companies you gave us with our records. We do not act for both sides of the same matter, so this check comes first.</p>\n<h2>3. We contact you</h2>\n<p>We call or email you, as you asked, within two working days. If you picked a time for a first conversation, we confirm it or suggest another one.</p>\n<h2>4. The first conversation</h2>\n<p>We listen, ask questions and explain the options, including how fees would work. If you decide to go ahead, we send an engagement letter that sets out the work.</p>\n<h2>How we look after what you send</h2>\n<p>We only ask for what we need for the first conversation and the conflict check.</p>\n<p><em>The information on this website is general and is not legal advice. Laws differ between places and change over time. Ask a lawyer about your own situation.</em></p>",
+      "terms": {
+        "category": [
+          "insights"
+        ]
+      },
+      "featured_image": "lf-post-request-handling",
+      "dates": {
+        "posted_days_ago": 5
+      }
+    }
+  ],
+  "forms": [
+    {
+      "id": "lf-consultation-request",
+      "form_name": "Consultation request",
+      "heading": "Tell me briefly what it is about",
+      "description": "A few lines are enough. Please do not send documents or confidential details until I have confirmed that I can act for you.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Full name",
+          "name": "full_name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50",
+          "placeholder": "name@example.com"
+        },
+        {
+          "type": "tel",
+          "label": "Phone",
+          "name": "phone",
+          "required": true,
+          "width": "50",
+          "placeholder": "Your phone number"
+        },
+        {
+          "type": "radio",
+          "label": "How should we contact you?",
+          "name": "contact_pref",
+          "required": true,
+          "width": "50",
+          "options": [
+            "Phone",
+            "Email"
+          ]
+        },
+        {
+          "type": "select",
+          "label": "What is it about?",
+          "name": "practice_area",
+          "required": true,
+          "width": "100",
+          "options": [
+            "Family law",
+            "Wills and estates",
+            "Home buying and selling",
+            "Something else"
+          ]
+        },
+        {
+          "type": "text",
+          "label": "Names of the other people or companies involved",
+          "name": "other_parties",
+          "required": false,
+          "width": "100"
+        },
+        {
+          "type": "textarea",
+          "label": "Short summary",
+          "name": "summary",
+          "required": true,
+          "width": "100",
+          "placeholder": "Two or three sentences are enough."
+        },
+        {
+          "type": "radio",
+          "label": "Is there a deadline or a court date?",
+          "name": "deadline",
+          "required": true,
+          "width": "100",
+          "options": [
+            "Yes, within the next 30 days",
+            "Yes, later",
+            "No",
+            "I am not sure"
+          ]
+        },
+        {
+          "type": "acceptance",
+          "label": "I understand that sending this form does not make Mara Quillan my lawyer, and that I should not send confidential information until she confirms in writing that she can act for me.",
+          "name": "no_relationship_ack",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that my details are stored to answer my request and to check for conflicts, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send request",
+      "success_heading": "Thank you, I have your request",
+      "success_message": "I will check that I am free to act for you and contact you by your preferred method within two working days. If there is a deadline in the next few days, please also call me.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "email_subject": "New consultation request: {field:practice_area}",
+      "example_notice": "Example: edit before publishing"
+    },
+    {
+      "id": "lf-contact",
+      "form_name": "General message",
+      "heading": "General questions",
+      "description": "For questions about the office, directions or an existing appointment. To ask about a new matter, use the consultation request.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that my details are stored to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_heading": "Thank you",
+      "success_message": "We will reply during office hours.",
+      "notify": "yes",
+      "email_to": "{company_email}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Quillan Law Office · Mara Quillan, Attorney at Law",
+            "heading": "Family, estate and home-buying matters, handled personally",
+            "description": "I work with people at important moments in their family life: a separation, planning for the future, or buying a home. You deal with me from the first call to the last document.",
+            "button": "Request a consultation",
+            "second_button": "About Mara"
+          },
+          "image": "lf-hero-solo"
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "How I can help",
+            "items": [
+              {
+                "title": "Home Buying and Selling",
+                "text": "Help with buying or selling your home, from the purchase agreement to the closing.",
+                "button": "Learn more"
+              },
+              {
+                "title": "Wills and Estates",
+                "text": "Wills, powers of attorney and help for families dealing with an estate.",
+                "button": "Learn more"
+              },
+              {
+                "title": "Family Law",
+                "text": "Separation, divorce, arrangements for children and financial agreements.",
+                "button": "Learn more"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Working with me",
+            "description": "I keep my caseload small so that each matter gets proper attention. Before we start, I tell you in writing what I will do and how fees work, and I explain each step in plain language.",
+            "button": "About Mara",
+            "items": [
+              "Languages: English, Portuguese",
+              "Evening consultations on Wednesdays by appointment"
+            ]
+          },
+          "image": "lf-portrait-quillan"
+        },
+        {
+          "free_source": "widget:arnsmesu-process-timeline",
+          "texts": {
+            "heading": "How a first conversation works",
+            "steps": [
+              {
+                "title": "Send a short request",
+                "text": "A few lines are enough. Please do not send documents yet."
+              },
+              {
+                "title": "I check for conflicts",
+                "text": "I make sure I am not already acting for the other side."
+              },
+              {
+                "title": "We talk",
+                "text": "At the office, by phone or by video. You decide afterwards whether to go ahead."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Talk to me about your matter",
+            "description": "Send a short request or call the office. If there is a deadline in the next few days, please call.",
+            "button_text": "Request a consultation",
+            "second_button_text": "Call +1 555 0176"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "Contacting me or sending a form does not create a lawyer-client relationship. Please do not send confidential information until I have confirmed in writing that I can act for you."
+          }
+        }
+      ]
+    },
+    {
+      "key": "practice-areas",
+      "slug": "practice-areas",
+      "title": "How I can help",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "How I can help",
+            "description": "I take on a small number of matters in three areas, so each one gets proper attention."
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "Home Buying and Selling",
+                    "text": "Help with buying or selling your home, from the purchase agreement to the closing."
+                  },
+                  {
+                    "title": "Wills and Estates",
+                    "text": "Wills, powers of attorney and help for families dealing with an estate."
+                  },
+                  {
+                    "title": "Family Law",
+                    "text": "Separation, divorce, arrangements for children and financial agreements."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Not sure if I can help?",
+            "description": "Send a short request. If it is outside what I do, I will tell you quickly so you can look elsewhere.",
+            "button": "Request a consultation"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "The information on this website is general and is not legal advice. Laws differ between places and change over time. Ask a lawyer about your own situation."
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About Mara",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "About Mara Quillan",
+            "description": "I run a small law office and handle every matter myself, from the first conversation to the last document. Most of my clients come to me at important moments in their family life: a separation, planning for the future, or buying their first home. I keep my caseload small so that each matter gets proper attention, and I explain everything in plain language.",
+            "items": [
+              "Areas: family law, wills and estates, home buying and selling",
+              "Languages: English, Portuguese",
+              "Evening consultations on Wednesdays by appointment"
+            ]
+          },
+          "image": "lf-portrait-quillan"
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Admissions and education",
+            "items": [
+              "Bar admissions: Add the jurisdictions and courts where you are admitted.",
+              "Education: Add your education here."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "How I work",
+            "description": "[Describe your fee arrangements: hourly rates, fixed fees or other terms your rules allow.]",
+            "items": [
+              {
+                "title": "First conversation",
+                "text": "We listen, ask the questions we need and explain the options for working together. You decide afterwards whether you want to go ahead."
+              },
+              {
+                "title": "Conflict check",
+                "text": "We check the names of the other people or companies involved against our records, so we never act for both sides of the same matter. This is why the request form asks for the other party's name."
+              },
+              {
+                "title": "Agreeing the work",
+                "text": "If you want us to act for you, we send an engagement letter that sets out the work, the people who will handle it and the fee arrangement. Work starts once you have signed it."
+              },
+              {
+                "title": "Working on your matter",
+                "text": "I handle your matter myself from start to finish. I explain each step in plain language and tell you before anything happens that would change the cost or the timetable."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Talk to me about your matter",
+            "button": "Request a consultation"
+          }
+        }
+      ]
+    },
+    {
+      "key": "case-examples",
+      "slug": "case-examples",
+      "title": "Examples of my work",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Examples of my work",
+            "description": "A few matters described with my clients' permission, to show how I work."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "Past results do not guarantee a similar outcome. Every matter depends on its own facts."
+          }
+        },
+        {
+          "free_source": "new:record-cards",
+          "texts": {
+            "groups": [
+              {
+                "cards": [
+                  {
+                    "title": "[Example layout] An estate plan",
+                    "text": "[Describe the client's situation in two or three sentences, without details that could identify them unless they agreed in writing.]"
+                  },
+                  {
+                    "title": "[Example layout] A home purchase",
+                    "text": "[Describe the client's situation in two or three sentences, without details that could identify them unless they agreed in writing.]"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "request-consultation",
+      "slug": "request-consultation",
+      "title": "Request a consultation",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Request a consultation",
+            "description": "Tell me briefly what your matter is about and, if you like, pick a time for a first conversation. I check that I am free to act for you before I confirm."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Before you write",
+            "body": "A few lines are enough. Please do not send documents or confidential details yet.\n\nSending this form does not create a lawyer-client relationship.\n\nIf there is a deadline in the next few days, please also call: +1 555 0176.\n\nIf you are worried about your safety or someone else's, contact your local emergency number or support services first."
+          }
+        },
+        {
+          "free_source": "new:lf-booking",
+          "texts": {}
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "lf-consultation-request"
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "We use your details only to answer your request and to check for conflicts. We do not use them for marketing. You can ask us to see or delete them at any time. Read the privacy notice for details."
+          }
+        }
+      ]
+    },
+    {
+      "key": "insights",
+      "slug": "insights",
+      "title": "Insights",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Insights",
+            "description": "Short articles about how I work and how to prepare for a meeting with a lawyer."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-content-grid",
+          "texts": {},
+          "settings": {
+            "post_type": "post",
+            "per_page": 12
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Contact",
+            "description": "To ask about a new matter, please use the consultation request: it asks for what we need for the conflict check. For anything else, call, email or use the short form below."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-contact-cards",
+          "texts": {
+            "cards": [
+              {
+                "title": "Quillan Law Office",
+                "phone": "+1 555 0176",
+                "email": "quillan.law@example.com",
+                "address": "32 Fennimore Court, Suite 4, Asheville, NC 28801",
+                "hours": "Mon-Tue 09:00–17:00; Wed 09:00–19:00; Thu 09:00–17:00; Fri 09:00–13:00; Sat-Sun Closed"
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Getting here",
+            "items": [
+              "The office is on the second floor of Fennimore Court. Ring Suite 4 at the street door.",
+              "Street parking is available nearby.",
+              "There is a lift to the second floor.",
+              "If stairs or lifts are difficult for you, I can meet you by phone or video, or at the ground-floor meeting room by arrangement."
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {},
+          "form": "lf-contact"
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "body": "Contacting me or sending a form does not create a lawyer-client relationship. Please do not send confidential information until I have confirmed in writing that I can act for you."
+          }
+        }
+      ]
+    },
+    {
+      "key": "legal-notices",
+      "slug": "legal-notices",
+      "title": "Legal notices",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-advanced-heading",
+          "texts": {
+            "heading": "Legal notices",
+            "description": "Please read these notices before you contact us or rely on anything on this website."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "No lawyer-client relationship",
+            "body": "Contacting me or sending a form does not create a lawyer-client relationship. Please do not send confidential information until I have confirmed in writing that I can act for you."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "General information only",
+            "body": "The information on this website is general and is not legal advice. Laws differ between places and change over time. Ask a lawyer about your own situation."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Past results",
+            "body": "Past results do not guarantee a similar outcome. Every matter depends on its own facts."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Advertising and regulation",
+            "body": "[Add the advertising or regulatory notice your professional rules require, for example that this website may be considered advertising, the name of the lawyer responsible for it, and the bar or regulator you belong to. Delete this text if your rules require none.]"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Your information",
+            "body": "We use your details only to answer your request and to check for conflicts. We do not use them for marketing. You can ask us to see or delete them at any time. Read the privacy notice for details."
+          }
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "How I can help",
+        "link": {
+          "page": "practice-areas"
+        }
+      },
+      {
+        "label": "About Mara",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Case examples",
+        "link": {
+          "page": "case-examples"
+        }
+      },
+      {
+        "label": "Insights",
+        "link": {
+          "page": "insights"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Request a consultation",
+        "link": {
+          "page": "request-consultation"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "About",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Case examples",
+        "link": {
+          "page": "case-examples"
+        }
+      },
+      {
+        "label": "Insights",
+        "link": {
+          "page": "insights"
+        }
+      },
+      {
+        "label": "Contact and offices",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Request a consultation",
+        "link": {
+          "page": "request-consultation"
+        }
+      },
+      {
+        "label": "Legal notices",
+        "link": {
+          "page": "legal-notices"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "lf-hero-solo",
+      "kind": "hero",
+      "pack_path": "law-solo/lf-hero-solo.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Mara Quillan at her desk in a small law office"
+    },
+    {
+      "id": "lf-portrait-quillan",
+      "kind": "portrait",
+      "pack_path": "law-solo/lf-portrait-quillan.webp",
+      "width": 400,
+      "height": 400,
+      "alt": "Portrait of Mara Quillan"
+    },
+    {
+      "id": "lf-post-first-consultation",
+      "kind": "post",
+      "pack_path": "law-solo/lf-post-first-consultation.webp",
+      "width": 1200,
+      "height": 675,
+      "alt": "Notebook with a handwritten list, a pen and a folder of papers on a desk"
+    },
+    {
+      "id": "lf-post-request-handling",
+      "kind": "post",
+      "pack_path": "law-solo/lf-post-request-handling.webp",
+      "width": 1200,
+      "height": 675,
+      "alt": "Laptop showing a simple form beside a phone and a cup on an office desk"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies (reply times, the sample closure day, the paid consultation amount) stay as editable samples; the wizard installs them with an \"Example: edit before publishing\" notice (marked example_notice in this file)."
+  ]
+}

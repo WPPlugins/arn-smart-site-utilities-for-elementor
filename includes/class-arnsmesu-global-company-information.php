@@ -170,7 +170,7 @@ final class ARNSMESU_Global_Company_Information {
 			return '';
 		}
 		if ( 'company_logo' === $field || 'image' === $args['format'] ) {
-			return '<img class="arnsmesu-company-data__logo" src="' . esc_url( $value ) . '" alt="' . esc_attr( self::value( 'company_name', get_bloginfo( 'name' ) ) ) . '">';
+			return '<img class="arnsmesu-company-data__logo" src="' . esc_url( $value ) . '"' . ARNSMESU_Image_Loading::size_attributes( (string) $value, 'full', 'logo' ) . ' alt="' . esc_attr( self::value( 'company_name', get_bloginfo( 'name' ) ) ) . '">';
 		}
 
 		$display = '' !== (string) $args['label'] ? (string) $args['label'] : $value;

@@ -1,0 +1,1441 @@
+{
+  "demo": {
+    "id": "restaurant-full-service",
+    "site_type": "restaurant",
+    "sub_option": "restaurant",
+    "title": "Restaurant & Cafe — Restaurant",
+    "brand": "Larkmoor Kitchen",
+    "tagline": "Seasonal cooking in Providence",
+    "locale": "en_US"
+  },
+  "company": {
+    "name": "Larkmoor Kitchen",
+    "email": "hello.larkmoor@example.com",
+    "phone": "+1 555 0167",
+    "phones": [
+      {
+        "label": "Restaurant",
+        "number": "+1 555 0167"
+      }
+    ],
+    "emails": [
+      {
+        "label": "Bookings and questions",
+        "address": "hello.larkmoor@example.com"
+      }
+    ],
+    "whatsapp": "",
+    "address": {
+      "street": "48 Fennick Street",
+      "city": "Providence",
+      "region": "RI",
+      "postal_code": "02903",
+      "country": "US"
+    },
+    "map": {
+      "lat": 41.82,
+      "lng": -71.41,
+      "precision": "city centre, 2 decimals; does not point at a building",
+      "embed": "on click (new:dn-map)",
+      "directions_link": true
+    },
+    "hours": [
+      {
+        "days": "Mon",
+        "closed": true
+      },
+      {
+        "days": "Tue-Sat",
+        "open": "11:30",
+        "close": "14:30"
+      },
+      {
+        "days": "Tue-Thu",
+        "open": "17:30",
+        "close": "22:00"
+      },
+      {
+        "days": "Fri-Sat",
+        "open": "17:30",
+        "close": "23:00"
+      },
+      {
+        "days": "Sun",
+        "open": "11:30",
+        "close": "15:30"
+      },
+      {
+        "days": "Sun",
+        "open": "17:30",
+        "close": "21:00"
+      }
+    ],
+    "getting_here": [
+      "The entrance is on Fennick Street. [Add the nearest bus stop and where to park.]"
+    ]
+  },
+  "dining_settings": {
+    "engine": "Dining module of 4.0.0-f (servis-f/PLAN.md); key names are proposals.",
+    "menu_page": "menu",
+    "depends_on": "servis-f PLAN 7.1-7.4, recommended options (a): pay now and pay later; options in Free; Free kitchen list; items are WooCommerce products",
+    "modes": {
+      "pickup": {
+        "label": "Takeaway"
+      },
+      "table": {
+        "label": "At the table"
+      }
+    },
+    "ordering_hours": "company.hours; online takeaway orders until 30 minutes before the kitchen closes",
+    "last_order_minutes_before_close": 30,
+    "pickup": {
+      "choose_time": "one time within today's ordering hours",
+      "lead_minutes": 30,
+      "step_minutes": 15
+    },
+    "payment": {
+      "pay_now": {
+        "where": [
+          "takeaway"
+        ]
+      },
+      "gateways": "not touched (woo_settings)"
+    },
+    "stations": [
+      {
+        "id": "kitchen",
+        "label": "Kitchen"
+      },
+      {
+        "id": "bar",
+        "label": "Bar"
+      }
+    ],
+    "kitchen": "one list, sound for new orders, 80 mm ticket (servis-f PLAN 7.3 (a))",
+    "qr": {
+      "target": "page:menu",
+      "formats": [
+        "png",
+        "svg"
+      ]
+    },
+    "print_menu": "print view of the menu page",
+    "sold_out": {
+      "free": "manual switch",
+      "reset_time": "04:00"
+    },
+    "pause_orders": false,
+    "item_note_max": 140,
+    "allergen_notice": "Please tell us about any allergy before you order. Our kitchen uses all 14 major allergens, so we cannot rule out traces in any dish.",
+    "diet_notice": "Diet marks describe the dish as listed; extras and swaps can change them.",
+    "emails": {
+      "order": "WooCommerce order e-mails"
+    },
+    "retention_days": 90
+  },
+  "woo_products": [
+    {
+      "id": "rs-sourdough",
+      "name": "Warm sourdough and butter",
+      "price": "6.00",
+      "short_description": "Sourdough baked in our kitchen every morning, served warm with salted butter.",
+      "menu": [
+        "lunch-small-plates",
+        "dinner-to-start"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "kitchen",
+      "image": "dn-rs-bread"
+    },
+    {
+      "id": "rs-corn-soup",
+      "name": "Charred corn soup",
+      "price": "8.50",
+      "short_description": "Sweetcorn soup made with vegetable stock, finished with crème fraîche and chili oil.",
+      "menu": [
+        "lunch-small-plates",
+        "dinner-to-start"
+      ],
+      "allergens": [
+        "milk",
+        "celery"
+      ],
+      "diets": [
+        "vegetarian",
+        "gluten-free",
+        "spicy"
+      ],
+      "station": "kitchen"
+    },
+    {
+      "id": "rs-squid",
+      "name": "Crispy squid",
+      "price": "11.00",
+      "short_description": "Squid in a light flour coating with lemon and a garlic mayonnaise.",
+      "menu": [
+        "lunch-small-plates",
+        "dinner-to-start"
+      ],
+      "allergens": [
+        "molluscs",
+        "gluten",
+        "eggs",
+        "mustard"
+      ],
+      "diets": [],
+      "station": "kitchen",
+      "image": "dn-rs-squid"
+    },
+    {
+      "id": "rs-beetroot",
+      "name": "Beetroot and goat cheese",
+      "price": "10.50",
+      "short_description": "Roasted beetroot, whipped goat cheese and toasted walnuts.",
+      "menu": [
+        "dinner-to-start"
+      ],
+      "allergens": [
+        "milk",
+        "nuts"
+      ],
+      "diets": [
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "kitchen"
+    },
+    {
+      "id": "rs-mussels",
+      "name": "Mussels in cider",
+      "price": "14.00",
+      "short_description": "Mussels in a cider, leek and cream broth, with grilled bread.",
+      "menu": [
+        "dinner-to-start"
+      ],
+      "allergens": [
+        "molluscs",
+        "sulphites",
+        "milk",
+        "gluten"
+      ],
+      "diets": [],
+      "station": "kitchen"
+    },
+    {
+      "id": "rs-chicken",
+      "name": "Roast chicken",
+      "price": "22.00",
+      "short_description": "Half a roast chicken with potato purée, green beans and the roasting juices.",
+      "menu": [
+        "dinner-mains"
+      ],
+      "allergens": [
+        "milk",
+        "celery"
+      ],
+      "diets": [],
+      "station": "kitchen"
+    },
+    {
+      "id": "rs-steak",
+      "name": "Hanger steak",
+      "price": "28.00",
+      "short_description": "Grilled hanger steak with fries and a peppercorn, brandy and cream sauce.",
+      "menu": [
+        "dinner-mains"
+      ],
+      "allergens": [
+        "milk",
+        "celery",
+        "sulphites"
+      ],
+      "diets": [],
+      "station": "kitchen",
+      "options": [
+        {
+          "name": "How would you like it cooked?",
+          "type": "single",
+          "required": true,
+          "choices": [
+            {
+              "label": "Rare",
+              "price": "0.00"
+            },
+            {
+              "label": "Medium rare",
+              "price": "0.00"
+            },
+            {
+              "label": "Medium",
+              "price": "0.00"
+            },
+            {
+              "label": "Medium well",
+              "price": "0.00"
+            },
+            {
+              "label": "Well done",
+              "price": "0.00"
+            }
+          ]
+        },
+        {
+          "name": "Swap the fries",
+          "type": "single",
+          "required": false,
+          "choices": [
+            {
+              "label": "Green salad with mustard dressing (contains mustard)",
+              "price": "0.00",
+              "allergens_proposal": [
+                "mustard"
+              ]
+            },
+            {
+              "label": "Potato purée (contains milk)",
+              "price": "0.00",
+              "allergens_proposal": [
+                "milk"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Add",
+          "type": "multi",
+          "required": false,
+          "choices": [
+            {
+              "label": "Sautéed mushrooms",
+              "price": "3.00"
+            },
+            {
+              "label": "Garlic butter (contains milk)",
+              "price": "1.50",
+              "allergens_proposal": [
+                "milk"
+              ]
+            }
+          ]
+        }
+      ],
+      "image": "dn-rs-steak"
+    },
+    {
+      "id": "rs-cod",
+      "name": "Pan-roasted cod",
+      "price": "24.00",
+      "short_description": "Cod on white beans with a salsa verde of herbs, capers and anchovy.",
+      "menu": [
+        "dinner-mains"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "diets": [
+        "gluten-free"
+      ],
+      "station": "kitchen",
+      "image": "dn-rs-cod"
+    },
+    {
+      "id": "rs-risotto",
+      "name": "Mushroom and barley risotto",
+      "price": "19.00",
+      "short_description": "Pearl barley cooked with mushrooms and vegetable stock, finished with a vegetarian hard cheese.",
+      "menu": [
+        "dinner-mains"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "celery"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "kitchen"
+    },
+    {
+      "id": "rs-cauliflower",
+      "name": "Roasted cauliflower",
+      "price": "18.00",
+      "short_description": "Whole roasted cauliflower with chickpeas, tahini and herbs.",
+      "menu": [
+        "dinner-mains",
+        "lunch-plates"
+      ],
+      "allergens": [
+        "sesame"
+      ],
+      "diets": [
+        "vegan",
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "kitchen",
+      "image": "dn-rs-cauliflower"
+    },
+    {
+      "id": "rs-burger",
+      "name": "Larkmoor burger",
+      "price": "16.00",
+      "short_description": "Beef patty, cheddar, pickles and a mustard mayonnaise on a sesame bun, with fries.",
+      "menu": [
+        "lunch-plates"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "sesame",
+        "eggs",
+        "mustard"
+      ],
+      "diets": [],
+      "station": "kitchen",
+      "options": [
+        {
+          "name": "How would you like it cooked?",
+          "type": "single",
+          "required": true,
+          "choices": [
+            {
+              "label": "Medium",
+              "price": "0.00"
+            },
+            {
+              "label": "Well done",
+              "price": "0.00"
+            }
+          ]
+        },
+        {
+          "name": "Add",
+          "type": "multi",
+          "required": false,
+          "choices": [
+            {
+              "label": "Bacon",
+              "price": "2.50"
+            },
+            {
+              "label": "Extra cheddar (contains milk)",
+              "price": "1.50",
+              "allergens_proposal": [
+                "milk"
+              ]
+            }
+          ]
+        }
+      ],
+      "image": "dn-rs-burger"
+    },
+    {
+      "id": "rs-grain-bowl",
+      "name": "Grain bowl",
+      "price": "14.00",
+      "short_description": "Brown rice, roasted squash, kale and pumpkin seeds with a miso and sesame dressing.",
+      "menu": [
+        "lunch-plates"
+      ],
+      "allergens": [
+        "soy",
+        "sesame"
+      ],
+      "diets": [
+        "vegan",
+        "vegetarian"
+      ],
+      "station": "kitchen",
+      "options": [
+        {
+          "name": "Add",
+          "type": "single",
+          "required": false,
+          "choices": [
+            {
+              "label": "Grilled chicken",
+              "price": "4.00"
+            },
+            {
+              "label": "Crispy tofu (contains soy)",
+              "price": "3.00",
+              "allergens_proposal": [
+                "soy"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rs-trout-salad",
+      "name": "Smoked trout salad",
+      "price": "15.00",
+      "short_description": "Smoked trout, new potatoes, watercress and dill crème fraîche.",
+      "menu": [
+        "lunch-plates"
+      ],
+      "allergens": [
+        "fish",
+        "milk"
+      ],
+      "diets": [
+        "gluten-free"
+      ],
+      "station": "kitchen"
+    },
+    {
+      "id": "rs-fries",
+      "name": "Fries",
+      "price": "5.00",
+      "short_description": "Skin-on fries with sea salt.",
+      "menu": [
+        "lunch-sides",
+        "dinner-sides"
+      ],
+      "allergens": [],
+      "diets": [
+        "vegan",
+        "vegetarian"
+      ],
+      "station": "kitchen"
+    },
+    {
+      "id": "rs-green-salad",
+      "name": "Green salad",
+      "price": "5.00",
+      "short_description": "Leaves and soft herbs with a mustard dressing.",
+      "menu": [
+        "lunch-sides",
+        "dinner-sides"
+      ],
+      "allergens": [
+        "mustard"
+      ],
+      "diets": [
+        "vegan",
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "kitchen"
+    },
+    {
+      "id": "rs-chocolate-tart",
+      "name": "Dark chocolate tart",
+      "price": "9.00",
+      "short_description": "Dark chocolate tart with a spoon of crème fraîche.",
+      "menu": [
+        "lunch-desserts",
+        "dinner-desserts"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs",
+        "milk",
+        "soy"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "kitchen",
+      "image": "dn-rs-tart"
+    },
+    {
+      "id": "rs-crumble",
+      "name": "Apple and oat crumble",
+      "price": "8.50",
+      "short_description": "Baked apples under an oat and butter crumble, with vanilla custard.",
+      "menu": [
+        "dinner-desserts"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "eggs"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "kitchen",
+      "stock": "outofstock"
+    },
+    {
+      "id": "rs-sorbet",
+      "name": "Sorbet",
+      "price": "6.00",
+      "short_description": "Two scoops of the day's fruit sorbet. Ask your server for the flavors.",
+      "menu": [
+        "lunch-desserts",
+        "dinner-desserts"
+      ],
+      "allergens": [],
+      "diets": [
+        "vegan",
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "kitchen"
+    },
+    {
+      "id": "rs-lemonade",
+      "name": "House lemonade",
+      "price": "4.50",
+      "short_description": "Lemons, sugar and sparkling water, made here.",
+      "menu": [
+        "drinks-soft"
+      ],
+      "allergens": [],
+      "diets": [
+        "vegan",
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "bar"
+    },
+    {
+      "id": "rs-flat-white",
+      "name": "Flat white",
+      "price": "4.00",
+      "short_description": "Double espresso with steamed milk.",
+      "menu": [
+        "drinks-hot"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "diets": [
+        "vegetarian"
+      ],
+      "station": "bar",
+      "options": [
+        {
+          "name": "Milk",
+          "type": "single",
+          "required": true,
+          "choices": [
+            {
+              "label": "Whole milk",
+              "price": "0.00"
+            },
+            {
+              "label": "Oat drink (contains oats, a gluten cereal)",
+              "price": "0.50",
+              "allergens_proposal": [
+                "gluten"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rs-tea",
+      "name": "Pot of tea",
+      "price": "3.50",
+      "short_description": "Loose-leaf tea for one.",
+      "menu": [
+        "drinks-hot"
+      ],
+      "allergens": [],
+      "diets": [
+        "vegan",
+        "vegetarian",
+        "gluten-free"
+      ],
+      "station": "bar",
+      "options": [
+        {
+          "name": "Tea",
+          "type": "single",
+          "required": true,
+          "choices": [
+            {
+              "label": "Breakfast blend",
+              "price": "0.00"
+            },
+            {
+              "label": "Green tea",
+              "price": "0.00"
+            },
+            {
+              "label": "Peppermint",
+              "price": "0.00"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "woo_settings": {
+    "currency": "unchanged",
+    "taxes": "unchanged; no tax rate or class is created",
+    "payment_gateways": "unchanged",
+    "shipping": "adds a Local pickup method (classic checkout) or one pickup location \"Larkmoor Kitchen\" (checkout block) if none exists; Undo removes only what the writer added",
+    "guest_checkout": "kept as WooCommerce has it (on by default); the demo does not change it"
+  },
+  "booking_settings": {
+    "condition": "Installed only when the Bookings module of 4.0.0-c is present (class_exists). Without it the writer skips this block, puts the contact form dn-rs-contact on page book-a-table (topic \"A table booking\") and does not create page manage-reservation (servis-f PLAN f11, 6).",
+    "engine": "Bookings module of 4.0.0-c (randevu-c/PLAN.md); the Dining writer creates only this service, its start times and its e-mail.",
+    "services": [
+      {
+        "id": "table-reservation",
+        "label": "Table reservation",
+        "unit": "slot",
+        "price": 0,
+        "duration_minutes": 90,
+        "party": {
+          "min": 1,
+          "max_online": 8,
+          "field": "attendees.seats"
+        },
+        "larger_groups": "page:contact (topic \"Large groups and private events\")"
+      }
+    ],
+    "start_times": [
+      {
+        "days": "Tue-Sat",
+        "from": "11:30",
+        "to": "13:00"
+      },
+      {
+        "days": "Sun",
+        "from": "11:30",
+        "to": "14:00"
+      },
+      {
+        "days": "Tue-Thu",
+        "from": "17:30",
+        "to": "20:30"
+      },
+      {
+        "days": "Fri-Sat",
+        "from": "17:30",
+        "to": "21:30"
+      },
+      {
+        "days": "Sun",
+        "from": "17:30",
+        "to": "19:30"
+      }
+    ],
+    "slot_interval_minutes": 30,
+    "min_notice_hours": 2,
+    "max_advance_days": 60,
+    "hold_table_minutes": 15,
+    "free": {
+      "guests_per_start_time": 16,
+      "confirmation": "instant"
+    },
+    "cancellation": {
+      "until_hours_before": 2,
+      "text": "You can cancel with the link in your e-mail until 2 hours before your time. If your plans change later, please call us."
+    },
+    "manage_page": "manage-reservation",
+    "details_form": "dn-rs-reservation-details",
+    "emails": {
+      "confirmation": {
+        "body": "Hello {first_name},\n\nYour table at {site_name} is booked.\n\nDate: {start_date}\nTime: {start_time}\nGuests: {guests}\n\nWe keep your table for 15 minutes after your time. To see or cancel your booking, use this link: {manage_url}\n\nPlease tell us about allergies when you arrive, or call us on {company_phone}.\n\n{site_name}"
+      }
+    },
+    "example_notice": true
+  },
+  "look": {
+    "palette_custom": {
+      "primary": "#7a2e2a",
+      "accent": "#d9a441"
+    },
+    "font_pair": "playfair",
+    "design_tokens": {
+      "design_color_primary": "#7a2e2a",
+      "design_color_secondary": "#5a201d",
+      "design_color_accent": "#d9a441",
+      "design_color_heading": "#2a1f1d",
+      "design_color_text": "#3d3431",
+      "design_color_link": "#7a2e2a",
+      "design_color_link_hover": "#5a201d",
+      "design_color_muted": "#6b5f5b",
+      "design_color_border": "#e6ddd8",
+      "design_color_bg_light": "#f7f2ed",
+      "design_color_bg_dark": "#241b19"
+    }
+  },
+  "content_model": {
+    "types": [],
+    "taxonomies": []
+  },
+  "terms": {
+    "arnvx_menu": [
+      {
+        "name": "Lunch",
+        "slug": "lunch",
+        "order": 1,
+        "description": "Tuesday to Saturday 11:30-14:30, Sunday 11:30-15:30. Last orders 30 minutes before closing."
+      },
+      {
+        "name": "Small plates",
+        "slug": "lunch-small-plates",
+        "parent": "lunch",
+        "order": 1
+      },
+      {
+        "name": "Plates",
+        "slug": "lunch-plates",
+        "parent": "lunch",
+        "order": 2
+      },
+      {
+        "name": "Sides",
+        "slug": "lunch-sides",
+        "parent": "lunch",
+        "order": 3
+      },
+      {
+        "name": "Desserts",
+        "slug": "lunch-desserts",
+        "parent": "lunch",
+        "order": 4
+      },
+      {
+        "name": "Dinner",
+        "slug": "dinner",
+        "order": 2,
+        "description": "Tuesday to Sunday from 17:30. Last orders 30 minutes before closing."
+      },
+      {
+        "name": "To start",
+        "slug": "dinner-to-start",
+        "parent": "dinner",
+        "order": 1
+      },
+      {
+        "name": "Mains",
+        "slug": "dinner-mains",
+        "parent": "dinner",
+        "order": 2
+      },
+      {
+        "name": "Sides",
+        "slug": "dinner-sides",
+        "parent": "dinner",
+        "order": 3
+      },
+      {
+        "name": "Desserts",
+        "slug": "dinner-desserts",
+        "parent": "dinner",
+        "order": 4
+      },
+      {
+        "name": "Drinks",
+        "slug": "drinks",
+        "order": 3,
+        "description": "During opening hours."
+      },
+      {
+        "name": "Soft drinks",
+        "slug": "drinks-soft",
+        "parent": "drinks",
+        "order": 1
+      },
+      {
+        "name": "Coffee and tea",
+        "slug": "drinks-hot",
+        "parent": "drinks",
+        "order": 2
+      }
+    ]
+  },
+  "profiles": [],
+  "records": [],
+  "forms": [
+    {
+      "id": "dn-rs-contact",
+      "form_name": "General enquiry",
+      "heading": "Send us a message",
+      "description": "For questions, large groups and private events. To book a table for up to 8 guests, use the booking page.",
+      "fields": [
+        {
+          "type": "text",
+          "label": "Name",
+          "name": "name",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "width": "50"
+        },
+        {
+          "type": "select",
+          "label": "Topic",
+          "name": "topic",
+          "required": true,
+          "width": "100",
+          "options": [
+            "A table booking",
+            "Large groups and private events",
+            "A takeaway order",
+            "Lost property",
+            "Something else"
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "width": "100"
+        },
+        {
+          "type": "acceptance",
+          "label": "I agree that Larkmoor Kitchen stores these details to answer my message, as described in the privacy notice.",
+          "name": "consent",
+          "required": true,
+          "width": "100"
+        }
+      ],
+      "submit_text": "Send message",
+      "success_message": "Thank you. We usually reply within one day. For today, please call us.",
+      "email_to": "hello.larkmoor@example.com",
+      "email_subject": "Website message: {topic}",
+      "example_notice": "Example: edit before publishing"
+    }
+  ],
+  "pages": [
+    {
+      "key": "home",
+      "slug": "home",
+      "title": "Home",
+      "front_page": true,
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "Fennick Street, Providence",
+            "heading": "Cooking with the seasons",
+            "description": "Lunch and dinner from Tuesday to Sunday. Book a table, or order from the menu to take away.",
+            "button": "Book a table",
+            "second_button": "See the menu"
+          },
+          "image": "dn-rs-hero"
+        },
+        {
+          "free_source": "new:dn-menu",
+          "texts": {
+            "heading": "From the menu",
+            "description": "A few dishes from this season's menu. Allergens are marked on every dish.",
+            "button": "See the full menu"
+          },
+          "settings": {
+            "layout": "highlights",
+            "items": [
+              "rs-squid",
+              "rs-cod",
+              "rs-cauliflower",
+              "rs-chocolate-tart"
+            ],
+            "ordering": false,
+            "link": "menu"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-feature-block",
+          "texts": {
+            "heading": "At your table",
+            "items": [
+              {
+                "title": "See the menu on your phone",
+                "text": "Scan the code on the table to open the menu with its allergens."
+              },
+              {
+                "title": "Order from your server",
+                "text": "At the table your server takes your order and your payment."
+              },
+              {
+                "title": "Takeaway",
+                "text": "Order online and collect at a time that suits you."
+              },
+              {
+                "title": "Book online",
+                "text": "Choose a day, a time and the number of guests."
+              }
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-responsive-image + widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "A small kitchen, a short menu",
+            "description": "Larkmoor Kitchen is a dining room for about fifty guests on Fennick Street. The menu is short and changes with the seasons.",
+            "button": "About us",
+            "items": [
+              "Lunch and dinner, Tuesday to Sunday",
+              "Vegetarian and vegan dishes on every menu",
+              "Allergen information for every dish"
+            ]
+          },
+          "example_notice": true,
+          "image": "dn-rs-pass"
+        },
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "eyebrow": "Opening hours",
+            "heading": "When we are open",
+            "description": "Closed on Mondays. The kitchen takes the last orders 30 minutes before closing."
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Book a table",
+            "description": "Choose a day, a time and the number of guests. For more than eight guests, please contact us.",
+            "second_button": "Call us",
+            "button": "Book a table"
+          }
+        }
+      ]
+    },
+    {
+      "key": "menu",
+      "slug": "menu",
+      "title": "Menu",
+      "sections": [
+        {
+          "free_source": "new:dn-order-type",
+          "texts": {
+            "heading": "Takeaway",
+            "description": "Order online and collect at the restaurant."
+          },
+          "settings": {
+            "modes": [
+              "pickup"
+            ],
+            "hidden_with_point": true,
+            "times": "dining_settings.pickup"
+          }
+        },
+        {
+          "free_source": "new:dn-menu",
+          "texts": {
+            "heading": "Menu",
+            "description": "Lunch is served from 11:30 and dinner from 17:30, Tuesday to Sunday. Allergens are marked on every dish.",
+            "note_placeholder": "For example: no onions",
+            "drinks_note": "[Add your wine and beer list here, or remove this line. Check the rules for selling alcohol where you are.]"
+          },
+          "example_notice": true,
+          "settings": {
+            "menus": [
+              "lunch",
+              "dinner",
+              "drinks"
+            ],
+            "layout": "full",
+            "tabs": true,
+            "filter": {
+              "allergens": true,
+              "diets": true
+            },
+            "ordering": {
+              "pickup": true
+            }
+          }
+        },
+        {
+          "free_source": "new:dn-menu-print",
+          "texts": {
+            "heading": "Prefer paper?",
+            "description": "Ask for a printed menu at your table, or print this one."
+          },
+          "settings": {}
+        }
+      ]
+    },
+    {
+      "key": "book-a-table",
+      "slug": "book-a-table",
+      "title": "Book a table",
+      "sections": [
+        {
+          "free_source": "new:dn-reservation",
+          "texts": {
+            "heading": "Book a table",
+            "description": "Choose a day, a time and the number of guests. We keep your table for 15 minutes after your time.",
+            "large_group": "More than 8 guests? Please contact us."
+          },
+          "example_notice": true,
+          "settings": {
+            "service": "table-reservation",
+            "details_form": "dn-rs-reservation-details",
+            "fallback_form": "dn-rs-contact",
+            "fallback_topic": "A table booking",
+            "condition": "Bookings module of 4.0.0-c present (class_exists); otherwise the writer puts the contact form dn-rs-contact here with the topic \"A table booking\" preselected"
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-faq",
+          "texts": {
+            "heading": "Before you book",
+            "items": [
+              {
+                "q": "Can I bring children?",
+                "a": "Yes. Ask for a high chair in the requests field."
+              },
+              {
+                "q": "Is the entrance step-free?",
+                "a": "[Describe your entrance and restroom access here.]"
+              },
+              {
+                "q": "Can you cook for my allergy?",
+                "a": "Every dish on the menu shows its allergens. Tell your server when you arrive and we will tell you what we can change."
+              },
+              {
+                "q": "How do I cancel?",
+                "a": "Use the link in your confirmation e-mail until 2 hours before your time, or call us."
+              }
+            ]
+          },
+          "example_notice": true
+        }
+      ]
+    },
+    {
+      "key": "ordering",
+      "slug": "ordering-and-paying",
+      "title": "Ordering and paying",
+      "sections": [
+        {
+          "free_source": "new:dn-order-info",
+          "texts": {
+            "heading": "Ordering and paying",
+            "description": "How takeaway and table orders work at Larkmoor Kitchen.",
+            "blocks": [
+              {
+                "title": "Takeaway",
+                "text": "Order on the menu page and choose a collection time. Collect your order at the counter by the entrance."
+              },
+              {
+                "title": "At your table",
+                "text": "Your server takes your order. Scan the code on the table to see the menu and the allergens on your phone."
+              },
+              {
+                "title": "Paying",
+                "text": "Takeaway orders are paid online when you order. At the table you pay your server."
+              },
+              {
+                "title": "Tips",
+                "text": "[Write your tipping rule here.]"
+              },
+              {
+                "title": "Allergies",
+                "source": "dining_settings.allergen_notice"
+              }
+            ]
+          },
+          "example_notice": true,
+          "settings": {
+            "from": "dining_settings (pickup, payment, tips_pro, service_charge_pro, allergen_notice)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "allergens",
+      "slug": "allergens",
+      "title": "Allergens",
+      "sections": [
+        {
+          "free_source": "new:dn-allergen-table",
+          "texts": {
+            "heading": "Allergens",
+            "description": "Every dish on our menu and the major allergens it contains. When a recipe changes, this table changes with it."
+          },
+          "example_notice": true,
+          "settings": {}
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "slug": "about",
+      "title": "About us",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-hero-slider",
+          "texts": {
+            "eyebrow": "About us",
+            "heading": "A short menu that follows the seasons",
+            "description": "We cook lunch and dinner for about fifty guests in a dining room on Fennick Street.",
+            "button": "See the menu"
+          },
+          "image": "dn-rs-kitchen"
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-smart-text-editor",
+          "texts": {
+            "heading": "Our kitchen"
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-advanced-heading + widget:arnsmesu-list-block",
+          "texts": {
+            "heading": "Where our food comes from",
+            "description": "[Name the farms, bakers and producers you work with, if they agree to be named.]",
+            "items": [
+              {
+                "title": "Vegetables",
+                "text": "[Your supplier]"
+              },
+              {
+                "title": "Fish",
+                "text": "[Your supplier]"
+              },
+              {
+                "title": "Bread",
+                "text": "Baked in our kitchen every morning."
+              }
+            ]
+          },
+          "example_notice": true
+        },
+        {
+          "free_source": "widget:arnsmesu-cta-container",
+          "texts": {
+            "heading": "Come and eat with us",
+            "description": "Book a table for lunch or dinner.",
+            "button": "Book a table"
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "sections": [
+        {
+          "free_source": "widget:arnsmesu-get-in-touch + widget:arnsmesu-business-hours",
+          "texts": {
+            "eyebrow": "Contact",
+            "heading": "Find us",
+            "description": "Call us or write to us. To book a table, use the booking page."
+          }
+        },
+        {
+          "free_source": "new:dn-map",
+          "texts": {
+            "heading": "Getting here",
+            "description": "On Fennick Street, in downtown Providence."
+          },
+          "settings": {
+            "markers": [
+              "company"
+            ]
+          }
+        },
+        {
+          "free_source": "widget:arnsmesu-form",
+          "texts": {
+            "intro": "We usually reply within one day."
+          },
+          "example_notice": true,
+          "form": "dn-rs-contact"
+        }
+      ]
+    },
+    {
+      "key": "manage-reservation",
+      "slug": "manage-reservation",
+      "title": "Your table booking",
+      "noindex": true,
+      "sections": [
+        {
+          "free_source": "new:dn-reservation-manage",
+          "texts": {
+            "heading": "Your table booking",
+            "description": "Check your booking. You can cancel here until 2 hours before your time."
+          },
+          "example_notice": true,
+          "settings": {
+            "condition": "Bookings module of 4.0.0-c present; the page is not created without it",
+            "shows": [
+              "date and time",
+              "guests",
+              "cancellation rule that applies now"
+            ],
+            "no_login": true
+          }
+        }
+      ]
+    }
+  ],
+  "menus": {
+    "main": [
+      {
+        "label": "Menu",
+        "link": {
+          "page": "menu"
+        }
+      },
+      {
+        "label": "Ordering and paying",
+        "link": {
+          "page": "ordering"
+        }
+      },
+      {
+        "label": "About us",
+        "link": {
+          "page": "about"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Book a table",
+        "link": {
+          "page": "book-a-table"
+        },
+        "style": "button"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Menu",
+        "link": {
+          "page": "menu"
+        }
+      },
+      {
+        "label": "Allergens",
+        "link": {
+          "page": "allergens"
+        }
+      },
+      {
+        "label": "Ordering and paying",
+        "link": {
+          "page": "ordering"
+        }
+      },
+      {
+        "label": "Book a table",
+        "link": {
+          "page": "book-a-table"
+        }
+      },
+      {
+        "label": "Contact",
+        "link": {
+          "page": "contact"
+        }
+      },
+      {
+        "label": "Privacy notice",
+        "link": {
+          "privacy_page": true
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "id": "dn-rs-hero",
+      "kind": "split",
+      "pack_path": "restaurant-full-service/dn-rs-hero.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A restaurant dining room with tables laid for dinner"
+    },
+    {
+      "id": "dn-rs-kitchen",
+      "kind": "split",
+      "pack_path": "restaurant-full-service/dn-rs-kitchen.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "Crates of vegetables on a steel bench in a restaurant kitchen"
+    },
+    {
+      "id": "dn-rs-pass",
+      "kind": "split",
+      "pack_path": "restaurant-full-service/dn-rs-pass.webp",
+      "width": 960,
+      "height": 720,
+      "alt": "A cook placing herbs on a plate at the kitchen pass"
+    },
+    {
+      "id": "dn-rs-bread",
+      "kind": "dish",
+      "pack_path": "restaurant-full-service/dn-rs-bread.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "Torn sourdough bread with a dish of butter"
+    },
+    {
+      "id": "dn-rs-squid",
+      "kind": "dish",
+      "pack_path": "restaurant-full-service/dn-rs-squid.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "Crispy squid with lemon and garlic mayonnaise"
+    },
+    {
+      "id": "dn-rs-steak",
+      "kind": "dish",
+      "pack_path": "restaurant-full-service/dn-rs-steak.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "Sliced hanger steak with fries and peppercorn sauce"
+    },
+    {
+      "id": "dn-rs-cod",
+      "kind": "dish",
+      "pack_path": "restaurant-full-service/dn-rs-cod.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "Roasted cod on white beans with green herb sauce"
+    },
+    {
+      "id": "dn-rs-cauliflower",
+      "kind": "dish",
+      "pack_path": "restaurant-full-service/dn-rs-cauliflower.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "Whole roasted cauliflower with chickpeas and tahini"
+    },
+    {
+      "id": "dn-rs-burger",
+      "kind": "dish",
+      "pack_path": "restaurant-full-service/dn-rs-burger.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "A cheeseburger on a sesame bun with fries"
+    },
+    {
+      "id": "dn-rs-tart",
+      "kind": "dish",
+      "pack_path": "restaurant-full-service/dn-rs-tart.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "A slice of dark chocolate tart with crème fraîche"
+    }
+  ],
+  "user_decisions": [
+    "Example texts and policies stay as editable samples with the \"Example: edit before publishing\" notice (b decision 7 of 2026-11-23, applied to c, d and f)."
+  ]
+}

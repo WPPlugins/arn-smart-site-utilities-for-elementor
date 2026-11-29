@@ -6,9 +6,26 @@
 -->
 <wpml-config>
 	<custom-types>
+		<custom-type translate="1">tr_unit</custom-type>
+		<custom-type translate="1">tr_tour</custom-type>
 		<custom-type translate="0">arnsmesu_layout</custom-type>
 		<custom-type translate="0">arnsmesu_note</custom-type>
+		<custom-type translate="1">arnsmesu_event</custom-type>
+		<custom-type translate="1">arnsmesu_campaign</custom-type>
+		<custom-type translate="1">arnsmesu_plan</custom-type>
+		<custom-type translate="1">arnsmesu_course</custom-type>
+		<custom-type translate="1">arnsmesu_instructor</custom-type>
 	</custom-types>
+	<taxonomies>
+		<taxonomy translate="1">arnvx_menu</taxonomy>
+		<taxonomy translate="1">arnvx_allergen</taxonomy>
+		<taxonomy translate="1">arnvx_diet</taxonomy>
+		<taxonomy translate="1">arnsmesu_event_cat</taxonomy>
+		<taxonomy translate="1">arnsmesu_event_venue</taxonomy>
+		<taxonomy translate="1">arnsmesu_course_subject</taxonomy>
+		<taxonomy translate="1">arnsmesu_course_level</taxonomy>
+		<taxonomy translate="1">arnsmesu_course_format</taxonomy>
+	</taxonomies>
 	<custom-fields>
 		<custom-field action="translate">_arnsmesu_meta_title</custom-field>
 		<custom-field action="translate">_arnsmesu_meta_description</custom-field>
@@ -56,6 +73,56 @@
 		<custom-field action="copy">_arnvx_order_limits_step</custom-field>
 		<custom-field action="copy">_arnvx_order_limits_min_amount</custom-field>
 		<custom-field action="copy">_arnvx_order_limits_max_amount</custom-field>
+		<custom-field action="copy-once">_arnvx_dn_options</custom-field>
+		<custom-field action="ignore">_arnvx_dn_may_contain</custom-field>
+		<custom-field action="copy-once">_arnvx_cx_label</custom-field>
+		<custom-field action="copy-once">_arnvx_cx_badges</custom-field>
+		<custom-field action="copy-once">_arnvx_cx_videos</custom-field>
+		<custom-field action="copy-once">_arnvx_cx_sale_state</custom-field>
+		<custom-field action="copy-once">_arnvx_cx_build_state</custom-field>
+		<custom-field action="copy-once">_arnvx_cx_product</custom-field>
+		<custom-field action="copy-once">_arnvx_cx_one_off</custom-field>
+		<custom-field action="copy-once">_arnvx_cx_status_show</custom-field>
+		<custom-field action="copy-once">_arnvx_cx_stock_reference</custom-field>
+		<custom-field action="translate">_arnvx_ms_features</custom-field>
+		<custom-field action="copy">_arnvx_ms_price</custom-field>
+		<custom-field action="copy">_arnvx_ms_billing</custom-field>
+		<custom-field action="copy">_arnvx_ms_length</custom-field>
+		<custom-field action="copy">_arnvx_ms_unit</custom-field>
+		<custom-field action="copy">_arnvx_ms_open</custom-field>
+		<custom-field action="copy">_arnvx_ms_access</custom-field>
+		<custom-field action="copy">_arnvx_ms_plans</custom-field>
+		<custom-field action="copy">_arnvx_ed_age_min</custom-field>
+		<custom-field action="copy">_arnvx_ed_age_max</custom-field>
+		<custom-field action="copy">_arnvx_ed_price</custom-field>
+		<custom-field action="copy">_arnvx_ed_instructors</custom-field>
+		<custom-field action="copy">_arnvx_ed_apply</custom-field>
+		<custom-field action="copy">_arnvx_ed_no_trial</custom-field>
+		<custom-field action="translate">_arnvx_ed_duration</custom-field>
+		<custom-field action="translate">_arnvx_ed_language</custom-field>
+		<custom-field action="translate">_arnvx_ed_location</custom-field>
+		<custom-field action="translate">_arnvx_ed_job_title</custom-field>
+		<custom-field action="translate">_arnvx_ed_expertise</custom-field>
+		<custom-field action="translate">_arnvx_tk_types</custom-field>
+		<custom-field action="translate">_arnvx_tk_organizer</custom-field>
+		<custom-field action="translate">_arnvx_tk_performers</custom-field>
+		<custom-field action="copy">_arnvx_tk_start</custom-field>
+		<custom-field action="copy">_arnvx_tk_end</custom-field>
+		<custom-field action="copy">_arnvx_tk_timezone</custom-field>
+		<custom-field action="copy">_arnvx_tk_all_day</custom-field>
+		<custom-field action="copy">_arnvx_tk_mode</custom-field>
+		<custom-field action="copy">_arnvx_tk_online_url</custom-field>
+		<custom-field action="copy">_arnvx_tk_tickets</custom-field>
+		<custom-field action="copy">_arnvx_tk_capacity</custom-field>
+		<custom-field action="translate">_arnvx_don_thanks</custom-field>
+		<custom-field action="copy">_arnvx_don_goal</custom-field>
+		<custom-field action="copy">_arnvx_don_end</custom-field>
+		<custom-field action="copy">_arnvx_don_timezone</custom-field>
+		<custom-field action="copy">_arnvx_don_amounts</custom-field>
+		<custom-field action="copy">_arnvx_don_custom</custom-field>
+		<custom-field action="copy">_arnvx_don_min</custom-field>
+		<custom-field action="copy">_arnvx_don_max</custom-field>
+		<custom-field action="copy">_arnvx_don_default</custom-field>
 	</custom-fields>
 	<custom-term-fields>
 		<custom-term-field action="copy">_arnvx_order_limits_min_qty</custom-term-field>
@@ -63,6 +130,12 @@
 		<custom-term-field action="copy">_arnvx_order_limits_step</custom-term-field>
 		<custom-term-field action="copy">_arnvx_order_limits_min_amount</custom-term-field>
 		<custom-term-field action="copy">_arnvx_order_limits_max_amount</custom-term-field>
+		<custom-term-field action="translate">_arnvx_dn_note</custom-term-field>
+		<custom-term-field action="translate">_arnvx_tk_address</custom-term-field>
+		<custom-term-field action="translate">_arnvx_tk_city</custom-term-field>
+		<custom-term-field action="translate">_arnvx_tk_country</custom-term-field>
+		<custom-term-field action="copy">_arnvx_tk_lat</custom-term-field>
+		<custom-term-field action="copy">_arnvx_tk_lng</custom-term-field>
 	</custom-term-fields>
 	<admin-texts>
 		<key name="arnsmesu_settings">
@@ -119,6 +192,36 @@
 					</key>
 				</key>
 			</key>
+			<key name="listings">
+				<key name="map">
+					<key name="attribution"/>
+				</key>
+				<key name="reports">
+					<key name="reasons">
+						<key name="*"/>
+					</key>
+				</key>
+				<key name="types">
+					<key name="*">
+						<key name="filters">
+							<key name="*">
+								<key name="label"/>
+							</key>
+						</key>
+					</key>
+				</key>
+			</key>
+			<key name="dining">
+				<key name="allergen_notice"/>
+			</key>
+			<key name="events">
+				<key name="email_subject"/>
+				<key name="email_body"/>
+			</key>
+			<key name="donations">
+				<key name="receipt_subject"/>
+				<key name="receipt_body"/>
+			</key>
 		</key>
 		<key name="woocommerce_arnsmesu_new_question_settings">
 			<key name="subject"/>
@@ -162,6 +265,19 @@
 				<field type="ARN Announcement Bar: Label for Screen Readers" editor_type="LINE">region_label</field>
 			</fields>
 		</widget>
+		<widget name="arnsmesu-app-buttons">
+			<conditions>
+				<condition key="widgetType">arnsmesu-app-buttons</condition>
+			</conditions>
+			<fields>
+				<field type="ARN App Buttons: App Store Link" editor_type="LINK">app_store_url>url</field>
+				<field type="ARN App Buttons: App Store Small Text" editor_type="LINE">app_store_caption</field>
+				<field type="ARN App Buttons: App Store Name" editor_type="LINE">app_store_label</field>
+				<field type="ARN App Buttons: Google Play Link" editor_type="LINK">google_play_url>url</field>
+				<field type="ARN App Buttons: Google Play Small Text" editor_type="LINE">google_play_caption</field>
+				<field type="ARN App Buttons: Google Play Name" editor_type="LINE">google_play_label</field>
+			</fields>
+		</widget>
 		<widget name="arnsmesu-breadcrumbs">
 			<conditions>
 				<condition key="widgetType">arnsmesu-breadcrumbs</condition>
@@ -197,6 +313,16 @@
 			<fields>
 				<field type="ARN Button: Text" editor_type="LINE">text</field>
 				<field type="ARN Button: Link" editor_type="LINK">link>url</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-checkout-steps">
+			<conditions>
+				<condition key="widgetType">arnsmesu-checkout-steps</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Checkout Steps: Cart" editor_type="LINE">cart_label</field>
+				<field type="ARN Checkout Steps: Checkout" editor_type="LINE">checkout_label</field>
+				<field type="ARN Checkout Steps: Order received" editor_type="LINE">order_received_label</field>
 			</fields>
 		</widget>
 		<widget name="arnsmesu-company-information">
@@ -274,6 +400,30 @@
 				<field type="ARN CTA: Second button link" editor_type="LINK">second_button_link>url</field>
 			</fields>
 		</widget>
+		<widget name="arnsmesu-dn-menu">
+			<conditions>
+				<condition key="widgetType">arnsmesu-dn-menu</condition>
+			</conditions>
+			<fields>
+				<field type="Menu: Sections" editor_type="LINE">sections</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-donation-form">
+			<conditions>
+				<condition key="widgetType">arnsmesu-donation-form</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Donation Form: Heading" editor_type="LINE">title</field>
+			</fields>
+		</widget>
+		<widget name="arnsmesu-event-tickets">
+			<conditions>
+				<condition key="widgetType">arnsmesu-event-tickets</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Event Tickets: Heading" editor_type="LINE">heading</field>
+			</fields>
+		</widget>
 		<widget name="arnsmesu-faq">
 			<conditions>
 				<condition key="widgetType">arnsmesu-faq</condition>
@@ -321,8 +471,12 @@
 			</fields>
 			<fields-in-item items_of="fields">
 				<field type="ARN Form: Form fields: Label" editor_type="LINE">field_label</field>
+				<field type="ARN Form: Form fields: Text" editor_type="AREA">section_text</field>
 				<field type="ARN Form: Form fields: Options" editor_type="AREA">field_options</field>
+				<field type="ARN Form: Form fields: Choose from the address" editor_type="LINE">preselect_param</field>
 				<field type="ARN Form: Form fields: Placeholder" editor_type="LINE">placeholder</field>
+				<field type="ARN Form: Form fields: Earliest time" editor_type="LINE">time_min</field>
+				<field type="ARN Form: Form fields: Latest time" editor_type="LINE">time_max</field>
 				<field type="ARN Form: Form fields: Text or parameter name" editor_type="LINE">default_value</field>
 			</fields-in-item>
 		</widget>
@@ -382,6 +536,9 @@
 			<conditions>
 				<condition key="widgetType">arnsmesu-hero-slider</condition>
 			</conditions>
+			<fields>
+				<field type="ARN Hero Slider: Screen reader name" editor_type="LINE">screen_reader_name</field>
+			</fields>
 			<fields-in-item items_of="slides">
 				<field type="ARN Hero Slider: Hero slides: Title" editor_type="AREA">title</field>
 				<field type="ARN Hero Slider: Hero slides: Subtitle" editor_type="AREA">subtitle</field>
@@ -418,6 +575,14 @@
 				<field type="ARN List Block: List items: Link" editor_type="LINK" key_of="link">url</field>
 			</fields-in-item>
 		</widget>
+		<widget name="arnsmesu-listing-terms">
+			<conditions>
+				<condition key="widgetType">arnsmesu-listing-terms</condition>
+			</conditions>
+			<fields>
+				<field type="Listing Categories: Parent term (slug)" editor_type="LINE">parent</field>
+			</fields>
+		</widget>
 		<widget name="arnsmesu-logo-carousel">
 			<conditions>
 				<condition key="widgetType">arnsmesu-logo-carousel</condition>
@@ -432,6 +597,14 @@
 				<field type="ARN Logo Carousel: Logo items: Name / Alt text" editor_type="LINE">name</field>
 				<field type="ARN Logo Carousel: Logo items: Link" editor_type="LINK" key_of="link">url</field>
 			</fields-in-item>
+		</widget>
+		<widget name="arnsmesu-member-signup">
+			<conditions>
+				<condition key="widgetType">arnsmesu-member-signup</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Member Sign-up: Heading" editor_type="LINE">title</field>
+			</fields>
 		</widget>
 		<widget name="arnsmesu-navigation-menu">
 			<conditions>
@@ -478,6 +651,31 @@
 				<field type="ARN News Ticker: Label" editor_type="LINE">label</field>
 			</fields>
 		</widget>
+		<widget name="arnsmesu-plan-comparison">
+			<conditions>
+				<condition key="widgetType">arnsmesu-plan-comparison</condition>
+			</conditions>
+			<fields>
+				<field type="ARN Plan Comparison: Upper Title" editor_type="AREA">section_eyebrow</field>
+				<field type="ARN Plan Comparison: Section Title" editor_type="AREA">section_title</field>
+				<field type="ARN Plan Comparison: Subtitle" editor_type="AREA">section_subtitle</field>
+				<field type="ARN Plan Comparison: Description" editor_type="AREA">section_description</field>
+				<field type="ARN Plan Comparison: Feature Column" editor_type="LINE">feature_label</field>
+				<field type="ARN Plan Comparison: All Features — one per line" editor_type="AREA">all_features</field>
+				<field type="ARN Plan Comparison: Highlighted Features — one per line" editor_type="AREA">highlighted_features</field>
+				<field type="ARN Plan Comparison: Value Overrides" editor_type="AREA">overrides</field>
+			</fields>
+			<fields-in-item items_of="plan_items">
+				<field type="ARN Plan Comparison: Plans: Plan name" editor_type="AREA">name</field>
+				<field type="ARN Plan Comparison: Plans: Price" editor_type="LINE">price</field>
+				<field type="ARN Plan Comparison: Plans: Currency" editor_type="LINE">currency</field>
+				<field type="ARN Plan Comparison: Plans: Billing period" editor_type="LINE">period</field>
+				<field type="ARN Plan Comparison: Plans: Description" editor_type="AREA">description</field>
+				<field type="ARN Plan Comparison: Plans: Badge" editor_type="LINE">badge</field>
+				<field type="ARN Plan Comparison: Plans: Button label" editor_type="LINE">button</field>
+				<field type="ARN Plan Comparison: Plans: Button link" editor_type="LINK" key_of="link">url</field>
+			</fields-in-item>
+		</widget>
 		<widget name="arnsmesu-pricing-table">
 			<conditions>
 				<condition key="widgetType">arnsmesu-pricing-table</condition>
@@ -488,12 +686,15 @@
 				<field type="ARN Pricing Table: Subtitle" editor_type="AREA">section_subtitle</field>
 				<field type="ARN Pricing Table: Description" editor_type="AREA">section_description</field>
 				<field type="ARN Pricing Table: Currency" editor_type="LINE">currency</field>
+				<field type="ARN Pricing Table: Monthly Label" editor_type="LINE">monthly_label</field>
+				<field type="ARN Pricing Table: Yearly Label" editor_type="LINE">yearly_label</field>
 			</fields>
 			<fields-in-item items_of="plans">
 				<field type="ARN Pricing Table: plans: Plan Name" editor_type="LINE">name</field>
 				<field type="ARN Pricing Table: plans: Subtitle" editor_type="LINE">subtitle</field>
 				<field type="ARN Pricing Table: plans: Description" editor_type="AREA">description</field>
 				<field type="ARN Pricing Table: plans: Monthly Price" editor_type="LINE">monthly</field>
+				<field type="ARN Pricing Table: plans: Yearly Price" editor_type="LINE">yearly</field>
 				<field type="ARN Pricing Table: plans: Period Text" editor_type="LINE">period</field>
 				<field type="ARN Pricing Table: plans: Features (one per line)" editor_type="AREA">features</field>
 				<field type="ARN Pricing Table: plans: Button Text" editor_type="LINE">button</field>

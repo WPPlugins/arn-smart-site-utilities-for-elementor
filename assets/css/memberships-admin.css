@@ -1,0 +1,73 @@
+/*
+ * ARN Smart Site Utilities memberships: the Memberships screen (after admin.css, whose header,
+ * panels, fields and notices it uses).
+ */
+
+.arnsmesu-ms-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 16px 0;
+	padding: 6px;
+	border: 1px solid var(--arnsmesu-line, #dfe3e7);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.arnsmesu-ms-tabs__item {
+	padding: 8px 14px;
+	border-radius: 8px;
+	color: var(--arnsmesu-ink, #16202a);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.arnsmesu-ms-tabs__item:hover,
+.arnsmesu-ms-tabs__item:focus {
+	background: #f6f7f7;
+	color: var(--arnsmesu-ink, #16202a);
+}
+
+.arnsmesu-ms-tabs__item[aria-current="page"] {
+	background: var(--arnsmesu-orange, #ff8a00);
+	color: #fff;
+}
+
+.arnsmesu-ms-card {
+	margin-bottom: 16px;
+}
+
+.arnsmesu-ms-card h2 {
+	margin-top: 0;
+}
+
+.arnsmesu-ms-filters form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+}
+
+.arnsmesu-ms-filters label,
+.arnsmesu-ms-add .arnsmesu-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.arnsmesu-ms-table-wrap {
+	overflow-x: auto;
+}
+
+.arnsmesu-ms-list td {
+	vertical-align: top;
+}
+
+.arnsmesu-ms-actions form {
+	display: inline-block;
+	margin: 0 4px 4px 0;
+}
+
+.arnsmesu-ms-pages {
+	margin-top: 12px;
+}

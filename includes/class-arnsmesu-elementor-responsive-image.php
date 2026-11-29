@@ -53,8 +53,13 @@ final class ARNSMESU_Elementor_Responsive_Image extends ARNSMESU_Elementor_Widge
 		$this->add_control( 'loading', array(
 			'label' => __( 'Loading', 'arn-smart-site-utilities-for-elementor' ),
 			'type' => \Elementor\Controls_Manager::SELECT,
-			'options' => array( 'lazy' => __( 'Lazy', 'arn-smart-site-utilities-for-elementor' ), 'eager' => __( 'Eager', 'arn-smart-site-utilities-for-elementor' ) ),
+			'options' => array(
+				'lazy'  => __( 'Lazy', 'arn-smart-site-utilities-for-elementor' ),
+				'eager' => __( 'Eager', 'arn-smart-site-utilities-for-elementor' ),
+				'high'  => __( 'Main image (high priority)', 'arn-smart-site-utilities-for-elementor' ),
+			),
 			'default' => 'lazy',
+			'description' => __( 'Main image: for the largest image of the first screen. It loads at once and ahead of the other images; only one image of a page gets this priority.', 'arn-smart-site-utilities-for-elementor' ),
 		) );
 		$this->end_controls_section();
 
@@ -252,21 +257,19 @@ final class ARNSMESU_Elementor_Responsive_Image extends ARNSMESU_Elementor_Widge
 	/**
 	 * The width and height of an image of the widget as attributes, so the browser keeps its
 	 * room before it loads (no layout shift; the Elementor editor does not take a widget below
-	 * the fold for an empty one): those of the attachment, or of Elementor's own placeholder
-	 * image (1200 × 800); '' for an image of another address.
+	 * the fold for an empty one): those of Elementor's own placeholder image (1200 × 800), else
+	 * those ARNSMESU_Image_Loading::size_attributes() finds (an attachment or an image file of
+	 * the site; '' for an image of another address).
 	 *
-	 * @param array $image Value of a media control.
+	 * @param array  $image   Value of a media control.
+	 * @param string $loading How the tag loads, as ARNSMESU_Image_Loading::size_attributes() takes it.
 	 * @return string
 	 */
-	private function dimension_attributes( $image ) {
-		$size = ! empty( $image['id'] ) ? wp_get_attachment_image_src( (int) $image['id'], 'full' ) : false;
-		if ( $size && ! empty( $size[1] ) && ! empty( $size[2] ) ) {
-			return ' width="' . (int) $size[1] . '" height="' . (int) $size[2] . '"';
-		}
+	private function dimension_attributes( $image, $loading = '' ) {
 		if ( defined( 'ELEMENTOR_ASSETS_URL' ) && ELEMENTOR_ASSETS_URL . 'images/placeholder.png' === (string) $image['url'] ) {
 			return ' width="1200" height="800"';
 		}
-		return '';
+		return ARNSMESU_Image_Loading::size_attributes( $image, 'full', $loading );
 	}
 
 	protected function render() {
@@ -295,20 +298,21 @@ final class ARNSMESU_Elementor_Responsive_Image extends ARNSMESU_Elementor_Widge
 		if ( ! empty( $s['link']['nofollow'] ) ) { $rel_values[] = 'nofollow'; }
 		if ( ! empty( $s['link']['is_external'] ) ) { $rel_values[] = 'noopener'; }
 		$rel = $rel_values ? ' rel="' . esc_attr( implode( ' ', $rel_values ) ) . '"' : '';
-		$loading = in_array( $s['loading'] ?? 'lazy', array( 'lazy', 'eager' ), true ) ? ( $s['loading'] ?? 'lazy' ) : 'lazy';
 		// The editor and its preview show the image at once, wherever it is on the page.
 		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() || \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
 			$loading = 'eager';
+		} else {
+			$loading = ARNSMESU_Image_Loading::loading_choice( $s['loading'] ?? 'lazy' );
 		}
 		?>
 		<div <?php echo $this->get_render_attribute_string( 'wrapper' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes registered render attributes. ?>>
 			<div class="arnsmesu-responsive-image__stage arnsmesu-visual-slot__stage">
 				<?php if ( $link ) : ?><a class="arnsmesu-responsive-image__link" href="<?php echo esc_url( $link ); ?>"<?php echo $target . $rel . $this->link_custom_attributes( $s['link'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributes are assembled from fixed strings, escaped rel values and the escaped custom attributes. ?>><?php endif; ?>
 				<picture>
-					<?php // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- dimension_attributes() prints integers only. ?>
-					<source media="(max-width:767px)" srcset="<?php echo esc_url( $mobile['url'] ); ?>"<?php echo $this->dimension_attributes( $mobile ); ?>>
-					<source media="(max-width:1024px)" srcset="<?php echo esc_url( $tablet['url'] ); ?>"<?php echo $this->dimension_attributes( $tablet ); ?>>
-					<img class="arnsmesu-responsive-image__image arnsmesu-visual-slot__image" src="<?php echo esc_url( $desktop['url'] ); ?>" alt="<?php echo esc_attr( $this->get_alt( $desktop, $s['alt_text'] ?? '' ) ); ?>"<?php echo $this->dimension_attributes( $desktop ); ?> loading="<?php echo esc_attr( $loading ); ?>" decoding="async">
+					<?php // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- dimension_attributes() prints integers only; the srcset helpers escape their addresses. ?>
+					<source media="(max-width:767px)"<?php echo ARNSMESU_Image_Loading::source_srcset( $mobile ) . $this->dimension_attributes( $mobile ); ?>>
+					<source media="(max-width:1024px)"<?php echo ARNSMESU_Image_Loading::source_srcset( $tablet ) . $this->dimension_attributes( $tablet ); ?>>
+					<img class="arnsmesu-responsive-image__image arnsmesu-visual-slot__image" src="<?php echo esc_url( $desktop['url'] ); ?>"<?php echo ARNSMESU_Image_Loading::srcset_attributes( $desktop ) . $this->dimension_attributes( $desktop, 'eager' === $loading ? '' : $loading ); ?> alt="<?php echo esc_attr( $this->get_alt( $desktop, $s['alt_text'] ?? '' ) ); ?>" loading="<?php echo 'lazy' === $loading ? 'lazy' : 'eager'; ?>"<?php echo 'high' === $loading ? ' fetchpriority="high"' : ''; ?> decoding="async">
 					<?php // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</picture>
 				<?php if ( $link ) : ?></a><?php endif; ?>

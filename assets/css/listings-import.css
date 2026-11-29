@@ -1,0 +1,20 @@
+/**
+ * Listings CSV import (VDX-F-074): the import screen of a listing type
+ * (includes/listings/importers/views/import.php). WordPress's admin styles do the rest.
+ */
+
+/* The mapping table keeps the width of the screen: long column names, first-row values and
+   field names wrap or are cut inside their cell instead of pushing the table wider. */
+.arnsmesu-lst-import-map {
+	table-layout: fixed;
+}
+
+.arnsmesu-lst-import-map th,
+.arnsmesu-lst-import-map td {
+	overflow-wrap: anywhere;
+}
+
+.arnsmesu-lst-import-map select {
+	width: 100%;
+	max-width: 100%;
+}

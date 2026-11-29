@@ -20,7 +20,6 @@ trait ARNSMESU_Admin_Screens {
 
 	/** Render the compact product overview approved for the 2.9 admin shell. */
 	private static function render_dashboard( $s ) {
-		$active = count( array_filter( array( $s['design_system_enabled'], $s['media_intelligence_enabled'], $s['visibility_engine_enabled'], $s['comments_disable_enabled'], $s['store_type_enabled'], self::any_product_identifier_enabled( $s ) ) ) );
 		$foundations = array(
 			array( __( 'Company Information', 'arn-smart-site-utilities-for-elementor' ), '' !== trim( (string) $s['global_company_name'] ), self::view_url( 'company' ) ),
 			array( __( 'Essential Widgets', 'arn-smart-site-utilities-for-elementor' ), true, admin_url( 'edit.php?post_type=page' ) ),
@@ -45,6 +44,7 @@ trait ARNSMESU_Admin_Screens {
 			array( 'woocommerce', 'dashicons-money-alt', __( 'Quantity Discounts', 'arn-smart-site-utilities-for-elementor' ), __( 'Lower prices when customers buy more of a product.', 'arn-smart-site-utilities-for-elementor' ), ! empty( $s['woo_discount_rules']['enabled'] ), 'woocommerce-discount-rules' ),
 			array( 'woocommerce', 'dashicons-admin-site-alt3', __( 'Pricing Zones', 'arn-smart-site-utilities-for-elementor' ), __( 'Prices per group of countries, changed by a percentage.', 'arn-smart-site-utilities-for-elementor' ), ! empty( $s['woo_currency']['zones']['enabled'] ), 'woocommerce-pricing-zones' ),
 			array( 'woocommerce', 'dashicons-edit-page', __( 'Customer Order Changes', 'arn-smart-site-utilities-for-elementor' ), __( 'Customers change the delivery address or cancel an order before it ships.', 'arn-smart-site-utilities-for-elementor' ), ! empty( $s['woo_order_edit']['_active'] ), 'woocommerce-order-edit' ),
+			array( 'woocommerce', 'dashicons-media-text', __( 'Invoices & Tracking', 'arn-smart-site-utilities-for-elementor' ), __( 'Numbered invoices, a tracking number per order and checkout steps.', 'arn-smart-site-utilities-for-elementor' ), ! empty( $s['woo_order_tools']['_active'] ), 'woocommerce-order-tools' ),
 			array( 'woocommerce', 'dashicons-car', __( 'Shipping on the Product Page', 'arn-smart-site-utilities-for-elementor' ), __( 'Shipping methods and costs under "Add to cart".', 'arn-smart-site-utilities-for-elementor' ), ! empty( $s['woo_product_shipping']['_active'] ), 'woocommerce-product-shipping' ),
 			array( 'woocommerce', 'dashicons-format-chat', __( 'Product Questions', 'arn-smart-site-utilities-for-elementor' ), __( 'Customers ask about a product; answered questions show on its page.', 'arn-smart-site-utilities-for-elementor' ), ! empty( $s['woo_questions']['enabled'] ), 'woocommerce-questions' ),
 			array( 'woocommerce', 'dashicons-chart-bar', __( 'Product Interest', 'arn-smart-site-utilities-for-elementor' ), __( 'Product views and adds to cart, counted without cookies.', 'arn-smart-site-utilities-for-elementor' ), ! empty( $s['woo_analytics']['enabled'] ), 'woocommerce-product-interest' ),
@@ -56,6 +56,8 @@ trait ARNSMESU_Admin_Screens {
 			// After the other Smart Features (Design System, Icon Manager, four tools, Site Banner).
 			array_splice( $modules, 7, 0, array( array( 'smart_features', 'dashicons-update', __( 'Search & Replace', 'arn-smart-site-utilities-for-elementor' ), __( 'Change an address or text across the database, with preview and undo.', 'arn-smart-site-utilities-for-elementor' ), true, 'smart-features-search-replace' ) ) );
 		}
+		// The Active Modules card counts the cards of the Modules list that are on: the list is its only source (12-03).
+		$active = count( array_filter( array_column( $modules, 4 ) ) );
 		// The widgets Elementor gets from this plugin in this request.
 		$widget_count = ARNSMESU_Plugin::elementor_widget_count();
 		if ( ! did_action( 'elementor/loaded' ) ) {

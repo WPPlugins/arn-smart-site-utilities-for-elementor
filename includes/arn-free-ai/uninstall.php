@@ -5,7 +5,9 @@
  * The plugin's own uninstall.php requires this file and calls
  * arn_free_ai_uninstall( __DIR__ ), or arn_free_ai_uninstall( __DIR__, $site_ids )
  * with the sites where its "delete data" setting is on. Shared settings and usage
- * are removed only when no other installed plugin still bundles ARN Free AI.
+ * are removed only when no other installed plugin still bundles ARN Free AI. On a
+ * multisite installation the network sharing data of 1.0.8 (each network's option and
+ * the network key in the options table of its main site) goes when every site is cleaned.
  *
  * @package ARN_Free_AI
  */
@@ -52,11 +54,29 @@ if ( ! function_exists( 'arn_free_ai_uninstall' ) ) {
 
 			delete_option( 'arn_free_ai_settings' );
 			delete_option( 'arn_free_ai_schema' );
+			delete_option( 'arn_free_ai_vault_key' );
 			$table = $wpdb->prefix . 'arn_free_ai_usage';
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Removes the module's own table when its last plugin is deleted.
 			$wpdb->query( "DROP TABLE IF EXISTS $table" );
 
 			if ( is_multisite() ) {
+				restore_current_blog();
+			}
+		}
+
+		// Network sharing (1.0.8) belongs to every site of a network, so it goes only with the data of all sites.
+		if ( is_multisite() && ! array_diff( array_map( 'intval', $all ), array_map( 'intval', $sites ) ) ) {
+			$networks = get_networks(
+				array(
+					'fields' => 'ids',
+					'number' => 0,
+				)
+			);
+			foreach ( $networks as $network_id ) {
+				delete_network_option( (int) $network_id, 'arn_free_ai_network' );
+				// The network key is an option of the network's main site.
+				switch_to_blog( get_main_site_id( (int) $network_id ) );
+				delete_option( 'arn_free_ai_network_vault_key' );
 				restore_current_blog();
 			}
 		}

@@ -6,7 +6,8 @@
  * WooCommerce's product form, which checks its own nonce and the user's
  * capability before woocommerce_admin_process_product_object, and are cleaned
  * by ARNSMESU_Woo_Discount_Rules::clean_tiers(). The meta key is ARN Smart
- * Vendix's too.
+ * Vendix's too. A tier that takes the product to 0 (100 % off, a price per
+ * item of 0) shows a warning after the save (PZ-CC-03).
  *
  * @package ARN_Smart_Elementor_Site_Utilities
  */
@@ -107,6 +108,16 @@ final class ARNSMESU_Woo_Discount_Rules_Admin {
 			$product->update_meta_data( ARNSMESU_Woo_Discount_Rules::META_TIERS, $tiers );
 		} else {
 			$product->delete_meta_data( ARNSMESU_Woo_Discount_Rules::META_TIERS );
+		}
+
+		// A tier of 100 % off or a price per item of 0 takes the product to 0: the checkout refuses a cart that the
+		// quantity discounts take to 0 (ARNSMESU_Woo_Zero_Total), so the product screen says so after the save.
+		foreach ( $tiers as $tier ) {
+			if ( ( 'percent' === $tier['type'] && (float) $tier['value'] >= 100 ) || ( 'price' === $tier['type'] && (float) $tier['value'] <= 0 ) ) {
+				/* translators: %d: Quantity from which the tier applies. */
+				WC_Admin_Meta_Boxes::add_error( sprintf( __( 'The quantity discount from %d items takes the price of this product to 0. The checkout refuses a cart that the quantity discounts take to 0.', 'arn-smart-site-utilities-for-elementor' ), $tier['qty'] ) );
+				break;
+			}
 		}
 	}
 }
